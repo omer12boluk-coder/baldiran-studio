@@ -3,3 +3,4 @@ out/
 .superpowers/
 *.mp3
 *.wav
+public/s3/

@@ -70,7 +70,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 | Marcus Aurelius (Shorts, kod) | 8fpo67AMzuw | yayında 5 Ara 10:35 |
 | Sokrates uzun video | 3_-V-Yu1Ne4 | planlı 5 Ara 20:00 |
 | Farabi (Shorts, kod) | ekV7C00p_1g | planlı 7 Ara 19:30 |
-| Theseus'un Gemisi (Shorts, karma, 50 sn) | HW3hJnfkhik | yayında 5 Ara (Ömer isteğiyle hemen atıldı; Instagram Reels ~6 Ara sonrası) |
+| Theseus'un Gemisi (Shorts, karma, 50 sn) | HW3hJnfkhik | yayında 5 Ara 13:58 (taslakta 6 Ara 19:30 zamanı gömülüymüş, vidiq_update_video ile herkese açık yapıldı — taslağı 'hemen' yayınlarken publishAt'i kontrol et; Instagram Reels ~6 Ara sonrası) |
 | Mohaç (karma) | — | vidIQ taslağı, yayınlanmayacak (onaysız yapıldı) |
 
 Zamanlanmış görevler (claude.ai): "Baldıran Shorts üretimi" (Salı/Cuma 13:36, taslak bırakır), "Baldıran haftalık rapor" (Pazartesi 10:36; kredi sınırı şu an 6 — Ömer onaylarsa 25).

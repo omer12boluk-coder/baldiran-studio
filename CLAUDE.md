@@ -36,6 +36,17 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - Yorum içeren iddialar "birçok yoruma/anlatıma göre". Açıklamada kaynak.
 - Shorts açılışı: ilk cümle tek nefes (≤ 6–7 kelime), ilk karede hareket, hedef 30–40 sn.
 
+## Yeni iş akışı: Ömer'in kendi sesi (5 Aralık 2026 kararı)
+Doga (yapay zekâ sesi) beğenilmedi. Bundan sonraki videolarda (özellikle uzun video):
+1. Claude konu + künye sunar → Ömer onaylar.
+2. Claude senaryoyu yazar (nefes yerleri / vurgular işaretli, kısaltmasız) → Ömer metni okur, onaylar.
+3. Ömer telefonla seslendirir (parça parça; hata olursa 2 sn susup cümleyi baştan okur) ve dosyayı gönderir.
+4. Claude sesi temizler (ffmpeg: gürültü azaltma, highpass/lowpass, de-esser, kompresör, loudnorm -14 LUFS, hatalı tekrarları kesme) → faster-whisper ile satır zamanlarını çıkarır → Remotion'da görselleri sese oturtur.
+5. Bitmiş videoyu Ömer'e gösterir; yayın yine onayla.
+Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temizlenemez — kayıt yumuşak eşyalı bir köşede yapılmalı.
+- Konu Baldıran'a uymuyorsa (ör. futbol) ayrı kanal gerekir; önce "kanala uyar mı / ayrı kanal mı?" sor.
+- **Telif:** Maç yayını, film, haber görüntüsü kullanılmaz (Content ID, 3 uyarıda kanal silinir). Spor konuları çizim/taktik animasyonla (Remotion) anlatılır; kulüp logosu ve oyuncu fotoğrafı yok.
+
 ## Stil
 - **Shorts: kod çizimi** (Ömer bu tarzı daha tutarlı buluyor). Parçalar `src/kit.tsx`: Person, Column, Fire, Ud, Letter, Bubble, Label, Notes, Stage, Captions, Hook, BigQuote, Chrome, Scenes. Lacivert #0e1220, altın #deb25c, krem #efe6d4; fontlar Anton / Cardo / Fira Sans.
 - **Uzun video: tablo tarzı görseller** (vidIQ image_generate, ~12 kredi/görsel, karakter tutarlılığı için referans görsel) + Remotion Ken Burns, bölüm kartları, alıntı kartı, kapanış kartı.

@@ -38,7 +38,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
   - Yükleme: `vidiq_video_upload` (herkese açık mp4 URL'si, ≤299 MB) → `vidiq_social_post_draft_create` (YOUTUBE, categoryId 27, privacyStatus public, publishAt) → Ömer onayı → `vidiq_social_post_publish`.
   - Gizlilik değişikliği: `vidiq_update_video` (5 kredi).
 - **Remotion** (bu proje): `npm i` → `npx remotion studio` (önizleme) → `npx remotion render <Id> out/x.mp4`. Uzun videoyu parçalar halinde render edip ffmpeg concat ile birleştir. Remotion ücretsiz lisans (birey / ≤3 kişi).
-- Remotion agent skills: `npx remotion skills add` (veya `npx skills add remotion-dev/skills`).
+- Remotion becerileri projede yüklü: `.claude/skills/remotion-*` (giriş `remotion-best-practices`; not `.claude/skills/REMOTION-SKILLS.md`). Video kodu yazmadan önce ilgili olanı oku.
 - Higgsfield MCP: bulut sandbox (ffmpeg, faster-whisper, Chromium) — lokal makinede gerek kalmayabilir.
 
 ## Dosyalar

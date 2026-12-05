@@ -18,6 +18,11 @@ Konsept dışı konularda (savaşlar, Osmanlı vb.) ayrıca "kanala uyar mı?" d
 Bitmiş videoyu önce Ömer'e göster; "planla / yayınla" demeden yayına alma.
 Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 
+## Instagram (5 Aralık 2026)
+- Hesap: Ömer'in eski `omerboluk.tech` hesabı → **@baldirantv** olarak değişecek (adı ve profil resmini Ömer elle değiştirir; API buna izin vermez). vidIQ'ya oauth ile bağlanır (`vidiq_social_account_list` platform INSTAGRAM).
+- **Ömer'in kalıcı izni:** YouTube'a yayınlanmasına onay verilen her Shorts, YouTube'dan ~1 gün sonra aynı Reels olarak Instagram'a da gider; ayrıca onay sorulmaz (`vidiq_instagram_publish_reel`, videoUrl = YouTube linki). Açıklama Türkçe + 5-8 etiket + kaynak. Onaylanmamış hiçbir şey gitmez.
+- Ertel / telefon tamiri içerikleri bu hesapta da yok; eski gönderiler arşivlenir.
+
 ## Diğer kurallar (deneyimle öğrenildi)
 - Senaryoda kısaltma yok: "MS 161" → "Milattan sonra 161" (ses motoru "em es" dedi).
 - Ünlü sözlerde Türkçede yerleşmiş hali ("Gölge etme, başka ihsan istemem").

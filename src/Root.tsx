@@ -1,0 +1,13 @@
+import {Composition} from 'remotion';
+import {Sokrates3} from './Sokrates3';
+import {Diyojen} from './Diyojen';
+import {Marcus} from './Marcus';
+import {Farabi} from './Farabi';
+import {Mohac} from './Mohac';
+export const RemotionRoot = () => (<>
+  <Composition id="Sokrates3" component={Sokrates3} durationInFrames={14340} fps={30} width={1920} height={1080}/>
+  <Composition id="Diyojen" component={Diyojen} durationInFrames={1560} fps={30} width={1080} height={1920}/>
+  <Composition id="Marcus" component={Marcus} durationInFrames={1740} fps={30} width={1080} height={1920}/>
+  <Composition id="Farabi" component={Farabi} durationInFrames={1788} fps={30} width={1080} height={1920}/>
+  <Composition id="Mohac" component={Mohac} durationInFrames={1152} fps={30} width={1080} height={1920}/>
+</>);

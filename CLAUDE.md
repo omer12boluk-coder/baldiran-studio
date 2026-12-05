@@ -1,0 +1,66 @@
+# Baldıran — kanal stüdyosu (Claude Code devir notu)
+
+Ömer Bölük'ün yüzsüz, Türkçe felsefe/tarih YouTube kanalı **Baldıran** için video üretim projesi.
+Bu dosyayı her oturumun başında oku. Bu projede Superpowers kullanılıyor: yeni bir video = önce `brainstorming`, sonra plan, sonra onay.
+Superpowers becerileri projenin içinde: `.claude/skills/` (sürüm notu `.claude/skills/SUPERPOWERS.md`). **Oturumun başında `.claude/skills/using-superpowers/SKILL.md` oku**; beceri listesinde görünmüyorsa ilgili `SKILL.md` dosyasını elle aç (yeni video → `brainstorming` → `writing-plans` → onay → `executing-plans`; hata → `systematic-debugging`; bitti demeden önce → `verification-before-completion`).
+
+## Kanal
+- Kanal: Baldıran · @baldirantv · id `UCH_5LQsrtOMoiqbdxC0PtYg` (hesap: omer.12boluk@gmail.com)
+- Konsept: felsefe ve tarih, sorgulayarak. Ertel / telefon tamiri içerikleri bu kanala GİRMEZ.
+- Hedef: para kazanmayı açmak (ilk kapı: 500 abone + 90 günde 3 yükleme + 12 ayda 3.000 saat uzun video VEYA 90 günde 3M Shorts izlenmesi). Para önemli değil, açılması önemli.
+- Karargâh sayfası (claude.ai artifact): slug `2e1f8273-2f36-4064-8361-c153be142a50` — videolar tablosu, konu sırası, yapılacaklar.
+
+## ALTIN KURAL: Önce onay
+Ömer'in sohbette söylediği fikirler ("ileride…", "deneyelim", "karma olsun") **üretim izni değildir**.
+Yeni bir video için kredi harcamadan / render başlatmadan önce **video künyesi** sun ve "yap" bekle:
+konu · açı · kanala uyumu · başlık · ilk cümle (kanca) · stil (kod / tablo / karma) · süre · tahmini kredi.
+Konsept dışı konularda (savaşlar, Osmanlı vb.) ayrıca "kanala uyar mı?" diye sor.
+Bitmiş videoyu önce Ömer'e göster; "planla / yayınla" demeden yayına alma.
+Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
+
+## Diğer kurallar (deneyimle öğrenildi)
+- Senaryoda kısaltma yok: "MS 161" → "Milattan sonra 161" (ses motoru "em es" dedi).
+- Ünlü sözlerde Türkçede yerleşmiş hali ("Gölge etme, başka ihsan istemem").
+- Yayından önce sesi faster-whisper (`small`, `language="tr"`) ile yazıya dök, yanlış okumaları yakala.
+- **Yayındaki bir videoyu düzeltmek için aynı videoyu tekrar yükleme.** Diyojen'in 2. yüklemesi akışa hiç girmedi; ilk sürümü gizliden açmak işe yaradı.
+- Günde en fazla 1–2 video; aynı gün iki Shorts yok.
+- Yorum içeren iddialar "birçok yoruma/anlatıma göre". Açıklamada kaynak.
+- Shorts açılışı: ilk cümle tek nefes (≤ 6–7 kelime), ilk karede hareket, hedef 30–40 sn.
+
+## Stil
+- **Shorts: kod çizimi** (Ömer bu tarzı daha tutarlı buluyor). Parçalar `src/kit.tsx`: Person, Column, Fire, Ud, Letter, Bubble, Label, Notes, Stage, Captions, Hook, BigQuote, Chrome, Scenes. Lacivert #0e1220, altın #deb25c, krem #efe6d4; fontlar Anton / Cardo / Fira Sans.
+- **Uzun video: tablo tarzı görseller** (vidIQ image_generate, ~12 kredi/görsel, karakter tutarlılığı için referans görsel) + Remotion Ken Burns, bölüm kartları, alıntı kartı, kapanış kartı.
+- **Karma** (deneme, onaylanmadı): tablo görselleri + kod haritası/madalyon — bkz. `src/Mohac.tsx`.
+
+## Araçlar
+- **vidIQ MCP** (Boost planı, ayda 2.000 kredi, her ayın 4'ünde yenilenir):
+  - Ses: `vidiq_voiceover_generate`, ses **Doga** `voiceId IuRRIAcbQK5AQk1XevPj`, `scriptLines` ile (her satırın startSeconds'ı gelir). ~14 kredi / Shorts, ~100 kredi / 8 dk.
+  - Yükleme: `vidiq_video_upload` (herkese açık mp4 URL'si, ≤299 MB) → `vidiq_social_post_draft_create` (YOUTUBE, categoryId 27, privacyStatus public, publishAt) → Ömer onayı → `vidiq_social_post_publish`.
+  - Gizlilik değişikliği: `vidiq_update_video` (5 kredi).
+- **Remotion** (bu proje): `npm i` → `npx remotion studio` (önizleme) → `npx remotion render <Id> out/x.mp4`. Uzun videoyu parçalar halinde render edip ffmpeg concat ile birleştir. Remotion ücretsiz lisans (birey / ≤3 kişi).
+- Remotion agent skills: `npx remotion skills add` (veya `npx skills add remotion-dev/skills`).
+- Higgsfield MCP: bulut sandbox (ffmpeg, faster-whisper, Chromium) — lokal makinede gerek kalmayabilir.
+
+## Dosyalar
+- `src/kit.tsx` — ortak çizim parçaları (Shorts).
+- `src/Marcus.tsx`, `src/Farabi.tsx` — kod çizimi Shorts örnekleri (yayında/planlı).
+- `src/Diyojen.tsx` — tablo tarzı dikey Shorts (görseller `public/d1/` — bu pakette yok).
+- `src/Sokrates3.tsx` + `src/scenes3.json` — ilk uzun video (7:58, 8 bölüm; görseller `public/s3/` bu pakette yok).
+- `src/Mohac.tsx` — karma stil denemesi (yayınlanmadı). Madalyonlar `public/mo/`.
+- Ses dosyaları ve büyük görseller pakete konmadı; vidIQ'dan yeniden indirilebilir ya da yeniden üretilir.
+
+## Durum (5 Aralık 2026)
+| Video | ID | Durum |
+|---|---|---|
+| Sokrates'i Neden İdam Ettiler? (Shorts, kod) | yKJttpaUf6g | yayında, ~1.170 izlenme, %39 kalma |
+| Platon'un Mağarası (Shorts, kod) | vYQaYEyUjLM | yayında, ~430 |
+| Diyojen (Shorts, tablo) | lT4ecBBkztk | yayında (2. sürüm qpLpB3Czq_k gizli) |
+| Marcus Aurelius (Shorts, kod) | 8fpo67AMzuw | yayında 5 Ara 10:35 |
+| Sokrates uzun video | 3_-V-Yu1Ne4 | planlı 5 Ara 20:00 |
+| Farabi (Shorts, kod) | ekV7C00p_1g | planlı 7 Ara 19:30 |
+| Mohaç (karma) | — | vidIQ taslağı, yayınlanmayacak (onaysız yapıldı) |
+
+Zamanlanmış görevler (claude.ai): "Baldıran Shorts üretimi" (Salı/Cuma 13:36, taslak bırakır), "Baldıran haftalık rapor" (Pazartesi 10:36; kredi sınırı şu an 6 — Ömer onaylarsa 25).
+
+## Ömer'in yapacakları (Studio)
+Varsayılan yükleme ayarları (dil Türkçe, kategori Eğitim) · uzun videoya bitiş ekranı · oynatma listeleri · sabit yorum · 20:00 sonrası Sokrates Shorts'una "İlgili video" · iş e-postası.

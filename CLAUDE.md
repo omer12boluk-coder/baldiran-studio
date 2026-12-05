@@ -22,7 +22,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - Hesap: **@baldirantv** (eski omerboluk.tech), Üretici hesap, Ertel hesaplarından AYRI Hesaplar Merkezi'nde (5 Ara taşındı). vidIQ'ya bağlı: platformAccountId `29138653849151023`, canPublish true.
 - İletişim e-postası hâlâ doseersatis@ (Ertel); Ömer kendi Gmail'ine geçirecek — Meta değişikliği geçici kilitledi, 24-48 saat sonra accountscenter.instagram.com'dan denenecek.
 - vidIQ bağlantı adresi iPhone'da Instagram uygulamasına atlıyor ("profil mevcut değil") → adresi Safari adres çubuğuna YAPIŞTIR ya da bilgisayarda aç.
-- İlk Reels sırası (her gün 19:30, günde 1): 5 Ara Sokrates · 6 Marcus · 7 Diyojen · 8 Farabi · 9 Platon.
+- Reels sırası (her gün 19:30, günde 1): 5 Ara Sokrates (Ömer isteğiyle 12:55'te atıldı: https://www.instagram.com/reel/DgkACDiKhHS/) · 6 Marcus · 7 Diyojen · 8 Farabi · 9 Platon · 10 Theseus (YouTube'a çıktıysa). Hatırlatıcılar claude.ai zamanlanmış görevleri 'Baldıran Reels: …' (yeni sohbete bağlı).
 - **Ömer'in kalıcı izni:** YouTube'a yayınlanmasına onay verilen her Shorts, YouTube'dan ~1 gün sonra aynı Reels olarak Instagram'a da gider; ayrıca onay sorulmaz (`vidiq_instagram_publish_reel`, videoUrl = YouTube linki). Açıklama Türkçe + 5-8 etiket + kaynak. Onaylanmamış hiçbir şey gitmez.
 - Ertel / telefon tamiri içerikleri bu hesapta da yok; eski gönderiler arşivlenir.
 
@@ -56,6 +56,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - `src/Marcus.tsx`, `src/Farabi.tsx` — kod çizimi Shorts örnekleri (yayında/planlı).
 - `src/Diyojen.tsx` — tablo tarzı dikey Shorts (görseller `public/d1/` — bu pakette yok).
 - `src/Sokrates3.tsx` + `src/scenes3.json` — ilk uzun video (7:58, 8 bölüm; görseller `public/s3/` bu pakette yok).
+- `src/Theseus.tsx` — karma Shorts (görseller + ses `public/th1/`, künye `docs/kunye/2026-12-05-theseus.md`). Fontlar artık yerel: `public/fonts/` + `src/fonts.ts` (render'da Google Fonts'a gitmez).
 - `src/Mohac.tsx` — karma stil denemesi (yayınlanmadı). Madalyonlar `public/mo/`.
 - Ses dosyaları ve büyük görseller pakete konmadı; vidIQ'dan yeniden indirilebilir ya da yeniden üretilir.
 
@@ -68,6 +69,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 | Marcus Aurelius (Shorts, kod) | 8fpo67AMzuw | yayında 5 Ara 10:35 |
 | Sokrates uzun video | 3_-V-Yu1Ne4 | planlı 5 Ara 20:00 |
 | Farabi (Shorts, kod) | ekV7C00p_1g | planlı 7 Ara 19:30 |
+| Theseus'un Gemisi (Shorts, karma, 50 sn) | — | vidIQ taslağı postId aa4f1624-bfdf-4cd1-aa48-a605e0d106c0 (6 Ara 19:30 önerildi, Ömer'in saat onayı bekleniyor); dosya `out/theseus-tel.mp4` yeniden render: `npx remotion render Theseus` |
 | Mohaç (karma) | — | vidIQ taslağı, yayınlanmayacak (onaysız yapıldı) |
 
 Zamanlanmış görevler (claude.ai): "Baldıran Shorts üretimi" (Salı/Cuma 13:36, taslak bırakır), "Baldıran haftalık rapor" (Pazartesi 10:36; kredi sınırı şu an 6 — Ömer onaylarsa 25).

@@ -40,6 +40,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - **Remotion** (bu proje): `npm i` → `npx remotion studio` (önizleme) → `npx remotion render <Id> out/x.mp4`. Uzun videoyu parçalar halinde render edip ffmpeg concat ile birleştir. Remotion ücretsiz lisans (birey / ≤3 kişi).
 - Remotion becerileri projede yüklü: `.claude/skills/remotion-*` (giriş `remotion-best-practices`; not `.claude/skills/REMOTION-SKILLS.md`). Video kodu yazmadan önce ilgili olanı oku.
 - Beceri bulucu: `.claude/skills/find-skills` (`npx skills find <arama>`). Yeni beceri kurmadan önce oku + Ömer'e sun (`.claude/skills/FIND-SKILLS.md`).
+- Ek beceriler (kapak, Vox anlatım dili, YouTube SEO, faster-whisper, ffmpeg): `.claude/skills/EK-BECERILER.md` — bu projede nasıl kullanılacakları orada.
 - Higgsfield MCP: bulut sandbox (ffmpeg, faster-whisper, Chromium) — lokal makinede gerek kalmayabilir.
 
 ## Dosyalar

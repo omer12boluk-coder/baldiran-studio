@@ -1,9 +1,6 @@
 import {AbsoluteFill, Audio, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
-import {loadFont as anton} from '@remotion/google-fonts/Anton';
-import {loadFont as cardo} from '@remotion/google-fonts/Cardo';
-import {loadFont as fira} from '@remotion/google-fonts/FiraSans';
 import data from './scenes3.json';
-const A = anton().fontFamily, C = cardo().fontFamily, F = fira().fontFamily;
+import {A,C,F} from './kit';
 const GOLD='#deb25c', CREAM='#efe6d4', NAVY='#0e1220';
 const FPS=30;
 const cl = {extrapolateLeft:'clamp' as const, extrapolateRight:'clamp' as const};

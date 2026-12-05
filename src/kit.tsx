@@ -1,9 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame, spring, Easing, Sequence} from 'remotion';
-import {loadFont as anton} from '@remotion/google-fonts/Anton';
-import {loadFont as cardo} from '@remotion/google-fonts/Cardo';
-import {loadFont as fira} from '@remotion/google-fonts/FiraSans';
-export const A = anton().fontFamily, C = cardo().fontFamily, F = fira().fontFamily;
+import {loadLocalFonts} from './fonts';
+loadLocalFonts();
+export const A = 'Anton', C = 'Cardo', F = 'Fira Sans';
 export const GOLD='#deb25c', CREAM='#efe6d4', NAVY='#0e1220', STONE='#3a4668', STONE2='#46547a', RED='#b8543a';
 export const FPS=30;
 export const cl = {extrapolateLeft:'clamp' as const, extrapolateRight:'clamp' as const};

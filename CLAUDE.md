@@ -19,7 +19,10 @@ Bitmiş videoyu önce Ömer'e göster; "planla / yayınla" demeden yayına alma.
 Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 
 ## Instagram (5 Aralık 2026)
-- Hesap: Ömer'in eski `omerboluk.tech` hesabı → **@baldirantv** olarak değişecek (adı ve profil resmini Ömer elle değiştirir; API buna izin vermez). vidIQ'ya oauth ile bağlanır (`vidiq_social_account_list` platform INSTAGRAM).
+- Hesap: **@baldirantv** (eski omerboluk.tech), Üretici hesap, Ertel hesaplarından AYRI Hesaplar Merkezi'nde (5 Ara taşındı). vidIQ'ya bağlı: platformAccountId `29138653849151023`, canPublish true.
+- İletişim e-postası hâlâ doseersatis@ (Ertel); Ömer kendi Gmail'ine geçirecek — Meta değişikliği geçici kilitledi, 24-48 saat sonra accountscenter.instagram.com'dan denenecek.
+- vidIQ bağlantı adresi iPhone'da Instagram uygulamasına atlıyor ("profil mevcut değil") → adresi Safari adres çubuğuna YAPIŞTIR ya da bilgisayarda aç.
+- İlk Reels sırası (her gün 19:30, günde 1): 5 Ara Sokrates · 6 Marcus · 7 Diyojen · 8 Farabi · 9 Platon.
 - **Ömer'in kalıcı izni:** YouTube'a yayınlanmasına onay verilen her Shorts, YouTube'dan ~1 gün sonra aynı Reels olarak Instagram'a da gider; ayrıca onay sorulmaz (`vidiq_instagram_publish_reel`, videoUrl = YouTube linki). Açıklama Türkçe + 5-8 etiket + kaynak. Onaylanmamış hiçbir şey gitmez.
 - Ertel / telefon tamiri içerikleri bu hesapta da yok; eski gönderiler arşivlenir.
 

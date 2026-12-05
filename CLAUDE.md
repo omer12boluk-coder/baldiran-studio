@@ -23,6 +23,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - İletişim e-postası hâlâ doseersatis@ (Ertel); Ömer kendi Gmail'ine geçirecek — Meta değişikliği geçici kilitledi, 24-48 saat sonra accountscenter.instagram.com'dan denenecek.
 - vidIQ bağlantı adresi iPhone'da Instagram uygulamasına atlıyor ("profil mevcut değil") → adresi Safari adres çubuğuna YAPIŞTIR ya da bilgisayarda aç.
 - Reels sırası (her gün 19:30, günde 1): 5 Ara Sokrates (Ömer isteğiyle 12:55'te atıldı: https://www.instagram.com/reel/DgkACDiKhHS/) · 6 Marcus · 7 Diyojen · 8 Farabi · 9 Platon · 10 Theseus (YouTube'a çıktıysa). Hatırlatıcılar claude.ai zamanlanmış görevleri 'Baldıran Reels: …' (yeni sohbete bağlı).
+- **Kapak sorunu (5 Ara):** vidIQ Reels aracı kapak resmi seçtirmiyor, Instagram videonun ilk karesini alıyor (Sokrates Reels'i kapaksız/silik göründü). Kural: Reels için YouTube linki yerine kendi mp4'ümüzü ver (`vidiq_video_upload` localFile) ve videonun İLK 1-2 karesi kapak gibi olsun (başlık + görsel, kararmadan başlamasın). Eski videolar için Ömer kapağı uygulamadan elle değiştirir.
 - **Ömer'in kalıcı izni:** YouTube'a yayınlanmasına onay verilen her Shorts, YouTube'dan ~1 gün sonra aynı Reels olarak Instagram'a da gider; ayrıca onay sorulmaz (`vidiq_instagram_publish_reel`, videoUrl = YouTube linki). Açıklama Türkçe + 5-8 etiket + kaynak. Onaylanmamış hiçbir şey gitmez.
 - Ertel / telefon tamiri içerikleri bu hesapta da yok; eski gönderiler arşivlenir.
 

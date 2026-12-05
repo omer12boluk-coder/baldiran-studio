@@ -43,6 +43,7 @@ Doga (yapay zekâ sesi) beğenilmedi. Bundan sonraki videolarda (özellikle uzun
 3. Ömer telefonla seslendirir (parça parça; hata olursa 2 sn susup cümleyi baştan okur) ve dosyayı gönderir.
 4. Claude sesi temizler (ffmpeg: gürültü azaltma, highpass/lowpass, de-esser, kompresör, loudnorm -14 LUFS, hatalı tekrarları kesme) → faster-whisper ile satır zamanlarını çıkarır → Remotion'da görselleri sese oturtur.
 5. Bitmiş videoyu Ömer'e gösterir; yayın yine onayla.
+Senaryoda Ömer'e kişisel anı/duygu uydurtma ("ilk izlediğimde…" gibi) — gerçek bağı yoksa cümle anlatıcı ağzından yazılır. Bilinmeyen terimleri metnin içinde aç (ör. "Part İmparatorluğu, bugünkü İran-Irak"). Her senaryonun sonuna okunuş rehberi koy (yabancı isimler).
 Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temizlenemez — kayıt yumuşak eşyalı bir köşede yapılmalı.
 - Konu Baldıran'a uymuyorsa (ör. futbol) ayrı kanal gerekir; önce "kanala uyar mı / ayrı kanal mı?" sor.
 - **Telif:** Maç yayını, film, haber görüntüsü kullanılmaz (Content ID, 3 uyarıda kanal silinir). Spor konuları çizim/taktik animasyonla (Remotion) anlatılır; kulüp logosu ve oyuncu fotoğrafı yok.

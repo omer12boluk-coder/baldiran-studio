@@ -1,19 +1,22 @@
 import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {F} from './kit';
+import {C} from './kit';
 
-// 1984 kapak seçenekleri (1280×720). Görsel yazısız tablo tarzı (vidIQ).
-// Yazı: sade krem, seyrek aralıklı büyük harf, yanda (ortada değil). Altın kutu/çizgi yok (Ömer: slop).
-const V:Record<number,{img:string;main:string[];side:'left'|'right';top:number}>={
- 1:{img:'k84/t1.jpg',main:['SENİ','İZLİYOR'],side:'left',top:420},
- 2:{img:'k84/t2.jpg',main:['HER ŞEYİ','GÖREN GÖZ'],side:'left',top:400},
- 3:{img:'k84/t3.jpg',main:['KULLANIM','KILAVUZU'],side:'right',top:400},
+// 1984 kapağı (1280×720). Görsel yazısız tablo tarzı (vidIQ). Altın kutu/çizgi yok (Ömer: slop).
+// t: yazı denemesi — a/b daktilo (Special Elite), c klasik serif dik büyük harf.
+const IMG:Record<number,string>={1:'k84/t1.jpg',2:'k84/t2.jpg',3:'k84/t3.jpg'};
+const CR='#f1e9da';
+const sh='0 2px 0 rgba(0,0,0,.85), 0 0 26px rgba(0,0,0,.95), 0 0 60px rgba(0,0,0,.6)';
+const T:Record<string,{font:string;small:string;lines:[string,number][];ls:number}>={
+ a:{font:'Special Elite',small:'1984',lines:[['BÜYÜK BİRADER',62]],ls:4},
+ b:{font:'Special Elite',small:'1984',lines:[['BÜYÜK BİRADER',62],['SENİ İZLİYOR',36]],ls:4},
+ c:{font:C,small:'1984',lines:[['BÜYÜK BİRADER',62]],ls:8},
 };
-export const Kapak1984=({v}:{v:number})=>{const c=V[v];const L=c.side==='left';
+export const Kapak1984=({v,t='a'}:{v:number;t?:string})=>{const s=T[t];
  return <AbsoluteFill style={{background:'#000'}}>
-  <Img src={staticFile(c.img)} style={{width:1280,height:720,objectFit:'cover'}}/>
-  <AbsoluteFill style={{background:`linear-gradient(${L?'90deg':'270deg'}, rgba(8,10,20,.8), rgba(8,10,20,.35) 40%, rgba(0,0,0,0) 60%)`}}/>
-  <div style={{position:'absolute',top:c.top,[L?'left':'right']:56,textAlign:L?'left':'right',fontFamily:F}}>
-   <div style={{color:'rgba(244,237,224,.75)',fontWeight:400,fontSize:26,letterSpacing:14,marginBottom:10,textShadow:'0 0 20px rgba(0,0,0,.9)'}}>1984</div>
-   {c.main.map((t,i)=><div key={i} style={{color:'#f4ede0',fontWeight:700,fontSize:64,letterSpacing:10,lineHeight:1.1,textShadow:'0 3px 0 rgba(0,0,0,.8), 0 0 30px rgba(0,0,0,.9)'}}>{t}</div>)}
+  <Img src={staticFile(IMG[v])} style={{width:1280,height:720,objectFit:'cover'}}/>
+  <AbsoluteFill style={{background:'linear-gradient(90deg, rgba(8,8,10,.8), rgba(8,8,10,.35) 42%, rgba(0,0,0,0) 62%)'}}/>
+  <div style={{position:'absolute',top:440,left:56,fontFamily:s.font,color:CR,textShadow:sh}}>
+   <div style={{fontSize:26,letterSpacing:12,opacity:.75,marginBottom:10}}>{s.small}</div>
+   {s.lines.map(([x,fs],i)=><div key={i} style={{fontSize:fs,letterSpacing:s.ls,lineHeight:1.15,fontWeight:s.font===C?700:400,opacity:i?0.85:1}}>{x}</div>)}
   </div>
  </AbsoluteFill>;};

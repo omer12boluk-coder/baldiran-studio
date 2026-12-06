@@ -1,23 +1,19 @@
 import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {A,GOLD,CREAM} from './kit';
-import {INK,RED2} from './kit2';
+import {C} from './kit';
 
-// 1984 kapak seçenekleri (1280×720). Görsel yazısız (vidIQ), yazı kit2 stilinde bizden.
-type L=[string,string,number];
-const V:Record<number,{img:string;lines:L[];x:number;w:number;top:number;pos?:string;mask?:boolean}>={
- 1:{img:'k84/k1.jpg',lines:[["ARTIK",CREAM,96],["CEBİNDE",GOLD,150]],x:40,w:640,top:200},
- 2:{img:'k84/k2.jpg',lines:[["SENİ",CREAM,110],["İZLİYOR",GOLD,150]],x:40,w:620,top:290},
- 3:{img:'k84/k3.jpg',lines:[["2+2=5",GOLD,200]],x:40,w:640,top:260,mask:true},
- 4:{img:'k84/k4.jpg',lines:[["KULLANIM",GOLD,120],["KILAVUZU",GOLD,120]],x:30,w:640,top:210},
+// 1984 kapak seçenekleri (1280×720). Görsel yazısız tablo tarzı (vidIQ); yazı ince serif, ortada.
+const V:Record<number,{img:string;main:string;sub:string;top:number}>={
+ 1:{img:'k84/t1.jpg',main:'Seni İzliyor',sub:'1984 · Bir Kullanım Kılavuzu',top:345},
+ 2:{img:'k84/t2.jpg',main:'Her Şeyi Gören Göz',sub:'1984 · Bir Kullanım Kılavuzu',top:330},
+ 3:{img:'k84/t3.jpg',main:'Kullanım Kılavuzu',sub:'1984 · Her Şeyi Gören Göz',top:250},
 };
+const sh='0 3px 0 rgba(0,0,0,.85), 0 0 24px rgba(0,0,0,.9), 0 0 60px rgba(0,0,0,.6)';
 export const Kapak1984=({v}:{v:number})=>{const c=V[v];
  return <AbsoluteFill style={{background:'#000'}}>
-  <Img src={staticFile(c.img)} style={{width:1280,height:720,objectFit:'cover',objectPosition:c.pos||'center'}}/>
-  {c.mask&&<div style={{position:'absolute',left:150,top:0,width:260,height:240,background:'#0b0806',filter:'blur(18px)'}}/>}
-  <AbsoluteFill style={{background:'linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.35) 50%, rgba(0,0,0,0) 65%)'}}/>
-  <div style={{position:'absolute',left:c.x+10,top:c.top-130,transform:'rotate(-4deg)',background:RED2,border:`6px solid ${INK}`,borderRadius:18,boxShadow:`0 9px 0 ${INK}`,
-   padding:'4px 26px',fontFamily:A,fontSize:76,color:CREAM,letterSpacing:4}}>1984</div>
-  <div style={{position:'absolute',left:c.x,top:c.top,width:c.w}}>
-   {c.lines.map(([t,col,fs],i)=><div key={i} style={{fontFamily:A,fontSize:fs,lineHeight:1,color:col,WebkitTextStroke:`7px ${INK}`,paintOrder:'stroke fill',textShadow:`0 10px 0 ${INK}`}}>{t}</div>)}
+  <Img src={staticFile(c.img)} style={{width:1280,height:720,objectFit:'cover'}}/>
+  <AbsoluteFill style={{background:'radial-gradient(ellipse 60% 30% at 50% 50%, rgba(0,0,0,.45), rgba(0,0,0,0))'}}/>
+  <div style={{position:'absolute',left:0,right:0,top:c.top,textAlign:'center',color:'#f4ede0',fontFamily:C}}>
+   <div style={{fontSize:92,fontStyle:'italic',fontWeight:700,lineHeight:1,textShadow:sh}}>{c.main}</div>
+   <div style={{fontSize:40,fontStyle:'italic',fontWeight:700,marginTop:14,textShadow:sh}}>{c.sub}</div>
   </div>
  </AbsoluteFill>;};

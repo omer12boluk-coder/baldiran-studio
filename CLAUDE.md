@@ -39,6 +39,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - Ses efektleri: vidIQ `vidiq_sound_effect_search` (ücretsiz kütüphane: whoosh, boom, typewriter, foley, crowd…). Uzun videolarda anahtar anlara efekt koy (kılıç → whoosh, oylama → pop/tık).
 - Doga "Corc Orvel"i "Korç" okuyor: yabancı isimleri İngilizce yazımla ver (George Orwell doğru çıktı).
 - Doga fazla neşeli/duygusuz okuyor: ses metnine [sad] [whispers] [sighs] [serious] gibi etiketler; alternatif Türkçe erkek ses "Adam - Deep, Professional and Serious" (voiceId J17lijyP1BHYcM7ld0Rg) — önce kısa deneme.
+- Remotion'da videoya CSS `filter: blur()` verme: render'da bazı kareler karo karo bozuluyor (titreme). Bulanık arka planı ffmpeg ile önceden hazırla; render sonrası kareleri tara (6 Ara, 1984 Shorts).
 - Shorts açılışı: ilk cümle tek nefes (≤ 6–7 kelime), ilk karede hareket, hedef 30–40 sn.
 
 ## Yeni iş akışı: Ömer'in kendi sesi (5 Aralık 2026 kararı)

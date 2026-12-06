@@ -32,7 +32,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - Ünlü sözlerde Türkçede yerleşmiş hali ("Gölge etme, başka ihsan istemem").
 - Yayından önce sesi faster-whisper (`small`, `language="tr"`) ile yazıya dök, yanlış okumaları yakala.
 - **Yayındaki bir videoyu düzeltmek için aynı videoyu tekrar yükleme.** Diyojen'in 2. yüklemesi akışa hiç girmedi; ilk sürümü gizliden açmak işe yaradı.
-- Günde en fazla 1–2 video; aynı gün iki Shorts yok.
+- Günde en fazla 1–2 video. (6 Ara: Ömer "aynı gün iki Shorts" kuralını kaldırdı; sabah + akşam olabilir.)
 - Yorum içeren iddialar "birçok yoruma/anlatıma göre". Açıklamada kaynak.
 - Shorts açılışı: ilk cümle tek nefes (≤ 6–7 kelime), ilk karede hareket, hedef 30–40 sn.
 
@@ -58,7 +58,7 @@ Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temi
   - Ses: `vidiq_voiceover_generate`, ses **Doga** `voiceId IuRRIAcbQK5AQk1XevPj`, `scriptLines` ile (her satırın startSeconds'ı gelir). ~14 kredi / Shorts, ~100 kredi / 8 dk.
   - Yükleme: `vidiq_video_upload` (herkese açık mp4 URL'si, ≤299 MB) → `vidiq_social_post_draft_create` (YOUTUBE, categoryId 27, privacyStatus public, publishAt) → Ömer onayı → `vidiq_social_post_publish`.
   - Gizlilik değişikliği: `vidiq_update_video` (5 kredi).
-- **Remotion** (bu proje): `npm i` → `npx remotion studio` (önizleme) → `npx remotion render <Id> out/x.mp4`. Uzun videoyu parçalar halinde render edip ffmpeg concat ile birleştir. Remotion ücretsiz lisans (birey / ≤3 kişi).
+- **Remotion** (bu proje; bulut ortamında render için `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`): `npm i` → `npx remotion studio` (önizleme) → `npx remotion render <Id> out/x.mp4`. Uzun videoyu parçalar halinde render edip ffmpeg concat ile birleştir. Remotion ücretsiz lisans (birey / ≤3 kişi).
 - Remotion becerileri projede yüklü: `.claude/skills/remotion-*` (giriş `remotion-best-practices`; not `.claude/skills/REMOTION-SKILLS.md`). Video kodu yazmadan önce ilgili olanı oku.
 - Beceri bulucu: `.claude/skills/find-skills` (`npx skills find <arama>`). Yeni beceri kurmadan önce oku + Ömer'e sun (`.claude/skills/FIND-SKILLS.md`).
 - Ek beceriler (kapak, Vox anlatım dili, YouTube SEO, faster-whisper, ffmpeg): `.claude/skills/EK-BECERILER.md` — bu projede nasıl kullanılacakları orada.
@@ -83,6 +83,7 @@ Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temi
 | Sokrates uzun video | 3_-V-Yu1Ne4 | yayında 5 Ara 20:00 (ilk 6,5 saatte 3 izlenme; 48 saatte gösterim/TO bak) |
 | Farabi (Shorts, kod) | ekV7C00p_1g | planlı 7 Ara 19:30 |
 | Theseus'un Gemisi (Shorts, karma, 50 sn) | HW3hJnfkhik | yayında 6 Ara (vidIQ postId aa4f1624…); Reels 10 Ara |
+| Epiktetos (Shorts, kod, Doga, 49 sn) | Ko0_SE5-l9Y | planlı 6 Ara 08:00 (vidIQ postId 0965a880…); kod `src/Epiktetos.tsx`, ses `public/ep1/` |
 | Mohaç (karma) | — | vidIQ taslağı, yayınlanmayacak (onaysız yapıldı) |
 
 Zamanlanmış görevler (claude.ai): "Baldıran Shorts üretimi" (Salı/Cuma 13:36, taslak bırakır), "Baldıran haftalık rapor" (Pazartesi 10:36; kredi sınırı şu an 6 — Ömer onaylarsa 25).

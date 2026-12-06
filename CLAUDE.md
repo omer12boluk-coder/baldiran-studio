@@ -51,6 +51,7 @@ Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temi
 ## Stil
 - **Shorts: kod çizimi** (Ömer bu tarzı daha tutarlı buluyor). Parçalar `src/kit.tsx`: Person, Column, Fire, Ud, Letter, Bubble, Label, Notes, Stage, Captions, Hook, BigQuote, Chrome, Scenes. Lacivert #0e1220, altın #deb25c, krem #efe6d4; fontlar Anton / Cardo / Fira Sans.
 - **Uzun video: tablo tarzı görseller** (vidIQ image_generate, ~12 kredi/görsel, karakter tutarlılığı için referans görsel) + Remotion Ken Burns, bölüm kartları, alıntı kartı, kapanış kartı.
+- **Kod çizimi v2** (6 Ara, Ömer'in örneği Yusuf Kayaalp tarzı): `src/kit2.tsx` — kalın siyah kontur, polaroid görsel kartı, konturlu kart etiket, ızgaralı zemin, büyük kafalı `Person2`. Yeni Shorts'larda bunu kullan.
 - **Karma** (deneme, onaylanmadı): tablo görselleri + kod haritası/madalyon — bkz. `src/Mohac.tsx`.
 
 ## Araçlar
@@ -84,6 +85,7 @@ Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temi
 | Farabi (Shorts, kod) | ekV7C00p_1g | planlı 7 Ara 19:30 |
 | Theseus'un Gemisi (Shorts, karma, 50 sn) | HW3hJnfkhik | yayında 6 Ara (vidIQ postId aa4f1624…); Reels 10 Ara |
 | Epiktetos (Shorts, kod, Doga, 49 sn) | Ko0_SE5-l9Y | planlı 6 Ara 08:00 (vidIQ postId 0965a880…); kod `src/Epiktetos.tsx`, ses `public/ep1/` |
+| Arşimet (Shorts, karma v2: kit2 konturlu çizim + 4 görsel, 48 sn) | — | vidIQ taslağı postId 3b7f2c9e… (6 Ara 15:00 önerildi, Ömer onayı bekliyor); `src/Arsimet.tsx`, `src/kit2.tsx`, görseller+ses `public/ar1/` |
 | Mohaç (karma) | — | vidIQ taslağı, yayınlanmayacak (onaysız yapıldı) |
 
 Zamanlanmış görevler (claude.ai): "Baldıran Shorts üretimi" (Salı/Cuma 13:36, taslak bırakır), "Baldıran haftalık rapor" (Pazartesi 10:36; kredi sınırı şu an 6 — Ömer onaylarsa 25).

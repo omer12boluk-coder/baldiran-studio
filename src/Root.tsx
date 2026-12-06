@@ -6,6 +6,7 @@ import {Farabi} from './Farabi';
 import {Mohac} from './Mohac';
 import {Theseus,THESEUS_FRAMES} from './Theseus';
 import {Epiktetos,EPI_FRAMES} from './Epiktetos';
+import {Arsimet,ARS_FRAMES} from './Arsimet';
 export const RemotionRoot = () => (<>
   <Composition id="Sokrates3" component={Sokrates3} durationInFrames={14340} fps={30} width={1920} height={1080}/>
   <Composition id="Diyojen" component={Diyojen} durationInFrames={1560} fps={30} width={1080} height={1920}/>
@@ -14,4 +15,5 @@ export const RemotionRoot = () => (<>
   <Composition id="Mohac" component={Mohac} durationInFrames={1152} fps={30} width={1080} height={1920}/>
   <Composition id="Theseus" component={Theseus} durationInFrames={THESEUS_FRAMES} fps={30} width={1080} height={1920}/>
   <Composition id="Epiktetos" component={Epiktetos} durationInFrames={EPI_FRAMES} fps={30} width={1080} height={1920}/>
+  <Composition id="Arsimet" component={Arsimet} durationInFrames={ARS_FRAMES} fps={30} width={1080} height={1920}/>
 </>);

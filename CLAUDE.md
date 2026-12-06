@@ -37,6 +37,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - Üstte sarı ilerleme çubuğu YOK (6 Ara, Ömer istemedi; `Chrome`'dan kaldırıldı).
 - Uzun video dersi (6 Ara): Sokrates uzun videosunun yayına giren sürümü animasyonsuz, düz görsellerdi. Yüklemeden önce son dosyayı izle/kare kontrolü yap.
 - Ses efektleri: vidIQ `vidiq_sound_effect_search` (ücretsiz kütüphane: whoosh, boom, typewriter, foley, crowd…). Uzun videolarda anahtar anlara efekt koy (kılıç → whoosh, oylama → pop/tık).
+- Doga "Corc Orvel"i "Korç" okuyor: yabancı isimleri İngilizce yazımla ver (George Orwell doğru çıktı).
 - Doga fazla neşeli/duygusuz okuyor: ses metnine [sad] [whispers] [sighs] [serious] gibi etiketler; alternatif Türkçe erkek ses "Adam - Deep, Professional and Serious" (voiceId J17lijyP1BHYcM7ld0Rg) — önce kısa deneme.
 - Shorts açılışı: ilk cümle tek nefes (≤ 6–7 kelime), ilk karede hareket, hedef 30–40 sn.
 
@@ -95,7 +96,8 @@ Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temi
 | Farabi (Shorts, kod) | ekV7C00p_1g | planlı 7 Ara 19:30 |
 | Theseus'un Gemisi (Shorts, karma, 50 sn) | HW3hJnfkhik | yayında 6 Ara (vidIQ postId aa4f1624…); Reels 10 Ara |
 | Epiktetos (Shorts, kod, Doga, 49 sn) | Ko0_SE5-l9Y | planlı 6 Ara 08:00 (vidIQ postId 0965a880…); kod `src/Epiktetos.tsx`, ses `public/ep1/` |
-| Arşimet (Shorts, karma v2: kit2 konturlu çizim + 4 görsel, 48 sn) | — | vidIQ taslağı postId 3b7f2c9e… (6 Ara 15:00 önerildi, Ömer onayı bekliyor); `src/Arsimet.tsx`, `src/kit2.tsx`, görseller+ses `public/ar1/` |
+| Arşimet (Shorts, karma v2: kit2 konturlu çizim + 4 görsel, 48 sn) | yMOMYB3g9zw | yayında 6 Ara ~15:30 (Ömer "yayına al"); Reels 7 Ara |
+| 1984 · 2 + 2 = 5: Orwell'in Kâbusunda mı Yaşıyoruz? (uzun, Portal tarzı, 11:27) | — | planlı 6 Ara 19:30 (vidIQ postId cfd53c9c…); `src/Orwell1984.tsx`, ses `public/s84/ses/all/`, kesitler `public/s84/filmc/` (git dışı). Kapak Ömer elle ekleyecek. Content ID muhtemel. |
 | Mohaç (karma) | — | vidIQ taslağı, yayınlanmayacak (onaysız yapıldı) |
 
 Zamanlanmış görevler (claude.ai): "Baldıran Shorts üretimi" (Salı/Cuma 13:36, taslak bırakır), "Baldıran haftalık rapor" (Pazartesi 10:36; kredi sınırı şu an 6 — Ömer onaylarsa 25).

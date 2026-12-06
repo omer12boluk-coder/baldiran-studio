@@ -59,7 +59,8 @@ Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temi
 
 ## Stil
 - **Shorts: kod çizimi** (Ömer bu tarzı daha tutarlı buluyor). Parçalar `src/kit.tsx`: Person, Column, Fire, Ud, Letter, Bubble, Label, Notes, Stage, Captions, Hook, BigQuote, Chrome, Scenes. Lacivert #0e1220, altın #deb25c, krem #efe6d4; fontlar Anton / Cardo / Fira Sans.
-- **Uzun video: tablo tarzı görseller** (vidIQ image_generate, ~12 kredi/görsel, karakter tutarlılığı için referans görsel) + Remotion Ken Burns, bölüm kartları, alıntı kartı, kapanış kartı.
+- **Uzun video (6 Ara, Ömer): Portal tarzı** — anlatım altında film kesitleri akar, kilit anda bizim ses+müzik susar, film sadece ilgili cümleleri söyler (Türkçe altyazı), sonra başka görüntü/AI görsel/gerçek kareye bindirilmiş kod grafiği (yüz kırpma + yazı, harita, sayaç) ile anlatım sürer. Tek başına çizgi film çizimi YOK. Ayrıntı: `docs/portal-format.md`.
+- **Uzun video (eski): tablo tarzı görseller** (vidIQ image_generate, ~12 kredi/görsel, karakter tutarlılığı için referans görsel) + Remotion Ken Burns, bölüm kartları, alıntı kartı, kapanış kartı.
 - **Kod çizimi v2** (6 Ara, Ömer'in örneği Yusuf Kayaalp tarzı): `src/kit2.tsx` — kalın siyah kontur, polaroid görsel kartı, konturlu kart etiket, ızgaralı zemin, büyük kafalı `Person2`. Yeni Shorts'larda bunu kullan.
 - **Karma** (deneme, onaylanmadı): tablo görselleri + kod haritası/madalyon — bkz. `src/Mohac.tsx`.
 

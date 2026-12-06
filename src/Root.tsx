@@ -8,7 +8,9 @@ import {Theseus,THESEUS_FRAMES} from './Theseus';
 import {Epiktetos,EPI_FRAMES} from './Epiktetos';
 import {Arsimet,ARS_FRAMES} from './Arsimet';
 import {Kapak1984} from './Kapak1984';
+import {Banner} from './Banner';
 export const RemotionRoot = () => (<>
+  <Composition id="Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{g:1,guide:false,tx:0.5}}/>
   <Composition id="Kapak1984" component={Kapak1984} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{v:1}}/>
   <Composition id="Sokrates3" component={Sokrates3} durationInFrames={14340} fps={30} width={1920} height={1080}/>
   <Composition id="Diyojen" component={Diyojen} durationInFrames={1560} fps={30} width={1080} height={1920}/>

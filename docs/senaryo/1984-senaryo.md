@@ -234,4 +234,4 @@ Ve iki artı ikinin dört ettiğini unutma. ···
 - Brady ve arkadaşları, "Emotion shapes the diffusion of moralized content in social networks", *PNAS* (2017).
 
 ## Sayılar
-~1.300 kelime · ~9.000 karakter → ses en fazla 9 × 28 = **252 kredi** (tahmini ~130) · süre ≈ 10–11 dk (sessizliklerle).
+~950 kelime · ~6.500 karakter → ses en fazla 7 × 28 = **196 kredi** · süre ≈ 8 dk konuşma + ~1,5 dk sessizlik + ~1,5 dk film kesiti ≈ 11 dk.

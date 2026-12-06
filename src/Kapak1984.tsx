@@ -16,6 +16,14 @@ export const Kapak1984=({v,t='a'}:{v:number;t?:string})=>{const s=T[t];
   <Img src={staticFile(IMG[v])} style={{width:1280,height:720,objectFit:'cover',objectPosition:'50% 20%',transform:'scale(1.12)',transformOrigin:'50% 22%',filter:'contrast(1.08) saturate(1.05)'}}/>
   <AbsoluteFill style={{background:'radial-gradient(ellipse 75% 70% at 50% 35%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)'}}/>
  </AbsoluteFill>;
+ // 1984 duvara boyanmış gibi (p) ya da sade krem (k)
+ if(t==='p'||t==='k') return <AbsoluteFill style={{background:'#000'}}>
+  <Img src={staticFile(IMG[v])} style={{width:1280,height:720,objectFit:'cover',objectPosition:'50% 20%',transform:'scale(1.12)',transformOrigin:'50% 22%',filter:'contrast(1.08) saturate(1.05)'}}/>
+  <AbsoluteFill style={{background:'radial-gradient(ellipse 75% 70% at 50% 35%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)'}}/>
+  {t==='p'
+   ?<div style={{position:'absolute',left:0,right:0,top:268,textAlign:'center',fontFamily:C,fontWeight:700,fontSize:150,letterSpacing:40,color:'#5a1a10',mixBlendMode:'multiply',opacity:.9,transform:'rotate(-1.5deg)'}}>1984</div>
+   :<div style={{position:'absolute',left:0,right:0,top:322,textAlign:'center',fontFamily:C,fontWeight:700,fontSize:78,letterSpacing:34,color:'#f1e9da',textShadow:'0 2px 0 rgba(0,0,0,.8), 0 0 30px rgba(0,0,0,.95), 0 0 70px rgba(0,0,0,.7)'}}>1984</div>}
+ </AbsoluteFill>;
  return <AbsoluteFill style={{background:'#000'}}>
   <Img src={staticFile(IMG[v])} style={{width:1280,height:720,objectFit:'cover'}}/>
   <AbsoluteFill style={{background:'linear-gradient(90deg, rgba(8,8,10,.8), rgba(8,8,10,.35) 42%, rgba(0,0,0,0) 62%)'}}/>

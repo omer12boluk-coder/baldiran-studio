@@ -13,10 +13,12 @@ import {Profil} from './Profil';
 import {Parca1984,PARCA_FRAMES} from './Parca1984';
 import {Deneme1984,DENEME_FRAMES} from './Deneme1984';
 import {Orwell1984,ORWELL_FRAMES} from './Orwell1984';
+import {Orwell1984Short,SHORT84_FRAMES} from './Orwell1984Short';
 export const RemotionRoot = () => (<>
   <Composition id="Profil" component={Profil} durationInFrames={1} fps={30} width={800} height={800}/>
   <Composition id="Banner" component={Banner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{g:1,guide:false,tx:0.5}}/>
   <Composition id="Kapak1984" component={Kapak1984} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{v:1}}/>
+  <Composition id="Orwell1984Short" component={Orwell1984Short} durationInFrames={SHORT84_FRAMES} fps={30} width={1080} height={1920}/>
   <Composition id="Orwell1984" component={Orwell1984} durationInFrames={ORWELL_FRAMES} fps={30} width={1920} height={1080}/>
   <Composition id="Deneme1984" component={Deneme1984} durationInFrames={DENEME_FRAMES} fps={30} width={1920} height={1080}/>
   <Composition id="Parca1984" component={Parca1984} durationInFrames={PARCA_FRAMES} fps={30} width={1920} height={1080}/>

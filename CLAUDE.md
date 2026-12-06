@@ -80,9 +80,9 @@ Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temi
 | Platon'un Mağarası (Shorts, kod) | vYQaYEyUjLM | yayında, ~430 |
 | Diyojen (Shorts, tablo) | lT4ecBBkztk | yayında (2. sürüm qpLpB3Czq_k gizli) |
 | Marcus Aurelius (Shorts, kod) | 8fpo67AMzuw | yayında 5 Ara 10:35 |
-| Sokrates uzun video | 3_-V-Yu1Ne4 | planlı 5 Ara 20:00 |
+| Sokrates uzun video | 3_-V-Yu1Ne4 | yayında 5 Ara 20:00 (ilk 6,5 saatte 3 izlenme; 48 saatte gösterim/TO bak) |
 | Farabi (Shorts, kod) | ekV7C00p_1g | planlı 7 Ara 19:30 |
-| Theseus'un Gemisi (Shorts, karma, 50 sn) | — | vidIQ taslağı postId aa4f1624-bfdf-4cd1-aa48-a605e0d106c0 (6 Ara 19:30 önerildi, Ömer'in saat onayı bekleniyor); dosya `out/theseus-tel.mp4` yeniden render: `npx remotion render Theseus` |
+| Theseus'un Gemisi (Shorts, karma, 50 sn) | HW3hJnfkhik | yayında 6 Ara (vidIQ postId aa4f1624…); Reels 10 Ara |
 | Mohaç (karma) | — | vidIQ taslağı, yayınlanmayacak (onaysız yapıldı) |
 
 Zamanlanmış görevler (claude.ai): "Baldıran Shorts üretimi" (Salı/Cuma 13:36, taslak bırakır), "Baldıran haftalık rapor" (Pazartesi 10:36; kredi sınırı şu an 6 — Ömer onaylarsa 25).

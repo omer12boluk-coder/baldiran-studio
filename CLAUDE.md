@@ -27,6 +27,15 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - **Ömer'in kalıcı izni:** YouTube'a yayınlanmasına onay verilen her Shorts, YouTube'dan ~1 gün sonra aynı Reels olarak Instagram'a da gider; ayrıca onay sorulmaz (`vidiq_instagram_publish_reel`, videoUrl = YouTube linki). Açıklama Türkçe + 5-8 etiket + kaynak. Onaylanmamış hiçbir şey gitmez.
 - Ertel / telefon tamiri içerikleri bu hesapta da yok; eski gönderiler arşivlenir.
 
+## SÜRÜM KURALI: Sıradaki videoya dokunursan (Sokrates uzun videosunda eski sürüm yüklendi)
+Bir video "sıraya alındı / planlandı / taslakta" iken üzerinde değişiklik yapılırsa:
+1. **Değişiklik onayı sıfırlar.** Ömer'e "yayına giden dosya değişti" de; yeni sürüm için tekrar "planla/yayınla" bekle.
+2. **Her render yeni adla:** `out/<isim>-v1.mp4`, `-v2.mp4`… Aynı dosyanın üzerine yazma. Künyeye (`docs/kunye/…`) bir **sürüm satırı** ekle: sürüm · tarih · ne değişti · süre (sn) · vidIQ uploadId · postId.
+3. **Yeni sürüm = yeni yükleme + taslak güncelleme:** `vidiq_video_upload` → `vidiq_social_post_draft_update` (media = YENİ uploadId; YouTube'da zaten planlıysa `replaceScheduled: true`). Sadece dosyayı değiştirmek yetmez, vidIQ eski yüklemeyi tutar.
+4. **Yayından önce kontrol (atlanmaz):** `vidiq_social_post_draft_get` ile taslaktaki medyanın künyedeki SON uploadId olduğunu ve `publishAt`'in istenen saat olduğunu doğrula. Ömer'e tek satır yaz: "Yayına giden: v3 · 7:58 · uploadId … · saat …".
+5. **Yayından sonra kontrol:** `vidiq_user_videos` ile YouTube'daki süre ve gizlilik durumu künyeyle aynı mı bak. Farklıysa eski sürüm gitmiştir → yeniden yükleme YAPMA, Ömer'e sor (yeni videoyu gizli yükleyip eskiyi değiştirmek mi, öyle mi kalsın).
+6. Eski sürümden kalan YouTube videosu varsa (iptal edilen planlı yükleme) gizli kalır; listede "eski sürüm, gizli" diye not düş.
+
 ## Diğer kurallar (deneyimle öğrenildi)
 - Senaryoda kısaltma yok: "MS 161" → "Milattan sonra 161" (ses motoru "em es" dedi).
 - Ünlü sözlerde Türkçede yerleşmiş hali ("Gölge etme, başka ihsan istemem").

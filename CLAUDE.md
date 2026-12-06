@@ -52,6 +52,11 @@ Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temi
 - Konu Baldıran'a uymuyorsa (ör. futbol) ayrı kanal gerekir; önce "kanala uyar mı / ayrı kanal mı?" sor.
 - **Telif:** Maç yayını, film, haber görüntüsü kullanılmaz (Content ID, 3 uyarıda kanal silinir). Spor konuları çizim/taktik animasyonla (Remotion) anlatılır; kulüp logosu ve oyuncu fotoğrafı yok.
 
+## Bekleyen marka işleri (6 Ara)
+- **Profil fotoğrafı değişecek (Ömer: "hafızanda tut").** Şu anki çizgi film Sokrates "AI slop". Denenip BEĞENİLMEYENLER: yağlı boya Sokrates büstü, baldıran kâsesi (vidIQ), ince vektör semboller, kalın yeşil logolar, soru işareti+damla, neon halka+baldıran çiçeği (`docs/profil*`). Ömer'in beğendiği örnekler: Portal (parlayan kırmızı halka), Shockvoice (parlayan geometrik çiçek), Multiplayer (kırmızı halka + piksel uzaylı), Evrim Ağacı (kırmızı halka + DNA) → halka + konuyu anlatan tek işaret + tek güçlü renk + ışık/derinlik. Sormadan üretme, kredi harcamadan önce onay al.
+- Banner taslakları `docs/banner/` (kâse+kandil, sütunlar) — Ömer asıl derdin profil olduğunu söyledi, banner kararı yok.
+- 1984 filmi Ömer'in bilgisayarında (`C:\Users\omerb\Downloads`). Bulut oturumu oraya erişemez: Drive linki ya da Remote Control klasörü gerekir.
+
 ## Stil
 - **Shorts: kod çizimi** (Ömer bu tarzı daha tutarlı buluyor). Parçalar `src/kit.tsx`: Person, Column, Fire, Ud, Letter, Bubble, Label, Notes, Stage, Captions, Hook, BigQuote, Chrome, Scenes. Lacivert #0e1220, altın #deb25c, krem #efe6d4; fontlar Anton / Cardo / Fira Sans.
 - **Uzun video: tablo tarzı görseller** (vidIQ image_generate, ~12 kredi/görsel, karakter tutarlılığı için referans görsel) + Remotion Ken Burns, bölüm kartları, alıntı kartı, kapanış kartı.

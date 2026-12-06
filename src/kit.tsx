@@ -96,7 +96,6 @@ export const BigQuote = ({text,by,n}:{text:string;by:string;n:number}) => { cons
    <div style={{fontFamily:A,fontSize:44,letterSpacing:6,color:GOLD,marginTop:26}}>{by}</div></div></AbsoluteFill>; };
 export const Chrome = ({durationInFrames}:{durationInFrames:number}) => { const f=useCurrentFrame(); return <>
   <AbsoluteFill style={{background:'linear-gradient(rgba(8,10,20,.45), rgba(8,10,20,0) 25%, rgba(8,10,20,0) 60%, rgba(8,10,20,.55))'}}/>
-  <div style={{position:'absolute',top:0,left:0,height:12,width:`${(f/durationInFrames)*100}%`,background:GOLD}}/>
   <div style={{position:'absolute',bottom:70,width:'100%',textAlign:'center',fontFamily:A,fontSize:40,letterSpacing:8,color:GOLD,opacity:.85}}>BALDIRAN</div></>; };
 export const Scenes = ({list,end}:{list:[number,any][];end:number}) => <>{list.map(([t,Comp],i)=>{const s=Math.max(0,t-0.2);const e=i<list.length-1?list[i+1][0]+0.2:end;const n=Math.round((e-s)*FPS);
   return <Sequence key={i} from={Math.round(s*FPS)} durationInFrames={n}><Fade n={n}><Comp n={n}/></Fade></Sequence>;})}</>;

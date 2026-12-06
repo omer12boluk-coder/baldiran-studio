@@ -34,6 +34,10 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - **Yayındaki bir videoyu düzeltmek için aynı videoyu tekrar yükleme.** Diyojen'in 2. yüklemesi akışa hiç girmedi; ilk sürümü gizliden açmak işe yaradı.
 - Günde en fazla 1–2 video. (6 Ara: Ömer "aynı gün iki Shorts" kuralını kaldırdı; sabah + akşam olabilir.)
 - Yorum içeren iddialar "birçok yoruma/anlatıma göre". Açıklamada kaynak.
+- Üstte sarı ilerleme çubuğu YOK (6 Ara, Ömer istemedi; `Chrome`'dan kaldırıldı).
+- Uzun video dersi (6 Ara): Sokrates uzun videosunun yayına giren sürümü animasyonsuz, düz görsellerdi. Yüklemeden önce son dosyayı izle/kare kontrolü yap.
+- Ses efektleri: vidIQ `vidiq_sound_effect_search` (ücretsiz kütüphane: whoosh, boom, typewriter, foley, crowd…). Uzun videolarda anahtar anlara efekt koy (kılıç → whoosh, oylama → pop/tık).
+- Doga fazla neşeli/duygusuz okuyor: ses metnine [sad] [whispers] [sighs] [serious] gibi etiketler; alternatif Türkçe erkek ses "Adam - Deep, Professional and Serious" (voiceId J17lijyP1BHYcM7ld0Rg) — önce kısa deneme.
 - Shorts açılışı: ilk cümle tek nefes (≤ 6–7 kelime), ilk karede hareket, hedef 30–40 sn.
 
 ## Yeni iş akışı: Ömer'in kendi sesi (5 Aralık 2026 kararı)

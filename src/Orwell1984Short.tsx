@@ -24,13 +24,13 @@ const CAPS:[number,number,string][]=[
 const fr=(s:number)=>Math.round(s*FPS);
 const starts:number[]=[];{let t=0;for(const [a,b] of SEGS){starts.push(t);t+=fr(b-a);} }
 export const SHORT84_FRAMES=SEGS.reduce((n,[a,b])=>n+fr(b-a),0);
-const src=staticFile('s84/tam.mp4');
+const src=staticFile('s84/tam.mp4'), srcBg=staticFile('s84/tam-blur.mp4'); // arka plan önceden bulanık (CSS blur karo bozulması yapıyordu)
 
 const Seg:React.FC<{a:number;b:number;bg?:boolean}>=({a,b,bg})=>{
   const n=fr(b-a);
   const vol=(f:number)=>interpolate(f,[0,3,n-4,n],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  return <OffthreadVideo src={src} startFrom={fr(a)} endAt={fr(b)} volume={bg?0:vol} muted={bg}
-    style={bg?{width:'100%',height:'100%',objectFit:'cover',filter:'blur(38px) brightness(0.35)',transform:'scale(1.15)'}:{width:'100%',height:'100%'}}/>;
+  return <OffthreadVideo src={bg?srcBg:src} startFrom={fr(a)} endAt={fr(b)} volume={bg?0:vol} muted={bg}
+    style={bg?{width:'100%',height:'100%',objectFit:'cover',opacity:0.5}:{width:'100%',height:'100%'}}/>;
 };
 
 const Caption:React.FC=()=>{

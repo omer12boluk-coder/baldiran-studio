@@ -410,11 +410,11 @@ const FSView=({sg}:{sg:Seg})=>{const fs=sg.fs!;const n=fr(sg.t1)-fr(sg.t0);const
 
 // müzik: [dosya, başlangıç sn (video), bitiş sn, ses, dosya içi başlangıç]
 const MUS:[string,number,number,number,number][]=[
- ['s84/m1.mp3',0,lineEnd(11)+1.5,0.26,0],
- ['s84/m2.mp3',fsStart(FS4)-0.5,lineEnd(112)+2.0,0.17,0],
- ['s84/m3.mp3',T[130]-0.3,fsStart(FS6),0.2,0],
- ['s84/m3.mp3',fsStart(FS6)+FS6.b-FS6.a,lineEnd(135)+2.5,0.2,6],
- ['s84/m3.mp3',T[148]-0.5,TOTAL,0.2,30],
+ ['s84/m1.mp3',0,lineEnd(11)+1.5,0.11,0],
+ ['s84/m2.mp3',fsStart(FS4)-0.5,lineEnd(112)+2.0,0.07,0],
+ ['s84/m3.mp3',T[130]-0.3,fsStart(FS6),0.08,0],
+ ['s84/m3.mp3',fsStart(FS6)+FS6.b-FS6.a,lineEnd(135)+2.5,0.08,6],
+ ['s84/m3.mp3',T[148]-0.5,TOTAL,0.08,30],
 ];
 const SFX:[string,number,number][]=[
  ['tus',0.6,0.8],['tus',T[140]+0.1,0.8],['tus',T[140]+1.4,0.8],

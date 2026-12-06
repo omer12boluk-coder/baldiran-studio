@@ -7,7 +7,9 @@ import {Mohac} from './Mohac';
 import {Theseus,THESEUS_FRAMES} from './Theseus';
 import {Epiktetos,EPI_FRAMES} from './Epiktetos';
 import {Arsimet,ARS_FRAMES} from './Arsimet';
+import {Kapak1984} from './Kapak1984';
 export const RemotionRoot = () => (<>
+  <Composition id="Kapak1984" component={Kapak1984} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{v:1}}/>
   <Composition id="Sokrates3" component={Sokrates3} durationInFrames={14340} fps={30} width={1920} height={1080}/>
   <Composition id="Diyojen" component={Diyojen} durationInFrames={1560} fps={30} width={1080} height={1920}/>
   <Composition id="Marcus" component={Marcus} durationInFrames={1740} fps={30} width={1080} height={1920}/>

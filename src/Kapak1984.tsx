@@ -12,6 +12,10 @@ const T:Record<string,{font:string;small:string;lines:[string,number][];ls:numbe
  c:{font:C,small:'1984',lines:[['BÜYÜK BİRADER',62]],ls:8},
 };
 export const Kapak1984=({v,t='a'}:{v:number;t?:string})=>{const s=T[t];
+ if(t==='none') return <AbsoluteFill style={{background:'#000'}}>
+  <Img src={staticFile(IMG[v])} style={{width:1280,height:720,objectFit:'cover',objectPosition:'50% 20%',transform:'scale(1.12)',transformOrigin:'50% 22%',filter:'contrast(1.08) saturate(1.05)'}}/>
+  <AbsoluteFill style={{background:'radial-gradient(ellipse 75% 70% at 50% 35%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)'}}/>
+ </AbsoluteFill>;
  return <AbsoluteFill style={{background:'#000'}}>
   <Img src={staticFile(IMG[v])} style={{width:1280,height:720,objectFit:'cover'}}/>
   <AbsoluteFill style={{background:'linear-gradient(90deg, rgba(8,8,10,.8), rgba(8,8,10,.35) 42%, rgba(0,0,0,0) 62%)'}}/>

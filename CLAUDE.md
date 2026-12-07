@@ -78,7 +78,7 @@ Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temi
 - Higgsfield MCP: bulut sandbox (ffmpeg, faster-whisper, Chromium) — lokal makinede gerek kalmayabilir.
 
 ## Dosyalar
-- `src/kit.tsx` — ortak çizim parçaları (Shorts).
+- `src/kit.tsx` — ortak çizim parçaları (Shorts). 7 Ara: Ömer İLK karakter çizimini beğendi, onu değiştirme; önden bakan kişi 2 göz + 2 kol (`arm2`). Yüzen el/yumruk yok, efekt sesleri kısık (SFXV≈0.5).
 - `src/Marcus.tsx`, `src/Farabi.tsx` — kod çizimi Shorts örnekleri (yayında/planlı).
 - `src/Diyojen.tsx` — tablo tarzı dikey Shorts (görseller `public/d1/` — bu pakette yok).
 - `src/Sokrates3.tsx` + `src/scenes3.json` — ilk uzun video (7:58, 8 bölüm; görseller `public/s3/` bu pakette yok).
@@ -100,6 +100,8 @@ Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temi
 | Arşimet (Shorts, karma v2: kit2 konturlu çizim + 4 görsel, 48 sn) | yMOMYB3g9zw | yayında 6 Ara ~15:30 (Ömer "yayına al"); Reels 7 Ara |
 | 1984 · 2 + 2 = 5: Orwell'in Kâbusunda mı Yaşıyoruz? (uzun, Portal tarzı, 11:27) | — | planlı 6 Ara 19:30 (vidIQ postId cfd53c9c…); `src/Orwell1984.tsx`, ses `public/s84/ses/all/`, kesitler `public/s84/filmc/` (git dışı). Kapak Ömer elle ekleyecek. Content ID muhtemel. |
 | Mohaç (karma) | — | vidIQ taslağı, yayınlanmayacak (onaysız yapıldı) |
+| Bu Sözü Kraliçe Hiç Söylemedi · Marie Antoinette (Shorts, kod/kit, Doga, 47 sn) | AhgWSRiE49s | yayında 7 Ara (YouTube + Instagram Reels aynı anda, vidIQ postId 8ccf88e2…); `src/Antoinette.tsx`, ses+efekt `public/ma1/` |
+| 1984 tanıtım Shorts ("Ona 4 Parmak Gösterip '5' Dedirttiler", 42 sn) | — | hazır `out/1984-short-v2.mp4`, Ömer'in "planla"sını bekliyor; `src/Orwell1984Short.tsx` |
 
 Zamanlanmış görevler (claude.ai): "Baldıran Shorts üretimi" (Salı/Cuma 13:36, taslak bırakır), "Baldıran haftalık rapor" (Pazartesi 10:36; kredi sınırı şu an 6 — Ömer onaylarsa 25).
 

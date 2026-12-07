@@ -49,8 +49,9 @@ const Bakery=({op=1}:any)=> <g opacity={op}><rect x="120" y="640" width="840" he
  <rect x="320" y="560" width="440" height="110" rx="14" fill="#5a3a22" stroke={GOLD} strokeWidth="6"/><text x="540" y="638" textAnchor="middle" fontFamily={A} fontSize="72" letterSpacing="8" fill={GOLD}>FIRIN</text>
  {[760,900,1040].map(y=><rect key={y} x="180" y={y} width="720" height="14" fill="#7a5a3a"/>)}</g>;
 const Fist=({x,y,s=1,ph=0}:any)=>{const f=useCurrentFrame();const u=Math.sin(f/4+ph)*14;return <g transform={`translate(${x},${y+u}) scale(${s})`}><rect x="-14" y="0" width="28" height="70" rx="12" fill="#d9a77c"/><rect x="-22" y="-22" width="44" height="34" rx="12" fill="#d9a77c"/></g>;};
-const Crowd=({angry=false,up=false,y=1560,s=1.7,dim=1}:any)=> <g opacity={dim}>{POOR.map((p,i)=>{const x=[90,260,430,650,820,990][i];
- return <g key={i}><Person x={x} y={y+(i%2)*30} s={s} {...p} flip={i>2} arm={up?'up':'down'} face={angry?'angry':'sad'}/></g>;})}</g>;
+const Crowd=({angry=false,up=false,y=1560,s=1.7,dim=1,still=-1}:any)=>{const f0=useCurrentFrame();const f=still>=0?Math.min(f0,still):f0;return <g opacity={dim}>{POOR.map((p,i)=>{const x=[90,260,430,650,820,990][i];
+ const bob=angry?-Math.abs(Math.sin(f/5+i*1.3))*22:0;
+ return <g key={i} transform={`translate(0,${bob})`}><Person x={x} y={y+(i%2)*30} s={s} {...p} flip={i>2} arm={up?'up':'down'} face={angry?'angry':'sad'}/></g>;})}</g>;};
 
 // ---------- sahneler ----------
 // 0 · kanca: ilk karede taçlı kraliçe + söz (ilk kare dolu, kararmadan başlar)
@@ -94,8 +95,7 @@ const S4=({n}:any)=>{const f0=useCurrentFrame();const f=Math.min(f0,FREEZE);cons
    <rect width="1080" height="1920" fill="url(#skyR2)"/>
    <rect x="300" y="520" width="480" height="330" fill="#3a2418"/><rect x="270" y="840" width="540" height="30" fill={GOLD}/>
    <g transform={`translate(${fz?0:Math.sin(f/3)*3},0)`}><Person x={540} y={840} s={1.6} {...QUEEN} face="laugh"/></g>
-   <Crowd angry up y={1600} s={1.9}/>
-   {[[150,1060,0],[370,1030,1],[600,1050,2],[840,1040,3],[980,1080,4]].map(([x,y,p])=><Fist key={x} x={x} y={y} ph={p} s={1.2}/>)}
+   <Crowd angry up y={1600} s={1.9} still={FREEZE}/>
   </svg></AbsoluteFill>
   {fz && <AbsoluteFill style={{background:'rgba(8,10,20,.62)'}}/>}
   {fz && <div style={{position:'absolute',top:300,width:'100%',textAlign:'center',fontFamily:A,fontSize:130,color:RED,transform:`scale(${interpolate(f0-FREEZE,[0,6],[1.6,1],cl)})`,textShadow:'0 6px 24px #000'}}>AMA BİR SORUN VAR</div>}
@@ -135,7 +135,6 @@ const S7=({n}:any)=>{const f=useCurrentFrame();const t=fr(35.8-L[7][0]);const fl
   <rect x="300" y="650" width="480" height="40" fill={GOLD}/>
   <Person x={540} y={650} s={1.7} {...QUEEN} face={stuck?'sad':'neutral'}/>
   <Crowd angry up y={1620} s={2.0}/>
-  {[[160,1150,0],[400,1120,1],[680,1140,2],[920,1130,3]].map(([x,y,p])=><Fist key={x} x={x} y={y} ph={p} s={1.3}/>)}
   {(f>=t-14) && <g transform={`translate(${sx},${sy}) scale(${ss}) rotate(${stuck?-6:0})`}><rect x="-420" y="-90" width="840" height="170" rx="20" fill={CREAM} stroke={RED} strokeWidth="8"/>
    <text x="0" y="22" textAnchor="middle" fontFamily={A} fontSize="84" fill={NAVY}>"PASTA YESİNLER"</text></g>}
  </Stage></AbsoluteFill>;};
@@ -177,8 +176,9 @@ const SFX:[string,number,number,number?][]=[
  ...[0,8,13,18,22,26,30,34].map(d=>['pop.wav',38.0+d/30,0.45] as [string,number,number]),
  ['whoosh.wav',41.3,0.7],['pop.wav',45.2,0.6],
 ];
+const SFXV=0.5; // 7 Ara: Ömer efektleri yüksek buldu, hepsi yarıya
 const Sfx=()=> <>{SFX.map(([file,t,v,cut],i)=><Sequence key={i} from={fr(t)} durationInFrames={cut?fr(cut):fr(6)}>
- <Audio src={staticFile(`ma1/${file}`)} volume={(f)=>cut?v*interpolate(f,[0,6,fr(cut)-10,fr(cut)],[0,1,1,0],cl):v}/></Sequence>)}</>;
+ <Audio src={staticFile(`ma1/${file}`)} volume={(f)=>SFXV*(cut?v*interpolate(f,[0,6,fr(cut)-10,fr(cut)],[0,1,1,0],cl):v)}/></Sequence>)}</>;
 
 const CAPS=makeCaps(L,T);
 export const ANT_FRAMES=fr(END);

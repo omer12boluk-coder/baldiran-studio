@@ -27,6 +27,17 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - **Ömer'in kalıcı izni:** YouTube'a yayınlanmasına onay verilen her Shorts, YouTube'dan ~1 gün sonra aynı Reels olarak Instagram'a da gider; ayrıca onay sorulmaz (`vidiq_instagram_publish_reel`, videoUrl = YouTube linki). Açıklama Türkçe + 5-8 etiket + kaynak. Onaylanmamış hiçbir şey gitmez.
 - Ertel / telefon tamiri içerikleri bu hesapta da yok; eski gönderiler arşivlenir.
 
+## SENARYO KURALLARI (7 Ara, Ömer: "sonrakiler de böyle olsun") — her Shorts ve uzun videoda uy
+Sorun: Ömer videoları izleyince ne anlatıldığını anlamıyor (Antoinette: "kim, Rousseau kim için söylemiş, kim söylemiş?"). En iyileri Sokrates ve Diyojen Shorts'larıydı: tek sahne, tek soru, herkesin anladığı dil.
+1. **Her kişiyi ilk geçtiği yerde tek cümleyle tanıt** ("Fransa kraliçesi Marie Antoinette", "filozof Rousseau"). İzleyici hiçbir şey bilmiyor varsay.
+2. **İzleyicinin aklına gelecek soruyu cevapsız bırakma.** "Kim söyledi? Neden ona yapıştı? Sonra ne oldu?" Videonun sonunda izleyici ortada kalmasın; bilinmiyorsa "bilinmiyor" de.
+3. **Hikâyenin anlamını söyle** (bir cümle): neden önemli, bize ne anlatıyor (ör. "nefret edilen kişiye uyan söz ona yamanır").
+4. En fazla 2 isim, en fazla 1 tarih. Herkesin bildiği bir şeye bağla.
+5. Tek sahne / tek olay etrafında anlat; ansiklopedi gibi bilgi sıralama.
+6. Konuşma dili: kısa cümle, bilinmeyen terimi aç.
+7. Soru/merak ikilemden doğsun ("herkes şöyle biliyor ama…").
+8. **Yazdıktan sonra "konuyu hiç bilmeyen biri" testi:** metni o gözle oku, "kim? ne? neden?" diye sor; cevapsız kalan varsa düzelt. Sonra Ömer okur, onaylar.
+
 ## Diğer kurallar (deneyimle öğrenildi)
 - Senaryoda kısaltma yok: "MS 161" → "Milattan sonra 161" (ses motoru "em es" dedi).
 - Ünlü sözlerde Türkçede yerleşmiş hali ("Gölge etme, başka ihsan istemem").

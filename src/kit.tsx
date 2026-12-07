@@ -60,17 +60,16 @@ export const Person = ({x,y,s=1,robe=CREAM,skin='#d9a77c',hair='#3b2a1e',beard='
     <path d={`M22 -110 Q${(22+armEnd[0])/2+12} ${(-110+armEnd[1])/2} ${armEnd[0]} ${armEnd[1]}`} stroke={shade} strokeWidth="17" fill="none" strokeLinecap="round"/>
     <circle cx={armEnd[0]} cy={armEnd[1]} r="9.5" fill={skin}/>
     <rect x="-9" y="-140" width="18" height="16" fill={skin}/>
-    {wig && <g>{/* 18. yy. kabarık saç: arkada topuz (yüzün arkasında) */}
-      <path d="M-36 -132 Q-48 -190 -30 -226 Q-14 -252 0 -250 Q14 -252 30 -226 Q48 -190 36 -132 Q0 -118 -36 -132Z" fill={wig}/>
-      {[[-30,-222],[-16,-240],[0,-246],[16,-240],[30,-222],[-40,-196],[40,-196],[-42,-168],[42,-168]].map(([cx,cy],i)=><circle key={i} cx={cx} cy={cy} r="11" fill={wig}/>)}
-      <path d="M-26 -230 q12 -8 24 0 q12 -8 24 0 M-34 -204 q17 -9 34 0 q17 -9 34 0 M-38 -178 q19 -8 38 0 q19 -8 38 0" stroke="rgba(0,0,0,.13)" strokeWidth="3.5" fill="none" strokeLinecap="round"/>
+    {wig && <g>{/* saç (arka): başı saran, omuza inen sade kütle + küçük topuz */}
+      <circle cx="0" cy="-192" r="14" fill={wig}/>
+      <path d="M-33 -150 Q-36 -190 0 -190 Q36 -190 33 -150 Q36 -124 40 -104 Q30 -96 22 -110 L-22 -110 Q-30 -96 -40 -104 Q-36 -124 -33 -150Z" fill={wig}/>
     </g>}
     <circle cx="0" cy="-152" r="27" fill={skin}/>
     {view==='side' && <path d="M25 -158 q9 7 1 13" fill={skin}/>}
-    {wig && <g>{/* alında saç çizgisi + kulakları örten bukleler (yüzün önünde) */}
-      <path d="M-28 -150 Q-30 -182 0 -184 Q30 -182 28 -150 Q22 -170 8 -172 Q0 -164 -8 -172 Q-22 -170 -28 -150Z" fill={wig}/>
-      {[[-29,-146],[-31,-131],[29,-146],[31,-131]].map(([cx,cy],i)=><circle key={i} cx={cx} cy={cy} r="8.5" fill={wig} stroke="rgba(0,0,0,.12)" strokeWidth="2"/>)}
-      {[-14,0,14].map(x=><circle key={x} cx={x} cy={-200} r="3" fill="#fff8e8"/>)}
+    {wig && <g>{/* saç (ön): yana yatık perçem, yüzün kenarlarını çerçeveler */}
+      <path d="M-28 -150 Q-30 -184 2 -182 Q30 -180 28 -152 Q18 -172 -4 -168 Q-18 -164 -28 -150Z" fill={wig}/>
+      <path d="M-27 -156 Q-31 -132 -26 -118 L-31 -116 Q-38 -136 -33 -158Z M27 -156 Q31 -132 26 -118 L31 -116 Q38 -136 33 -158Z" fill={wig}/>
+      <path d="M-14 -176 Q4 -182 20 -170" stroke="rgba(0,0,0,.12)" strokeWidth="3" fill="none" strokeLinecap="round"/>
     </g>}
     {!bald && !helmet && !turban && !wig && <path d="M-28 -152 Q-26 -184 0 -182 Q26 -184 28 -152 Q14 -168 -28 -152Z" fill={hair}/>}
     {bald && <path d="M-26 -146 q-4 12 4 18 M26 -146 q4 12 -4 18" stroke="#e8e8e8" strokeWidth="7" fill="none" strokeLinecap="round"/>}
@@ -81,7 +80,7 @@ export const Person = ({x,y,s=1,robe=CREAM,skin='#d9a77c',hair='#3b2a1e',beard='
     {beard==='short' && <path d="M-22 -146 Q-14 -118 0 -116 Q14 -118 22 -146 Q0 -134 -22 -146Z" fill={hair}/>}
     {helmet && <><path d="M-30 -150 Q0 -202 30 -150 Z" fill="#c9a24a"/><path d="M-25 -188 Q0 -226 25 -188" stroke="#a8322a" strokeWidth="15" fill="none" strokeLinecap="round"/></>}
     {laurel && <path d="M-27 -168 Q0 -186 27 -168" stroke="#6f9a3a" strokeWidth="10" fill="none" strokeDasharray="9 4" strokeLinecap="round"/>}
-    {crown && <path transform={wig?'translate(0,-66) scale(.8)':undefined} d="M-22 -176 L-22 -200 L-11 -186 L0 -204 L11 -186 L22 -200 L22 -176 Z" fill={GOLD}/>}
+    {crown && <path transform={wig?'translate(0,-56) scale(.75)':undefined} d="M-22 -176 L-22 -200 L-11 -186 L0 -204 L11 -186 L22 -200 L22 -176 Z" fill={GOLD}/>}
     <Face f={f} face={face} view={view} talk={talk} look={look} eyeY={eyeY}/>
     </g>
   </g>;

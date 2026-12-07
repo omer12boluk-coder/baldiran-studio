@@ -112,6 +112,7 @@ Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temi
 | 1984 · 2 + 2 = 5: Orwell'in Kâbusunda mı Yaşıyoruz? (uzun, Portal tarzı, 11:27) | — | planlı 6 Ara 19:30 (vidIQ postId cfd53c9c…); `src/Orwell1984.tsx`, ses `public/s84/ses/all/`, kesitler `public/s84/filmc/` (git dışı). Kapak Ömer elle ekleyecek. Content ID muhtemel. |
 | Mohaç (karma) | — | vidIQ taslağı, yayınlanmayacak (onaysız yapıldı) |
 | Bu Sözü Kraliçe Hiç Söylemedi · Marie Antoinette (Shorts, kod/kit, Doga, 47 sn) | AhgWSRiE49s | yayında 7 Ara (YouTube + Instagram Reels aynı anda, vidIQ postId 8ccf88e2…); `src/Antoinette.tsx`, ses+efekt `public/ma1/` |
+| Napolyon Aslında Kısa Değildi (Shorts+Reels, kod/kit, Doga 1.1x, 59 sn) | — | hazır `out/napolyon-v1.mp4`, Ömer'e gösterildi, onay bekliyor; `src/Napolyon.tsx`, ses+efekt `public/na1/`, künye `docs/kunye/2026-12-07-napolyon.md` |
 | 1984 tanıtım Shorts ("Ona 4 Parmak Gösterip '5' Dedirttiler", 42 sn) | — | hazır `out/1984-short-v2.mp4`, Ömer'in "planla"sını bekliyor; `src/Orwell1984Short.tsx` |
 
 Zamanlanmış görevler (claude.ai): "Baldıran Shorts üretimi" (Salı/Cuma 13:36, taslak bırakır), "Baldıran haftalık rapor" (Pazartesi 10:36; kredi sınırı şu an 6 — Ömer onaylarsa 25).

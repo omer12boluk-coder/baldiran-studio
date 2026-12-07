@@ -1,11 +1,12 @@
 // "Napolyon Aslında Kısa Değildi" — Shorts + Reels (7 Ara 2026). Yanlış Bildiklerimiz serisi.
 // Kod çizimi (kit.tsx, ilk karakter tipi, 2 göz 2 kol). Künye: docs/kunye/2026-12-07-napolyon.md
-// L şimdilik TAHMİNİ; ses gelince vidIQ scriptLines / whisper zamanlarıyla değiştirilecek.
+// Ses: Doga (vidIQ), 1.1x hızlandırıldı (public/na1/voice.mp3). L = faster-whisper satır başları.
 import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {A,F,GOLD,CREAM,NAVY,FPS,cl,GROUND,Person,Bubble,Label,Stage,makeCaps,Captions,Chrome,Fade,sp} from './kit';
 
-export const NAP_VOICE=false; // ses hazır olunca true
-const L:number[][]=[[0,2.2],[2.2,4.6],[6.8,3.4],[10.2,6.0],[16.2,4.2],[20.4,5.8],[26.2,6.6],[32.8,7.2],[40.0,6.5],[46.5,4.2],[50.7,4.4]];
+export const NAP_VOICE=true;
+const ST=[0,2.42,7.58,10.94,17.72,22.14,28.30,35.72,43.84,50.20,54.34,58.4];
+const L:number[][]=ST.slice(0,11).map((t,i)=>[t,ST[i+1]-t]);
 const T=["Napolyon aslında kısa değildi.",
 "Fransa'nın imparatoru Napolyon, Avrupa'nın yarısını savaşla ele geçirmiş bir komutandı.",
 "Bugün herkes onu bücür ve sinirli biri olarak bilir.",
@@ -17,7 +18,7 @@ const T=["Napolyon aslında kısa değildi.",
 "Üstelik yanındaki muhafızlar, boy şartıyla seçilmiş uzun adamlardı. Onların arasında küçük görünüyordu.",
 "Yani Napolyon'u bugün hâlâ, düşmanlarının çizdiği haliyle hatırlıyoruz.",
 "Sence tarihte başka kim, düşmanının anlattığı gibi biliniyor?"];
-const END=L[10][0]+L[10][1]+0.6;
+const END=59.2;
 const fr=(s:number)=>Math.round(s*FPS);
 const RED='#c0392b', BLUE='#2b3f7a', UKRED='#a8322a';
 
@@ -51,8 +52,8 @@ const Field=()=> <><rect width="1080" height="1920" fill="url(#skyD)"/>
 
 // ---------- sahneler ----------
 // 0 · kanca: ilk kare dolu — Napolyon + cetvel + "KISAYDI?" → kırmızı damga "YANLIŞ"
-const S0=({n}:any)=>{const f=useCurrentFrame();const st=interpolate(f,[24,30],[2.4,1],{...cl,easing:Easing.out(Easing.back(2))});const so=interpolate(f,[24,27],[0,1],cl);
- const shake=f>=30&&f<40?Math.sin(f*3)*10*(1-(f-30)/10):0;
+const S0=({n}:any)=>{const f=useCurrentFrame();const st=interpolate(f,[32,38],[2.4,1],{...cl,easing:Easing.out(Easing.back(2))});const so=interpolate(f,[32,35],[0,1],cl);
+ const shake=f>=38&&f<48?Math.sin(f*3)*10*(1-(f-38)/10):0;
  return <AbsoluteFill style={{transform:`translate(${shake}px,0)`}}><Stage n={n} zoom={[1,1.08]} origin="50% 70%"><Room/>
   <Ruler x={800} baseY={1500} pxcm={PX}/>
   <Nap x={470} y={1500} s={2.6} face="angry" arm="hold"/>
@@ -80,7 +81,7 @@ const S2=({n}:any)=>{const f=useCurrentFrame();const stomp=Math.abs(Math.sin(f/3
   <g opacity={sp(f,4,12)}><Label x={540} y={420} text="HERKESİN BİLDİĞİ:" fs={60}/><Label x={540} y={540} text="BÜCÜR VE SİNİRLİ" fs={110} color={CREAM}/></g>
  </Stage>;};
 // 3 · doktor ölçer, rapora yazar: 5 ayak 2 inç
-const S3=({n}:any)=>{const f=useCurrentFrame();const doc=sp(f,6,12);const w=sp(f,fr(3.0),10);const lines=Math.min(5,Math.floor(f/10));
+const S3=({n}:any)=>{const f=useCurrentFrame();const doc=sp(f,6,12);const w=sp(f,fr(5.1),10);const lines=Math.min(5,Math.floor(f/10));
  return <Stage n={n} zoom={[1,1.07]}><Room/>
   <Person x={300} y={1500} s={2.5} robe="#3a3a3a" hair="#7a7a7a" face="neutral" arm="hold"/>
   <g opacity={doc} transform={`translate(${(1-doc)*200},0)`}>
@@ -89,31 +90,31 @@ const S3=({n}:any)=>{const f=useCurrentFrame();const doc=sp(f,6,12);const w=sp(f
     {Array.from({length:lines}).map((_,i)=><rect key={i} x={480} y={610+i*36} width={360+((i*53)%60)} height="7" fill="#9a8a70"/>)}
     <g opacity={w} transform={`translate(690,960) scale(${0.6+0.4*w})`}><text x="0" y="0" textAnchor="middle" fontFamily={A} fontSize="96" fill={RED}>5 AYAK 2 İNÇ</text>
      <text x="0" y="62" textAnchor="middle" fontFamily={F} fontWeight={800} fontSize="38" fill="#5a3a22">(FRANSIZ ÖLÇÜSÜ)</text></g></g></g>
-  <path d={`M${560+((f*9)%260)} 830 l40 -120`} stroke="#3a2a1a" strokeWidth="7" opacity={f<fr(3.0)?1:0}/>
+  <path d={`M${560+((f*9)%260)} 830 l40 -120`} stroke="#3a2a1a" strokeWidth="7" opacity={f<fr(5.1)?1:0}/>
   <g opacity={sp(f,4,12)}><Label x={540} y={330} text="GERÇEK BOYU?" fs={110} color={CREAM}/></g>
  </Stage>;};
 // 4 · İngilizler kendi ölçüleriyle okur → Napolyon cetvelde küçülür: 1,57
 const PX=180*2.6/168, BASE=1500, NS=(cm:number)=>2.6*cm/168;
-const S4=({n}:any)=>{const f=useCurrentFrame();const k=interpolate(f,[fr(1.4),fr(2.6)],[0,1],{...cl,easing:Easing.inOut(Easing.quad)});const cm=168-11*k;
+const S4=({n}:any)=>{const f=useCurrentFrame();const k=interpolate(f,[fr(2.6),fr(3.6)],[0,1],{...cl,easing:Easing.inOut(Easing.quad)});const cm=168-11*k;
  return <Stage n={n} zoom={[1,1.05]}><Room/><Ruler x={800} baseY={BASE} pxcm={PX}/>
   <rect x="760" y={BASE-cm*PX-3} width="150" height="6" fill={RED}/>
   <Nap x={470} y={1500} s={NS(cm)} face={k>0.9?'sad':'neutral'}/>
   <g opacity={sp(f,2,12)}><rect x="180" y="300" width="720" height="120" rx="16" fill={UKRED}/><Label x={540} y={384} text="İNGİLİZ HESABI" fs={76} color={CREAM}/></g>
-  <g opacity={sp(f,fr(2.6),9)}><Label x={540} y={600} text={'1,57 m'} fs={170} color={RED}/></g>
+  <g opacity={sp(f,fr(3.7),9)}><Label x={540} y={600} text={'1,57 m'} fs={170} color={RED}/></g>
  </Stage>;};
 // 5 · ama Fransız inçi daha uzun → büyür: ~1,68
-const S5=({n}:any)=>{const f=useCurrentFrame();const bars=sp(f,4,12);const k=interpolate(f,[fr(2.6),fr(3.8)],[0,1],{...cl,easing:Easing.out(Easing.back(1.6))});const cm=157+11*k;
+const S5=({n}:any)=>{const f=useCurrentFrame();const bars=sp(f,4,12);const k=interpolate(f,[fr(4.4),fr(5.4)],[0,1],{...cl,easing:Easing.out(Easing.back(1.6))});const cm=157+11*k;
  return <Stage n={n} zoom={[1,1.05]}><Room/><Ruler x={800} baseY={BASE} pxcm={PX}/>
   <rect x="760" y={BASE-cm*PX-3} width="150" height="6" fill="#4caf50"/>
   <Nap x={470} y={1500} s={NS(cm)} face={k>0.5?'laugh':'neutral'}/>
   <g opacity={bars} transform={`translate(0,${(1-bars)*-60})`}>
    <Label x={130} y={330} text="İNGİLİZ İNÇİ" fs={46} color={CREAM} anchor="start"/><rect x="130" y="350" width={254} height="40" rx="8" fill={UKRED}/><Label x={400} y={384} text="2,54 cm" fs={42} color={CREAM} anchor="start"/>
    <Label x={130} y={460} text="FRANSIZ İNÇİ" fs={46} color={CREAM} anchor="start"/><rect x="130" y="480" width={271} height="40" rx="8" fill={BLUE} stroke={CREAM} strokeWidth="3"/><Label x={420} y={514} text="2,71 cm" fs={42} color={GOLD} anchor="start"/></g>
-  <g opacity={sp(f,fr(3.8),9)}><Label x={540} y={720} text={'≈ 1,68 m'} fs={170} color="#7fd07f"/></g>
+  <g opacity={sp(f,fr(5.5),9)}><Label x={540} y={720} text={'≈ 1,68 m'} fs={170} color="#7fd07f"/></g>
  </Stage>;};
 // 6 · ortalama Fransız ~1,65; Napolyon biraz uzun
 const MEN=[{robe:'#5b5a48',hair:'#3b2a1e'},{robe:'#6a4a3a',hair:'#1e1510',beard:'short'},{robe:'#4a5a6a',hair:'#6b5a48'},{robe:'#6e5a4a',hair:'#2a1e16'}];
-const S6=({n}:any)=>{const f=useCurrentFrame();const line=sp(f,fr(1.4),12);const hl=sp(f,fr(3.6),9);const s65=1.55*165/168, s68=1.55;
+const S6=({n}:any)=>{const f=useCurrentFrame();const line=sp(f,fr(2.0),12);const hl=sp(f,fr(4.6),9);const s65=1.55*165/168, s68=1.55;
  const GY=1620; const headTop=(s:number)=>GY-180*s;
  return <Stage n={n} zoom={[1,1.05]}><Field/>
   {MEN.map((m,i)=><Person key={i} x={[130,300,780,950][i]} y={GY} s={s65} {...m} flip={i>1} face="neutral"/>)}
@@ -121,7 +122,7 @@ const S6=({n}:any)=>{const f=useCurrentFrame();const line=sp(f,fr(1.4),12);const
   <g opacity={line}><path d={`M40 ${headTop(s65)} H1040`} stroke={GOLD} strokeWidth="5" strokeDasharray="20 14"/>
    <rect x="60" y={headTop(s65)-90} width="440" height="70" rx="12" fill="rgba(14,18,32,.85)"/><Label x={280} y={headTop(s65)-38} text="ORTALAMA ≈ 1,65" fs={46} color={GOLD}/></g>
   <g opacity={hl}><Label x={540} y={1060} text="NAPOLYON ≈ 1,68" fs={64} color="#7fd07f"/></g>
-  <g opacity={sp(f,fr(4.6),10)}><Label x={540} y={430} text="ORTALAMADAN" fs={110} color={CREAM}/><Label x={540} y={550} text="BİRAZ UZUN" fs={110} color={GOLD}/></g>
+  <g opacity={sp(f,fr(6.2),10)}><Label x={540} y={430} text="ORTALAMADAN" fs={110} color={CREAM}/><Label x={540} y={550} text="BİRAZ UZUN" fs={110} color={GOLD}/></g>
  </Stage>;};
 // 7 · İngiliz gazeteleri: minicik öfkeli Napolyon karikatürleri uçuşur
 const Paper=({x,y,r,s,op}:any)=> <g transform={`translate(${x},${y}) rotate(${r}) scale(${s})`} opacity={op}>
@@ -132,7 +133,7 @@ const Paper=({x,y,r,s,op}:any)=> <g transform={`translate(${x},${y}) rotate(${r}
  <text x="0" y="230" textAnchor="middle" fontFamily={F} fontWeight={800} fontSize="34" fill="#1a1a1a">"LITTLE BONEY"</text></g>;
 const C2='Cardo';
 const S7=({n}:any)=>{const f=useCurrentFrame();
- const P=[[300,760,-8,1.0,fr(2.6)],[780,820,7,0.95,fr(3.4)],[540,1560,-3,1.05,fr(4.2)]];
+ const P=[[300,760,-8,1.0,fr(4.3)],[780,820,7,0.95,fr(5.0)],[540,1520,-3,0.85,fr(5.8)]];
  const stomp=Math.abs(Math.sin(f/3))*-14;
  return <Stage n={n} zoom={[1,1.06]}><rect width="1080" height="1920" fill="#16121a"/>
   <g opacity={sp(f,3,12)}><rect x="140" y="250" width="800" height="120" rx="16" fill={UKRED}/><Label x={540} y={334} text="DÜŞMANIN GAZETELERİ" fs={66} color={CREAM}/></g>
@@ -169,6 +170,26 @@ const LIST:[number,any][]=[[0,S0],[L[1][0],S1],[L[2][0],S2],[L[3][0],S3],[L[4][0
 const Scenes2=()=> <>{LIST.map(([t,Comp],i)=>{const s=i===0?0:Math.max(0,t-0.15);const e=i<LIST.length-1?LIST[i+1][0]+0.15:END;const nn=Math.round((e-s)*FPS);
  return <Sequence key={i} from={Math.round(s*FPS)} durationInFrames={nn}>{i===0?<Comp n={nn}/>:<Fade n={nn}><Comp n={nn}/></Fade>}</Sequence>;})}</>;
 
+
+// Ses efektleri: [dosya, saniye, ses, (kesme sn)] — Antoinette dersi: hepsi kısık (SFXV)
+const SFX:[string,number,number,number?][]=[
+ ['stamp.wav',1.1,0.9],['boom.wav',1.15,0.4],
+ ['drumroll.wav',2.45,0.35,3.0],
+ ...[0,2,4,6,8,10].map(i=>['pop.wav',2.27+(20+7*i)/30,0.35] as [string,number,number]),
+ ['whoosh.wav',7.5,0.5],['pop.wav',7.9,0.5],['pop.wav',8.6,0.5],
+ ['rustle.wav',11.0,0.45,2.6],['stamp.wav',16.05,0.7],
+ ['slide.wav',20.2,0.55],['pop.wav',21.3,0.6],
+ ['slide-rev.wav',26.4,0.55],['ding.wav',27.5,0.7],
+ ['pop.wav',30.2,0.5],['pop.wav',32.8,0.5],['ding.wav',34.4,0.6],
+ ['whoosh.wav',39.85,0.7],['whoosh.wav',40.55,0.7],['whoosh.wav',41.35,0.7],['laugh.wav',41.5,0.3,3.2],
+ ['marching.wav',43.85,0.5],['marching.wav',46.6,0.45],
+ ['whoosh.wav',51.5,0.7],['boom.wav',51.6,0.3],
+ ['pop.wav',54.5,0.6],['pop.wav',56.7,0.5],
+];
+const SFXV=0.5;
+const Sfx=()=> <>{SFX.map(([file,t,v,cut],i)=><Sequence key={i} from={fr(t)} durationInFrames={cut?fr(cut):fr(5)}>
+ <Audio src={staticFile(`na1/${file}`)} volume={(f)=>SFXV*(cut?v*interpolate(f,[0,6,fr(cut)-10,fr(cut)],[0,1,1,0],cl):v)}/></Sequence>)}</>;
+
 const CAPS=makeCaps(L,T);
 export const NAP_FRAMES=fr(END);
 export const Napolyon=()=>{const {durationInFrames}=useVideoConfig();
@@ -176,5 +197,6 @@ export const Napolyon=()=>{const {durationInFrames}=useVideoConfig();
   <Scenes2/>
   <Captions caps={CAPS.filter(c=>c.t>=L[1][0]-0.01&&!(c.t>=L[10][0]))}/>
   {NAP_VOICE && <Audio src={staticFile('na1/voice.mp3')}/>}
+  <Sfx/>
   <Chrome durationInFrames={durationInFrames}/>
  </AbsoluteFill>;};

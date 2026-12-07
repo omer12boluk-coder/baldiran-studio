@@ -18,8 +18,33 @@ export const Defs = () => <defs>
   <radialGradient id="fireg" cx="50%" cy="70%" r="60%"><stop offset="0" stopColor="#ffd27a"/><stop offset=".5" stopColor="#f08a3a"/><stop offset="1" stopColor="#b8341f"/></radialGradient>
 </defs>;
 
-type P = {x:number;y:number;s?:number;robe?:string;skin?:string;hair?:string;beard?:string;bald?:boolean;helmet?:boolean;laurel?:boolean;crown?:boolean;turban?:string;cape?:string;flip?:boolean;arm?:string;face?:string;dim?:number;glow?:string;rot?:number};
-export const Person = ({x,y,s=1,robe=CREAM,skin='#d9a77c',hair='#3b2a1e',beard='',bald=false,helmet=false,laurel=false,crown=false,turban='',cape='',flip=false,arm='down',face='neutral',dim=1,glow='',rot=0}:P) => {
+type P = {x:number;y:number;s?:number;robe?:string;skin?:string;hair?:string;beard?:string;bald?:boolean;helmet?:boolean;laurel?:boolean;crown?:boolean;turban?:string;cape?:string;flip?:boolean;arm?:string;face?:string;dim?:number;glow?:string;rot?:number;view?:'front'|'side';talk?:boolean;wig?:string;look?:number};
+
+// Yüz: karşıdan bakan (front) iki göz; yandan (side) tek göz + burun. Göz kırpma ~3,7 sn'de bir; talk = konuşan ağız.
+const INK='#161616';
+const Face=({f,face,view,talk,look,eyeY}:{f:number;face:string;view:string;talk:boolean;look:number;eyeY:number})=>{
+  const cyc=(((f+look*31)%110)+110)%110; const blink=cyc<4?Math.max(0.12,Math.abs(cyc-2)/2):1;
+  const mo=talk?Math.max(0,Math.sin(f*0.9)*0.5+Math.sin(f*0.37)*0.5):0;
+  const xs=view==='side'?[12]:[-10,10];
+  const shut=face==='sleep';
+  return <g>
+    {xs.map(x=> shut ? <path key={x} d={`M${x-6} ${eyeY} q6 5 12 0`} stroke={INK} strokeWidth="3" fill="none"/>
+      : <ellipse key={x} cx={x+look} cy={eyeY} rx="3.6" ry={4.2*blink} fill={INK}/>)}
+    {face==='angry' && xs.map(x=><path key={'b'+x} d={view==='side'?`M${x-9} ${eyeY-11} L${x+8} ${eyeY-6}`:`M${x-8*Math.sign(x)} ${eyeY-5} L${x+7*Math.sign(x)} ${eyeY-12}`} stroke={INK} strokeWidth="3.5" strokeLinecap="round"/>)}
+    {(face==='sad'||face==='cry') && xs.map(x=><path key={'b'+x} d={view==='side'?`M${x-8} ${eyeY-6} L${x+8} ${eyeY-11}`:`M${x-8*Math.sign(x)} ${eyeY-12} L${x+7*Math.sign(x)} ${eyeY-6}`} stroke={INK} strokeWidth="3" strokeLinecap="round"/>)}
+    {face==='surprised' && xs.map(x=><path key={'b'+x} d={`M${x-6} ${eyeY-12} q6 -5 12 0`} stroke={INK} strokeWidth="3" fill="none" strokeLinecap="round"/>)}
+    {(()=>{const mx=view==='side'?14:0, my=eyeY+16;
+      if(talk) return <ellipse cx={mx} cy={my} rx="6.5" ry={1.5+mo*6} fill="#5a1e1e"/>;
+      if(face==='laugh') return <path d={`M${mx-9} ${my-2} q9 12 18 0 z`} fill="#5a1e1e"/>;
+      if(face==='surprised') return <ellipse cx={mx} cy={my} rx="4.5" ry="6" fill="#5a1e1e"/>;
+      if(face==='sad'||face==='cry') return <path d={`M${mx-7} ${my+3} q7 -6 14 0`} stroke={INK} strokeWidth="3" fill="none" strokeLinecap="round"/>;
+      if(face==='angry') return <path d={`M${mx-7} ${my+1} L${mx+7} ${my+1}`} stroke={INK} strokeWidth="3" strokeLinecap="round"/>;
+      if(face==='sleep') return null;
+      return <path d={`M${mx-6} ${my} q6 4 12 0`} stroke={INK} strokeWidth="2.6" fill="none" strokeLinecap="round"/>;})()}
+    {face==='cry' && xs.map(x=><path key={'t'+x} d={`M${x} ${eyeY+5} q-4 10 0 14 q4 -4 0 -14z`} fill="#7ec8f0"/>)}
+  </g>;
+};
+export const Person = ({x,y,s=1,robe=CREAM,skin='#d9a77c',hair='#3b2a1e',beard='',bald=false,helmet=false,laurel=false,crown=false,turban='',cape='',flip=false,arm='down',face='neutral',dim=1,glow='',rot=0,view='front',talk=false,wig='',look=0}:P) => {
   const f=useCurrentFrame(); const breathe=Math.sin(f/14)*1.5;
   const armEnd:any={down:[30,-24],up:[58,-205],point:[100,-112],hold:[64,-70],play:[50,-80]}[arm]||[30,-24];
   const shade='rgba(0,0,0,.18)';
@@ -35,8 +60,10 @@ export const Person = ({x,y,s=1,robe=CREAM,skin='#d9a77c',hair='#3b2a1e',beard='
     <path d={`M22 -110 Q${(22+armEnd[0])/2+12} ${(-110+armEnd[1])/2} ${armEnd[0]} ${armEnd[1]}`} stroke={shade} strokeWidth="17" fill="none" strokeLinecap="round"/>
     <circle cx={armEnd[0]} cy={armEnd[1]} r="9.5" fill={skin}/>
     <rect x="-9" y="-140" width="18" height="16" fill={skin}/>
+    {wig && <><path d="M-34 -140 Q-46 -200 -22 -236 Q0 -262 22 -236 Q46 -200 34 -140 Z" fill={wig}/><path d="M-20 -232 q20 -14 40 0 M-28 -206 q28 -14 56 0 M-32 -178 q32 -12 64 0" stroke="rgba(0,0,0,.12)" strokeWidth="5" fill="none"/></>}
     <circle cx="0" cy="-152" r="27" fill={skin}/>
-    {!bald && !helmet && !turban && <path d="M-28 -152 Q-26 -184 0 -182 Q26 -184 28 -152 Q14 -168 -28 -152Z" fill={hair}/>}
+    {view==='side' && <path d="M25 -158 q9 7 1 13" fill={skin}/>}
+    {!bald && !helmet && !turban && !wig && <path d="M-28 -152 Q-26 -184 0 -182 Q26 -184 28 -152 Q14 -168 -28 -152Z" fill={hair}/>}
     {bald && <path d="M-26 -146 q-4 12 4 18 M26 -146 q4 12 -4 18" stroke="#e8e8e8" strokeWidth="7" fill="none" strokeLinecap="round"/>}
     {turban && <><path d="M-30 -160 Q-30 -196 0 -198 Q30 -196 30 -160 Q0 -150 -30 -160Z" fill={turban}/><path d="M-26 -176 Q0 -168 26 -182" stroke="rgba(0,0,0,.15)" strokeWidth="5" fill="none"/></>}
     {beard==='white' && <path d="M-23 -146 Q-20 -100 0 -96 Q20 -100 23 -146 Q0 -130 -23 -146Z" fill="#f1efe9"/>}
@@ -46,11 +73,7 @@ export const Person = ({x,y,s=1,robe=CREAM,skin='#d9a77c',hair='#3b2a1e',beard='
     {helmet && <><path d="M-30 -150 Q0 -202 30 -150 Z" fill="#c9a24a"/><path d="M-25 -188 Q0 -226 25 -188" stroke="#a8322a" strokeWidth="15" fill="none" strokeLinecap="round"/></>}
     {laurel && <path d="M-27 -168 Q0 -186 27 -168" stroke="#6f9a3a" strokeWidth="10" fill="none" strokeDasharray="9 4" strokeLinecap="round"/>}
     {crown && <path d="M-22 -176 L-22 -200 L-11 -186 L0 -204 L11 -186 L22 -200 L22 -176 Z" fill={GOLD}/>}
-    {face==='sleep' ? <path d={`M4 ${eyeY} q7 5 14 0`} stroke="#161616" strokeWidth="3" fill="none"/> : <circle cx="11" cy={eyeY} r="3.4" fill="#161616"/>}
-    {face==='angry' && <path d={`M2 ${eyeY-10} L20 ${eyeY-5}`} stroke="#161616" strokeWidth="3.5"/>}
-    {face==='sad' && <path d={`M4 ${eyeY-6} L20 ${eyeY-11}`} stroke="#161616" strokeWidth="3"/>}
-    {face==='laugh' && <path d={`M6 ${eyeY+12} q8 10 16 0 z`} fill="#5a1e1e"/>}
-    {face==='cry' && <><path d={`M6 ${eyeY+16} q8 -7 16 0`} stroke="#161616" strokeWidth="3" fill="none"/><path d={`M12 ${eyeY+5} q-4 10 0 14 q4 -4 0 -14z`} fill="#7ec8f0"/></>}
+    <Face f={f} face={face} view={view} talk={talk} look={look} eyeY={eyeY}/>
     </g>
   </g>;
 };

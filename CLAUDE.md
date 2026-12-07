@@ -66,6 +66,10 @@ Ses kredisi harcanmaz; sadece görseller (~12 kredi/görsel). Oda yankısı temi
 - Konu Baldıran'a uymuyorsa (ör. futbol) ayrı kanal gerekir; önce "kanala uyar mı / ayrı kanal mı?" sor.
 - **Telif:** Maç yayını, film, haber görüntüsü kullanılmaz (Content ID, 3 uyarıda kanal silinir). Spor konuları çizim/taktik animasyonla (Remotion) anlatılır; kulüp logosu ve oyuncu fotoğrafı yok.
 
+## Ekipman ve yüz (7 Ara)
+- Ömer kendini göstermek istiyor (1984 uzun videosu "soğuk" bulundu; film baştan sona dönmesi beklenen etkiyi vermedi → yeni uzun videoda görüntünün çoğu bizim olsun, film/oyun görüntüsü sadece kısa kanıt anlarında).
+- Alınacak başlangıç seti: DJI Mic Mini (1TX+1RX, ~3.300–3.800 TL) + tek LED ışık/softbox + telefon tripodu; kamera = Ömer'in iPhone'u (Blackmagic Camera uygulaması). Toplam ~6–9 bin TL. Sony ZV-E10 II / Shure MV7+ sonraya.
+
 ## Bekleyen marka işleri (6 Ara)
 - **Profil fotoğrafı değişecek (Ömer: "hafızanda tut").** Şu anki çizgi film Sokrates "AI slop". Denenip BEĞENİLMEYENLER: yağlı boya Sokrates büstü, baldıran kâsesi (vidIQ), ince vektör semboller, kalın yeşil logolar, soru işareti+damla, neon halka+baldıran çiçeği (`docs/profil*`). Ömer'in beğendiği örnekler: Portal (parlayan kırmızı halka), Shockvoice (parlayan geometrik çiçek), Multiplayer (kırmızı halka + piksel uzaylı), Evrim Ağacı (kırmızı halka + DNA) → halka + konuyu anlatan tek işaret + tek güçlü renk + ışık/derinlik. Sormadan üretme, kredi harcamadan önce onay al.
 - Banner taslakları `docs/banner/` (kâse+kandil, sütunlar) — Ömer asıl derdin profil olduğunu söyledi, banner kararı yok.

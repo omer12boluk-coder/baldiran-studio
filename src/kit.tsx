@@ -18,7 +18,7 @@ export const Defs = () => <defs>
   <radialGradient id="fireg" cx="50%" cy="70%" r="60%"><stop offset="0" stopColor="#ffd27a"/><stop offset=".5" stopColor="#f08a3a"/><stop offset="1" stopColor="#b8341f"/></radialGradient>
 </defs>;
 
-type P = {x:number;y:number;s?:number;robe?:string;skin?:string;hair?:string;beard?:string;bald?:boolean;helmet?:boolean;laurel?:boolean;crown?:boolean;turban?:string;cape?:string;flip?:boolean;arm?:string;face?:string;dim?:number;glow?:string;rot?:number;view?:'front'|'side';talk?:boolean;wig?:string;look?:number};
+type P = {x:number;y:number;s?:number;robe?:string;skin?:string;hair?:string;beard?:string;bald?:boolean;helmet?:boolean;laurel?:boolean;crown?:boolean;turban?:string;cape?:string;flip?:boolean;arm?:string;face?:string;dim?:number;glow?:string;rot?:number;view?:'front'|'side';talk?:boolean;wig?:string;look?:number;arm2?:string};
 
 // Yüz: karşıdan bakan (front) iki göz; yandan (side) tek göz + burun. Göz kırpma ~3,7 sn'de bir; talk = konuşan ağız.
 const INK='#161616';
@@ -44,9 +44,10 @@ const Face=({f,face,view,talk,look,eyeY}:{f:number;face:string;view:string;talk:
     {face==='cry' && xs.map(x=><path key={'t'+x} d={`M${x} ${eyeY+5} q-4 10 0 14 q4 -4 0 -14z`} fill="#7ec8f0"/>)}
   </g>;
 };
-export const Person = ({x,y,s=1,robe=CREAM,skin='#d9a77c',hair='#3b2a1e',beard='',bald=false,helmet=false,laurel=false,crown=false,turban='',cape='',flip=false,arm='down',face='neutral',dim=1,glow='',rot=0,view='front',talk=false,wig='',look=0}:P) => {
+export const Person = ({x,y,s=1,robe=CREAM,skin='#d9a77c',hair='#3b2a1e',beard='',bald=false,helmet=false,laurel=false,crown=false,turban='',cape='',flip=false,arm='down',face='neutral',dim=1,glow='',rot=0,view='front',talk=false,wig='',look=0,arm2='down'}:P) => {
   const f=useCurrentFrame(); const breathe=Math.sin(f/14)*1.5;
-  const armEnd:any={down:[30,-24],up:[58,-205],point:[100,-112],hold:[64,-70],play:[50,-80]}[arm]||[30,-24];
+  const ARMS:any={down:[30,-24],up:[58,-205],point:[100,-112],hold:[64,-70],play:[50,-80]};
+  const armEnd:any=ARMS[arm]||ARMS.down; const a2=ARMS[arm2]||ARMS.down; const arm2End=[-a2[0],a2[1]];
   const shade='rgba(0,0,0,.18)';
   const eyeY=-154;
   return <g transform={`translate(${x},${y}) rotate(${rot}) scale(${flip?-s:s},${s})`} opacity={dim}>
@@ -56,6 +57,10 @@ export const Person = ({x,y,s=1,robe=CREAM,skin='#d9a77c',hair='#3b2a1e',beard='
     <g transform={`translate(0,${breathe})`}>
     <path d="M-30 -120 Q0 -134 30 -120 L44 40 L-44 40 Z" fill={robe}/>
     <path d="M-28 -116 Q6 -60 24 38" stroke={shade} strokeWidth="7" fill="none"/>
+    {/* sol kol (6 Ara: karakterler tek kolluydu) */}
+    <path d={`M-22 -110 Q${(-22+arm2End[0])/2-12} ${(-110+arm2End[1])/2} ${arm2End[0]} ${arm2End[1]}`} stroke={robe} strokeWidth="17" fill="none" strokeLinecap="round"/>
+    <path d={`M-22 -110 Q${(-22+arm2End[0])/2-12} ${(-110+arm2End[1])/2} ${arm2End[0]} ${arm2End[1]}`} stroke={shade} strokeWidth="17" fill="none" strokeLinecap="round"/>
+    <circle cx={arm2End[0]} cy={arm2End[1]} r="9.5" fill={skin}/>
     <path d={`M22 -110 Q${(22+armEnd[0])/2+12} ${(-110+armEnd[1])/2} ${armEnd[0]} ${armEnd[1]}`} stroke={robe} strokeWidth="17" fill="none" strokeLinecap="round"/>
     <path d={`M22 -110 Q${(22+armEnd[0])/2+12} ${(-110+armEnd[1])/2} ${armEnd[0]} ${armEnd[1]}`} stroke={shade} strokeWidth="17" fill="none" strokeLinecap="round"/>
     <circle cx={armEnd[0]} cy={armEnd[1]} r="9.5" fill={skin}/>

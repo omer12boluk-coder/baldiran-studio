@@ -40,12 +40,6 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - **Uzun video: tablo tarzı görseller** (vidIQ image_generate, ~12 kredi/görsel, karakter tutarlılığı için referans görsel) + Remotion Ken Burns, bölüm kartları, alıntı kartı, kapanış kartı.
 - **Karma** (deneme, onaylanmadı): tablo görselleri + kod haritası/madalyon — bkz. `src/Mohac.tsx`.
 
-## Müzik (9 Aralık 2026 kararı)
-- Kanalın sabit müzikleri GERÇEK KLASİK ESERLER: **Satie, Gymnopédie No. 1** (sakin, ana tema) ve **Chopin, Prelüd Op. 28 No. 4, Mi minör** (gergin; mahkeme/ölüm/savaş).
-- Yalnızca KAYDI DA kamu malı/CC0 olan icralar (Musopen, Wikimedia Commons). Telifli piyanist kaydı kullanma (Content ID). Yeni müzik üretme (kredi).
-- Ses: anlatımın altında kısık (~0.12–0.15), kapanış kartında biraz yükselir. Açıklamaya eser + icra + lisans yazılır.
-- Dosyalar henüz bulunmadı (Wikimedia API 9 Ara'da 429 veriyordu); bulununca `public/muzik/` altına konacak.
-
 ## Araçlar
 - **vidIQ MCP** (Boost planı, ayda 2.000 kredi, her ayın 4'ünde yenilenir):
   - Ses: `vidiq_voiceover_generate`, ses **Doga** `voiceId IuRRIAcbQK5AQk1XevPj`, `scriptLines` ile (her satırın startSeconds'ı gelir). ~14 kredi / Shorts, ~100 kredi / 8 dk.

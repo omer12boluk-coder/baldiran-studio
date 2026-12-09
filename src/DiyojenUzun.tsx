@@ -516,10 +516,11 @@ const CH_PRE=1.5, CH_POST=0.9;
 const ChapterCard=({num,title,n}:{num:string;title:string;n:number})=>{
   const f=useCurrentFrame();
   const bg=interpolate(f,[0,12,n-16,n],[0,1,1,0],{...cl,easing:Easing.inOut(Easing.quad)});
-  const o=interpolate(f,[5,16,n-18,n-6],[0,1,1,0],cl);
-  const line=interpolate(f,[8,34],[0,1],{...cl,easing:ease});
-  const y=interpolate(f,[5,22],[24,0],{...cl,easing:Easing.out(Easing.cubic)});
-  const sp=interpolate(f,[5,50],[28,12],{...cl,easing:Easing.out(Easing.cubic)});
+  // yazı ancak zemin tamamen kararınca gelir (önceki sahneyle üst üste binmesin)
+  const o=interpolate(f,[14,24,n-18,n-6],[0,1,1,0],cl);
+  const line=interpolate(f,[16,40],[0,1],{...cl,easing:ease});
+  const y=interpolate(f,[14,30],[24,0],{...cl,easing:Easing.out(Easing.cubic)});
+  const sp=interpolate(f,[14,56],[28,12],{...cl,easing:Easing.out(Easing.cubic)});
   return <AbsoluteFill style={{justifyContent:'center',alignItems:'center'}}>
     <AbsoluteFill style={{background:`radial-gradient(ellipse at center, #141a2e, ${NAVY} 75%)`,opacity:bg}}/>
     <AbsoluteFill style={{backgroundImage:NOISE,opacity:.06*bg,mixBlendMode:'overlay'}}/>

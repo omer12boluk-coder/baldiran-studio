@@ -367,7 +367,7 @@ function chunks(line:{t:number;d:number;text:string}){
 const HIDE:[number,number][]=[[LINES[0].t,LINES[0].t+LINES[0].d],
   ...QUOTES.map(([li,,,off])=>[LINES[li].t+off-0.2,LINES[li].t+LINES[li].d] as [number,number])];
 const CAPS=LINES.flatMap(chunks).filter(c=>!HIDE.some(([a,b])=>c.t>=a-0.05&&c.t<b));
-const Caption=({text,n}:{text:string;n:number})=>{ const f=useCurrentFrame(); const o=interpolate(f,[0,5,n-4,n],[0,1,1,0],cl);
+const Caption=({text,n}:{text:string;n:number})=>{ const f=useCurrentFrame(); const e=Math.min(4,Math.floor((n-6)/2)); const o=interpolate(f,[0,5,Math.max(6,n-e),Math.max(7,n)],[0,1,1,0],cl);
   const y=interpolate(f,[0,6],[10,0],cl);
   return <div style={{position:'absolute',bottom:64,left:0,right:0,textAlign:'center',opacity:o,transform:`translateY(${y}px)`}}>
     <span style={{fontFamily:F,fontWeight:600,fontSize:48,color:CREAM,background:'rgba(10,13,24,.66)',padding:'8px 22px',borderRadius:10}}>{text}</span></div>; };
@@ -395,7 +395,7 @@ export const DiyojenUzun=()=>{
     <AbsoluteFill style={{background:'radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(6,8,16,.78) 100%)'}}/>
     <Grain/>
     {GROUPS.filter(g=>g.img).map((g,i)=>{const s=g.t+0.3; const n=Math.round((g.end-s-0.2)*FPS);
-      return n>30?<Sequence key={'cr'+i} name={`Künye: ${g.img}`} from={Math.round(s*FPS)} durationInFrames={n}><Credit text={ART[g.img!].credit} n={n}/></Sequence>:null;})}
+      return n>70?<Sequence key={'cr'+i} name={`Künye: ${g.img}`} from={Math.round(s*FPS)} durationInFrames={n}><Credit text={ART[g.img!].credit} n={n}/></Sequence>:null;})}
     {STAMPS.map(([li,txt,off])=>{const n=Math.round(Math.min(5.5,LINES[li].d+1)*FPS);
       return <Sequence key={'st'+li} name={`Damga: ${txt}`} from={Math.round((LINES[li].t+off)*FPS)} durationInFrames={n}><Stamp text={txt} n={n}/></Sequence>;})}
     {CH_LINES.map((li,k)=><Sequence key={'ch'+li} name={`Bölüm ${CH_TITLES[k][0]}`} from={Math.round((LINES[li].t-3.0)*FPS)} durationInFrames={130}><ChapterCard num={CH_TITLES[k][0]} title={CH_TITLES[k][1]}/></Sequence>)}
@@ -404,7 +404,7 @@ export const DiyojenUzun=()=>{
     {QUOTES.map(([li,txt,by,off])=>{const s=LINES[li].t+off; const n=Math.round((LINES[li].t+LINES[li].d+0.4-s)*FPS);
       return <Sequence key={'q'+li} name={`Alıntı: ${txt}`} from={Math.round(s*FPS)} durationInFrames={n}><Quote text={txt} by={by} n={n}/></Sequence>;})}
     <Sequence name="Kapanış" from={Math.round(END_T*FPS)}><EndCard/></Sequence>
-    {CAPS.filter(c=>c.t<END_T).map((c,i)=>{const n=Math.max(8,Math.round(c.d*FPS)); return <Sequence key={'c'+i} from={Math.round(c.t*FPS)} durationInFrames={n} layout="none"><Caption text={c.text} n={n}/></Sequence>;})}
+    {CAPS.filter(c=>c.t<END_T).map((c,i)=>{const n=Math.max(14,Math.round(c.d*FPS)); return <Sequence key={'c'+i} from={Math.round(c.t*FPS)} durationInFrames={n} layout="none"><Caption text={c.text} n={n}/></Sequence>;})}
     <Audio src={staticFile('dy/voice.mp3')}/>
     {/* Müzik render'dan sonra ffmpeg ile eklenir (public/dy/music-mix: anlatı altında ~0.14, kapanışta ~0.32). */}
     <Progress/>

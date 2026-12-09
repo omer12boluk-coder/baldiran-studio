@@ -7,6 +7,7 @@ import {Farabi} from './Farabi';
 import {Mohac} from './Mohac';
 import {Theseus,THESEUS_FRAMES} from './Theseus';
 import {Zenon,ZENON_FRAMES} from './Zenon';
+import {DiyojenUzun,DIYOJEN_UZUN_FRAMES} from './DiyojenUzun';
 export const RemotionRoot = () => (<>
   <Composition id="Sokrates3" component={Sokrates3} durationInFrames={14340} fps={30} width={1920} height={1080}/>
   <Composition id="Sokrates4" component={Sokrates4} durationInFrames={SOKRATES4_FRAMES} fps={30} width={1920} height={1080}/>
@@ -15,5 +16,6 @@ export const RemotionRoot = () => (<>
   <Composition id="Farabi" component={Farabi} durationInFrames={1788} fps={30} width={1080} height={1920}/>
   <Composition id="Mohac" component={Mohac} durationInFrames={1152} fps={30} width={1080} height={1920}/>
   <Composition id="Theseus" component={Theseus} durationInFrames={THESEUS_FRAMES} fps={30} width={1080} height={1920}/>
+  <Composition id="DiyojenUzun" component={DiyojenUzun} durationInFrames={DIYOJEN_UZUN_FRAMES} fps={30} width={1920} height={1080}/>
   <Composition id="Zenon" component={Zenon} durationInFrames={ZENON_FRAMES} fps={30} width={1080} height={1920}/>
 </>);

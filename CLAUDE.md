@@ -44,6 +44,15 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - Ömer'e kısa ve net yaz; uzun açıklama yok.
 - Renkler: lacivert #0e1220, altın #deb25c, krem #efe6d4; fontlar Anton / Cardo / Fira Sans. Ortak çizim parçaları `src/kit.tsx`.
 
+## Konu havuzu (9 Aralık 2026, Ömer: "hafızaya atalım")
+Yeni tarz uzun videolar: samimi dil, Ömer'in kendi sesi (DJI mikrofon), filozof + bilimsel çalışma birlikte. Kaynak kitap kopyası yok ("Çalınan Dikkat" gibi hazır tezler reddedildi).
+1. **Kimse Seni Senin Kadar Düşünmüyor** — senaryo hazır: `docs/kunye/2026-12-09-kimse-seni-senaryo.md` (Ömer taslak 1'i seçti; taslak 2 yedek). Ömer kaydı bekleniyor.
+2. **Yapmadıklarımız Neden Daha Çok Acıtır** — Gilovich & Medvec 1995 (pişmanlık), Kierkegaard, Nietzsche (ebedi dönüş).
+3. **Neden Hiç Yetmiyor?** — hedonik uyum, Epikuros'un arzu ayrımı, Schopenhauer'ın sarkacı, Diyojen videosuna köprü.
+- Ömer'in itirazı: tek bir deneye dayanma; deneyin neyi ölçtüğünü doğru anlat.
+- Bekleyen fikirler: Satrancın Kökeni (buğday hikâyesi "çok işlendi" diye düştü), Mekanik Türk, vezirin yükselişi, Nejmetdinov.
+- Diyojen uzun videosu: VqK32S5BcbY (9 Ara 19:00 yayın). İlgili video bağlantısını Ömer Studio'dan ekler.
+
 ## Araçlar
 - **vidIQ MCP** (Boost planı, ayda 2.000 kredi, her ayın 4'ünde yenilenir):
   - Ses: `vidiq_voiceover_generate`, ses **Doga** `voiceId IuRRIAcbQK5AQk1XevPj`, `scriptLines` ile (her satırın startSeconds'ı gelir). ~14 kredi / Shorts, ~100 kredi / 8 dk.

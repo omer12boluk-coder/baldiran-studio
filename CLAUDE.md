@@ -36,10 +36,13 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - Yorum içeren iddialar "birçok yoruma/anlatıma göre". Açıklamada kaynak.
 - Shorts açılışı: ilk cümle tek nefes (≤ 6–7 kelime), ilk karede hareket, hedef 30–40 sn.
 
-## Stil
-- **Shorts: kod çizimi** (Ömer bu tarzı daha tutarlı buluyor). Parçalar `src/kit.tsx`: Person, Column, Fire, Ud, Letter, Bubble, Label, Notes, Stage, Captions, Hook, BigQuote, Chrome, Scenes. Lacivert #0e1220, altın #deb25c, krem #efe6d4; fontlar Anton / Cardo / Fira Sans.
-- **Uzun video: tablo tarzı görseller** (vidIQ image_generate, ~12 kredi/görsel, karakter tutarlılığı için referans görsel) + Remotion Ken Burns, bölüm kartları, alıntı kartı, kapanış kartı.
-- **Karma** (deneme, onaylanmadı): tablo görselleri + kod haritası/madalyon — bkz. `src/Mohac.tsx`.
+## Seriler ve stil (9 Aralık 2026, Ömer onayladı)
+- **Tek stil: karma** — kamu malı tablolar (Wikimedia Commons, yalnız Public domain / CC0) + kodla çizim (Remotion). Yapay zekâ görseli ve film sahnesi yok. Örnek: `src/DiyojenUzun.tsx` (uzun), `src/Zenon.tsx` (Shorts).
+- **3 seri, Shorts her gün 19:30:** Pazartesi + Perşembe **Filozoflar #**, Salı + Cuma **Tarihte Yanlış Bilinenler #**, Çarşamba + Cumartesi **Paradokslar #**. Pazar Shorts yok.
+- Her Shorts'ta: üstte seri adı + numara, sonda "Her gün 19:30 · Takip et" kartı.
+- **Uzun video 2 haftada bir**, o dönemin en çok izlenen Shorts konusundan. İlgili Shorts'lara "İlgili video" bağlantısını Claude ekler.
+- Ömer'e kısa ve net yaz; uzun açıklama yok.
+- Renkler: lacivert #0e1220, altın #deb25c, krem #efe6d4; fontlar Anton / Cardo / Fira Sans. Ortak çizim parçaları `src/kit.tsx`.
 
 ## Araçlar
 - **vidIQ MCP** (Boost planı, ayda 2.000 kredi, her ayın 4'ünde yenilenir):

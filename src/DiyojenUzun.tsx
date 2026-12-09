@@ -35,7 +35,7 @@ const ART:Record<string,{credit:string;fit?:boolean}>={
 };
 
 // Sahne planı: satır → görsel (odak noktası fx,fy; yakınlaşma s0→s1) ya da kod sahnesi.
-type Shot={line:number;img?:string;fx?:number;fy?:number;s0?:number;s1?:number;code?:string;dark?:number};
+type Shot={line:number;off?:number;trans?:'fade'|'zoom';img?:string;fx?:number;fy?:number;s0?:number;s1?:number;code?:string;dark?:number};
 const SHOTS:Shot[]=[
   {line:0,img:'ger',fx:.46,fy:.5,s0:1.35,s1:1.15},
   {line:1,img:'ger',fx:.7,fy:.7,s0:1.05,s1:1.25},
@@ -61,7 +61,8 @@ const SHOTS:Shot[]=[
   {line:21,img:'mol',fx:.75,fy:.4,s0:1.2,s1:1.45},
   {line:22,img:'pre',fx:.75,fy:.45,s0:1.1,s1:1.3},
   {line:23,img:'ath',fx:.5,fy:.42,s0:1.4,s1:1.9},
-  {line:24,code:'define'},
+  {line:24,img:'ath',fx:.48,fy:.42,s0:1.9,s1:2.3},
+  {line:24,off:9.2,trans:'zoom',code:'define'},
   {line:27,img:'ath',fx:.5,fy:.5,s0:1.05,s1:1.2},
   {line:28,img:'ath',fx:.56,fy:.68,s0:2.0,s1:2.5,dark:.45},
   {line:29,code:'mapSea'},
@@ -90,8 +91,9 @@ type Trans='fade'|'wipe'|'zoom'|'push'|'chapter'|'first';
 type Group=Shot&{t:number;end:number;trans:Trans};
 const GROUPS:Group[]=(()=>{
   const cycle:Trans[]=['fade','wipe','zoom','push']; let k=0;
-  return SHOTS.map((s,i)=>({...s,t:LINES[s.line].t,end:i<SHOTS.length-1?LINES[SHOTS[i+1].line].t:END,
-    trans:(i===0?'first':CH_LINES.includes(s.line)?'chapter':cycle[(k++)%cycle.length]) as Trans}));
+  const T=(x:Shot)=>LINES[x.line].t+(x.off??0);
+  return SHOTS.map((s,i)=>({...s,t:T(s),end:i<SHOTS.length-1?T(SHOTS[i+1]):END,
+    trans:(i===0?'first':s.trans?s.trans:CH_LINES.includes(s.line)&&!s.off?'chapter':cycle[(k++)%cycle.length]) as Trans}));
 })();
 const TIN=24;
 
@@ -241,21 +243,37 @@ const Kyon=({n})=>{ const f=useCurrentFrame();
       <W o={c} big="Kinik" small="Diyojen'in yolu" col={GOLD}/>
     </div></AbsoluteFill></BG>; };
 
+// Tüyleri yolunmuş tavuk (sade çizim): yukarıdan düşer, sekerek oturur.
+const Chicken=({p,f}:{p:number;f:number})=>{ if(p<=0) return null;
+  const y=interpolate(p,[0,.6,.8,1],[-700,0,-40,0]); const r=interpolate(p,[0,1],[-40,0]);
+  const skin='#e9b9a0', dark='#b7826a';
+  return <svg width={300} height={300} viewBox="-150 -150 300 300" style={{position:'absolute',left:-340,top:40,transform:`translateY(${y}px) rotate(${r+Math.sin(f/6)*2}deg)`}}>
+    <ellipse cx={0} cy={20} rx={95} ry={70} fill={skin} stroke={dark} strokeWidth={4}/>
+    {[-40,-10,20,50].map((x,i)=><circle key={i} cx={x} cy={10+(i%2)*25} r={4} fill={dark} opacity={.6}/>)}
+    <path d="M70 -10 Q95 -70 85 -95" stroke={skin} strokeWidth={26} strokeLinecap="round" fill="none"/>
+    <circle cx={88} cy={-100} r={24} fill={skin} stroke={dark} strokeWidth={4}/>
+    <circle cx={96} cy={-106} r={4} fill="#1a1a1a"/>
+    <path d="M110 -100 L132 -94 L110 -88Z" fill={GOLD}/>
+    <path d="M80 -124 q6 -14 12 0 q6 -14 12 0" fill={RED}/>
+    <path d="M-25 85 L-35 135 M-35 135 l-14 8 M-35 135 l4 12 M25 85 L30 135 M30 135 l-12 10 M30 135 l12 8" stroke={GOLD} strokeWidth={7} strokeLinecap="round" fill="none"/>
+  </svg>; };
+
 // Platon'un tanımı: satır 24 başı → 26 sonu (tek sahne).
-const Define=({n})=>{ const f=useCurrentFrame(); const t=f/FPS+LINES[24].t;
+const Define=({n})=>{ const f=useCurrentFrame(); const t=f/FPS+LINES[24].t+9.2-0.45;
   const at=(x:number)=>interpolate(t,[x,x+0.6],[0,1],cl);
   const l1=at(LINES[24].t+9.5), l2=at(LINES[24].t+10.3), l3=at(LINES[24].t+11.3);
   const chick=at(LINES[25].t+5.4), add=at(LINES[26].t+3.9);
   const shake=chick>0&&chick<1?Math.sin(f*2)*8:0;
   return <BG><AbsoluteFill style={{justifyContent:'center',alignItems:'center'}}>
     <div style={{marginTop:-140,textAlign:'left',position:'relative'}}>
-      <div style={{fontFamily:A,fontSize:40,letterSpacing:10,color:GOLD,opacity:at(LINES[24].t),marginBottom:18}}>PLATON'A GÖRE</div>
+      <div style={{fontFamily:A,fontSize:40,letterSpacing:10,color:GOLD,opacity:at(LINES[24].t+9.0),marginBottom:18}}>PLATON'A GÖRE</div>
       <div style={{display:'flex',alignItems:'baseline',gap:28,fontFamily:C,fontSize:104,color:CREAM}}>
         <span style={{opacity:l1}}>İnsan =</span>
         <span style={{opacity:l2,color:GOLD}}>iki ayaklı</span>
         <span style={{opacity:l3,color:GOLD}}>+ tüysüz</span>
       </div>
       <div style={{fontFamily:C,fontSize:104,color:'#9fd18b',opacity:add,transform:`translateX(${(1-add)*40}px)`,marginLeft:286}}>+ geniş tırnaklı</div>
+      <Chicken p={at(LINES[25].t+3.7)} f={f}/>
       <div style={{position:'absolute',right:-20,top:330,transform:`rotate(-8deg) scale(${0.6+0.4*chick}) translateX(${shake}px)`,opacity:chick*(1-add*0.6),
         border:`8px solid ${RED}`,color:RED,fontFamily:A,fontSize:62,padding:'8px 26px',letterSpacing:3,background:'rgba(14,18,32,.8)'}}>"İŞTE PLATON'UN İNSANI!"</div>
     </div></AbsoluteFill></BG>; };

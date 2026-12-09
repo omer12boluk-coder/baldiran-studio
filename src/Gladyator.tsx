@@ -44,11 +44,18 @@ const Title=({lines,at=6,top=260,instant=false}:{lines:[string,string,number][];
   {lines.map(([t,c,fs],i)=><div key={i} style={{fontFamily:A,fontSize:fs,lineHeight:1.04,color:c,textShadow:'0 6px 26px #000'}}>{t}</div>)}</div>;};
 
 // S0 — kapak gibi açılır (ilk kare dolu, kararmadan)
-const S0=({n}:any)=>{const f=useCurrentFrame();return <AbsoluteFill>
- <Img2 img="pollice-dik" n={n} kb={[1.12,0,0,1.2,0,-2]} pos="50% 30%"/><Dim o={.28}/>
- <Title instant top={250} lines={[["BU HAREKETİ",CREAM,120],["BİR RESSAM",GOLD,150],["UYDURDU",CREAM,150]]}/>
- <div style={{position:'absolute',top:1330,width:'100%',display:'flex',justifyContent:'center'}}>
-  <svg width="300" height="300" viewBox="-150 -150 300 300"><Thumb x={0} y={-10} s={.8} ang={180+Math.sin(f/6)*6}/></svg></div>
+const S0=({n}:any)=>{const f=useCurrentFrame();const K=1080/550,X0=1250,Y0=60;
+ const z=interpolate(f,[0,n],[1,1.12],cl);const ring=1+Math.sin(f/4)*0.06;
+ const hx=(1688-X0)*K, hy=(135-Y0)*K;
+ return <AbsoluteFill>
+ <AbsoluteFill style={{filter:'blur(26px) brightness(.4)'}}><Img2 img="pollice" n={n} kb={[1.3,0,0,1.3,0,0]} pos="80% 20%"/></AbsoluteFill>
+ <Title instant top={150} lines={[["BU HAREKETİ",CREAM,110],["BİR RESSAM UYDURDU",GOLD,104]]}/>
+ <div style={{position:'absolute',top:430,left:0,width:1080,height:706,overflow:'hidden',boxShadow:'0 20px 60px #000',borderTop:`5px solid ${GOLD}`,borderBottom:`5px solid ${GOLD}`}}>
+  <div style={{position:'absolute',inset:0,transform:`scale(${z})`,transformOrigin:`${hx}px ${hy}px`}}>
+   <Img src={staticFile('gl/pollice.jpg')} style={{position:'absolute',width:1920*K,left:-X0*K,top:-Y0*K}}/>
+   <div style={{position:'absolute',left:hx-150,top:hy-130,width:300,height:260,borderRadius:'50%',border:`8px solid ${GOLD}`,boxShadow:'0 0 30px #deb25c, inset 0 0 30px #deb25c',transform:`scale(${ring})`}}/>
+  </div></div>
+ <div style={{position:'absolute',top:1330,width:'100%',textAlign:'center',fontFamily:A,fontSize:96,color:GOLD,textShadow:'0 6px 26px #000'}}>"BAŞPARMAK AŞAĞI"</div>
 </AbsoluteFill>;};
 
 // S1 — imparator başparmağı indirir, gladyatör düşer
@@ -151,9 +158,10 @@ const Fd=({n,first,children}:any)=>{const f=useCurrentFrame();const o=interpolat
 const Scenes=()=><>{SCENES.map(([t,Comp],i)=>{const s=Math.max(0,t-0.2);const e=i<SCENES.length-1?SCENES[i+1][0]+0.2:END;const n=Math.round((e-s)*FPS);
  return <Sequence key={i} from={Math.round(s*FPS)} durationInFrames={n}><Fd n={n} first={i===0||i===SCENES.length-1}><Comp n={n}/></Fd></Sequence>;})}</>;
 
-const SFX:[number,string,number][]=[[0,'crowd',.35],[0.05,'boom',.5],[L[1][0],'whoosh',.5],[L[1][0]+2.0,'swish',.6],[L[1][0]+2.1,'boom',.45],[L[2][0],'paper',.6],[L[2][0]+1.7,'ding',.4],
- [L[3][0],'whoosh',.45],[L[3][0]+3.2,'swish',.5],[L[3][0]+5.0,'swish',.5],[L[3][0]+6.7,'swish',.5],[L[4][0],'whoosh',.5],[L[4][0]+0.7,'stamp',.6],[L[4][0]+1.0,'stamp',.6],[L[4][0]+1.3,'stamp',.6],
- [L[5][0],'paper',.6],[L[6][0],'whoosh',.45],...Array.from({length:7}).map((_,i)=>[L[6][0]+0.2+i*0.33,'coin',.35] as [number,string,number]),[L[7][0]+0.8,'scratch',.6],[L[7][0]+1.6,'boom',.4],[L[8][0]+2.0,'ding',.5]];
+const SFX:[number,string,number][]=[[0,'crowd',.18],[L[1][0],'whoosh',.25],[L[1][0]+2.0,'swish',.3],[L[2][0],'paper',.35],
+ [L[3][0],'whoosh',.22],[L[3][0]+3.2,'swish',.25],[L[3][0]+5.0,'swish',.25],[L[3][0]+6.7,'swish',.25],[L[4][0]-0.15,'riser',.18],
+ ...[0.7,0.9,1.1,1.3].map(t=>[L[4][0]+t,'tick',.35] as [number,string,number]),
+ [L[5][0],'paper',.35],[L[6][0],'whoosh',.22],...Array.from({length:7}).map((_,i)=>[L[6][0]+0.2+i*0.33,'coin',.16] as [number,string,number]),[L[7][0]+0.8,'scratch',.3],[L[8][0]+2.0,'ding',.3]];
 
 const CAPS=makeCaps(L,T);
 export const GLADYATOR_FRAMES=Math.round(END*FPS);

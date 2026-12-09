@@ -94,7 +94,7 @@ const GROUPS:Group[]=(()=>{
   return SHOTS.map((s,i)=>({...s,t:T(s),end:i<SHOTS.length-1?T(SHOTS[i+1]):END,
     trans:(i===0?'first':s.trans?s.trans:CH_LINES.includes(s.line)&&!s.off?'chapter':cycle[(k++)%cycle.length]) as Trans}));
 })();
-const PRE=(g:Group)=>g.trans==='first'?0:g.trans==='chapter'?1.4:0.4;   // sahne, satırdan bu kadar önce başlar
+const PRE=(g:Group)=>g.trans==='first'?0:g.trans==='chapter'?0.95:0.4;   // sahne satırdan bu kadar önce başlar; bölüm sahnesi kart tamamen kararınca
 const TIN=20;
 
 // ---------- Doku ve tablolar ----------
@@ -515,7 +515,7 @@ const Credit=({text,n}:{text:string;n:number})=>{ const f=useCurrentFrame(); con
 const CH_PRE=1.5, CH_POST=0.9;
 const ChapterCard=({num,title,n}:{num:string;title:string;n:number})=>{
   const f=useCurrentFrame();
-  const bg=interpolate(f,[0,7,n-14,n],[0,1,1,0],cl);
+  const bg=interpolate(f,[0,12,n-16,n],[0,1,1,0],{...cl,easing:Easing.inOut(Easing.quad)});
   const o=interpolate(f,[5,16,n-18,n-6],[0,1,1,0],cl);
   const line=interpolate(f,[8,34],[0,1],{...cl,easing:ease});
   const y=interpolate(f,[5,22],[24,0],{...cl,easing:Easing.out(Easing.cubic)});
@@ -625,7 +625,7 @@ export const DIYOJEN_END_CARD_T=END_T;
 // ---------- Efekt sesleri ----------
 type Sfx=[number,string,number];
 const SFX:Sfx[]=(()=>{ const s:Sfx[]=[];
-  s.push([0.0,'boom',.55]);
+  s.push([0.0,'boom',.3]);
   GROUPS.forEach((g,i)=>{ if(i===0||g.trans==='chapter') return; const t=g.t-PRE(g);
     if(g.code&&!g.code.startsWith('map')) s.push([t,'paper',.55]);
     else if(g.trans==='wipe') s.push([t,'swish',.45]);

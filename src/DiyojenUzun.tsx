@@ -385,7 +385,7 @@ const Progress=()=>{ const t=useCurrentFrame()/FPS;
   </div>; };
 
 const L49=LINES[49]; const END_T=L49.t+L49.d*0.49;
-const MUSIC_VOL=(f:number)=>{const t=f/FPS; return interpolate(t,[0,2,END_T,END_T+1.5,END-1.2,END],[0,0.14,0.14,0.32,0.32,0],cl);};
+export const DIYOJEN_END_CARD_T=END_T;
 
 export const DiyojenUzun=()=>{
   return <AbsoluteFill style={{background:NAVY}}>
@@ -406,7 +406,7 @@ export const DiyojenUzun=()=>{
     <Sequence name="Kapanış" from={Math.round(END_T*FPS)}><EndCard/></Sequence>
     {CAPS.filter(c=>c.t<END_T).map((c,i)=>{const n=Math.max(8,Math.round(c.d*FPS)); return <Sequence key={'c'+i} from={Math.round(c.t*FPS)} durationInFrames={n} layout="none"><Caption text={c.text} n={n}/></Sequence>;})}
     <Audio src={staticFile('dy/voice.mp3')}/>
-    <Audio src={staticFile('dy/music.mp3')} volume={MUSIC_VOL}/>
+    {/* Müzik render'dan sonra ffmpeg ile eklenir (public/dy/music-mix: anlatı altında ~0.14, kapanışta ~0.32). */}
     <Progress/>
   </AbsoluteFill>;
 };

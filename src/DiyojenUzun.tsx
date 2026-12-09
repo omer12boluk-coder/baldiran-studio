@@ -8,7 +8,7 @@ import map from './dymap.json';
 import {A,C,F} from './kit';
 
 const GOLD='#deb25c', CREAM='#efe6d4', NAVY='#0e1220';
-const INK='#2a2017', OCH='#9a6b22', RUST='#9b2f1f', LAND='#d6c08f';
+const INK=CREAM, OCH=GOLD, RUST='#e0775c', LAND='#232c4a', MUTED='rgba(239,230,212,.5)';
 const FPS=30;
 const END=data.end;
 export const DIYOJEN_UZUN_FRAMES=Math.round(END*FPS);
@@ -99,7 +99,6 @@ const TIN=20;
 
 // ---------- Doku ve tablolar ----------
 const NOISE=`url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`;
-const FIBER=`url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='4' seed='3'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>")`;
 
 // Dans eden toz zerreleri + titreyen sıcak ışık (tablolara canlılık).
 const Dust=({seed}:{seed:number})=>{ const f=useCurrentFrame();
@@ -128,11 +127,10 @@ const Painting=({g,p}:{g:Group;p:number})=>{
 
 // Parşömen zemin: sıcak kağıt, lif dokusu, kenar kararması, lekeler.
 const Parch=({children,seed=1}:{children?:React.ReactNode;seed?:number})=>{ const f=useCurrentFrame();
-  return <AbsoluteFill style={{background:'radial-gradient(ellipse at 50% 42%, #f3e8cf 0%, #e6d4ad 55%, #c4a674 100%)'}}>
-    <AbsoluteFill style={{backgroundImage:FIBER,opacity:.55,mixBlendMode:'multiply'}}/>
-    <AbsoluteFill style={{background:`radial-gradient(circle at ${20+seed*13%60}% ${70-seed*7%40}%, rgba(140,95,40,.16), transparent 22%), radial-gradient(circle at ${80-seed*11%50}% ${25+seed*5%30}%, rgba(140,95,40,.12), transparent 18%)`}}/>
+  return <AbsoluteFill style={{background:`radial-gradient(ellipse at 50% 40%, #1a2240, ${NAVY} 70%)`}}>
+    <AbsoluteFill style={{background:`radial-gradient(circle at ${20+seed*13%60}% ${70-seed*7%40}%, rgba(222,178,92,.07), transparent 28%), radial-gradient(circle at ${80-seed*11%50}% ${25+seed*5%30}%, rgba(222,178,92,.05), transparent 24%)`}}/>
     <AbsoluteFill style={{transform:`translate(${Math.sin(f/90)*4}px, ${Math.cos(f/110)*3}px)`}}>{children}</AbsoluteFill>
-    <AbsoluteFill style={{background:'radial-gradient(ellipse at center, transparent 55%, rgba(70,45,15,.45) 100%)'}}/>
+    <Dust seed={seed+100}/>
   </AbsoluteFill>; };
 
 // Kelime kelime mürekkeple beliren yazı.
@@ -147,7 +145,7 @@ const Label=({text,a,T,color=OCH}:{text:string;a:number;T:number;color?:string})
   return <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:20,opacity:o,marginBottom:26}}>
     <div style={{height:3,width:120*o,background:color}}/><div style={{fontFamily:A,fontSize:40,letterSpacing:10,color}}>{text}</div><div style={{height:3,width:120*o,background:color}}/></div>; };
 const RedStamp=({text,a,T,rot=-7,size=70}:{text:string;a:number;T:number;rot?:number;size?:number})=>{ const o=ap(T,a,0.12); const s=interpolate(T,[a,a+0.12,a+0.22],[1.8,0.94,1],cl);
-  return <div style={{display:'inline-block',opacity:o*0.92,transform:`rotate(${rot}deg) scale(${s})`,border:`7px solid ${RUST}`,color:RUST,fontFamily:A,fontSize:size,letterSpacing:6,padding:'4px 30px',borderRadius:8,mixBlendMode:'multiply'}}>{text}</div>; };
+  return <div style={{display:'inline-block',opacity:o*0.92,transform:`rotate(${rot}deg) scale(${s})`,border:`7px solid ${RUST}`,color:RUST,fontFamily:A,fontSize:size,letterSpacing:6,padding:'4px 30px',borderRadius:8}}>{text}</div>; };
 
 type CP={n:number;t0:number};
 const useT=(t0:number)=>t0+useCurrentFrame()/FPS;
@@ -177,17 +175,17 @@ const MapScene=({n,kind}:{n:number;kind:'sinop'|'atina'|'sea'})=>{
   const inv=1/s; const land=ap(T,0,1.2); const mid=`rm-${kind}`;
   return <Parch seed={7}><AbsoluteFill style={{transform:`translateY(${kind==='sea'?-170:0}px) scale(${s})`,transformOrigin:`${cam.c[0]}px ${cam.c[1]}px`}}>
     <svg width={1920} height={1080} viewBox="0 0 1920 1080">
-      <defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="rgba(42,32,23,.07)" strokeWidth="1"/></pattern>
+      <defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="rgba(222,178,92,.06)" strokeWidth="1"/></pattern>
         {d?<mask id={mid}><path d={d} pathLength={1} fill="none" stroke="#fff" strokeWidth={16*inv} strokeDasharray="1" strokeDashoffset={1-prog}/></mask>:null}</defs>
       <rect width="1920" height="1080" fill="url(#grid)"/>
-      <path d={map.d} fill={LAND} fillOpacity={0.85*land} stroke={INK} strokeOpacity={0.7*land} strokeWidth={1.6*inv}/>
-      {labels.map(([k,t])=>{const p=pt(k); return <text key={k} x={p[0]} y={p[1]} textAnchor="middle" fontFamily={C} fontStyle="italic" fontSize={30*inv} fill="rgba(42,32,23,.45)" letterSpacing={6*inv}>{t}</text>;})}
+      <path d={map.d} fill={LAND} fillOpacity={0.85*land} stroke={GOLD} strokeOpacity={0.55*land} strokeWidth={1.6*inv}/>
+      {labels.map(([k,t])=>{const p=pt(k); return <text key={k} x={p[0]} y={p[1]} textAnchor="middle" fontFamily={C} fontStyle="italic" fontSize={30*inv} fill="rgba(239,230,212,.35)" letterSpacing={6*inv}>{t}</text>;})}
       {d?<path d={d} fill="none" stroke={RUST} strokeWidth={5*inv} strokeDasharray={`${14*inv} ${10*inv}`} strokeLinecap="round" mask={`url(#${mid})`}/>:null}
       {cities.map((k,i)=>{const p=pt(k); const a=ap(T,times[i]); const pulse=1+0.35*Math.sin(f/8);
         const dx=k==='Korint'?-14:k==='Egine'?-10:14, dy=k==='Egine'?36:k==='Korint'?-14:-14, anc=(k==='Korint'||k==='Egine')?'end':'start';
         return <g key={k} opacity={a}><circle cx={p[0]} cy={p[1]} r={14*pulse*inv} fill="none" stroke={RUST} strokeWidth={2*inv} opacity={.6}/>
           <circle cx={p[0]} cy={p[1]} r={7*inv} fill={RUST}/>
-          <text x={p[0]+dx*inv} y={p[1]+dy*inv} textAnchor={anc} fontFamily={A} fontSize={40*inv} fill={INK} letterSpacing={3*inv} stroke="rgba(243,232,207,.85)" strokeWidth={6*inv} style={{paintOrder:'stroke'}}>{(k==='Girit'?'GİRİT':k.toLocaleUpperCase('tr'))}</text></g>;})}
+          <text x={p[0]+dx*inv} y={p[1]+dy*inv} textAnchor={anc} fontFamily={A} fontSize={40*inv} fill={INK} letterSpacing={3*inv} stroke="rgba(10,13,24,.8)" strokeWidth={6*inv} style={{paintOrder:'stroke'}}>{(k==='Girit'?'GİRİT':k.toLocaleUpperCase('tr'))}</text></g>;})}
     </svg></AbsoluteFill>
     {kind==='sea'?<div style={{position:'absolute',left:90,top:150,opacity:ap(T,3.0)*interpolate(f,[n-15,n],[1,0],cl),fontFamily:F,fontWeight:700,fontSize:38,color:'#f3e8cf',background:RUST,padding:'10px 24px',borderRadius:8}}>Korsan baskını · Girit'te köle pazarı</div>:null}
   </Parch>;
@@ -212,7 +210,7 @@ const Coin=({t0}:CP)=>{ const T=useT(t0); const f=useCurrentFrame();
   const rot=interpolate(f,[0,40],[-90,0],{...cl,easing:Easing.out(Easing.cubic)});
   const scratch=interpolate(T,[at(6,3.2),at(6,4.4)],[0,1],cl);
   return <Parch seed={2}><Center top={-150}>
-    <div style={{transform:`scale(${appear}) rotateY(${rot}deg)`,display:'inline-block',filter:'drop-shadow(0 18px 22px rgba(60,35,10,.45))',position:'relative'}}>
+    <div style={{transform:`scale(${appear}) rotateY(${rot}deg)`,display:'inline-block',filter:'drop-shadow(0 18px 22px rgba(0,0,0,.55))',position:'relative'}}>
       <CoinSVG id="cg0"/>
       <svg width={420} height={420} viewBox="-260 -260 520 520" style={{position:'absolute',left:0,top:0}}><Draw d="M-160 -120 L150 110 M-140 60 L120 -150" p={scratch} w={16} c={RUST}/></svg></div>
     <Ink text="Sahte para suçlaması" a={at(6,1.5)} T={T} size={64} italic={false} font={A} color={INK}/>
@@ -222,7 +220,7 @@ const Coin=({t0}:CP)=>{ const T=useT(t0); const f=useCurrentFrame();
 const Oracle=({t0}:CP)=>{ const T=useT(t0); const f=useCurrentFrame(); const p=ap(T,t0+0.2,2.2);
   return <Parch seed={3}><AbsoluteFill>
     <svg width={1920} height={1080} style={{position:'absolute'}}>
-      {Array.from({length:22}).map((_,i)=>{const a=i/22*Math.PI*2+f/260; return <line key={i} x1={960} y1={390} x2={960+Math.cos(a)*900*p} y2={390+Math.sin(a)*900*p} stroke="rgba(154,107,34,.10)" strokeWidth={18}/>;})}
+      {Array.from({length:22}).map((_,i)=>{const a=i/22*Math.PI*2+f/260; return <line key={i} x1={960} y1={390} x2={960+Math.cos(a)*900*p} y2={390+Math.sin(a)*900*p} stroke="rgba(222,178,92,.08)" strokeWidth={18}/>;})}
       <g transform="translate(730 150)">
         <Draw d="M0 110 L230 20 L460 110 Z" p={p} w={6}/>
         <Draw d="M10 118 H450 M10 138 H450" p={ap(T,t0+0.8,1)} w={5}/>
@@ -246,7 +244,7 @@ const Values=({t0}:CP)=>{ const T=useT(t0); const strike=ap(T,at(8,5.0),0.4);
     </div>
     <div style={{display:'flex',justifyContent:'center',gap:70,marginTop:46}}>
       {coins.map(([w,s],i)=>{const a=at(8,s); const o=ap(T,a,0.18); const k=ap(T,a+0.45,0.35);
-        return <div key={w} style={{opacity:o,transform:`scale(${interpolate(T,[a,a+0.18,a+0.3],[1.5,.95,1],cl)})`,filter:'drop-shadow(0 14px 16px rgba(60,35,10,.4))'}}><CoinSVG size={300} label={w} crack={k} id={`cv${i}`}/></div>;})}
+        return <div key={w} style={{opacity:o,transform:`scale(${interpolate(T,[a,a+0.18,a+0.3],[1.5,.95,1],cl)})`,filter:'drop-shadow(0 14px 16px rgba(0,0,0,.5))'}}><CoinSVG size={300} label={w} crack={k} id={`cv${i}`}/></div>;})}
     </div>
   </Center></Parch>; };
 
@@ -257,7 +255,7 @@ const Feed=({t0}:CP)=>{ const T=useT(t0);
     <Ink text="Bizim paramız ne?" a={at(9,0.6)} T={T} size={92}/>
     <div style={{display:'flex',justifyContent:'center',gap:44,marginTop:50}}>
       {items.map(([ic,name,s,cnt],i)=>{const a=at(9,s); const o=ap(T,a,0.2); const c=Math.floor(cnt*interpolate(T,[a,a+2.5],[0,1],{...cl,easing:Easing.out(Easing.cubic)}));
-        return <div key={name} style={{opacity:o,transform:`translateY(${(1-o)*30}px) rotate(${(i-1.5)*2}deg)`,width:290,padding:'28px 0',background:'rgba(255,250,238,.75)',border:`3px solid ${INK}`,borderRadius:20,boxShadow:'0 14px 26px rgba(60,35,10,.3)',position:'relative'}}>
+        return <div key={name} style={{opacity:o,transform:`translateY(${(1-o)*30}px) rotate(${(i-1.5)*2}deg)`,width:290,padding:'28px 0',background:'rgba(239,230,212,.06)',border:`3px solid ${INK}`,borderRadius:20,boxShadow:'0 14px 26px rgba(0,0,0,.4)',position:'relative'}}>
           <div style={{fontSize:86,color:RUST,lineHeight:1}}>{ic}</div>
           <div style={{fontFamily:A,fontSize:46,color:INK,letterSpacing:3,marginTop:8}}>{name}</div>
           <div style={{fontFamily:F,fontWeight:700,fontSize:36,color:OCH,height:44}}>{cnt?c.toLocaleString('tr-TR'):''}</div>
@@ -292,10 +290,10 @@ const Shop=({t0}:CP)=>{ const T=useT(t0); const tag=ap(T,at(14,4.1),0.3);
     <Ink text="MİNİMALİZM" a={at(14,0.8)} T={T} size={120} italic={false} font={A} style={{letterSpacing:14}}/>
     <div style={{display:'inline-flex',alignItems:'center',gap:30,marginTop:24,opacity:tag,transform:`rotate(-3deg) scale(${0.8+0.2*tag})`}}>
       <svg width={120} height={120} viewBox="0 0 120 120"><Draw d="M20 40 H100 L92 108 H28 Z M42 40 Q42 10 60 10 Q78 10 78 40" p={tag} w={6}/></svg>
-      <div style={{background:'#fff6e4',border:`4px solid ${INK}`,borderRadius:'14px 40px 40px 14px',padding:'14px 40px',fontFamily:A,fontSize:54,color:INK,letterSpacing:2}}>SADE YAŞAM SETİ · <span style={{color:RUST}}>4.999 ₺</span></div>
+      <div style={{background:'rgba(239,230,212,.08)',border:`4px solid ${INK}`,borderRadius:'14px 40px 40px 14px',padding:'14px 40px',fontFamily:A,fontSize:54,color:INK,letterSpacing:2}}>SADE YAŞAM SETİ · <span style={{color:RUST}}>4.999 ₺</span></div>
     </div>
     <div style={{display:'flex',justifyContent:'center',gap:20,marginTop:34,flexWrap:'wrap'}}>
-      {chips.map(([c,s])=>{const o=ap(T,at(14,s),0.25); return <div key={c} style={{opacity:o,transform:`translateY(${(1-o)*-40}px)`,fontFamily:F,fontWeight:600,fontSize:36,color:INK,border:`3px dashed ${OCH}`,borderRadius:99,padding:'8px 26px',background:'rgba(255,250,238,.6)'}}>+ {c}</div>;})}
+      {chips.map(([c,s])=>{const o=ap(T,at(14,s),0.25); return <div key={c} style={{opacity:o,transform:`translateY(${(1-o)*-40}px)`,fontFamily:F,fontWeight:600,fontSize:36,color:INK,border:`3px dashed ${OCH}`,borderRadius:99,padding:'8px 26px',background:'rgba(239,230,212,.06)'}}>+ {c}</div>;})}
     </div>
   </Center></Parch>; };
 
@@ -303,7 +301,7 @@ const Shop=({t0}:CP)=>{ const T=useT(t0); const tag=ap(T,at(14,4.1),0.3);
 const Chicken=({p,f}:{p:number;f:number})=>{ if(p<=0) return null;
   const y=interpolate(p,[0,.6,.8,1],[-700,0,-40,0]); const r=interpolate(p,[0,1],[-40,0]);
   const skin='#e9b9a0', dark='#8a5a44';
-  return <svg width={300} height={300} viewBox="-150 -150 300 300" style={{position:'absolute',left:-360,top:40,transform:`translateY(${y}px) rotate(${r+Math.sin(f/6)*2}deg)`,filter:'drop-shadow(0 12px 10px rgba(60,35,10,.35))'}}>
+  return <svg width={300} height={300} viewBox="-150 -150 300 300" style={{position:'absolute',left:-360,top:40,transform:`translateY(${y}px) rotate(${r+Math.sin(f/6)*2}deg)`,filter:'drop-shadow(0 12px 10px rgba(0,0,0,.5))'}}>
     <ellipse cx={0} cy={20} rx={95} ry={70} fill={skin} stroke={dark} strokeWidth={5}/>
     {[-40,-10,20,50].map((x,i)=><circle key={i} cx={x} cy={10+(i%2)*25} r={4} fill={dark} opacity={.6}/>)}
     <path d="M70 -10 Q95 -70 85 -95" stroke={skin} strokeWidth={26} strokeLinecap="round" fill="none"/>
@@ -319,7 +317,7 @@ const Define=({t0}:CP)=>{ const T=useT(t0); const f=useCurrentFrame(); const add
       <div style={{fontFamily:A,fontSize:40,letterSpacing:10,color:OCH,opacity:ap(T,at(24,5.0)),marginBottom:18}}>PLATON'A GÖRE</div>
       <div style={{display:'flex',alignItems:'baseline',gap:28}}>
         <Ink text="İnsan =" a={at(24,5.1)} T={T} size={104}/><Ink text="iki ayaklı" a={at(24,5.8)} T={T} size={104} color={OCH}/><Ink text="+ tüysüz" a={at(24,6.9)} T={T} size={104} color={OCH}/></div>
-      <div style={{marginLeft:286,transform:`translateX(${(1-add)*40}px)`}}><Ink text="+ geniş tırnaklı" a={at(26,4.1)} T={T} size={104} color="#3f6b2f"/></div>
+      <div style={{marginLeft:286,transform:`translateX(${(1-add)*40}px)`}}><Ink text="+ geniş tırnaklı" a={at(26,4.1)} T={T} size={104} color="#9fd18b"/></div>
       <Chicken p={interpolate(T,[at(25,6.2),at(25,7.4)],[0,1],cl)} f={f}/>
       <div style={{position:'absolute',right:-40,top:330,opacity:1-add*0.5}}><RedStamp text={"\"İŞTE PLATON'UN İNSANI!\""} a={at(25,7.78)} T={T} size={58} rot={-8}/></div>
     </div></Center></Parch>; };
@@ -340,7 +338,7 @@ const TwoWays=({t0}:CP)=>{ const T=useT(t0); const box=ap(T,at(27,4.4),1.2), lif
 
 const Chain=({t0}:CP)=>{ const T=useT(t0); const draw=ap(T,t0+0.2,1.4); const brk=ap(T,at(32,2.6),0.6);
   const link=(x:number,i:number)=>{const off=i<4?-brk*60:brk*60; const rot=i===3||i===4?(i===3?-1:1)*brk*25:0; const fall=(i===3||i===4)?brk*90:0;
-    return <g key={i} transform={`translate(${x+off} ${540+fall}) rotate(${rot})`}><Draw d={i%2?'M-60 -22 H60 A22 22 0 0 1 60 22 H-60 A22 22 0 0 1 -60 -22 Z':'M-60 -36 H60 A36 36 0 0 1 60 36 H-60 A36 36 0 0 1 -60 -36 Z'} p={draw} w={i%2?14:12} c={i%2?INK:'#4b3a2a'}/></g>;};
+    return <g key={i} transform={`translate(${x+off} ${540+fall}) rotate(${rot})`}><Draw d={i%2?'M-60 -22 H60 A22 22 0 0 1 60 22 H-60 A22 22 0 0 1 -60 -22 Z':'M-60 -36 H60 A36 36 0 0 1 60 36 H-60 A36 36 0 0 1 -60 -36 Z'} p={draw} w={i%2?14:12} c={i%2?INK:GOLD}/></g>;};
   return <Parch seed={11}><AbsoluteFill>
     <svg width={1920} height={1080} style={{position:'absolute',top:-120}}>{Array.from({length:8}).map((_,i)=>link(330+i*180,i))}</svg>
     <div style={{position:'absolute',top:640,width:'100%',textAlign:'center'}}>
@@ -373,7 +371,7 @@ const Versus=({t0}:CP)=>{ const T=useT(t0); const a=ap(T,at(39,0.3)), b=ap(T,at(
     <Col o={a} x={200} title="KRAL" sub="dünyayı istedi" icon="M20 150 H200 L190 60 L150 110 L110 30 L70 110 L30 60 Z"/>
     <div style={{position:'absolute',left:930,top:300,fontFamily:A,fontSize:90,color:RUST,opacity:Math.min(a,b)}}>×</div>
     <Col o={b} x={1080} title="DİYOJEN" sub="hiçbir şey istemedi" icon="M110 20 V40 M80 40 H140 L150 140 H70 Z M90 70 H130 M110 140 V165 M80 165 H140"/>
-    <div style={{position:'absolute',top:690,width:'100%',textAlign:'center',opacity:q,transform:`scale(${0.9+0.1*q})`}}><div style={{display:'inline-block',fontFamily:A,fontSize:80,color:'#f3e8cf',background:INK,padding:'12px 44px',borderRadius:12,letterSpacing:3}}>HANGİSİ DAHA ÖZGÜRDÜ?</div></div>
+    <div style={{position:'absolute',top:690,width:'100%',textAlign:'center',opacity:q,transform:`scale(${0.9+0.1*q})`}}><div style={{display:'inline-block',fontFamily:A,fontSize:80,color:NAVY,background:GOLD,padding:'12px 44px',borderRadius:12,letterSpacing:3}}>HANGİSİ DAHA ÖZGÜRDÜ?</div></div>
   </AbsoluteFill></Parch>; };
 
 const Notify=({t0}:CP)=>{ const T=useT(t0);
@@ -384,10 +382,10 @@ const Notify=({t0}:CP)=>{ const T=useT(t0);
       <Ink text="Ne kadar çok istersen," a={at(40,2.1)} T={T} size={72}/>
       <Ink text="o kadar çok bağlanırsın." a={at(40,4.0)} T={T} size={72} color={RUST}/>
     </div>
-    <div style={{position:'absolute',left:1080,top:120,width:560,height:820,borderRadius:60,border:`10px solid ${INK}`,background:'rgba(255,250,238,.55)',boxShadow:'0 20px 40px rgba(60,35,10,.35)',opacity:ap(T,at(40,6.0)),overflow:'hidden'}}>
-      <div style={{margin:'26px auto 0',width:140,height:22,borderRadius:99,background:INK}}/>
-      {notes.map(([ic,tx,s],i)=>{const o=ap(T,at(40,s),0.25); return <div key={i} style={{margin:'26px 28px 0',opacity:o,transform:`translateY(${(1-o)*-60}px)`,background:'#fff',borderRadius:22,padding:'20px 24px',boxShadow:'0 8px 16px rgba(0,0,0,.18)',display:'flex',gap:18,alignItems:'center'}}>
-        <div style={{fontSize:44}}>{ic}</div><div style={{fontFamily:F,fontWeight:600,fontSize:34,color:INK,textAlign:'left'}}>{tx}</div></div>;})}
+    <div style={{position:'absolute',left:1080,top:120,width:560,height:820,borderRadius:60,border:`10px solid ${INK}`,background:'rgba(239,230,212,.05)',boxShadow:'0 20px 40px rgba(0,0,0,.45)',opacity:ap(T,at(40,6.0)),overflow:'hidden'}}>
+      <div style={{margin:'26px auto 0',width:140,height:22,borderRadius:99,background:'rgba(239,230,212,.5)'}}/>
+      {notes.map(([ic,tx,s],i)=>{const o=ap(T,at(40,s),0.25); return <div key={i} style={{margin:'26px 28px 0',opacity:o,transform:`translateY(${(1-o)*-60}px)`,background:'rgba(239,230,212,.95)',borderRadius:22,padding:'20px 24px',boxShadow:'0 8px 16px rgba(0,0,0,.18)',display:'flex',gap:18,alignItems:'center'}}>
+        <div style={{fontSize:44}}>{ic}</div><div style={{fontFamily:F,fontWeight:600,fontSize:34,color:NAVY,textAlign:'left'}}>{tx}</div></div>;})}
     </div>
     <svg width={1920} height={1080} style={{position:'absolute'}}>{[1180,1360,1540].map((x,i)=><Draw key={x} d={`M${x} 0 V${300+i*110}`} p={strings} w={3} c={INK}/>)}</svg>
     <div style={{position:'absolute',left:140,top:560,width:860}}><Ink text="…ve bizi kolayca yönetiyor." a={at(40,11.7)} T={T} size={64} color={OCH}/></div>
@@ -421,7 +419,7 @@ const Tree=({t0}:CP)=>{ const T=useT(t0);
     </svg>
     {NODES.map(([name,sub,tt],i)=>{const a=interpolate(T,[tt,tt+0.5],[0,1],{...cl,easing:Easing.out(Easing.back(1.6))}); const hi=name==='DİYOJEN';
       return <div key={name} style={{position:'absolute',left:X(i)-170,top:375,width:340,textAlign:'center',opacity:Math.min(1,a),transform:`scale(${a})`}}>
-        <div style={{display:'inline-block',fontFamily:A,fontSize:hi?54:44,letterSpacing:3,color:hi?'#f3e8cf':INK,background:hi?RUST:'rgba(255,250,238,.6)',border:`3px solid ${INK}`,padding:'10px 24px',borderRadius:10}}>{name}</div>
+        <div style={{display:'inline-block',fontFamily:A,fontSize:hi?54:44,letterSpacing:3,color:hi?NAVY:INK,background:hi?GOLD:'rgba(239,230,212,.08)',border:`3px solid ${INK}`,padding:'10px 24px',borderRadius:10}}>{name}</div>
         <div style={{fontFamily:C,fontStyle:'italic',fontSize:32,color:OCH,marginTop:10}}>{sub}</div></div>;})}
     {STO.map(([s,tt],i)=><div key={s} style={{position:'absolute',left:X(4)-570,top:575+i*130,width:400,textAlign:'right',opacity:ap(T,tt),fontFamily:A,fontSize:42,color:INK,letterSpacing:3}}>{s}</div>)}
     <div style={{position:'absolute',top:840,left:0,width:900,textAlign:'center'}}><Ink text="Stoa felsefesi" a={at(45,9.4)} T={T} size={70} color={RUST}/></div>
@@ -442,7 +440,7 @@ const Viral=({t0}:CP)=>{ const T=useT(t0); const f=useCurrentFrame(); const ph=a
   const likes=Math.floor(2400000*interpolate(T,[at(22,2.4),at(22,4.2)],[0,1],{...cl,easing:Easing.in(Easing.quad)}));
   const iro=ap(T,at(22,4.2));
   return <Parch seed={18}><AbsoluteFill>
-    <div style={{position:'absolute',left:220,top:100,width:440,height:840,borderRadius:56,border:`10px solid ${INK}`,overflow:'hidden',opacity:ph,transform:`rotate(-4deg) translateY(${(1-ph)*60}px)`,boxShadow:'0 20px 40px rgba(60,35,10,.35)',background:'#000'}}>
+    <div style={{position:'absolute',left:220,top:100,width:440,height:840,borderRadius:56,border:`10px solid ${INK}`,overflow:'hidden',opacity:ph,transform:`rotate(-4deg) translateY(${(1-ph)*60}px)`,boxShadow:'0 20px 40px rgba(0,0,0,.5)',background:'#000'}}>
       <Img src={staticFile('dy/ger.jpg')} style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'42% 50%',transform:`scale(${1.1+f*0.0008})`}}/>
       <div style={{position:'absolute',right:24,bottom:140,textAlign:'center',color:'#fff',fontFamily:F,fontWeight:700,fontSize:30,textShadow:'0 2px 6px #000'}}><div style={{fontSize:56,color:'#ff4d5e'}}>♥</div>{(likes/1e6).toFixed(1).replace('.',',')} Mn</div>
       <div style={{position:'absolute',left:24,bottom:40,color:'#fff',fontFamily:F,fontWeight:700,fontSize:30,textShadow:'0 2px 6px #000'}}>@kupteyasayan</div>
@@ -477,7 +475,7 @@ const CODE:Record<string,React.FC<CP>>={
   chain:Chain, scale:Scale, versus:Versus, notify:Notify, tomb:Tomb, tree:Tree, viral:Viral, mirror:Mirror,
   mapSinop:({n})=><MapScene n={n} kind="sinop"/>, mapAtina:({n})=><MapScene n={n} kind="atina"/>, mapSea:({n})=><MapScene n={n} kind="sea"/>,
   bize1:({t0})=><Card t0={t0} label="BİZE GÖRE" kind="bize" items={[['Bir şeye değer veriyorsun.',at(10,3.1),{size:64,color:OCH}],['Bu değeri sen mi seçtin,',at(10,4.9)],['yoksa sana mı verildi?',at(10,7.0),{color:RUST}]]}/>,
-  itiraz1:({t0})=><Card t0={t0} label="İTİRAZ" kind="itiraz" items={[['"Kimseye muhtaç değilim."',at(16,3.1),{size:70,color:'#6b5a45'}],['Peki ekmeğini kim pişirdi?',at(16,6.2),{size:96,color:RUST}]]}/>,
+  itiraz1:({t0})=><Card t0={t0} label="İTİRAZ" kind="itiraz" items={[['"Kimseye muhtaç değilim."',at(16,3.1),{size:70,color:MUTED}],['Peki ekmeğini kim pişirdi?',at(16,6.2),{size:96,color:RUST}]]}/>,
   bize2:({t0})=><Card t0={t0} label="BİZE GÖRE" kind="bize" items={[['Bir şey söylemek istiyorsan,',at(23,2.2)],['önce duyulman gerekir.',at(23,4.6),{color:RUST}]]}/>,
   bize3:({t0})=><Card t0={t0} label="BİZCE İKİSİ DE HAKLI" kind="bize" items={[['Tanımlar olmadan düşünemeyiz.',at(28,1.9)],['Ama hiçbir tanım',at(28,4.0)],['bir insanı tam anlatamaz.',at(28,5.2),{color:RUST}]]}/>,
   itiraz2:({t0})=><Card t0={t0} label="AMA DÜRÜST OLALIM" kind="itiraz" items={[['Zincirdekine "sen aslında özgürsün" demek…',at(33,4.3),{size:70}],['kolaya kaçmak değil mi?',at(33,7.6),{size:96,color:RUST}]]}/>,

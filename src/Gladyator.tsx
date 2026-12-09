@@ -44,18 +44,11 @@ const Title=({lines,at=6,top=260,instant=false}:{lines:[string,string,number][];
   {lines.map(([t,c,fs],i)=><div key={i} style={{fontFamily:A,fontSize:fs,lineHeight:1.04,color:c,textShadow:'0 6px 26px #000'}}>{t}</div>)}</div>;};
 
 // S0 — kapak gibi açılır (ilk kare dolu, kararmadan)
-const S0=({n}:any)=>{const f=useCurrentFrame();const K=1080/550,X0=1250,Y0=60;
- const z=interpolate(f,[0,n],[1,1.12],cl);const ring=1+Math.sin(f/4)*0.06;
- const hx=(1688-X0)*K, hy=(135-Y0)*K;
- return <AbsoluteFill>
- <AbsoluteFill style={{filter:'blur(26px) brightness(.4)'}}><Img2 img="pollice" n={n} kb={[1.3,0,0,1.3,0,0]} pos="80% 20%"/></AbsoluteFill>
- <Title instant top={150} lines={[["BU HAREKETİ",CREAM,110],["BİR RESSAM UYDURDU",GOLD,104]]}/>
- <div style={{position:'absolute',top:430,left:0,width:1080,height:706,overflow:'hidden',boxShadow:'0 20px 60px #000',borderTop:`5px solid ${GOLD}`,borderBottom:`5px solid ${GOLD}`}}>
-  <div style={{position:'absolute',inset:0,transform:`scale(${z})`,transformOrigin:`${hx}px ${hy}px`}}>
-   <Img src={staticFile('gl/pollice.jpg')} style={{position:'absolute',width:1920*K,left:-X0*K,top:-Y0*K}}/>
-   <div style={{position:'absolute',left:hx-150,top:hy-130,width:300,height:260,borderRadius:'50%',border:`8px solid ${GOLD}`,boxShadow:'0 0 30px #deb25c, inset 0 0 30px #deb25c',transform:`scale(${ring})`}}/>
-  </div></div>
- <div style={{position:'absolute',top:1330,width:'100%',textAlign:'center',fontFamily:A,fontSize:96,color:GOLD,textShadow:'0 6px 26px #000'}}>"BAŞPARMAK AŞAĞI"</div>
+const S0=({n}:any)=>{const f=useCurrentFrame();return <AbsoluteFill>
+ <Img2 img="pollice-dik" n={n} kb={[1.12,0,0,1.2,0,-2]} pos="50% 30%"/><Dim o={.28}/>
+ <Title instant top={250} lines={[["BU HAREKETİ",CREAM,120],["BİR RESSAM",GOLD,150],["UYDURDU",CREAM,150]]}/>
+ <div style={{position:'absolute',top:1330,width:'100%',display:'flex',justifyContent:'center'}}>
+  <svg width="300" height="300" viewBox="-150 -150 300 300"><Thumb x={0} y={-10} s={.8} ang={180+Math.sin(f/6)*6}/></svg></div>
 </AbsoluteFill>;};
 
 // S1 — imparator başparmağı indirir, gladyatör düşer

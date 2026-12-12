@@ -8,12 +8,15 @@ import json, os, re, sys, time, shutil, subprocess, urllib.request, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 UA = {'User-Agent': 'BaldiranStudio/1.0 (educational video; public domain art)'}
 
-def get(url, tries=4):
+def get(url, tries=8):
+    # Commons çok istek gelince 429 verir; Retry-After'a uyar, giderek daha uzun bekler.
     for k in range(tries):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
         except Exception as e:
-            print('  tekrar', k + 1, e); time.sleep(20 * (k + 1))
+            ra = getattr(e, 'headers', None) and e.headers.get('Retry-After')
+            w = int(ra) if ra and ra.isdigit() else 30 * (k + 1)
+            print('  tekrar', k + 1, e, f'{w} sn bekleniyor', flush=True); time.sleep(w)
     raise SystemExit('indirilemedi: ' + url)
 
 def thumb_url(x, width=1920):
@@ -31,7 +34,7 @@ def tablolar():
     for k, x in meta.items():
         p = f'img/{k}.jpg'
         if os.path.exists(p) and os.path.getsize(p) > 10000: continue
-        open(p, 'wb').write(get(thumb_url(x))); print('tablo', k, x['lic']); time.sleep(6)
+        b = get(thumb_url(x)); open(p, 'wb').write(b); print('tablo', k, x['lic'], flush=True); time.sleep(6)
 
 def muzik():
     meta = json.load(open('snd_pd/meta.json'))
@@ -45,7 +48,7 @@ def muzik():
         t = v['title'].replace('_', ' ')
         u = src.get(t) or src.get(v['title'])
         if not u: print('BULUNAMADI', t); continue
-        open(p, 'wb').write(get(u)); print('müzik', fn, v['lic']); time.sleep(6)
+        b = get(u); open(p, 'wb').write(b); print('müzik', fn, v['lic'], flush=True); time.sleep(6)
 
 # Ömer'in kayıtları: proje dosyalarındaki ad -> voice_map.json'daki ad
 SES = {'omer-kayit-447.m4a': 'omer447.m4a', 'omer-kayit-448.m4a': 'omer448.m4a',

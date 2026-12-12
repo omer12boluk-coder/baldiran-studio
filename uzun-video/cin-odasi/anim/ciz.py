@@ -2,9 +2,10 @@
 #   python3 ciz.py C22 out.mp4 [sure]        tek sahne videosu (24 fps, sessiz)
 #   python3 ciz.py C22 kare.png 4.0 --kare   tek kare (t=4.0 sn)
 #   python3 ciz.py kontak out.jpg            bütün sahnelerden 3'er kare
-#   python3 ciz.py makara out.mp4            bütün sahneler art arda (önizleme)
+#   python3 ciz.py makara out.mp4 [azami]    bütün sahneler art arda (önizleme; azami: sahne başı en çok kaç sn)
 import sys, os, subprocess, tempfile
 import numpy as np, cv2
+cv2.setNumThreads(1)
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sahneler import SAHNE
@@ -34,8 +35,10 @@ if __name__ == '__main__':
             rows.append(cv2.cvtColor(row, cv2.COLOR_RGB2BGR))
         cv2.imwrite(a[1], np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 85])
     elif a[0] == 'makara':
+        azami = float(a[2]) if len(a) > 2 else 1e9
         isler = []
-        for sid, (fn, sure) in SAHNE.items():
+        for sid in sorted(SAHNE):
+            sure = min(SAHNE[sid][1], azami)
             isler += [(sid, i, sure) for i in range(int(sure * FPS))]
         video(isler, a[1])
     elif '--kare' in a:

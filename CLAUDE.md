@@ -39,6 +39,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 ## Stil
 - **Shorts: kod çizimi** (Ömer bu tarzı daha tutarlı buluyor). Parçalar `src/kit.tsx`: Person, Column, Fire, Ud, Letter, Bubble, Label, Notes, Stage, Captions, Hook, BigQuote, Chrome, Scenes. Lacivert #0e1220, altın #deb25c, krem #efe6d4; fontlar Anton / Cardo / Fira Sans.
 - **Uzun video: Theseus yöntemi** (11 Aralık 2026'dan beri): Ömer'in kendi sesi + kamu malı tablolar (Wikimedia Commons) üzerinde 3-4 sn'lik hızlı kesmeler ve Ken Burns + kodla çizilen kartlar (etiket, mühür, isim plakası, harita rotası, kırmızı ip) + Satie piyanosu + Epidemic efektleri. Python/Pillow/ffmpeg ile, Remotion'sız. **Beceri: `.claude/skills/baldiran-uzun-video/SKILL.md`**, kod: `uzun-video/theseus/`. Yapay zekâ görseli ve düz yapay ses uzun videoda kullanılmıyor (Ömer beğenmedi).
+- **Animasyonlu sahneler: noir silüet** (12 Aralık 2026, Ömer seçti): karanlık oda, tek altın ışık, siyah silüetler, kodla ve kredisiz. **Beceri: `.claude/skills/baldiran-noir/SKILL.md`**, motor: `uzun-video/ortak/noir/`.
 - Eski uzun video yöntemi (vidIQ image_generate tablo tarzı AI görseller + Remotion; Sokrates uzun videosu) artık kullanılmıyor. Diyojen uzun video denemesi birleştirilmemiş dalda: `claude/diogenes-long-video-yahhjt`.
 - **Karma** (deneme, onaylanmadı): tablo görselleri + kod haritası/madalyon — bkz. `src/Mohac.tsx`.
 
@@ -66,7 +67,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 ## Durum (12 Aralık 2026 eki)
 - **Theseus'un Gemisi (uzun, Ömer'in sesi)** AvhcztHQWzM — 11 Ara ~20:45 yayında. 16 saatte 163 izlenme, 3,1 saat izlenme, ort. 3:05 (%39), TO %2,1. Kod: `uzun-video/theseus/`.
 - Theseus Shorts lRVhU6zLJs0 — %23,7 kalma (tablo açılışı zayıf; ilk karede büyük soru olmalı).
-- Sıradaki uzun video: "Yapay zekâ seni anlıyor mu?" (Çin Odası) — `uzun-video/cin-odasi/`, Ömer'in kaydı bekleniyor; animasyon tarzı seçimi sürüyor.
+- Sıradaki uzun video: "Yapay zekâ seni anlıyor mu?" (Çin Odası) — `uzun-video/cin-odasi/`, Ömer'in kaydı bekleniyor; noir sahneler `uzun-video/cin-odasi/anim/` içinde (14 sahne hazır).
 - Kanal yönü: güncel bir soru, filozof o soruyu çözmenin aracı ("bu kadar eskilere gitmeden").
 
 ## Durum (5 Aralık 2026)

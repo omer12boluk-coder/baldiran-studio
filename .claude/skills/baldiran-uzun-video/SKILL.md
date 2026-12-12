@@ -41,7 +41,7 @@ python3 voice/qa.py voice/omer447.m4a                     # ses kontrolü: tepe,
 - Kaynak: Wikimedia Commons, yalnız kamu malı (PD) veya CC0. `gorsel/q.py` arama, `gorsel/queries.json` örnek aramalar.
 - Her görsel `img/meta.json` içine: ad, Commons adresi (`u`), genişlik, lisans. Ekranda sağ üstte künye satırı çıkar: `plan2.py` içindeki `CRED` sözlüğü (ressam · eser · yıl · müze).
 - Bir videoda ~25-30 tablo yeter; aynı tablo farklı kadrajlarla tekrar kullanılır.
-- Yapay zekâ görseli kullanma. Kurgu sahnesi gerekiyorsa (ör. Turing deneyi) önce Ömer'le tarz kararı ver (bkz. aşağıda "Animasyonlu sahneler").
+- Yapay zekâ görseli kullanma. Kurgu sahneleri (ör. Turing deneyi, Çin Odası) noir silüet tarzında kodla çizilir (bkz. aşağıda "Animasyonlu sahneler" ve `baldiran-noir` becerisi).
 
 ### 5. Çekim planı (`plan2.py`)
 - Her anlatım bloğu 3-4 sn'lik çekimlere bölünür. Çekim kurucuları:
@@ -100,4 +100,6 @@ SFXDIR=snd_v6/ bash sesli/build.sh   # değişen bölümleri 4 paralel çizer, b
 - Kelime zamanları: `voice/tr2.py` ile yeniden üretilir.
 
 ## Animasyonlu sahneler
-Kurgu sahneleri (ör. Turing'in taklit oyunu, Çin Odası) için tarz araştırması sürüyor (karakalem, oyun hamuru, gerçekçi). Ömer bir tarz seçince ayrı bir beceri olarak buraya eklenecek ve sonraki tüm animasyonlar o tarzla yapılacak. Seçim yapılmadan animasyon üretme.
+Kurgu sahneleri (Turing'in taklit oyunu, Çin Odası, düşünce deneyleri) **noir silüet** tarzında, kodla ve kredisiz çizilir. Ömer 12 Aralık 2026'da bu tarzı seçti; kurallar ve kod `baldiran-noir` becerisinde (`.claude/skills/baldiran-noir/SKILL.md`). Önce o beceriyi oku.
+- Sahne listesi kayıt bloklarındaki "Görsel: Kod çizimi" satırlarından çıkar; her blok bir sahne fonksiyonu olur, süresi Ömer'in o bloğu okuma süresidir.
+- Gerçek tablo ve kamu malı fotoğraf olan bloklar (Rembrandt, Ramón y Cajal vb.) Theseus yöntemiyle kalır; noir sahneler aralarına girer.

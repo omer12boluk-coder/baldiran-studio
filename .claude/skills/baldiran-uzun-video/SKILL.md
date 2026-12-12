@@ -103,3 +103,11 @@ SFXDIR=snd_v6/ bash sesli/build.sh   # değişen bölümleri 4 paralel çizer, b
 Kurgu sahneleri (Turing'in taklit oyunu, Çin Odası, düşünce deneyleri) **noir silüet** tarzında, kodla ve kredisiz çizilir. Ömer 12 Aralık 2026'da bu tarzı seçti; kurallar ve kod `baldiran-noir` becerisinde (`.claude/skills/baldiran-noir/SKILL.md`). Önce o beceriyi oku.
 - Sahne listesi kayıt bloklarındaki "Görsel: Kod çizimi" satırlarından çıkar; her blok bir sahne fonksiyonu olur, süresi Ömer'in o bloğu okuma süresidir.
 - Gerçek tablo ve kamu malı fotoğraf olan bloklar (Rembrandt, Ramón y Cajal vb.) Theseus yöntemiyle kalır; noir sahneler aralarına girer.
+
+## Kamera bölümleri (Ömer kameraya çıkınca)
+Çin Odası'ndan itibaren Ömer bazı bölümleri (kapanıştaki kendi görüşü ve "Peki sen ne düşünüyorsun?", istenirse açılış sorusu) kameraya konuşabilir. Ana anlatım yine ses kaydıdır.
+- Hazırlık: `bash uzun-video/ortak/kamera_hazirla.sh girdi.mov hazir/kamera1` → noir sahnelerle uyumlu renk, 1920x1080/24 fps kareler + `ses.wav`.
+- Çekim planında `K('hazir/kamera1/kare', ofs=...)` kamera çekimi, `N('C22', 'anim/sahneler.py')` noir animasyon çekimidir (`plan2.py`). Tablo çekimleri `S(...)` ile aynı listeye karışır.
+- Kamera sesini de diğer kayıtlar gibi `voice/eqmatch.py` ile ana kayda eşle; dudak senkronu için kamera bölümünde ses ve görüntü aynı dosyadan gelir, kaydırma yapma.
+- Çekim önerisi: yatay, telefon göz hizasında ve yakın (göğüs planı), sessiz oda. Noir'e en uygun ışık: perde kapalı, yanda tek sıcak lamba, arka plan karanlık. Gündüz ışığında çekilirse renk düzeltmesi yine uygulanır.
+

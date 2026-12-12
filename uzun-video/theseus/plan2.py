@@ -43,6 +43,12 @@ def SP(a, b, ov=(), w=1, la=None, lb=None):
     return dict(split=(a, b), ov=list(ov), w=w, la=la, lb=lb)
 def G4(items, ov=(), w=1):
     return dict(grid=items, ov=list(ov), w=w)
+def K(klasor, ofs=0.0, ov=(), w=1):
+    """Kamera/klip çekimi: klasor = ffmpeg ile FPS'te çıkarılmış kareler (00001.jpg...), ofs = başlangıç sn."""
+    return dict(klip=klasor, ofs=ofs, ov=list(ov), w=w)
+def N(sahne_id, sahneler_py, ov=(), w=1):
+    """Noir animasyon çekimi: <video>/anim/sahneler.py içindeki sahne, çekim süresiyle çizilir."""
+    return dict(noir=sahne_id, modul=sahneler_py, ov=list(ov), w=w)
 def CH(roman, title, im, fx=.5, fy=.5):
     return dict(img=im, fx=fx, fy=fy, z0=1.05, z1=1.12, dark=.68, ov=[('chapter', roman, title)], chapter=True)
 
@@ -359,6 +365,24 @@ def draw_overlays(fr, sh, t, box, geo):
             im = cached(('num', n, tx), lambda: num_img(n, tx))
             fr.paste(im, (round(W / 2 - im.width / 2), 60), im)
 
+_NOIR = {}
+def render_noir(sh, t):
+    import importlib.util
+    m = sh['modul']
+    if m not in _NOIR:
+        spec = importlib.util.spec_from_file_location('sahneler_' + str(len(_NOIR)), m)
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); _NOIR[m] = mod
+    return Image.fromarray(_NOIR[m].SAHNE[sh['noir']][0](t, sh['dur']))
+
+def render_klip(sh, t):
+    n = len([f for f in os.listdir(sh['klip']) if f.endswith('.jpg')])
+    i = min(n, max(1, int(round((sh.get('ofs', 0) + t) * FPS)) + 1))
+    im = Image.open(os.path.join(sh['klip'], f'{i:05d}.jpg')).convert('RGB')
+    sc = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
+    x, y = (im.width - W) // 2, (im.height - H) // 2
+    return im.crop((x, y, x + W, y + H))
+
 def frame_at(T):
     # hangi çekim
     i = 0
@@ -371,11 +395,13 @@ def frame_at(T):
     box = geo = None
     if 'split' in sh: fr = render_split(sh, t)
     elif 'grid' in sh: fr = render_grid(sh, t)
+    elif 'klip' in sh: fr = render_klip(sh, t)
+    elif 'noir' in sh: fr = render_noir(sh, t)
     else: fr, box, geo = render_image(sh, t)
     draw_overlays(fr, sh, t, box, geo)
     # kredi
-    keys = [sh['img']] if 'img' in sh else ([p['img'] for p in sh['split']] if 'split' in sh else [g[0] for g in sh['grid']])
-    if not sh.get('chapter'):
+    keys = [sh['img']] if 'img' in sh else ([p['img'] for p in sh['split']] if 'split' in sh else ([g[0] for g in sh['grid']] if 'grid' in sh else []))
+    if keys and not sh.get('chapter'):
         ctext = '  |  '.join(dict.fromkeys(CRED[k] for k in keys)) if len(keys) <= 2 else 'Tablolar: kamu malı (Wikimedia Commons)'
         im = cached(('cr', ctext), lambda: credit_img(ctext))
         fr.paste(im, (W - im.width - 24, 22), im)

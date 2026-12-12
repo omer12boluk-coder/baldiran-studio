@@ -1,0 +1,26 @@
+# Büyük / yeniden üretilebilir / repoya girmemesi gerekenler
+img/*.jpg
+snd_pd/*.ogg
+snd_pd/*.flac
+# Ömer'in ses kayıtları ve kelime zamanları: repo herkese açık, kayıtlar proje dosyalarında
+voice/*.m4a
+voice/*.wav
+voice/*.flac
+voice/w*.json
+voice/w*.txt
+# Epidemic Sound efektleri: her video sürümü için yeniden indirilir, asla repoya girmez
+snd_v*/
+# çıktılar
+parts/
+seg/
+sesli/parts/
+sesli/*.txt
+sesli/*.wav
+*.mp4
+short1/*.wav
+short1/*.png
+short1/*.ass
+short1/list.txt
+thumb/*.jpg
+*.log
+__pycache__/

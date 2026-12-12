@@ -1,0 +1,28 @@
+# Uzun videolar
+
+Yöntemin tamamı: `.claude/skills/baldiran-uzun-video/SKILL.md` (önce onu oku).
+
+| Klasör | Ne |
+|---|---|
+| `theseus/` | Theseus'un Gemisi (YouTube AvhcztHQWzM, 11 Aralık 2026). Çalışan kodun tamamı: çekim planı, render, ses hizalama, miks, kapak, Shorts. Yeni video için bu klasörü kopyala. |
+| `theseus/metin/` | Okuma metni, kayıt blokları, YouTube başlık/açıklama/etiketleri. |
+| `cin-odasi/` | Sıradaki video: "Yapay zekâ seni anlıyor mu?" (Searle'ün Çin Odası). Senaryo, kayıt blokları ve notlar. Ömer'in kaydı bekleniyor. |
+| `ses-kurallari.md` | Müzik ve efekt kuralları. |
+
+## Hızlı başlangıç (Theseus'u yeniden üretmek)
+```bash
+cd uzun-video/theseus
+pip install pillow numpy faster-whisper      # ffmpeg de kurulu olmalı
+python3 getir.py                             # tablolar + Satie (Wikimedia Commons, kamu malı)
+python3 getir.py --ses <kayıt klasörü>       # Ömer'in kayıtları (repoda yok, claude.ai proje dosyaları: baldiran/theseus/ses/)
+python3 voice/tr2.py voice/omer447.m4a voice/w447.json   # her kayıt için kelime zamanları (w448, w450, w453 de)
+# Epidemic Sound efektlerini indir -> snd_v7/ (adlar SKILL.md'de)
+python3 sesli/vplan.py info
+SFXDIR=snd_v7/ bash sesli/build.sh           # -> sesli/theseus_sesli.mp4
+```
+
+## Repoda olmayanlar (repo herkese açık)
+- Ömer'in ses kayıtları ve kelime zamanları (`voice/`).
+- Epidemic Sound efektleri (her video için yeniden indirilir, lisans video başına).
+- İndirilen tablolar ve müzik (`getir.py` geri getirir).
+- Render çıktıları (`*.mp4`, `parts/`, `seg/`).

@@ -1,0 +1,11 @@
+exec(open('thumb/make.py').read().split('# A: gemi')[0])
+W,H=1080,1920
+im=cover('img/socrates.jpg',W,H,.62,.5,1.0); im=ImageEnhance.Contrast(im).enhance(1.12).convert('RGBA')
+dark=Image.new('RGBA',(W,H),(8,10,20,255))
+im=Image.composite(dark,im,grad(W,H,0,255,False).point(lambda v:0 if v<110 else min(255,int((v-110)*1.9))))
+im=Image.composite(dark,im,grad(W,H,170,0,False).point(lambda v:0 if v<100 else int((v-100)*1.6)))
+tag(im,(70,110),"BALDIRAN",34)
+shadow_text(im,(W//2,1330),'BU GEMİ',F(150),CREAM,'mm')
+shadow_text(im,(W//2,1500),'ÖLÜMÜ',F(150),GOLD,'mm')
+shadow_text(im,(W//2,1670),'GECİKTİRDİ',F(150),GOLD,'mm')
+im.convert('RGB').save('short1/thumb.jpg',quality=88)

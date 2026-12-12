@@ -1,0 +1,387 @@
+{
+ "k1": {
+  "file": "voice/omer447.m4a",
+  "a": 8.22,
+  "b": 13.17,
+  "t": "T01",
+  "words": "voice/w447.json",
+  "text": "On yıl önceki çocukluk fotoğrafına bir bak. O çocuk sen misin?"
+ },
+ "k2": {
+  "file": "voice/omer447.m4a",
+  "a": 14.04,
+  "b": 16.89,
+  "t": "T02",
+  "words": "voice/w447.json"
+ },
+ "k3": {
+  "file": "voice/omer447.m4a",
+  "a": 17.86,
+  "b": 30.79,
+  "t": "T03",
+  "words": "voice/w447.json"
+ },
+ "k4": {
+  "file": "voice/omer447.m4a",
+  "a": 32.04,
+  "b": 36.17,
+  "t": "T04",
+  "words": "voice/w447.json"
+ },
+ "k5": {
+  "file": "voice/omer447.m4a",
+  "a": 36.96,
+  "b": 45.08,
+  "t": "T05",
+  "words": "voice/w447.json"
+ },
+ "k6": {
+  "file": "voice/omer447.m4a",
+  "a": 45.14,
+  "b": 46.39,
+  "t": "T06",
+  "words": "voice/w447.json"
+ },
+ "a1": {
+  "file": "voice/omer447.m4a",
+  "a": 48.05,
+  "b": 58.73,
+  "t": "T07",
+  "words": "voice/w447.json"
+ },
+ "a2": {
+  "file": "voice/omer447.m4a",
+  "a": 59.98,
+  "b": 68.37,
+  "t": "T08",
+  "words": "voice/w447.json"
+ },
+ "a3": {
+  "file": "voice/omer447.m4a",
+  "a": 70.48,
+  "b": 75.53,
+  "t": "T09",
+  "words": "voice/w447.json"
+ },
+ "a4": {
+  "file": "voice/omer447.m4a",
+  "a": 76.84,
+  "b": 87.15,
+  "t": "T10",
+  "words": "voice/w447.json"
+ },
+ "a5": {
+  "file": "voice/omer447.m4a",
+  "a": 91.98,
+  "b": 97.09,
+  "t": "T11",
+  "words": "voice/w447.json",
+  "not": "ilk okumada takıldı; 92 sn deki temiz tekrar kullanılıyor"
+ },
+ "a5b": {
+  "file": "voice/omer447.m4a",
+  "a": 97.9,
+  "b": 116.35,
+  "t": "T12",
+  "words": "voice/w447.json"
+ },
+ "a6": {
+  "file": "voice/omer447.m4a",
+  "a": 117.66,
+  "b": 124.63,
+  "t": "T13",
+  "words": "voice/w447.json"
+ },
+ "a7": {
+  "file": "voice/omer447.m4a",
+  "a": 132.6,
+  "b": 144.19,
+  "t": "T14",
+  "words": "voice/w447.json"
+ },
+ "a8": {
+  "file": "voice/omer447.m4a",
+  "a": 200.36,
+  "b": 212.33,
+  "t": "T15",
+  "words": "voice/w447.json"
+ },
+ "a9": {
+  "file": "voice/omer447.m4a",
+  "a": 223.22,
+  "b": 231.17,
+  "t": "T16",
+  "words": "voice/w447.json"
+ },
+ "a10": {
+  "file": "voice/omer447.m4a",
+  "a": 231.6,
+  "b": 235.33,
+  "t": "T17",
+  "words": "voice/w447.json"
+ },
+ "a11": {
+  "file": "voice/omer447.m4a",
+  "a": 240.58,
+  "b": 244.77,
+  "t": "T18",
+  "words": "voice/w447.json",
+  "not": "önceki yarım cümle ve nefes kesildi"
+ },
+ "b1": {
+  "file": "voice/omer447.m4a",
+  "a": 263.46,
+  "b": 273.65,
+  "t": "T19",
+  "words": "voice/w447.json"
+ },
+ "b2": {
+  "file": "voice/omer447.m4a",
+  "a": 275.1,
+  "b": 285.03,
+  "t": "T20",
+  "words": "voice/w447.json"
+ },
+ "b3": {
+  "file": "voice/omer447.m4a",
+  "a": 325.24,
+  "b": 331.95,
+  "t": "T21",
+  "words": "voice/w447.json"
+ },
+ "b4": {
+  "file": "voice/omer447.m4a",
+  "a": 361.6,
+  "b": 368.96,
+  "t": "T22",
+  "words": "voice/w447.json"
+ },
+ "b5": {
+  "file": "voice/omer447.m4a",
+  "a": 374.96,
+  "b": 380.01,
+  "t": "T23",
+  "words": "voice/w447.json"
+ },
+ "b6": {
+  "file": "voice/omer447.m4a",
+  "a": 389.64,
+  "b": 395.85,
+  "t": "T24",
+  "words": "voice/w447.json"
+ },
+ "b7": {
+  "file": "voice/omer447.m4a",
+  "a": 399.42,
+  "b": 405.63,
+  "t": "T25",
+  "words": "voice/w447.json"
+ },
+ "b8": {
+  "file": "voice/omer447.m4a",
+  "a": 413.38,
+  "b": 418.55,
+  "t": "T26",
+  "words": "voice/w447.json",
+  "text": "Sonunda bir gün gelir, gemide ilk günden kalan tek bir tahta bile kalmamış."
+ },
+ "b9": {
+  "file": "voice/omer447.m4a",
+  "a": 427.2,
+  "b": 432.21,
+  "t": "T27",
+  "words": "voice/w447.json"
+ },
+ "h1": {
+  "file": "voice/omer447.m4a",
+  "a": 433.18,
+  "b": 441.19,
+  "t": "T28",
+  "words": "voice/w447.json"
+ },
+ "h2": {
+  "file": "voice/omer447.m4a",
+  "a": 441.19,
+  "b": 450.71,
+  "t": "T29",
+  "words": "voice/w447.json"
+ },
+ "h3": {
+  "file": "voice/omer447.m4a",
+  "a": 451.16,
+  "b": 458.67,
+  "t": "T30",
+  "words": "voice/w447.json"
+ },
+ "h4": {
+  "file": "voice/omer447.m4a",
+  "a": 459.26,
+  "b": 466.77,
+  "t": "T31",
+  "words": "voice/w447.json"
+ },
+ "h5": {
+  "file": "voice/omer447.m4a",
+  "a": 469.32,
+  "b": 478.55,
+  "t": "T32",
+  "words": "voice/w447.json"
+ },
+ "h6": {
+  "file": "voice/omer447.m4a",
+  "a": 479.22,
+  "b": 480.83,
+  "t": "T33",
+  "words": "voice/w447.json"
+ },
+ "h7": {
+  "file": "voice/omer447.m4a",
+  "a": 481.88,
+  "b": 493.47,
+  "t": "T34",
+  "words": "voice/w447.json"
+ },
+ "h8": {
+  "file": "voice/omer447.m4a",
+  "a": 494.0,
+  "b": 500.39,
+  "t": "T35",
+  "words": "voice/w447.json"
+ },
+ "d1": {
+  "file": "voice/omer447.m4a",
+  "a": 517.4,
+  "b": 522.45,
+  "t": "T36",
+  "words": "voice/w447.json"
+ },
+ "d2": {
+  "file": "voice/omer447.m4a",
+  "a": 532.36,
+  "b": 542.29,
+  "t": "T37",
+  "words": "voice/w447.json"
+ },
+ "d3": {
+  "file": "voice/omer447.m4a",
+  "a": 542.94,
+  "b": 553.93,
+  "t": "T38",
+  "words": "voice/w447.json"
+ },
+ "d4": {
+  "file": "voice/omer447.m4a",
+  "a": 581.58,
+  "b": 598.41,
+  "t": "T39",
+  "words": "voice/w447.json"
+ },
+ "d4b": {
+  "file": "voice/omer447.m4a",
+  "a": 629.2,
+  "b": 646.11,
+  "t": "T40",
+  "words": "voice/w447.json"
+ },
+ "d5": {
+  "file": "voice/omer448.m4a",
+  "a": 18.56,
+  "b": 31.79,
+  "t": "T41",
+  "words": "voice/w448.json"
+ },
+ "d6": {
+  "file": "voice/omer448.m4a",
+  "a": 32.32,
+  "b": 38.39,
+  "t": "T42",
+  "words": "voice/w448.json"
+ },
+ "e1": {
+  "file": "voice/omer450eq.wav",
+  "words": "voice/w450.json",
+  "a": 6.0,
+  "b": 11.23,
+  "t": "T43"
+ },
+ "e2": {
+  "file": "voice/omer450eq.wav",
+  "words": "voice/w450.json",
+  "a": 12.02,
+  "b": 18.73,
+  "t": "T44"
+ },
+ "e3": {
+  "file": "voice/omer450eq.wav",
+  "words": "voice/w450.json",
+  "a": 22.66,
+  "b": 34.59,
+  "t": "T45"
+ },
+ "e3b": {
+  "file": "voice/omer450eq.wav",
+  "words": "voice/w450.json",
+  "a": 36.16,
+  "b": 42.73,
+  "t": "T46"
+ },
+ "e4": {
+  "file": "voice/omer450eq.wav",
+  "words": "voice/w450.json",
+  "a": 44.12,
+  "b": 50.75,
+  "t": "T47"
+ },
+ "e5": {
+  "file": "voice/omer450eq.wav",
+  "words": "voice/w450.json",
+  "a": 62.4,
+  "b": 74.03,
+  "t": "T48"
+ },
+ "e6": {
+  "file": "voice/omer450eq.wav",
+  "words": "voice/w450.json",
+  "a": 95.02,
+  "b": 103.17,
+  "t": "T49"
+ },
+ "e7": {
+  "file": "voice/omer450eq.wav",
+  "words": "voice/w450.json",
+  "a": 103.8,
+  "b": 106.49,
+  "t": "T50"
+ },
+ "f1": {
+  "file": "voice/omer450eq.wav",
+  "words": "voice/w450.json",
+  "a": 119.47,
+  "b": 128.61,
+  "t": "T51",
+  "not": "önceki yarım okumalar kesildi; nefes 119.1-119.4 dışarıda"
+ },
+ "f2": {
+  "file": "voice/omer450eq.wav",
+  "words": "voice/w450.json",
+  "a": 129.16,
+  "b": 133.52,
+  "t": "T52"
+ },
+ "f3": {
+  "file": "voice/omer450eq.wav",
+  "words": "voice/w450.json",
+  "a": 138.6,
+  "b": 142.79,
+  "t": "T53",
+  "not": "önceki yarım okuma kesildi"
+ },
+ "a12": {
+  "file": "voice/omer453eq.wav",
+  "words": "voice/w453.json",
+  "a": 1.85,
+  "b": 6.35,
+  "t": "T18b",
+  "text": "Sokrates öldü. Gemi ise her yıl Delos’a gidip gelmeye devam etti."
+ }
+}

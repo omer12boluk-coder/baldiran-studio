@@ -280,6 +280,97 @@ def C34(t, sure=9.0):
     out += ALTIN * cv2.GaussianBlur(a, (0, 0), 12)[..., None] * 0.6
     return (np.clip(out, 0, 1) * 255).astype(np.uint8)
 
+def C28(t, sure=8.0):
+    """Adamın yerine işlemci geçer; kâğıtlar bu kez kablolardan akar."""
+    u = t / sure
+    g = aralik(u, 0.15, 0.4)
+    k = oda(t, adam=g < 0.5)
+    if g >= 0.5:
+        ch = islemci(420, 560, 110 * aralik(u, 0.2, 0.45) + 1)
+        k.silu(ch)
+        kab = bos()
+        cizgi([(530, 560), (700, 600), (760, 620)], 8, kab)
+        cizgi([(530, 600), (900, 760), (1400, 800), (1520, 770)], 8, kab)
+        k.silu(kab)
+        # kablodan akan küçük kâğıtlar
+        for i in range(6):
+            v = (u * 2.2 + i / 6) % 1
+            pts = np.array([(1520, 770), (1400, 800), (900, 760), (530, 600)], np.float32)
+            seg = v * 3; j = min(int(seg), 2); f = seg - j
+            x, y = pts[j] * (1 - f) + pts[j + 1] * f
+            km, _ = kagit(x, y - 14, w=46, h=16, aci=8, yazi_txt='')
+            k.kagit(km, SOGUK * 0.8 + 0.1)
+        led = bos()
+        for i in range(3): elips(390 + i * 30, 560, 8, 8, m=led)
+        k.parla(led, ALTIN, 0.6 + 0.3 * np.sin(t * 8))
+    img = k.bitir()
+    return kamera(img, 1.15, 820, 600)
+
+def C38(t, sure=10.0):
+    """Odadaki kitabın yerine kameralı, kollu basit bir robot."""
+    u = t / sure
+    k = oda(t, adam=False)
+    x = 860; y = 640
+    r = dik(x - 70, y - 150, x + 70, y)                         # gövde
+    dik(x - 50, y - 240, x + 50, y - 160, r)                    # kafa
+    cizgi([(x, y - 240), (x, y - 280)], 6, r)
+    a = 0.4 * np.sin(t * 2)
+    cizgi([(x + 70, y - 120), (x + 160, y - 170 + 30 * a), (x + 240, y - 130 + 40 * a)], 18, r)
+    cizgi([(x - 70, y - 120), (x - 170, y - 90), (x - 230, y - 20)], 18, r)
+    k.silu(r)
+    lens = elips(x + 20, y - 200, 22, 22)
+    k.parla(lens, SOGUK, 0.6 + 0.2 * np.sin(t * 6), 8)
+    goz = poly([(x + 40, y - 200), (x + 520, y - 330), (x + 520, y - 60)])
+    k.isik(goz, SOGUK, 0.25 * aralik(u, 0.2, 0.5), 20, False)
+    return kamera(k.bitir(), 1.2 - 0.08 * u, 900, 520)
+
+def C40(t, sure=9.0):
+    """Kapının altından bu kez piksel ve sayı şeritleri akar."""
+    u = t / sure
+    k = oda(t)
+    rng = np.random.default_rng(9)
+    px = bos(); nums = bos()
+    for i in range(140):
+        st = rng.uniform(0, 0.85)
+        v = (u - st) / 0.3
+        if v <= 0: continue
+        v = min(v, 1)
+        x = 1600 - rng.uniform(200, 1000) * ease(v); y = 790 + rng.uniform(0, 120)
+        sz = int(rng.uniform(8, 20))
+        dik(x, y, x + sz, y + sz, px)
+    for j in range(4):
+        x = 1600 - ((u * 900 + j * 260) % 1100)
+        nums = yazi(''.join(str(int(c)) for c in rng.integers(0, 2, 14)), x, 820 + j * 30, 26, 'mono', m=nums)
+    k.parla(px, SOGUK, 0.25, 4)
+    k.parla(nums, ALTIN, 0.25, 3)
+    return kamera(k.bitir(), 1.25, 1150, 700)
+
+def C42(t, sure=13.0):
+    """Odayı dolduran borular ve vanalar; adam vanaları açıp kapar."""
+    u = t / sure
+    k = oda(t, el=(620 + 60 * np.sin(t * 3), 470))
+    b = bos(); v = bos()
+    for i in range(7):
+        y = 120 + i * 80
+        cizgi([(0, y), (300 + i * 40, y), (300 + i * 40, y + 60), (1920, y + 60)], 22, b)
+        for j in range(3):
+            vx = 520 + j * 420 + (i * 70) % 200
+            elips(vx, y + 60, 26, 26, m=v)
+    k.img = k.img * (1 - 0.0)
+    a = f32(b) * aralik(u, 0.0, 0.25)
+    k.silu((a * 255).astype(np.uint8))
+    k.silu((f32(v) * aralik(u, 0.0, 0.25) * 255).astype(np.uint8))
+    # su akışı: bazı borularda yanıp sönen altın noktalar
+    fl = bos()
+    for i in range(7):
+        y = 180 + i * 80
+        for q in range(6):
+            x = ((t * 260 + q * 330 + i * 90) % 1920)
+            if (i + int(t * 1.5)) % 3: elips(x, y, 6, 6, m=fl)
+    k.parla(fl, ALTIN, 0.5 * aralik(u, 0.2, 0.35), 5)
+    return kamera(k.bitir(), 1.0 + 0.06 * u, 960, 480)
+
 SAHNE = {'C06': (C06, 3.0), 'C09': (C09, 9.0), 'C10': (C10, 6.0), 'C13': (C13, 12.0), 'C15': (C15, 10.0),
          'C17': (C17, 5.0), 'C18': (C18, 3.0), 'C22': (C22, 9.0), 'C23': (C23, 7.0), 'C24': (C24, 3.0),
-         'C27': (C27, 7.0), 'C30': (C30, 8.0), 'C33': (C33, 10.0), 'C34': (C34, 9.0)}
+         'C27': (C27, 7.0), 'C30': (C30, 8.0), 'C33': (C33, 10.0), 'C34': (C34, 9.0),
+         'C28': (C28, 8.0), 'C38': (C38, 10.0), 'C40': (C40, 9.0), 'C42': (C42, 13.0)}

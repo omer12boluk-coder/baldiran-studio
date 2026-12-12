@@ -27,7 +27,7 @@ Elenenler: karakalem (beğenmedi), yapay zekâ görseli, "paint çizimi" gibi du
 ## Kod
 - Motor: `uzun-video/ortak/noir/noir.py` — `Kare(t)`; `isik()`, `havuz()`, `lamba()`, `silu()`, `kagit()`, `boya()`, `parla()`, `bitir()`; şekil yardımcıları `poly, elips, dik, cizgi, yazi, tasi, kamera, cember_ciz`; zaman `ease, aralik`.
 - Figürler: `uzun-video/ortak/noir/figur.py` — `adam_oturan` (bakış, el hedefi, omuz silkme, topuz), `adam_ayakta` (kol 'yan'/'one'/'omuz', yürüyüş, baş sallama), `kapi` (açılır, aralık ışığı), `masa`, `lamba`, `kitap_acik` (sayfa çevirir), `kagit` (Çince yazılı), `perde` (titrer, açılır), `ekran`, `islemci`.
-- Örnek sahne seti: `uzun-video/cin-odasi/anim/sahneler.py` (C06, C09, C10, C13, C15, C17, C18, C22, C23, C24, C27, C30, C33, C34). Yeni video için aynı kalıpla `<video>/anim/sahneler.py` yaz, `SAHNE = {'C22': (fonksiyon, varsayılan_sure)}`.
+- Örnek sahne seti: `uzun-video/cin-odasi/anim/sahneler.py` (C06, C09, C10, C13, C15, C17, C18, C22, C23, C24, C27, C28, C30, C33, C34, C38, C40, C42). Yeni video için aynı kalıpla `<video>/anim/sahneler.py` yaz, `SAHNE = {'C22': (fonksiyon, varsayılan_sure)}`.
 - Çizim: `python3 ciz.py C22 out.mp4 [sure]`, tek kare `python3 ciz.py C22 kare.png 4.0 --kare`, kontrol için `python3 ciz.py kontak k.jpg`, hepsi art arda `python3 ciz.py makara m.mp4`.
 - Gereken: python3, numpy, opencv-python-headless, Pillow, ffmpeg; Çince için `fonts-wqy-zenhei`. 4 çekirdekte 1080p kare başı ~1,5 sn.
 - Çıkan klipler uzun video akışında tablo çekimlerinin yerine konur (bkz. `baldiran-uzun-video` "Animasyonlu sahneler").

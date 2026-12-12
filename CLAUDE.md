@@ -67,7 +67,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 ## Durum (12 Aralık 2026 eki)
 - **Theseus'un Gemisi (uzun, Ömer'in sesi)** AvhcztHQWzM — 11 Ara ~20:45 yayında. 16 saatte 163 izlenme, 3,1 saat izlenme, ort. 3:05 (%39), TO %2,1. Kod: `uzun-video/theseus/`.
 - Theseus Shorts lRVhU6zLJs0 — %23,7 kalma (tablo açılışı zayıf; ilk karede büyük soru olmalı).
-- Sıradaki uzun video: "Yapay zekâ seni anlıyor mu?" (Çin Odası) — `uzun-video/cin-odasi/`, Ömer'in kaydı bekleniyor; noir sahneler `uzun-video/cin-odasi/anim/` içinde (14 sahne hazır).
+- Sıradaki uzun video: "Yapay zekâ seni anlıyor mu?" (Çin Odası) — `uzun-video/cin-odasi/`, Ömer'in kaydı bekleniyor; noir sahneler `uzun-video/cin-odasi/anim/` içinde (18 sahne hazır).
 - Kanal yönü: güncel bir soru, filozof o soruyu çözmenin aracı ("bu kadar eskilere gitmeden").
 
 ## Durum (5 Aralık 2026)

@@ -87,10 +87,10 @@ Görsel: Odadaki adama dönüş. Elle çizilen altın bir çember adamın etraf�
 Ama sen yazdığın şeyden tek kelime anlamadın.
 
 **C28** · ~14 sn
-Ekranda: ODA = YAPAY ZEKÂ · KÂĞITLAR = MESAJLARIN · KİTAP = MİLYARLARCA CÜMLE  
+Ekranda: YAPAY ZEKÂ = ODADAKİ ADAM · MESAJIN = KÂĞIT · KİTAP = MİLYARLARCA CÜMLE  
 Görsel: Oda telefona dönüşür: kapının altından gelen kâğıtlar mesaj baloncuğu olur, kitabın sayfaları bir yazı yığınına döner.
 
-Searle bunu bilgisayarlar için anlatmıştı. Ama bugün aynı soruyu cebindeki yapay zekâ için soruyoruz. Oda, yapay zekâ. Kapının altından gelen kâğıtlar, senin mesajların. Kalın kitap da yapay zekânın okuduğu milyarlarca cümle.
+Searle bu hikâyeyi o zamanın bilgisayarları için anlatmıştı. Ama bugün telefonundaki yapay zekâ, tam o odadaki adam gibi çalışıyor. Senin yazdığın mesaj, kapının altından gelen kâğıt. Onun kitabı da insanların yazdığı milyarlarca cümle.
 
 **C28b** · ~11 sn
 Ekranda: SIRADAKİ KELİME  

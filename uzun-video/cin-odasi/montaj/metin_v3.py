@@ -11,7 +11,7 @@ YENI = {
 'C22': "Kapının altından bir kâğıt geliyor. Üstünde Çince bir soru var. Sen kitabı karıştırıp aynı işaretleri buluyorsun. Yanında hangi işaretler yazıyorsa, onları resim kopyalar gibi kâğıda geçiriyorsun. Kâğıdı da kapının altından geri itiyorsun.",
 'C23': "Kapının dışında Çince bilen biri var. Cevabı okuyor. Cevap kusursuz, sanki Çinli biri yazmış. Diyor ki: “İçeride Çince bilen biri var.”",
 'C24': "Ama sen yazdığın şeyden tek kelime anlamadın.",
-'C28': "Searle bunu bilgisayarlar için anlatmıştı. Ama bugün aynı soruyu cebindeki yapay zekâ için soruyoruz. Oda, yapay zekâ. Kapının altından gelen kâğıtlar, senin mesajların. Kalın kitap da yapay zekânın okuduğu milyarlarca cümle.",
+'C28': "Searle bu hikâyeyi o zamanın bilgisayarları için anlatmıştı. Ama bugün telefonundaki yapay zekâ, tam o odadaki adam gibi çalışıyor. Senin yazdığın mesaj, kapının altından gelen kâğıt. Onun kitabı da insanların yazdığı milyarlarca cümle.",
 'C28b': "Yapay zekâ o cümlelere bakıp şunu tahmin ediyor: Bu kelimeden sonra en çok hangi kelime gelir? Cevabını böyle, kelime kelime yazıyor. Ama Searle'e göre ne yazdığını bilmiyor.",
 'C29': "Yani doğru cevabı vermek, ne dediğini anlamak demek değil.",
 'C08y': "Peki bir makinenin düşünüp düşünmediğini nasıl anlarız? Bin dokuz yüz elli yılında matematikçi Alan Turing basit bir oyun önerdi. Sen iki kişiyle yazışıyorsun. Biri insan, biri makine. Hangisinin makine olduğunu bulamıyorsan, Turing'e göre o makine düşünüyor demektir.",
@@ -45,7 +45,7 @@ YENI = {
 'C54': "Peki sen ne düşünüyorsun? Odadaki adam Çince biliyor mu?",
 }
 EKRAN = {  # değişen ekran yazıları
-'C28': 'ODA = YAPAY ZEKÂ · KÂĞITLAR = MESAJLARIN · KİTAP = MİLYARLARCA CÜMLE',
+'C28': 'YAPAY ZEKÂ = ODADAKİ ADAM · MESAJIN = KÂĞIT · KİTAP = MİLYARLARCA CÜMLE',
 'C28b': 'SIRADAKİ KELİME',
 'C46': 'BU KİTABI KİMSE YAZMADI',
 'C05y': 'JOHN SEARLE · 1980 · BİR ODA, BİR ADAM, BİR KİTAP',

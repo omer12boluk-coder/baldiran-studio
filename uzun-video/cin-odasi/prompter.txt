@@ -59,11 +59,10 @@ Diyor ki: “İçeride Çince bilen biri var.”
 
 Ama sen yazdığın şeyden tek kelime anlamadın.
 
-Searle bunu bilgisayarlar için anlatmıştı.
-Ama bugün aynı soruyu cebindeki yapay zekâ için soruyoruz.
-Oda, yapay zekâ.
-Kapının altından gelen kâğıtlar, senin mesajların.
-Kalın kitap da yapay zekânın okuduğu milyarlarca cümle.
+Searle bu hikâyeyi o zamanın bilgisayarları için anlatmıştı.
+Ama bugün telefonundaki yapay zekâ, tam o odadaki adam gibi çalışıyor.
+Senin yazdığın mesaj, kapının altından gelen kâğıt.
+Onun kitabı da insanların yazdığı milyarlarca cümle.
 
 Yapay zekâ o cümlelere bakıp şunu tahmin ediyor: Bu kelimeden sonra en çok hangi kelime gelir?
 Cevabını böyle, kelime kelime yazıyor.

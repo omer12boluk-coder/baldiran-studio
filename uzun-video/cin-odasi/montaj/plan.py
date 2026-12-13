@@ -107,7 +107,7 @@ L = {
  'C25y': [S('diner', .5, .55, 1.0, 1.15, ov=[tag('HAMBURGER', .25, 0.2, .6, -3, 58), tag('KÖMÜR GİBİ YANIK', .5, 0.2, 4.0, 2, 58), tag('ÖDEMEDEN ÇIKTI', .75, 0.2, 8.0, -2, 58)])],
  'C26y': [S('burger', .45, .5, 1.0, 1.12, dark=.45, ov=[quote('Adam hamburgeri yedi mi?', 'soru', .5, .4, .3, 760), stamp('HAYIR.', .5, 0.7, 3.2, -4, 120)])],
  'C27y': [S('anton', .55, .6, 2.0, 2.2, ov=[tag('HAMBURGER NEDİR?', .5, 0.73, .4, -2, 60)])],
- 'C28': [S('tel', .5, .5, 1.05, 1.2, son='kalın', ov=[stamp('ODA = YAPAY ZEKÂ', .5, 0.36, 'oda', -3, 84), tag('KÂĞITLAR = MESAJLARIN', .5, 0.73, 'kapının', -2, 56)]),
+ 'C28': [S('tel', .5, .5, 1.05, 1.2, son='onun', ov=[stamp('YAPAY ZEKÂ = ODADAKİ ADAM', .5, 0.36, 'telefonundaki', -3, 78), tag('MESAJIN = KÂĞIT', .5, 0.73, 'mesaj', -2, 56)]),
          S('anton', .49, .61, 2.0, 2.3, dark=.3, ov=[tag('KİTAP = MİLYARLARCA CÜMLE', .5, 0.73, .3, 2, 56)])],
  'C28b': [S('kutup', .5, .5, 1.0, 1.15, ov=[tag('SIRADAKİ KELİME?', .5, 0.73, 'kelimeden', 2, 58), stamp('NE YAZDIĞINI BİLMİYOR', .5, 0.3, 'searle', -3, 74)])],
  'C29': [S('kal', .5, .5, 1.2, 1.3, dark=.62, ov=[quote('Doğru cevap vermek, anlamak demek değil.', 'John Searle', .5, .5, .3, 900)])],

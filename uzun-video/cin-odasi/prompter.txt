@@ -1,7 +1,7 @@
 YAPAY ZEKÂ SENİ ANLIYOR MU? / PROMPTER METNİ
 (Sadece ses kaydı, kamera yok. 13 Aralık düzeni: oda 1. dakikadan önce başlıyor.)
 
-OKUNUŞLAR (köşeli parantez içi okunuş, okuma; metinde ilk geçtiği yerde de yazdım)
+OKUNUŞLAR (Metinde ilk geçtiği yerde köşeli parantezle de yazdım. Parantezi okumuyorsun, ismi öyle söylüyorsun.)
 - Searle → Sörl   (Searle'ün → Sörl'ün, Searle'e → Sörl'e, Searle'ü → Sörl'ü)
 - John Searle → Con Sörl
 - Alan Turing → Elın Tyuring   (Turing'in → Tyuring'in)

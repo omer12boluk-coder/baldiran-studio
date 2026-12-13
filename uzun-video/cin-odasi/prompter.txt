@@ -39,11 +39,11 @@ Dışarıda bir Çinli bekliyor. Cevabı okuyor. Kusursuz. Hatta esprili. “İ�
 
 Ama sen tek bir kelimesini anlamadın.
 
-Searle bu odayı boşuna kurmadı. O yıllarda bazı programlar kısa hikâyeler hakkında soru cevaplıyordu. Mesela şu hikâye: Adam lokantaya giriyor, hamburger söylüyor. Hamburger kömür gibi yanık geliyor. Adam öfkeyle çıkıyor. Parasını da ödemiyor.
+Searle bu odayı boşuna kurmadı. O yıllarda bazı programlar kısa hikâyeler okuyup soruları cevaplıyordu. Mesela şu hikâye: Adam lokantaya giriyor, hamburger söylüyor. Hamburger kömür gibi yanık geliyor. Adam öfkeyle çıkıyor. Parasını da ödemiyor.
 
-Programa soruluyor: “Adam hamburgeri yedi mi?” Program cevap veriyor: “Hayır.” Bazı araştırmacılar buna bakıp “Demek ki program hikâyeyi anlıyor” dedi.
+Dikkat et, hikâyede adamın hamburgeri yiyip yemediği hiç yazmıyor. Ama sen hemen biliyorsun: Yemedi. Programa da soruluyor: “Adam hamburgeri yedi mi?” Program da “Hayır” diyor. Bazı araştırmacılar buna bakıp “Demek ki program hikâyeyi anlıyor” dedi.
 
-Searle'ün cevabı şu: Odadaki adam da “Hayır” der. Ama hamburgerin ne olduğundan haberi yoktur.
+Searle'ün cevabı şu: Odadaki adam da kitaptaki kurallara bakıp “Hayır” yazabilir. Ama hamburgerin ne olduğundan haberi yoktur.
 
 Searle'e göre bilgisayar tam olarak bu adam. Kuralları uyguluyor. Sembolleri yerine koyuyor. Ama sembollerin neyi anlattığını bilmiyor.
 

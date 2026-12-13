@@ -91,23 +91,23 @@ Görsel: Odadaki adama dönüş. Elle çizilen altın bir çember adamın etraf�
 
 Ama sen tek bir kelimesini anlamadın.
 
-**C25** · ~15 sn
+**C25y** · ~15 sn
 Ekranda: HAMBURGER · YANIK · ÖDEMEDEN ÇIKTI  
 Görsel: Kod çizimi: üç karelik basit bir çizgi roman. Sipariş, kömür gibi hamburger, kapıdan öfkeyle çıkan adam.
 
-Searle bu odayı boşuna kurmadı. O yıllarda bazı programlar kısa hikâyeler hakkında soru cevaplıyordu. Mesela şu hikâye: Adam lokantaya giriyor, hamburger söylüyor. Hamburger kömür gibi yanık geliyor. Adam öfkeyle çıkıyor. Parasını da ödemiyor.
+Searle bu odayı boşuna kurmadı. O yıllarda bazı programlar kısa hikâyeler okuyup soruları cevaplıyordu. Mesela şu hikâye: Adam lokantaya giriyor, hamburger söylüyor. Hamburger kömür gibi yanık geliyor. Adam öfkeyle çıkıyor. Parasını da ödemiyor.
 
-**C26** · ~10 sn
+**C26y** · ~16 sn
 Ekranda: ADAM HAMBURGERİ YEDİ Mİ? · “HAYIR.”  
 Görsel: Soru ekranda, ardından tek kelime cevap.
 
-Programa soruluyor: “Adam hamburgeri yedi mi?” Program cevap veriyor: “Hayır.” Bazı araştırmacılar buna bakıp “Demek ki program hikâyeyi anlıyor” dedi.
+Dikkat et, hikâyede adamın hamburgeri yiyip yemediği hiç yazmıyor. Ama sen hemen biliyorsun: Yemedi. Programa da soruluyor: “Adam hamburgeri yedi mi?” Program da “Hayır” diyor. Bazı araştırmacılar buna bakıp “Demek ki program hikâyeyi anlıyor” dedi.
 
-**C27** · ~7 sn
+**C27y** · ~9 sn
 Ekranda: HAMBURGER NEDİR?  
 Görsel: Odadaki adam omuz silker. Çince bir işaretin yanında boş bir soru kutusu.
 
-Searle'ün cevabı şu: Odadaki adam da “Hayır” der. Ama hamburgerin ne olduğundan haberi yoktur.
+Searle'ün cevabı şu: Odadaki adam da kitaptaki kurallara bakıp “Hayır” yazabilir. Ama hamburgerin ne olduğundan haberi yoktur.
 
 **C28** · ~8 sn
 Ekranda: BİLGİSAYAR = ODADAKİ ADAM  

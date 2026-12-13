@@ -2,6 +2,8 @@
 # "ortadaki sarı çizgide bir yanlışlık var". Düzeltme: altın çizgi yok; tablo sağa yumuşak karanlıkla karışıyor.
 # Telefon gövdesi ve zemin dokulu/yumuşak, ama yazılar ve balonlar keskin, büyük, yüksek kontrastlı (doku yazının üstüne binmez).
 # Ömer sonra "S1'e dönelim, oradaki kadın telefon tutuyor gibi" dedi: tablo Vermeer, Mektup Okuyan Mavili Kadın.
+# Yanaktaki koyu leke tablonun kendi kurdelesi (Rijksmuseum taramasında da var); küçük kapakta leke gibi okunduğu için
+# kaynak/vermeer_mavi_rotus.jpg'de OpenCV inpaint ile yumuşatıldı (orijinal dokunulmadı).
 # U1 tablo yumuşakça kararıp telefona geçer; U2 tablo daha geniş, telefon tablonun karanlık kısmının üstüne biner.
 # Aşağısı 15. turun notları:
 # Çin Odası kapakları, 15. tur (13 Ara gece). Ömer S3'ü (La Tour) beğendi, "çizilen telefon tarafında bir olmamışlık var" dedi.
@@ -113,9 +115,9 @@ def yatay_maske(x0, x1):  # x0'a kadar tam görünür, x1'de kaybolur
 def kapak(tip):
     im = Image.new('RGBA', (W, H), SICAK_BG + (255,))
     if tip == 'U1':
-        tablo = kes(K + 'vermeer_mavi.jpg', .50, .34, .55, 760, H); maske = yatay_maske(540, 760); tx = 0; px, s = 860, .84
+        tablo = kes(K + 'vermeer_mavi_rotus.jpg', .50, .34, .55, 760, H); maske = yatay_maske(540, 760); tx = 0; px, s = 860, .84
     else:
-        tablo = kes(K + 'vermeer_mavi.jpg', .53, .36, .64, 900, H); maske = yatay_maske(640, 900); tx = 0; px, s = 790, .88
+        tablo = kes(K + 'vermeer_mavi_rotus.jpg', .53, .36, .64, 900, H); maske = yatay_maske(640, 900); tx = 0; px, s = 790, .88
     tb = Image.new('RGBA', (W, H), (0, 0, 0, 0)); tb.paste(ImageEnhance.Contrast(tablo).enhance(1.06).convert('RGBA'), (tx, 0))
     tb.putalpha(Image.composite(maske, Image.new('L', (W, H), 0), Image.new('L', (W, H), 255)))
     dokula(im, 0)  # tüm zemine tuval dokusu

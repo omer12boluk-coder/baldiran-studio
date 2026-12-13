@@ -2,7 +2,7 @@
 YENI = {
 'C01': "Yapay zekâ seni gerçekten anlıyor mu? Yoksa anlıyormuş gibi mi yapıyor?",
 'C02': "Gece saat iki. Uyuyamıyorsun. Telefonu alıp derdini yazıyorsun. Cevap hemen geliyor: “Seni çok iyi anlıyorum.” Tıpkı bir arkadaşın yazacağı gibi.",
-'C03': "Şimdi aklından iki şeyden biri geçiyor. Ya “Hadi canım, o bir makine, ne anlayacak” diyorsun. Ya da “Valla beni benden iyi anlıyor” diyorsun.",
+'C03': "Şimdi aklından iki şeyden biri geçiyor. Ya “Hadi canım, o bir makine, ne anlayacak” diyorsun. Ya da “Beni benden iyi anlıyor” diyorsun.",
 'C04': "Hangisini dersen de bir sorun var. Makinenin içine bakamıyorsun. Elinde sadece yazdığı cevaplar var.",
 'C05y': "Bu soruyu yıllar önce bir filozof, çok güzel bir hikâyeyle anlattı. Adı John Searle. Hikâyede bir oda var, bir adam var, bir de kalın bir kitap.",
 'C06': "Adı: Çin Odası.",

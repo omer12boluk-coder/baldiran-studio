@@ -12,7 +12,7 @@ YENI = {
 'C23': "Kapının dışında Çince bilen biri var. Cevabı okuyor. Cevap kusursuz, sanki Çinli biri yazmış. Diyor ki: “İçeride Çince bilen biri var.”",
 'C24': "Ama sen yazdığın şeyden tek kelime anlamadın.",
 'C28': "Searle bu hikâyeyi o zamanın bilgisayarları için anlatmıştı. Ama bugün telefonundaki yapay zekâ, tam o odadaki adam gibi çalışıyor. Senin yazdığın mesaj, kapının altından gelen kâğıt. Onun kitabı da insanların yazdığı milyarlarca cümle.",
-'C28b': "Yapay zekâ o cümlelere bakıp şunu tahmin ediyor: Sırada hangi kelime gelmeli? Tabii bu çok basit bir özet. Aslında kelimeleri bile küçük parçalara bölüyor ve milyarlarca bağlantıyla bir sonraki parçayı seçiyor. Bu sayede sadece sohbet etmiyor, kod da yazıyor. Ama ne kadar karmaşık olursa olsun, Searle'e göre yaptığı şey aynı: İşaretleri kurala göre dizmek. Ne yazdığını bilmiyor.",
+'C28b': "Yapay zekâ o cümlelere bakıp şunu tahmin ediyor: Sırada hangi kelime gelmeli? Tabii işin aslı bundan çok daha karmaşık. Ama Searle'e göre fark etmez: Ne yazdığını bilmiyor.",
 'C29': "Yani doğru cevabı vermek, ne dediğini anlamak demek değil.",
 'C08y': "Peki bir makinenin düşünüp düşünmediğini nasıl anlarız? Bin dokuz yüz elli yılında matematikçi Alan Turing basit bir oyun önerdi. Sen iki kişiyle yazışıyorsun. Biri insan, biri makine. Hangisinin makine olduğunu bulamıyorsan, Turing'e göre o makine düşünüyor demektir.",
 'C16y': "Geçen yıl bu oyunu bugünün yapay zekâlarıyla oynattılar. Yapay zekâya “İnsan gibi davran” dediler. Sonuç şu: İnsanlar onu yüzde yetmiş üç oranında insan sandı. Gerçek insanlardan bile daha çok.",
@@ -46,7 +46,7 @@ YENI = {
 }
 EKRAN = {  # değişen ekran yazıları
 'C28': 'YAPAY ZEKÂ = ODADAKİ ADAM · MESAJIN = KÂĞIT · KİTAP = MİLYARLARCA CÜMLE',
-'C28b': 'SIRADAKİ KELİME? · KÜÇÜK PARÇALAR · SOHBET EDİYOR, KOD YAZIYOR · NE YAZDIĞINI BİLMİYOR',
+'C28b': 'SIRADAKİ KELİME? · NE YAZDIĞINI BİLMİYOR',
 'C46': 'BU KİTABI KİMSE YAZMADI',
 'C05y': 'JOHN SEARLE · 1980 · BİR ODA, BİR ADAM, BİR KİTAP',
 'C29': 'DOĞRU CEVAP ≠ ANLAMAK',

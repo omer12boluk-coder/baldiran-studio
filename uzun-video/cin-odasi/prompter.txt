@@ -65,11 +65,8 @@ Senin yazdığın mesaj, kapının altından gelen kâğıt.
 Onun kitabı da insanların yazdığı milyarlarca cümle.
 
 Yapay zekâ o cümlelere bakıp şunu tahmin ediyor: Sırada hangi kelime gelmeli?
-Tabii bu çok basit bir özet.
-Aslında kelimeleri bile küçük parçalara bölüyor ve milyarlarca bağlantıyla bir sonraki parçayı seçiyor.
-Bu sayede sadece sohbet etmiyor, kod da yazıyor.
-Ama ne kadar karmaşık olursa olsun, Searle'e göre yaptığı şey aynı: İşaretleri kurala göre dizmek.
-Ne yazdığını bilmiyor.
+Tabii işin aslı bundan çok daha karmaşık.
+Ama Searle'e göre fark etmez: Ne yazdığını bilmiyor.
 
 Yani doğru cevabı vermek, ne dediğini anlamak demek değil.
 

@@ -39,12 +39,6 @@ Dışarıda bir Çinli bekliyor. Cevabı okuyor. Kusursuz. Hatta esprili. “İ�
 
 Ama sen tek bir kelimesini anlamadın.
 
-Searle bu odayı boşuna kurmadı. O yıllarda bazı programlar kısa hikâyeler okuyup soruları cevaplıyordu. Mesela şu hikâye: Adam lokantaya giriyor, hamburger söylüyor. Hamburger kömür gibi yanık geliyor. Adam öfkeyle çıkıyor. Parasını da ödemiyor.
-
-Dikkat et, hikâyede adamın hamburgeri yiyip yemediği hiç yazmıyor. Ama sen hemen biliyorsun: Yemedi. Programa da soruluyor: “Adam hamburgeri yedi mi?” Program da “Hayır” diyor. Bazı araştırmacılar buna bakıp “Demek ki program hikâyeyi anlıyor” dedi.
-
-Searle'ün cevabı şu: Odadaki adam da kitaptaki kurallara bakıp “Hayır” yazabilir. Ama hamburgerin ne olduğundan haberi yoktur.
-
 Searle'e göre bilgisayar tam olarak bu adam. Kuralları uyguluyor. Sembolleri yerine koyuyor. Ama sembollerin neyi anlattığını bilmiyor.
 
 Searle'ün fikri tek cümlede şu: Söz dizimi anlam değildir. Yani şekilleri doğru sıraya koymak, ne dediğini bilmek demek değil.
@@ -77,7 +71,7 @@ Searle'ün cevabı çok basit. Adam bütün kitabı ezberlesin. Kuralların heps
 
 Artık sistemin tamamı o. Peki Çince tek bir kelime anlıyor mu? Searle'e göre hayır.
 
-İkinci itiraz: Programı bir odaya değil, bir robota koy. Gözü olsun, eli olsun. Hamburgeri görsün, tutsun. O zaman “hamburger” kelimesi bir şeye bağlanır.
+İkinci itiraz: Programı bir odaya değil, bir robota koy. Gözü olsun, eli olsun. Bir hamburgeri görsün, tutsun. O zaman “hamburger” kelimesi bir şeye bağlanır.
 
 Bu itiraz bugün çok önemli. Çünkü bugünkü yapay zekâlar fotoğraf görüyor, ses duyuyor.
 

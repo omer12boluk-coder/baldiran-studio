@@ -1,6 +1,6 @@
 # Yapay zekâ seni anlıyor mu? Kayıt blokları
 
-Video 48 kısa bloğa bölündü. Her blok ekranda bir sahneye denk geliyor. Toplam yaklaşık 954 kelime, yavaş okumayla tahminen 8:25.
+Video 45 kısa bloğa bölündü. Her blok ekranda bir sahneye denk geliyor. Toplam yaklaşık 888 kelime, yavaş okumayla tahminen 8:00.
 
 - Okunuşlar: Searle = Sörl, John = Con, Alan Turing = Elın Tyuring, Joseph Weizenbaum = Cozıf Vayzınbaum, ELİZA = İlayza, MIT = Em Ay Ti, GPT = Ci Pi Ti, Theseus = Tezeus.
 
@@ -91,24 +91,6 @@ Görsel: Odadaki adama dönüş. Elle çizilen altın bir çember adamın etraf�
 
 Ama sen tek bir kelimesini anlamadın.
 
-**C25y** · ~15 sn
-Ekranda: HAMBURGER · YANIK · ÖDEMEDEN ÇIKTI  
-Görsel: Kod çizimi: üç karelik basit bir çizgi roman. Sipariş, kömür gibi hamburger, kapıdan öfkeyle çıkan adam.
-
-Searle bu odayı boşuna kurmadı. O yıllarda bazı programlar kısa hikâyeler okuyup soruları cevaplıyordu. Mesela şu hikâye: Adam lokantaya giriyor, hamburger söylüyor. Hamburger kömür gibi yanık geliyor. Adam öfkeyle çıkıyor. Parasını da ödemiyor.
-
-**C26y** · ~16 sn
-Ekranda: ADAM HAMBURGERİ YEDİ Mİ? · “HAYIR.”  
-Görsel: Soru ekranda, ardından tek kelime cevap.
-
-Dikkat et, hikâyede adamın hamburgeri yiyip yemediği hiç yazmıyor. Ama sen hemen biliyorsun: Yemedi. Programa da soruluyor: “Adam hamburgeri yedi mi?” Program da “Hayır” diyor. Bazı araştırmacılar buna bakıp “Demek ki program hikâyeyi anlıyor” dedi.
-
-**C27y** · ~9 sn
-Ekranda: HAMBURGER NEDİR?  
-Görsel: Odadaki adam omuz silker. Çince bir işaretin yanında boş bir soru kutusu.
-
-Searle'ün cevabı şu: Odadaki adam da kitaptaki kurallara bakıp “Hayır” yazabilir. Ama hamburgerin ne olduğundan haberi yoktur.
-
 **C28** · ~8 sn
 Ekranda: BİLGİSAYAR = ODADAKİ ADAM  
 Görsel: Adamın yerine bir işlemci çizimi geçer; kâğıtlar bu kez kablolardan akar.
@@ -189,7 +171,7 @@ Artık sistemin tamamı o. Peki Çince tek bir kelime anlıyor mu? Searle'e gör
 Ekranda: 2 · ONA GÖZ VE EL VER  
 Görsel: Kod çizimi: odadaki kitabın yerine kameralı, kollu basit bir robot.
 
-İkinci itiraz: Programı bir odaya değil, bir robota koy. Gözü olsun, eli olsun. Hamburgeri görsün, tutsun. O zaman “hamburger” kelimesi bir şeye bağlanır.
+İkinci itiraz: Programı bir odaya değil, bir robota koy. Gözü olsun, eli olsun. Bir hamburgeri görsün, tutsun. O zaman “hamburger” kelimesi bir şeye bağlanır.
 
 **C39** · ~6 sn
 Ekranda: BUGÜN: GÖRÜYOR, DUYUYOR  

@@ -9,7 +9,12 @@ Yöntemin tamamı: `.claude/skills/baldiran-uzun-video/SKILL.md` (önce onu oku)
 | `cin-odasi/` | Sıradaki video: "Yapay zekâ seni anlıyor mu?" (Searle'ün Çin Odası). Senaryo, kayıt blokları, notlar ve noir sahneler (`anim/`). Ömer'in kaydı bekleniyor. |
 | `ortak/noir/` | Noir silüet animasyon motoru ve figürler (beceri: `.claude/skills/baldiran-noir/`). |
 | `cin-odasi/anim/` | Çin Odası'nın noir sahneleri: `python3 ciz.py C22 out.mp4`. |
-| `ses-kurallari.md` | Müzik ve efekt kuralları. |
+| `cin-odasi/montaj/` | Çin Odası v3 kurgusu (`plan.py`, `miks.py`, `sfx.json`). Kayıt günü: `cin-odasi/kayit-gunu.md`. |
+| `cin-odasi/kapak/` | Kapak betikleri; güncel olan `make9.py` (N1/N2/N3). |
+| `cin-odasi/eski-metinler/` | Metnin eski sürümleri (kameralı, v2, hamburgerli). |
+| `ses-kurallari.md` | Müzik ve efekt kuralları (güncel tam hâli: `../ses/ses-kurallari.md`). |
+
+Güncel durum ve Ömer'in kuralları: `../HANDOFF.md`.
 
 ## Hızlı başlangıç (Theseus'u yeniden üretmek)
 ```bash

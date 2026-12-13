@@ -25,17 +25,17 @@ Adı: Çin Odası.
 — — — [2 SANİYE SUS, NEFES AL] — — —
 
 
-Diyelim ki seni bir odaya kapattılar. Sen hiç Çince bilmiyorsun. Çince yazı senin gözünde sadece çizgi, karalama.
+Diyelim ki seni bir odaya kapattılar. Sen hiç Çince bilmiyorsun. Çince harfler senin gözünde sadece çizgi, karalama.
 
-Odada kalın bir kitap var. Kitap Türkçe. İçinde sadece kurallar yazıyor. Mesela: “Böyle bir şekil görürsen, cevap olarak şu şekli çiz.”
+Odada kalın bir kitap var. Kitap Türkçe yazılmış. İçinde bir sürü talimat var, hepsi aynı kalıpta: “Kâğıtta bu işaretleri görürsen, cevap olarak şu işaretleri yaz.” İşaretlerin resmi de yanında çizili.
 
-Kapının altından bir kâğıt geliyor. Üstünde Çince bir soru var. Sen kitabı açıyorsun, şekilleri tek tek buluyorsun. Kitap ne diyorsa onu çiziyorsun. Kâğıdı da kapının altından geri itiyorsun.
+Kapının altından bir kâğıt geliyor. Üstünde Çince bir soru var. Sen kitabı karıştırıp aynı işaretleri buluyorsun. Yanında hangi işaretler yazıyorsa, onları resim kopyalar gibi kâğıda geçiriyorsun. Kâğıdı da kapının altından geri itiyorsun.
 
-Kapının dışında Çince bilen biri var. Cevabı okuyor. Cevap harika, hatta komik. Diyor ki: “İçeride Çince bilen biri var.”
+Kapının dışında Çince bilen biri var. Cevabı okuyor. Cevap kusursuz, sanki Çinli biri yazmış. Diyor ki: “İçeride Çince bilen biri var.”
 
 Ama sen yazdığın şeyden tek kelime anlamadın.
 
-Searle diyor ki: Bilgisayar da tam bu adam gibi çalışıyor. Kitaba bakıyor, doğru şekli koyuyor. Ama ne yazdığını bilmiyor.
+Searle diyor ki: Bilgisayar da tam bu adam gibi çalışıyor. Kitaba bakıyor, hangi işaretleri yazacağını buluyor. Ama ne yazdığını bilmiyor.
 
 Yani doğru cevabı vermek, ne dediğini anlamak demek değil.
 

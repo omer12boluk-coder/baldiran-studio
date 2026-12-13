@@ -1,0 +1,76 @@
+# HANDOFF — işi başka bir Claude hesabında sürdürmek için (13 Aralık 2026 gecesi)
+
+Bu dosya, Baldıran işinin bugünkü durumunu ve Ömer'in kurallarını tek yerde toplar.
+Önce bunu, sonra `CLAUDE.md`'yi, sonra `.claude/skills/baldiran-uzun-video/SKILL.md`'yi oku.
+
+## 1. Ömer'in kuralları (kendi sözleri, kalıcı)
+
+**Ses**
+- Uzun videolarda ve yeni Shorts'larda Ömer'in **kendi sesi** kullanılır (Doga ya da yapay ses yok).
+- Kayıt, müzik/videoyla birleştirilmeden ÖNCE `ses/ses-isle.sh` ile işlenir (highpass, EQ, kompresör, -14 LUFS, 48 kHz AAC 192k). Ayrıca nefes ve ağız tıkırtısı temizlenir; kelimeler arasına kapı (gate) konmaz.
+- Orijinal kayıt asla silinmez ya da üstüne yazılmaz; işlenmiş dosya ayrı kaydedilir.
+- Kayıtlar iPhone "Kayıpsız" ALAC `.m4a` olarak gelir. Ayrıntı: `ses/ses-kurallari.md`.
+- Konuşma nonstop olmasın: nefes payları ve yer yer susma.
+
+**Metin**
+- Sade, açık, doğal cümleler; Ömer'in bile anlamadığı yer kalmasın. Espri ya da imalı laf yok (Çin Odası'ndaki "cevap komik" satırı bu yüzden çıkarıldı).
+- Ana soruya ~1:00'e kadar varılır; arka plan araya serpiştirilir (Theseus izlenme verisi: mit bölümünde düşüş).
+- Kapanışta "Yorumlara yaz", "abone ol", "haftaya görüşürüz" gibi zorlama satırlar YOK.
+
+**Görsel**
+- Yalnız **gerçek, kamu malı tablolar/fotoğraflar** (Wikimedia Commons). Yapay zekâ görseli, noir ya da düz çizim "AI slop" sayıldı, kullanılmıyor.
+- Kart, etiket, mühür, alıntı gibi kodla çizilen yazılar serbest. Ekranda "oynayan" sohbet ve telefon animasyonlarını seviyor.
+- Shorts rozeti: sol üstte, üstten ~%10, sol kenara yakın, Cardo harfli "BALDIRAN" (Galileo Short'taki hâli; Ömer bu fontu çok sevdi). Çok yukarı olursa YouTube arayüzü örter, %15 fazla aşağı.
+
+**Müzik ve efekt**
+- Klasik müzik (kamu malı kayıtlar), kısık: yalnız girişte, bölüm başlarında, kilit cümlelerde ve kapanışta (videonun ~1/3'ü), arada sessiz. Konuşmanın altında -13 dB.
+- Efektler yapısal olmalı: kancadan sonra intro vuruşu, bölüm geçişi, kilit açıklamalarda vurgu. Tık tık ya da kalem sesi istemiyor.
+- Animasyon sesleri olsun: telefon tuşu, mesaj gönderme/gelme, terminal klavyesi.
+
+**Kapak**
+- Theseus tarzı: tablodan büyük bir yüz/figür, iri krem Anton başlık, küçük altın etiketler.
+- Üstüne çizim, balon, telefon gibi eklemeler istemiyor. Önce fikir sözle konuşulur, sonra çizilir.
+
+**Yükleme**
+- Önizlemeler YouTube'a **Gizli** yüklenir (iPhone büyük mp4'leri açamıyor). Ömer "beğenmeme gerek yok, gizli yükle" dedi.
+- Başlık, açıklama ve kapak İLK yüklemede verilir (vidIQ'da yükleme ücretsiz, sonradan meta değiştirmek 5 kredi/adet).
+- Herkese açmayı Ömer Studio'da kendisi yapar. Onaysız asla herkese açık yayın yok.
+- Kredi harcayan her işten önce maliyeti söyle. Ekstra kredi pahalı geliyor; vidIQ her ayın 4'ünde 2.000 krediye yenilenir.
+
+## 2. Çin Odası — nerede kaldık (`uzun-video/cin-odasi/`)
+
+| Parça | Durum |
+|---|---|
+| Metin v3 | **Son hâli.** `prompter.txt` (Ömer'in okuduğu) ve `kayit-bloklari.md` (blok blok, görsel notlu). 13 Ara gecesi oda bölümü (C20-C23, C28) yeniden yazıldı: kitap Türkçe talimat listesi, "şu işaretleri görürsen şunları yaz"; adam işaretleri resim kopyalar gibi geçiriyor; espri satırı çıktı. Eski sürümler `eski-metinler/` içinde. |
+| Kurgu | **Hazır, ses bekliyor.** `montaj/plan.py` (60 çekim, geçici zamanlama ile ~8:59), ekran yazıları kelimelere bağlı. `python3 montaj/plan.py kontrol` → "eksik çapa: yok". |
+| Müzik ve efekt | `montaj/miks.py` (sessiz/konuşmalı aralıklar, -25 LUFS), `montaj/sfx.json` (yapısal efekt kimlikleri), animasyon sesleri miksin içinde. |
+| Kapak | `kapak/make9.py` → N1 (Dou, "ARKASINDA KİM VAR?"), N2 (La Tour Magdalen, "SENİ ANLIYOR MU?"), N3 (ikisi yan yana, SEN / YAPAY ZEKÂ, önerilen). **Ömer'in seçimi bekleniyor.** Eski denemeler make.py ... make8.py (hepsi reddedildi). |
+| Ses | **Ömer yarın kaydedecek** (prompter.txt'ye göre). |
+| YouTube metni | `aciklama-v2.txt` (bölümler + görsel künyeleri; v3 süresine göre zamanlar güncellenecek), başlık "Yapay Zekâ Seni Anlıyor mu? Çin Odası Deneyi". `notlar.md`: kaynaklar ve başlık fikirleri. |
+
+**Kayıt günü adımları: `uzun-video/cin-odasi/kayit-gunu.md`.** Kısaca:
+1. Kaydı `ses/ses-isle.sh` ile işle, nefes/tıkırtı temizle.
+2. faster-whisper ile kelime zamanlarını çıkar, `montaj/voice_map.json` üret (repoya girmez).
+3. `plan.py kontrol` çalıştır.
+4. Efektleri yeniden indir.
+5. `miks.py` çalıştır.
+6. 4 parça render al.
+7. Seçilen kapakla Gizli yükle.
+
+## 3. Diğer klasörler
+- `uzun-video/theseus/` — çalışan ilk uzun video (yöntem örneği).
+- `shorts/galileo/` — "Yanlış Bilinenler #6" Short'u (Ömer'in sesi, gerçek tablolar). Son hâli `kod/galileo_tablo3.py`, ses kesme ve miks `sesli2/`. Okuma metni, prompter ve künye de burada. Not: notlar.md'deki açıklama taslağında "Yorumlara yaz" ve "abone ol" satırları eski; yeni kurala göre kullanılmaz.
+- `ses/` — ses işleme zinciri ve ses/müzik kuralları.
+- `deneyler/` — Ömer'in REDDETTİĞİ tarz denemeleri (noir, karakalem, maskot, Turing sahneleri). Yalnız referans; yeni videoda kullanma.
+- `src/` — eski Remotion Shorts'ları (kod çizimi).
+
+## 4. Repoda olmayanlar (repo herkese açık)
+- Ömer'in ses kayıtları, transkriptler, kelime zaman dosyaları (`voice_map*.json`, `kurgu*.json`, `zaman.json`).
+- İndirilen tablolar/müzik, Epidemic Sound efektleri, render çıktıları, kapak JPG'leri.
+- Bunların hepsi claude.ai'deki proje dosyalarında: `baldiran/` altında (`baldiran/cin-odasi/`, `baldiran/galileo/`, `baldiran/theseus/`, `baldiran/ses-deneme/`). Görseller kaynak adlarından (`img/meta.json`, `KAYNAKLAR.txt`) yeniden indirilebilir.
+
+## 5. Araç notları
+- **vidIQ MCP**: yükleme (`vidiq_video_upload` → taslak → gizli yayın) ve kanal verisi.
+- **Higgsfield MCP sandbox** (`sandbox_exec`): internetli bulut makine. Kapalı ortamda Wikimedia Commons, YouTube ve Epidemic indirmeleri için kullanılır. Dosya geri taşıma: `media_upload` → curl PUT → `media_confirm`.
+- Epidemic efekt kimlikleri `montaj/sfx.json` içinde; her teslim edilen sürüm için yeniden indirilir.
+- Önizleme render: `plan.py render <baş> <son> <çıkış> 0.5` dört parça, sonra ffmpeg concat (yaklaşık 2 sn hesap / 1 sn video).

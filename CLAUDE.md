@@ -1,7 +1,7 @@
 # Baldıran — kanal stüdyosu (Claude Code devir notu)
 
 Ömer Bölük'ün yüzsüz, Türkçe felsefe/tarih YouTube kanalı **Baldıran** için video üretim projesi.
-Bu dosyayı her oturumun başında oku. Bu projede Superpowers kullanılıyor: yeni bir video = önce `brainstorming`, sonra plan, sonra onay.
+Bu dosyayı her oturumun başında oku. **En güncel durum ve Ömer'in kuralları: `HANDOFF.md` (13 Aralık 2026). Bu dosyayla çelişirse HANDOFF geçerlidir.** Bu projede Superpowers kullanılıyor: yeni bir video = önce `brainstorming`, sonra plan, sonra onay.
 Superpowers becerileri projenin içinde: `.claude/skills/` (sürüm notu `.claude/skills/SUPERPOWERS.md`). **Oturumun başında `.claude/skills/using-superpowers/SKILL.md` oku**; beceri listesinde görünmüyorsa ilgili `SKILL.md` dosyasını elle aç (yeni video → `brainstorming` → `writing-plans` → onay → `executing-plans`; hata → `systematic-debugging`; bitti demeden önce → `verification-before-completion`).
 
 ## Kanal
@@ -39,7 +39,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 ## Stil
 - **Shorts: kod çizimi** (Ömer bu tarzı daha tutarlı buluyor). Parçalar `src/kit.tsx`: Person, Column, Fire, Ud, Letter, Bubble, Label, Notes, Stage, Captions, Hook, BigQuote, Chrome, Scenes. Lacivert #0e1220, altın #deb25c, krem #efe6d4; fontlar Anton / Cardo / Fira Sans.
 - **Uzun video: Theseus yöntemi** (11 Aralık 2026'dan beri): Ömer'in kendi sesi + kamu malı tablolar (Wikimedia Commons) üzerinde 3-4 sn'lik hızlı kesmeler ve Ken Burns + kodla çizilen kartlar (etiket, mühür, isim plakası, harita rotası, kırmızı ip) + Satie piyanosu + Epidemic efektleri. Python/Pillow/ffmpeg ile, Remotion'sız. **Beceri: `.claude/skills/baldiran-uzun-video/SKILL.md`**, kod: `uzun-video/theseus/`. Yapay zekâ görseli ve düz yapay ses uzun videoda kullanılmıyor (Ömer beğenmedi).
-- **Animasyonlu sahneler: noir silüet** (12 Aralık 2026, Ömer seçti): karanlık oda, tek altın ışık, siyah silüetler, kodla ve kredisiz. **Beceri: `.claude/skills/baldiran-noir/SKILL.md`**, motor: `uzun-video/ortak/noir/`.
+- ~~Animasyonlu sahneler: noir silüet~~ (12 Aralık 2026) — **13 Aralık itibarıyla kullanılmıyor**: Ömer noir ve düz çizimleri "AI slop" buldu; yerine gerçek kamu malı tablolar. Motor referans için duruyor: `uzun-video/ortak/noir/`.
 - Eski uzun video yöntemi (vidIQ image_generate tablo tarzı AI görseller + Remotion; Sokrates uzun videosu) artık kullanılmıyor. Diyojen uzun video denemesi birleştirilmemiş dalda: `claude/diogenes-long-video-yahhjt`.
 - **Karma** (deneme, onaylanmadı): tablo görselleri + kod haritası/madalyon — bkz. `src/Mohac.tsx`.
 
@@ -63,6 +63,10 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 - `src/Theseus.tsx` — karma Shorts (görseller + ses `public/th1/`, künye `docs/kunye/2026-12-05-theseus.md`). Fontlar artık yerel: `public/fonts/` + `src/fonts.ts` (render'da Google Fonts'a gitmez).
 - `src/Mohac.tsx` — karma stil denemesi (yayınlanmadı). Madalyonlar `public/mo/`.
 - Ses dosyaları ve büyük görseller pakete konmadı; vidIQ'dan yeniden indirilebilir ya da yeniden üretilir.
+
+## Durum (13 Aralık 2026 gecesi)
+- Çin Odası: metin v3 son hâli, kurgu hazır, kapak seçimi (N1/N2/N3) ve Ömer'in ses kaydı bekleniyor. Ayrıntı ve adımlar: `HANDOFF.md`, `uzun-video/cin-odasi/kayit-gunu.md`.
+- Görsel kuralı değişti: yalnız gerçek kamu malı tablolar; noir/çizim/AI görsel yok. Yeni videolar Ömer'in sesiyle.
 
 ## Durum (12 Aralık 2026 eki)
 - **Theseus'un Gemisi (uzun, Ömer'in sesi)** AvhcztHQWzM — 11 Ara ~20:45 yayında. 16 saatte 163 izlenme, 3,1 saat izlenme, ort. 3:05 (%39), TO %2,1. Kod: `uzun-video/theseus/`.

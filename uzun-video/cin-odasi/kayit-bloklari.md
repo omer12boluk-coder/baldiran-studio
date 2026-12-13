@@ -62,24 +62,24 @@ Adı: Çin Odası.
 Ekranda: TEK KELİME ÇİNCE BİLMİYORSUN  
 Görsel: Kod çizimi, yukarıdan bakışla oda. Ortada bir adam. Duvarlarda anlamsız çizgiler gibi dönen Çince işaretler.
 
-Diyelim ki seni bir odaya kapattılar. Sen hiç Çince bilmiyorsun. Çince yazı senin gözünde sadece çizgi, karalama.
+Diyelim ki seni bir odaya kapattılar. Sen hiç Çince bilmiyorsun. Çince harfler senin gözünde sadece çizgi, karalama.
 
 **C21** · ~12 sn
 Ekranda: KURAL KİTABI  
 Görsel: Tablo: Antonello da Messina, Çalışma Odasında Aziz Hieronymus (yaklaşık 1475, National Gallery). Masadaki açık kitaba yakınlaşma.
 
-Odada kalın bir kitap var. Kitap Türkçe. İçinde sadece kurallar yazıyor. Mesela: “Böyle bir şekil görürsen, cevap olarak şu şekli çiz.”
+Odada kalın bir kitap var. Kitap Türkçe yazılmış. İçinde bir sürü talimat var, hepsi aynı kalıpta: “Kâğıtta bu işaretleri görürsen, cevap olarak şu işaretleri yaz.” İşaretlerin resmi de yanında çizili.
 
 **C22** · ~15 sn
-Görsel: Kod çizimi: kapının altından kayan kâğıt, adam kitapla şekilleri eşleştirir, kâğıdı geri iter. Akıcı ve hızlı, durağan kare yok.
+Görsel: Kod çizimi: kapının altından kayan kâğıt, adam kitapta aynı işaretleri bulur, yanındakileri kopyalar, kâğıdı geri iter. Akıcı ve hızlı, durağan kare yok.
 
-Kapının altından bir kâğıt geliyor. Üstünde Çince bir soru var. Sen kitabı açıyorsun, şekilleri tek tek buluyorsun. Kitap ne diyorsa onu çiziyorsun. Kâğıdı da kapının altından geri itiyorsun.
+Kapının altından bir kâğıt geliyor. Üstünde Çince bir soru var. Sen kitabı karıştırıp aynı işaretleri buluyorsun. Yanında hangi işaretler yazıyorsa, onları resim kopyalar gibi kâğıda geçiriyorsun. Kâğıdı da kapının altından geri itiyorsun.
 
 **C23** · ~10 sn
 Ekranda: “İÇERİDE ÇİNCE BİLEN BİRİ VAR”  
 Görsel: Kapının dışında okuyan bir silüet, başını sallar.
 
-Kapının dışında Çince bilen biri var. Cevabı okuyor. Cevap harika, hatta komik. Diyor ki: “İçeride Çince bilen biri var.”
+Kapının dışında Çince bilen biri var. Cevabı okuyor. Cevap kusursuz, sanki Çinli biri yazmış. Diyor ki: “İçeride Çince bilen biri var.”
 
 **C24** · ~4 sn
 Görsel: Odadaki adama dönüş. Elle çizilen altın bir çember adamın etrafını sarar (kalem sesi burada).
@@ -90,7 +90,7 @@ Ama sen yazdığın şeyden tek kelime anlamadın.
 Ekranda: BİLGİSAYAR = ODADAKİ ADAM  
 Görsel: Adamın yerine bir işlemci çizimi geçer; kâğıtlar bu kez kablolardan akar.
 
-Searle diyor ki: Bilgisayar da tam bu adam gibi çalışıyor. Kitaba bakıyor, doğru şekli koyuyor. Ama ne yazdığını bilmiyor.
+Searle diyor ki: Bilgisayar da tam bu adam gibi çalışıyor. Kitaba bakıyor, hangi işaretleri yazacağını buluyor. Ama ne yazdığını bilmiyor.
 
 **C29** · ~6 sn
 Ekranda: DOĞRU CEVAP ≠ ANLAMAK  

@@ -45,12 +45,21 @@ def num(n, t): return ('num', n, t)
 
 # ---------- plan ----------
 # Bölüm kartları blokların önüne girer. Anahtarlar img/meta.json'daki görseller.
-BOLUM = {'C07': ('I', 'Makineye sınav', 'mark1', .5, .45),
-         'C18': ('II', 'Oda', 'kapi', .5, .5),
+BOLUM = {'C20': ('I', 'Oda', 'kapi', .5, .5),
+         'C08y': ('II', 'Makineye sınav', 'mark1', .5, .45),
          'C33': ('III', 'İtirazlar', 'piran', .5, .5),
          'C44': ('IV', 'Telefonundaki oda', 'tel', .5, .5)}
 
 L = {
+ # 13 Aralık düzeni: oda 1. dakikadan önce, Turing ve ELİZA kısa ve sonra
+ 'C05y': [S('remb', .5, .5, 1.0, 1.1, ov=[plate('JOHN SEARLE', 'Amerikalı filozof · 1980'), tag('BİR ADAM, BİR KİTAP, BİR ODA', .5, .73, 1.2, -2, 50)]),
+          S('remb', .36, .62, 1.6, 2.0, fx1=.4, fy1=.6)],
+ 'C08y': [S('turing', fit=True, z0=1.0, z1=1.05, ov=[plate('ALAN TURING', 'İngiliz matematikçi · 1912–1954'), tag('1950 · TAKLİT OYUNU', .78, .73, .9, 2)]),
+          S('ibm', .5, .5, 1.0, 1.15, ov=[tag('BİR HAKEM, İKİ EKRAN', .5, .14, .3, -2, 58)]),
+          S('serit', .5, .5, 1.05, 1.25, dark=.35, ov=[quote('Ayırt edemiyorsan, makine düşünüyor demektir.', 'Turing’in ölçüsü, özetle', .5, .55, .3, 860)])],
+ 'C16y': [S('lap', .5, .5, 1.0, 1.12, ov=[tag('BUGÜN · AYNI OYUN', .5, .16, .4, -2, 60)]),
+          S('lap', .45, .55, 1.25, 1.4, dark=.5, ov=[count('İNSAN SANILDI', 0, 73, .5, .42, 1.2, 2.0, '%{}'), tag('GPT-4.5 · 2025', .5, .72, 2.0, 2, 52)])],
+ 'C12y': [S('eliza', fit=True, z0=1.0, z1=1.06, ov=[plate('ELİZA', 'Joseph Weizenbaum · MIT · 1966')])],
  'C01': [S('tel', .5, .5, 1.0, 1.06, dark=.45, ov=[hook('YAPAY ZEKÂ SENİ ANLIYOR MU?')])],
  'C02': [S('tel', .5, .5, 1.06, 1.16, dark=.55, ov=[chat([('sen', 'Bugün çok kötü geçti. Kimseye anlatamıyorum…', .2), ('o', 'Seni çok iyi anlıyorum.', 2.6)])])],
  'C03': [SP(dict(img='mark1', fx=.5, fy=.4, z0=1.2, z1=1.3), dict(img='tel', fx=.5, fy=.5, z0=1.2, z1=1.3),
@@ -91,7 +100,7 @@ L = {
  'C27': [S('anton', .55, .6, 2.0, 2.2, ov=[tag('HAMBURGER NEDİR?', .5, 0.73, .4, -2, 60)])],
  'C28': [S('cpu', .5, .5, 1.05, 1.25, ov=[stamp('BİLGİSAYAR = ODADAKİ ADAM', .5, 0.5, 2.0, -3, 84)])],
  'C29': [S('kal', .5, .5, 1.2, 1.3, dark=.62, ov=[quote('Söz dizimi anlam değildir.', 'John Searle', .5, .5, .3, 820)])],
- 'C30': [S('eliza', fit=True, z0=1.0, z1=1.05, dark=.35, ov=[stamp('SINAV GEÇİLDİ', .5, 0.36, .4, -4, 90), stamp('ANLAYAN YOK', .5, 0.66, 3.0, 3, 90)])],
+ 'C30y': [S('eliza', fit=True, z0=1.0, z1=1.05, dark=.35, ov=[stamp('SINAV GEÇİLDİ', .5, 0.36, .4, -4, 90), stamp('ANLAYAN YOK', .5, 0.66, 3.0, 3, 90)])],
  'C31': [S('lap', .45, .55, 1.3, 1.45, dark=.5, ov=[count('İNSAN SANILDI', 73, 73, .5, .4, 0, .1, '%{}'), tag('İYİ BİR KURAL KİTABININ PUANI', .5, 0.7, 1.6, -2, 54)])],
  'C32': [S('kapi', .5, .5, 1.04, 1.1, dark=.55, ov=[title('ABONE OL', 'Her hafta bir soru daha', 150)])],
  # III

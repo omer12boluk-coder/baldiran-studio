@@ -1,11 +1,11 @@
 # Yapay zekâ seni anlıyor mu? Kayıt blokları
 
-Video 55 kısa bloğa bölündü. Her blok ekranda bir sahneye denk geliyor. Toplam yaklaşık 1003 kelime, yavaş okumayla tahminen 8:16.
+Video 56 kısa bloğa bölündü. Her blok ekranda bir sahneye denk geliyor. Toplam yaklaşık 1051 kelime, yavaş okumayla tahminen 8:33.
 
 ## Nasıl kaydedilir
 
 - **Sadece ses, kamera yok** (13 Aralık kararı). Bütün bloklar ses kaydıyla okunur.
-- İstersen C54'ten önce kendi kısa görüşünü de sesli ekleyebilirsin. Kaydın adı **C54-gorus** olsun. Eklemezsen video yine tamam.
+- **C54-gorus** senin kendi görüşün. Kendi cümlen gibi, sohbet eder gibi oku; kelimeleri değiştirmek istersen değiştir.
 
 - Her bloğu ayrı kayıt olarak okuyabilirsin. Kaydın adını bloğun numarası yap: **C01**, **C02** gibi.
 - İstersen birkaç bloğu tek kayıtta oku. Bloklar arasında 2 saniye sus, kaydın adını ilk bloğun numarası yap (örnek: **C07-C18**).
@@ -345,6 +345,11 @@ Ekranda: İÇİNDE BİRİ Mİ VAR, İYİ BİR KİTAP MI?
 Görsel: C02'deki ekran son kez; baloncuğun arkasında oda belirir. Tema öne çıkar.
 
 O yüzden sana “Seni anlıyorum” diyen o cümleye bir daha bak. Belki içinde biri var. Belki de sadece çok iyi bir kitap.
+
+**C54-gorus** · ~17 sn
+Görsel: Görsel kararı sonra verilecek.
+
+Ben de her gün yapay zekâyla yazışıyorum. Bazen öyle bir cevap veriyor ki, “bu beni benden iyi anladı” diyorum. Sonra aynı şeyi tersinden soruyorum, bana yine hak veriyor. İşte o an odadaki adamı hatırlıyorum. Anlıyor mu, emin değilim. Ama gece ikide derdimi yine bir insana anlatırım.
 
 **C54** · ~7 sn
 Ekranda: ODADAKİ ADAM ÇİNCE BİLİYOR MU?  

@@ -22,8 +22,9 @@ META = json.load(open(os.path.join(r2.IMG, 'meta.json'))) if os.path.exists(os.p
 def CRED(k): return META.get(k, {}).get('kunye', '')
 
 # ---------- çekim tipleri ----------
-def S(im, fx=.5, fy=.5, z0=1.0, z1=1.1, fx1=None, fy1=None, fit=False, dark=0, ov=(), w=1):
+def S(im, fx=.5, fy=.5, z0=1.0, z1=1.1, fx1=None, fy1=None, fit=False, dark=0, ov=(), w=1, son=None):
     d = dict(img=im, fx=fx, fy=fy, z0=z0, z1=z1, fit=fit, dark=dark, ov=list(ov), w=w)
+    if son: d['son'] = son
     if fx1 is not None: d['fx1'] = fx1
     if fy1 is not None: d['fy1'] = fy1
     return d
@@ -42,6 +43,12 @@ def hook(big, size=150): return ('hook', big, size)
 def chat(items, saat='02:00', x=.5): return ('chat', items, saat, x)     # items: (kim, metin, t0); kim 'sen' | 'o'
 def cjk(t0=.2, n=26, seed=1, renk=(222, 178, 92)): return ('cjk', t0, n, seed, renk)
 def num(n, t): return ('num', n, t)
+def phone(olaylar, **kw): return ('phone', olaylar, kw)        # sohbet.py: gerçekçi telefon sohbeti
+def term(satirlar, t_in=0): return ('term', satirlar, t_in)   # sohbet.py: ELİZA terminali
+import sohbet
+from PIL import ImageFilter
+MSG1 = 'Bugün çok kötü geçti. Kimseye anlatamıyorum…'; AI1 = 'Seni çok iyi anlıyorum.'
+GEC = [('gecmis', 'sen', MSG1), ('gecmis', 'o', AI1)]
 
 # ---------- plan ----------
 # Bölüm kartları blokların önüne girer. Anahtarlar img/meta.json'daki görseller.
@@ -59,13 +66,15 @@ L = {
           S('serit', .5, .5, 1.05, 1.25, dark=.35, ov=[quote('Ayırt edemiyorsan, makine düşünüyor demektir.', 'Turing’in ölçüsü, özetle', .5, .55, .3, 860)])],
  'C16y': [S('lap', .5, .5, 1.0, 1.12, ov=[tag('BUGÜN · AYNI OYUN', .5, .16, .4, -2, 60)]),
           S('lap', .45, .55, 1.25, 1.4, dark=.5, ov=[count('İNSAN SANILDI', 0, 73, .5, .42, 1.2, 2.0, '%{}'), tag('GPT-4.5 · 2025', .5, .72, 2.0, 2, 52)])],
- 'C12y': [S('eliza', fit=True, z0=1.0, z1=1.06, ov=[plate('ELİZA', 'Joseph Weizenbaum · MIT · 1966')])],
+ 'C12y': [S('eliza', fit=True, z0=1.0, z1=1.06, son='örneğin-0.4', ov=[plate('ELİZA', 'Joseph Weizenbaum · MIT · 1966')]),
+          S('eliza', fit=True, ov=[term([('ELIZA  -  MIT  -  1966', -1, -1), ('', -1, -1), ('ELIZA: MERHABA. SORUNUN NEDIR?', -1, -1),
+                                       ('> ANNEMLE KAVGA ETTIM', 'annemle', 'ettim>'), ('ELIZA: BANA AILENDEN BIRAZ BAHSEDER MISIN?', 'bana', 'misin>')])])],
  'C01': [S('tel', .5, .5, 1.0, 1.06, dark=.45, ov=[hook('YAPAY ZEKÂ SENİ ANLIYOR MU?')])],
- 'C02': [S('tel', .5, .5, 1.06, 1.16, dark=.55, ov=[chat([('sen', 'Bugün çok kötü geçti. Kimseye anlatamıyorum…', .2), ('o', 'Seni çok iyi anlıyorum.', 2.6)])])],
+ 'C02': [S('tel', .5, .5, 1.0, 1.0, ov=[phone([('yaz', MSG1, 'gece', 'yazd>'), ('akis', AI1, 'seni', 'anlıyorum>')])])],
  'C03': [SP(dict(img='mark1', fx=.5, fy=.4, z0=1.2, z1=1.3), dict(img='tel', fx=.5, fy=.5, z0=1.2, z1=1.3),
             la='MAKİNE O', lb='BENİ BENDEN İYİ ANLIYOR')],
- 'C04': [S('tel', .5, .5, 1.25, 1.4, dark=.62, ov=[chat([('o', 'Seni çok iyi anlıyorum.', 0), ('o', 'Ne hissettiğini biliyorum.', .5), ('o', 'Yalnız değilsin.', 1.0)]),
-                                                 stamp('ELİNDE SADECE CEVAPLAR VAR', .5, 0.68, 2.2, -3, 70)])],
+ 'C04': [S('tel', .5, .5, 1.0, 1.0, ov=[phone(GEC + [('akis', 'Ne hissettiğini biliyorum.', 'peki', 'nasıl>'), ('akis', 'Yalnız değilsin.', 'makinenin', 'bakamazsın>')]),
+                                                 stamp('ELİNDE SADECE CEVAPLAR VAR', .81, .42, 'elinde', -6, 50)])],
  'C05': [S('remb', .5, .5, 1.0, 1.1, ov=[tag('1980 · BİR ADAM, BİR KİTAP, BİR ODA', .5, 0.16, .6, -2, 50)]),
          S('remb', .36, .62, 1.6, 2.0, fx1=.4, fy1=.6)],
  'C06': [S('kapi', .5, .5, 1.0, 1.07, dark=.45, ov=[title('ÇİN ODASI', None, 190)])],
@@ -117,7 +126,7 @@ L = {
          S('pompa', .4, .45, 1.5, 1.7, ov=[stamp('BORULAR ÇİNCE ANLIYOR MU?', .5, 0.5, .6, -3, 78)])],
  'C43': [S('turner', .5, .5, 1.0, 1.15, ov=[stamp('SİMÜLASYON ISLATMAZ', .5, 0.68, 2.5, -4, 88)])],
  # IV
- 'C44': [S('tel2', .5, .5, 1.05, 1.18, dark=.55, ov=[chat([('o', 'Seni çok iyi anlıyorum.', .8)])])],
+ 'C44': [S('tel2', .5, .5, 1.0, 1.0, ov=[phone(GEC + [('vurgu', 'seni')], z0=1.0, z1=1.3, odak=(0.35, 0.78))])],
  'C45': [S('kutup', .5, .5, 1.0, 1.15, ov=[tag('DEV BİR YAZI YIĞINI', .5, 0.18, .5, -2, 58), tag('SIRADAKİ KELİME', .5, 0.73, 5.0, 2, 58)])],
  'C46': [S('anton', .49, .61, 2.2, 2.6, dark=.35, ov=[stamp('BU KİTABI KİMSE ELLE YAZMADI', .5, 0.68, 3.5, -3, 74)])],
  'C47': [S('sehir', .5, .5, 1.3, 1.0, ov=[quote('Bu, odanın daha büyüğü.', 'Searle’ü haklı bulanlar', .5, .5, .6, 760)])],
@@ -128,9 +137,12 @@ L = {
  'C51': [S('remb', .4, .6, 1.5, 1.8, dark=.35, ov=[tag('BENCE', .5, 0.2, .3, -3, 64)])],
  'C52': [S('kapi', .5, .5, 1.1, 1.25, dark=.5, ov=[plate('JOHN SEARLE', '1932–2025'), title('Herkesin cebinde bir Çin Odası', None, 100)])],
  # Kapanış
- 'C53': [S('tel', .5, .5, 1.0, 1.1, dark=.5, ov=[chat([('o', 'Seni anlıyorum.', .3)]), title('İçinde biri mi var, iyi bir kitap mı?', None, 92)])],
- 'C54-gorus': [S('remb', .5, .5, 1.0, 1.12)],
- 'C54': [S('kapi', .5, .5, 1.08, 1.16, dark=.62, ov=[title('Odadaki adam Çince biliyor mu?', 'Yorumlara yaz.', 104)])],
+ 'C53': [S('tel', .5, .5, 1.0, 1.0, ov=[phone(GEC + [('vurgu', 'cümleye')], cx=.32, z0=1.0, z1=1.12),
+                                        tag('ANLAYAN BİRİ Mİ?', .74, .38, 'belki', -3, 60), tag('İYİ BİR KURAL KİTABI MI?', .74, .58, 'belki#2', 2, 60)])],
+ 'C54-gorus': [S('tel', .5, .5, 1.0, 1.0, son='tam-0.2', ov=[phone([('yaz', 'Bu planım sence mantıklı mı?', 'ben', 'yazışıyorum>'), ('akis', 'Harika bir plan. Kesinlikle haklısın.', 'bazen+0.6', 'diyorum>'),
+                                                                  ('yaz', 'Bence bu plan kötü, değil mi?', 'sonra', 'soruyorum>-0.4'), ('akis', 'Haklısın, bu planın ciddi sorunları var.', 'yine+0.4', 'tam-0.4')], saat='23:40')]),
+               S('remb', .5, .5, 1.0, 1.12)],
+ 'C54': [S('kapi', .5, .5, 1.08, 1.16, dark=.62, ov=[title('Odadaki adam Çince biliyor mu?', None, 104)])],
  'C55': [S('kapi', .5, .5, 1.0, 1.06, dark=.7, ov=[('end',)])],
 }
 
@@ -138,6 +150,8 @@ BL = oku(); TXT = {i: t for i, _, t in BL}; ORDER = [i for i, _, _ in BL]
 WPS = 2.0; LEAD = 0.15; GAP = 0.40; FIRST_LEAD = 0.0; CHAPTER = 2.6
 VMP = os.environ.get('VOICEMAP', os.path.join(KOK, 'voice_map.json'))
 VM = json.load(open(VMP)) if os.path.exists(VMP) else {}
+CTP = os.path.join(KOK, 'soylenen.json')     # altyazı: Ömer'in gerçekten söylediği metin (blok -> metin)
+CAPTXT = json.load(open(CTP)) if os.path.exists(CTP) else {}
 def snap(x): return round(x * FPS) / FPS
 
 def chunks_of(txt):
@@ -170,6 +184,26 @@ def caps_est(txt, t0, D):
         dd = span * len(c.split()) / tot; out.append((u, u + dd - 0.05, c)); u += dd
     return out
 
+WORDS = {}; BSTART = {}
+def nrm(w):
+    w = w.replace('İ', 'i').replace('I', 'ı').lower()
+    return re.sub(r"[^0-9a-zçğıöşüâîû]", '', w)
+
+def anc_abs(bid, spec):
+    """'kelime' | 'kelime#2' (2. geçiş) | 'kelime>' (bitişi) ; sonuna +0.3 / -0.2 eklenebilir. Mutlak saniye döner."""
+    m = re.match(r"^([^#>+\-]+)(?:#(\d+))?(>)?([+\-][0-9.]+)?$", spec)
+    ww, nth, son, off = m.group(1), int(m.group(2) or 1), bool(m.group(3)), float(m.group(4) or 0)
+    ww = nrm(ww)
+    if bid in WORDS:
+        hits = [x for x in WORDS[bid] if x[2].startswith(ww)]
+        if len(hits) >= nth: x = hits[nth - 1]; return (x[1] if son else x[0]) + off
+        print('UYARI çapa bulunamadı', bid, spec, file=sys.stderr)
+    ws = [nrm(x) for x in TXT[bid].split()]; idx = [i for i, x in enumerate(ws) if x.startswith(ww)]
+    i = idx[nth - 1] if len(idx) >= nth else 0
+    return BSTART.get(bid, 0) + 0.15 + (i + (1 if son else 0)) / WPS + off
+
+def R(sh, x): return x if isinstance(x, (int, float)) else anc_abs(sh['sid'], x) - sh['start']
+
 def build():
     tl = []; caps = []; voice = []; t = 0.0; first = True; chapters = []
     for bid in ORDER:
@@ -177,18 +211,23 @@ def build():
             r, ttl, im, fx, fy = BOLUM[bid]
             s = CH(r, ttl, im, fx, fy); s.update(start=t, dur=CHAPTER, sid='c' + r); tl.append(s); chapters.append(('c' + r, t)); t = snap(t + CHAPTER)
         txt = TXT[bid]; shots = L[bid]
+        lead = FIRST_LEAD if first else LEAD
         if bid in VM:
-            v = VM[bid]; lead = FIRST_LEAD if first else LEAD
+            v = VM[bid]
             D = lead + (v['b'] - v['a']) + GAP
             voice.append(dict(sid=bid, file=v['file'], a=v['a'], b=v['b'], at=t + lead))
-            caps += caps_voiced(txt, v, t + lead)
+            caps += caps_voiced(CAPTXT.get(bid, txt), v, t + lead)
         else:
             D = len(txt.split()) / WPS + 0.6; caps += caps_est(txt, t, D)
         if bid == 'C55': D = max(D, 20.0)          # bitiş ekranı en az 20 sn
         first = False; D = snap(D)
+        if bid in VM:
+            WORDS[bid] = [(t + lead + w[0] - v['a'], t + lead + w[1] - v['a'], nrm(w[2])) for w in WC[v['words']] if v['a'] - 0.05 <= w[0] <= v['b']]
+        BSTART[bid] = t
         tw = sum(s.get('w', 1) for s in shots); u = t
         for i, s in enumerate(shots):
             d = D * s.get('w', 1) / tw if i < len(shots) - 1 else t + D - u
+            if 'son' in s and i < len(shots) - 1: d = max(0.5, anc_abs(bid, s['son']) - u)
             s2 = dict(s); s2['start'] = u; s2['dur'] = d; s2['sid'] = bid; tl.append(s2); u += d
         t = snap(t + D)
     return tl, caps, voice, t, chapters
@@ -283,10 +322,10 @@ def draw_overlays(fr, sh, t, box, geo):
     for o in sh['ov']:
         k = o[0]
         if k == 'tag':
-            _, tx, x, y, t0, rot, size = o
+            _, tx, x, y, t0, rot, size = o; t0 = R(sh, t0)
             im = cached(('tag', tx, size), lambda: paper_tag(tx, size)); paste_pop(fr, im, x * W, y * H, t, t0, rot)
         elif k == 'stamp':
-            _, tx, x, y, t0, rot, size = o
+            _, tx, x, y, t0, rot, size = o; t0 = R(sh, t0)
             im = cached(('stamp', tx, size), lambda: stamp_img(tx, size)); paste_pop(fr, im, x * W, y * H, t, t0, rot, kind='slam')
         elif k == 'plate':
             _, n, s_, t0 = o
@@ -315,6 +354,39 @@ def draw_overlays(fr, sh, t, box, geo):
         elif k == 'chat': _, items, saat, x = o; draw_chat(fr, items, saat, x, t)
         elif k == 'cjk': _, t0, n, seed, renk = o; draw_cjk(fr, t, t0, n, seed, renk)
         elif k == 'end': end_card(fr, t)
+    return fr
+
+_RES = {}
+def resolved(sh, o):
+    key = (id(sh), id(o))
+    if key not in _RES:
+        if o[0] == 'phone':
+            ev = []
+            for e in o[1]:
+                if e[0] == 'gecmis': ev.append(e)
+                elif e[0] in ('yaz', 'akis'): ev.append((e[0], e[1], R(sh, e[2]), R(sh, e[3])))
+                elif e[0] == 'vurgu': ev.append((e[0], R(sh, e[1])))
+            _RES[key] = ev
+        else:
+            _RES[key] = ([(m, (R(sh, a) if a != -1 else -1), (R(sh, b) if b != -1 else 0)) for m, a, b in o[1]], R(sh, o[2]))
+    return _RES[key]
+
+_BG = {}
+def phone_bg(sh):
+    k = sh.get('img')
+    if k not in _BG:
+        b = cover(k, sh.get('fx', .5), sh.get('fy', .5), 1.15, W, H).filter(ImageFilter.GaussianBlur(26))
+        _BG[k] = Image.blend(b, Image.new('RGB', (W, H)), 0.55)
+    return _BG[k]
+
+def draw_full(fr, sh, t):
+    """Tam kareyi değiştiren katmanlar (telefon, terminal). Yeni kare döner."""
+    for o in sh['ov']:
+        if o[0] == 'phone':
+            fr = sohbet.draw_phone(phone_bg(sh), resolved(sh, o), t, sh['dur'], **o[2])
+        elif o[0] == 'term':
+            sat, t_in = resolved(sh, o); fr = sohbet.draw_terminal(fr, sat, t, t_in)
+    return fr
 
 def frame_at(T):
     lo, hi_ = 0, len(TL) - 1
@@ -325,9 +397,10 @@ def frame_at(T):
     sh = TL[lo]; t = T - sh['start']; box = geo = None
     if 'split' in sh: fr = render_split(sh, t)
     else: fr, box, geo = render_image(sh, t)
+    fr = draw_full(fr, sh, t)
     draw_overlays(fr, sh, t, box, geo)
     keys = [sh['img']] if 'img' in sh else [p['img'] for p in sh['split']]
-    if not sh.get('chapter') and sh['sid'] not in ('C01',):
+    if not sh.get('chapter') and sh['sid'] not in ('C01',) and not any(o[0] == 'term' for o in sh['ov']):
         ctext = '  |  '.join(dict.fromkeys(c for c in (CRED(k) for k in keys) if c))
         if ctext:
             im = cached(('cr', ctext), lambda: credit_img(ctext)); fr.paste(im, (W - im.width - 24, 22), im)

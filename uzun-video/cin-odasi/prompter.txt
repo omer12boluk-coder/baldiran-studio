@@ -1,123 +1,116 @@
-YAPAY ZEKÂ SENİ ANLIYOR MU? / PROMPTER METNİ
-(Sadece ses kaydı, kamera yok. 13 Aralık düzeni: oda 1. dakikadan önce başlıyor.)
+YAPAY ZEKÂ SENİ ANLIYOR MU? / PROMPTER METNİ (v3, 13 Aralık akşamı)
+Arkadaşına anlatır gibi, yavaş oku. Her noktada kısa dur.
 
-OKUNUŞLAR (Metinde ilk geçtiği yerde köşeli parantezle de yazdım. Parantezi okumuyorsun, ismi öyle söylüyorsun.)
+OKUNUŞLAR
 - Searle → Sörl   (Searle'ün → Sörl'ün, Searle'e → Sörl'e, Searle'ü → Sörl'ü)
 - John Searle → Con Sörl
-- Alan Turing → Elın Tyuring   (Turing'in → Tyuring'in)
+- Alan Turing → Elın Tyuring   (Turing'e → Tyuring'e)
 - Joseph Weizenbaum → Cozıf Vayzınbaum
 - ELİZA → İlayza
-- MIT → Em Ay Ti
-- GPT → Ci Pi Ti
-- Theseus → Tezeus
 
 
-Yapay zekâ seni gerçekten anlıyor mu? Yoksa sadece anlıyormuş gibi mi yapıyor?
+Yapay zekâ seni gerçekten anlıyor mu? Yoksa anlıyormuş gibi mi yapıyor?
 
-Gece saat ikide ona derdini yazdın. Cevap hemen geldi: “Seni çok iyi anlıyorum.” Sıcak, yerinde bir cümle. Tıpkı bir arkadaşın yazacağı gibi.
+Gece saat iki. Uyuyamıyorsun. Telefonu alıp derdini yazıyorsun. Cevap hemen geliyor: “Seni çok iyi anlıyorum.” Tıpkı bir arkadaşın yazacağı gibi.
 
-Şimdi muhtemelen iki şeyden birini düşünüyorsun. Ya “Tabii ki anlamıyor, o bir makine” diyorsun. Ya da “Beni benden iyi anlıyor” diyorsun.
+Şimdi aklından iki şeyden biri geçiyor. Ya “Hadi canım, o bir makine, ne anlayacak” diyorsun. Ya da “Valla beni benden iyi anlıyor” diyorsun.
 
-Hangisini dersen de kanıtlaman gerekiyor. Peki nasıl? Makinenin içine bakamazsın. Elinde sadece verdiği cevaplar var.
+Hangisini dersen de bir sorun var. Makinenin içine bakamıyorsun. Elinde sadece yazdığı cevaplar var.
 
-Bundan kırk altı yıl önce Amerikalı filozof John Searle [Con Sörl], bu soruyu bir düşünce deneyiyle anlattı. Deneyde bir oda var. Odada bir adam, bir kitap ve adamın hiç bilmediği bir dil var.
+Bu soruyu yıllar önce bir filozof, çok güzel bir hikâyeyle anlattı. Adı John Searle [Con Sörl]. Hikâyede bir oda var, bir adam var, bir de kalın bir kitap.
 
 Adı: Çin Odası.
 
 
-— — — [2 SANİYE SUS] — — —
+— — — [2 SANİYE SUS, NEFES AL] — — —
 
 
-Diyelim ki seni bir odaya kapattılar. Hiç Çince bilmiyorsun. Çince yazılar senin için anlamsız çizgilerden ibaret.
+Diyelim ki seni bir odaya kapattılar. Sen hiç Çince bilmiyorsun. Çince yazı senin gözünde sadece çizgi, karalama.
 
-Odada kalın bir kitap var. Kitap Türkçe yazılmış, yani senin anladığın dilde. İçinde sadece kurallar var. Mesela: “Bu şekli görürsen, şu şekli yaz.”
+Odada kalın bir kitap var. Kitap Türkçe. İçinde sadece kurallar yazıyor. Mesela: “Böyle bir şekil görürsen, cevap olarak şu şekli çiz.”
 
-Kapının altından içeri bir kâğıt atılıyor. Kâğıtta Çince bir soru yazıyor. Sen kitaba bakıp şekilleri tek tek eşleştiriyorsun. Kitabın gösterdiği cevabı yazıp kâğıdı kapının altından geri veriyorsun.
+Kapının altından bir kâğıt geliyor. Üstünde Çince bir soru var. Sen kitabı açıyorsun, şekilleri tek tek buluyorsun. Kitap ne diyorsa onu çiziyorsun. Kâğıdı da kapının altından geri itiyorsun.
 
-Kapının önünde Çince bilen biri bekliyor. Cevabını okuyor. Cevap kusursuz, hatta esprili. Kendi kendine diyor ki: “İçeride Çince bilen biri var.”
+Kapının dışında Çince bilen biri var. Cevabı okuyor. Cevap harika, hatta komik. Diyor ki: “İçeride Çince bilen biri var.”
 
-Oysa sen yazdığın şeyin tek kelimesini bile anlamadın.
+Ama sen yazdığın şeyden tek kelime anlamadın.
 
-Searle'e göre bilgisayar da tam olarak odadaki bu adam gibi çalışıyor. Kurallara uyuyor, şekilleri doğru yere koyuyor. Ama o şekillerin ne anlama geldiğini bilmiyor.
+Searle diyor ki: Bilgisayar da tam bu adam gibi çalışıyor. Kitaba bakıyor, doğru şekli koyuyor. Ama ne yazdığını bilmiyor.
 
-Searle'ün fikri tek cümleyle şu: Kelimeleri doğru sıraya dizmek, ne dediğini anlamak demek değil.
-
-
-— — — [2 SANİYE SUS] — — —
+Yani doğru cevabı vermek, ne dediğini anlamak demek değil.
 
 
-Bu odayı bir sınavla birlikte düşünmek lazım. Bin dokuz yüz elli yılında İngiliz matematikçi Alan Turing [Elın Tyuring] bir oyun önerdi. Bir hakem iki ayrı ekranla yazışıyor. Ekranlardan birinin arkasında bir insan, diğerinin arkasında bir makine var. Turing'e göre hakem hangisinin makine olduğunu anlayamıyorsa, o makineye “düşünüyor” dememiz gerekir.
-
-Geçen yıl Kaliforniya'da araştırmacılar bu oyunu bugünün sohbet botlarıyla oynattı. Yapay zekâya bir insan gibi davranmasını söylediler. Sonuç şaşırtıcıydı. Hakemler GPT [Ci Pi Ti] dört nokta beşi, yüzde yetmiş üç oranında insan sandı. Yani onu, gerçek insanlardan bile daha sık insan diye seçtiler.
-
-Kısacası Turing'in sınavı geçildi. Ama dikkat et, Çin Odası da bu sınavı geçerdi. Dışarıdaki kişi kandırılırdı. Oysa içeride Çince anlayan kimse yok.
-
-Searle'ün gözüyle bakarsak o yüzde yetmiş üç, makinenin ne kadar anladığını göstermiyor. Sadece elindeki kural kitabının ne kadar iyi olduğunu gösteriyor.
-
-Böyle soruları seviyorsan kanala abone ol. Her hafta yeni bir soru geliyor.
+— — — [2 SANİYE SUS, NEFES AL] — — —
 
 
-— — — [2 SANİYE SUS] — — —
+Peki bir makinenin düşünüp düşünmediğini nasıl anlarız? Bin dokuz yüz elli yılında matematikçi Alan Turing [Elın Tyuring] basit bir oyun önerdi. Sen iki kişiyle yazışıyorsun. Biri insan, biri makine. Hangisinin makine olduğunu bulamıyorsan, Turing'e göre o makine düşünüyor demektir.
+
+Geçen yıl bu oyunu bugünün yapay zekâlarıyla oynattılar. Yapay zekâya “İnsan gibi davran” dediler. Sonuç şu: İnsanlar onu yüzde yetmiş üç oranında insan sandı. Gerçek insanlardan bile daha çok.
+
+Yani makine sınavı geçti. Ama bir dakika. Çin Odası da bu sınavı geçerdi. Dışarıdaki kişi kandırılırdı. Oysa içeride Çince anlayan kimse yok.
+
+Searle'e sorsan o yüzde yetmiş üç için ne der, biliyor musun? “Makine çok iyi anlıyor” demez. “Kitabı çok iyi” der.
 
 
-Searle bu fikrini bin dokuz yüz seksende bir bilim dergisinde yayımladı. Dergi, makalenin yanına yirmi yedi bilim insanının görüşünü de koydu. Çoğu Searle'e itiraz ediyordu. Searle hepsine tek tek cevap verdi. Şimdi en bilinen üç itiraza bakalım.
-
-Birinci itiraz bir benzetmeyle başlıyor. Senin beyninde milyarlarca küçük hücre var. Bu hücrelerden hiçbiri tek başına Türkçe bilmiyor. Ama hepsi birlikte çalışınca sen Türkçe konuşabiliyorsun.
-
-İtiraz edenler odaya da böyle baktı. Tamam, adam tek başına Çince anlamıyor. Ama belki adam ve kural kitabı birlikte Çince anlıyordur. Tıpkı hücrelerinin birlikte Türkçe bilmesi gibi.
-
-Searle buna şöyle cevap verdi: Peki, o zaman adam kitabın tamamını ezberlesin. Bütün kurallar onun kafasında olsun. Artık ne kitaba ihtiyacı var, ne de odaya.
-
-Şimdi her şey adamın kafasında. Çince bir soru geliyor, kuralları hatırlıyor, cevabı yazıyor. Peki Çince anlıyor mu? Searle'e göre hayır. Yazdığı cevabın yine tek kelimesini bilmiyor.
-
-İkinci itiraz şöyle: Odadaki adam kelimeleri anlamıyor, çünkü o kelimelerin anlattığı şeyleri hiç görmedi. Peki programı bir robota koysak? Robotun kamerası ve elleri olsa. Gerçek bir hamburgeri görse, eline alsa. Belki o zaman “hamburger” kelimesi onun için bir anlam taşır.
-
-Bu itiraz bugün çok önemli. Çünkü bugünkü yapay zekâlar fotoğrafa bakabiliyor, sesi duyabiliyor.
-
-Searle'ün buna da cevabı hazırdı. Kameranın gördüğü şey de odaya bir sürü sayı olarak giriyor. Adam bu sayıların neyi gösterdiğini yine bilmiyor. Sadece kitaba bakıp eşleştiriyor. Yani ortada daha fazla iş var, ama anlamak yok.
-
-Üçüncü itiraz en cesur olanı. Kural kitabını tamamen bırakalım. Onun yerine Çince bilen gerçek bir insanın beynini birebir kopyalayalım. Beyindeki her sinir hücresini taklit edelim.
-
-Searle bunu su borularıyla anlattı. Beyindeki her sinir hücresinin yerine bir musluk koyalım. Musluklar borularla birbirine bağlı olsun. Adam da kurallara göre muslukları açıp kapatsın. Su, beyindeki sinyallerle aynı yolu izlesin. Sence bu borular Çince anlıyor mu?
-
-Searle'e göre beyni taklit etmek, beyin olmak demek değil. Bilgisayarda bir yağmur fırtınasını taklit edebilirsin. Ama kimse ıslanmaz.
+— — — [2 SANİYE SUS, NEFES AL] — — —
 
 
-— — — [2 SANİYE SUS] — — —
+Searle bu hikâyeyi bin dokuz yüz seksende yayımladı. Ortalık karıştı. Yirmi yedi bilim insanı cevap yazdı, çoğu itiraz ediyordu. Gel, en bilinen üç itiraza bakalım.
+
+Birinci itiraz şöyle. Senin beyninde milyarlarca hücre var. Bu hücrelerin hiçbiri tek başına Türkçe bilmiyor. Ama hepsi bir araya gelince sen Türkçe konuşuyorsun.
+
+Oda da böyle olabilir, diyorlar. Adam tek başına Çince bilmiyor, tamam. Ama adam, kitap, kâğıtlar, hepsi birlikte belki Çince biliyordur.
+
+Searle de diyor ki: Peki. Adam o kitabı baştan sona ezberlesin. Bütün kurallar kafasında olsun. Ne kitaba gerek kalsın, ne odaya.
+
+Artık her şey adamın kafasında. Çince soru geliyor, kuralı hatırlıyor, cevabı yazıyor. Peki şimdi Çince biliyor mu? Searle'e göre yine hayır. Yine ne yazdığını bilmiyor.
+
+İkinci itiraz şöyle. Adam kelimeleri anlamıyor, çünkü o kelimelerin anlattığı şeyleri hiç görmedi. O zaman makineye göz ve el verelim. Kamerası olsun, eli olsun. Bir elmayı görsün, tutsun. Belki o zaman “elma” kelimesi ona bir şey ifade eder.
+
+Bu itiraz bugün çok önemli. Çünkü bugünkü yapay zekâlar fotoğraf görebiliyor, ses duyabiliyor.
+
+Searle'ün cevabı yine aynı. Kameranın gördüğü elma, odaya bir sürü sayı olarak giriyor. Adam bu sayılara bakıyor, kitaptan eşini buluyor. Ama elmayı hiç görmüyor. Sadece işi çoğaldı.
+
+Üçüncü itiraz en iddialısı. Kitabı tamamen unutalım. Çince bilen birinin beynini alalım, parça parça birebir kopyalayalım.
+
+Searle bunu su borularıyla anlattı. Beyindeki her hücrenin yerine bir musluk koy. Muslukları borularla birbirine bağla. Adam da muslukları açıp kapatsın. Su, beyindeki sinyallerin yolundan aksın. Şimdi sor kendine: Bu borular Çince biliyor mu?
+
+Searle'e göre beyni kopyalamak, beyin olmak demek değil. Bilgisayarda bir fırtına yapabilirsin. Ama kimse ıslanmaz.
 
 
-Şimdi en başa dönelim. Gece ikide gelen o cevabı hatırlıyor musun? “Seni çok iyi anlıyorum.”
-
-Bu cümle aslında çok eski bir numara. Bin dokuz yüz altmışlarda Joseph Weizenbaum [Cozıf Vayzınbaum], MIT'de [Em Ay Ti'de] ELİZA [İlayza] adında çok basit bir program yazdı. Sen “Annemle kavga ettim” yazıyorsun. ELİZA da soruyor: “Bana ailenden biraz bahseder misin?”
-
-Weizenbaum ilginç bir olay anlatır. Sekreteri, programın yazılışını aylarca yakından izlemişti. Nasıl çalıştığını da biliyordu. Buna rağmen bir gün Weizenbaum'dan odadan çıkmasını istedi. Çünkü ELİZA'yla baş başa konuşmak istiyordu.
-
-Hiçbir şey anlamayan bir programa derdini anlatmak istedi. Demek ki anlaşıldığını hissetmek, gerçekten anlaşılmak demek değil.
-
-Bugünkü sohbet botları kabaca şöyle çalışıyor. Önce insanların yazdığı çok büyük miktarda metni okuyorlar. Sonra bir cümleden sonra hangi kelimenin gelme ihtimalinin en yüksek olduğunu tahmin ediyorlar. Sonra bir sonrakini, sonra bir sonrakini.
-
-Bu sana Searle'ün kural kitabını hatırlatmadı mı? Tek bir fark var. Bu kitabı kimse oturup yazmadı. Makine, okuduğu milyarlarca cümleden bu kuralları kendi çıkardı.
-
-Searle'ü haklı bulanlar burada şöyle der: “Gördün mü? Bu da bir Çin Odası, sadece çok daha büyüğü.”
-
-Karşı taraf ise şunu sorar: Peki senin beynin ne yapıyor? Beyin hücrelerin elektrik ve kimyasallarla çalışıyor. Hiçbiri tek başına bir şey anlamıyor. O zaman anlam nerede başlıyor?
-
-Asıl rahatsız edici soru şu: En yakın arkadaşının seni anladığını nereden biliyorsun? Onun da içine bakamazsın. Onda da elinde sadece cevaplar var.
-
-Searle'ün buna da bir cevabı vardı. Ona göre bir programı çalıştırmak, tek başına anlamayı yaratamaz. Anlamak için beyin gibi gerçek, fiziksel bir yapı gerekir.
-
-Bence Searle bir konuda kesinlikle haklı. Turing'in sınavı yetmiyor. Birini kandırmak, onu anlamak demek değil. Ama “makine asla anlayamaz” sözünü kanıtlayabildi mi? Bu hâlâ tartışılıyor.
-
-Searle iki bin yirmi beşte, doksan üç yaşında öldü. Odasını kurduğunda sohbet botları birkaç basit programdan ibaretti. Öldüğünde ise neredeyse herkesin cebinde bir Çin Odası vardı.
+— — — [2 SANİYE SUS, NEFES AL] — — —
 
 
-— — — [2 SANİYE SUS] — — —
+Şimdi en başa dönelim. Gece ikide gelen o cevap: “Seni çok iyi anlıyorum.”
+
+Bu cümle aslında çok eski bir numara. Bin dokuz yüz altmışlarda Joseph Weizenbaum [Cozıf Vayzınbaum] diye biri, ELİZA [İlayza] adında basit bir program yazdı. Sen “Annemle kavga ettim” yazıyorsun. ELİZA soruyor: “Bana ailenden biraz bahseder misin?”
+
+Weizenbaum'un sekreteri, bu programın nasıl yazıldığını görmüştü. Hiçbir şey anlamadığını biliyordu. Ama bir gün Weizenbaum'a dönüp şunu dedi: “Biraz odadan çıkar mısın? ELİZA'yla yalnız konuşmak istiyorum.”
+
+Yani anlaşıldığını hissetmek başka, gerçekten anlaşılmak başka.
+
+Bugünkü yapay zekâlar nasıl çalışıyor, kabaca anlatayım. İnsanların yazdığı milyarlarca cümleyi okuyorlar. Sonra şunu tahmin ediyorlar: Bu kelimeden sonra en çok hangi kelime gelir? Sonra bir sonrakini, sonra bir sonrakini.
+
+Bu sana odadaki kitabı hatırlatmadı mı? Tek fark şu: Bu kitabı kimse oturup yazmadı. Makine, okuduklarından kendi çıkardı.
+
+Searle'ü haklı bulanlar burada diyor ki: “İşte, bu da bir Çin Odası. Sadece çok daha büyüğü.”
+
+Karşı taraf da şunu soruyor: Peki senin beynin ne yapıyor? Hücrelerin elektrikle çalışıyor. Hiçbiri tek başına bir şey anlamıyor. O zaman sen nasıl anlıyorsun?
+
+Asıl rahatsız edici soru şu: En yakın arkadaşının seni anladığını nereden biliyorsun? Onun da içine bakamazsın. Ondan da sadece cevaplarını duyuyorsun.
+
+Searle'ün buna da cevabı vardı. Ona göre beyin sadece kural uygulamıyor. Anlamak, beynin kendisinden doğuyor. Bilgisayardaki program ise sadece kural uyguluyor.
+
+Bence Searle bir konuda haklı. Birini kandırmak, onu anlamak demek değil. Ama “Makine asla anlayamaz” derken de haklı mı? Bunu hâlâ kimse kesin bilmiyor.
+
+Searle iki bin yirmi beşte, doksan üç yaşında öldü. Bu hikâyeyi anlattığında, sohbet eden programlar oyuncak gibiydi. Öldüğünde ise herkesin cebinde bir Çin Odası vardı.
 
 
-O yüzden sana “Seni anlıyorum” diyen o cümleye bir daha bak. Belki karşında gerçekten anlayan biri var. Belki de sadece çok iyi bir kural kitabı.
+— — — [2 SANİYE SUS, NEFES AL] — — —
 
-Ben de her gün yapay zekâyla yazışıyorum. Bazen öyle bir cevap veriyor ki, “bu beni benden iyi anladı” diyorum. Sonra aynı şeyi tersinden soruyorum, yine bana hak veriyor. İşte o an odadaki adamı hatırlıyorum. Gerçekten anlıyor mu, emin değilim. Ama gece ikide derdimi yine de bir insana anlatırım.
 
-Peki sen ne düşünüyorsun? Odadaki adam Çince biliyor mu? Yorumlara yaz.
+O yüzden bir dahaki sefere sana “Seni anlıyorum” dendiğinde bir dur. Karşında gerçekten anlayan biri mi var? Yoksa sadece çok iyi bir kitap mı?
 
-Bir soru daha var, en az bu kadar zor. Bütün parçaların değişse, yine de sen olur musun? Bunu Theseus'un [Tezeus'un] gemisi videosunda konuştuk. Video şimdi ekranda. Haftaya görüşürüz.
+Ben de her gün yapay zekâyla yazışıyorum. Bazen öyle bir cevap veriyor ki, “Bu beni benden iyi anladı” diyorum. Sonra aynı şeyi tersinden soruyorum. Yine bana hak veriyor. İşte o an odadaki adam aklıma geliyor. O yüzden gece ikide derdimi yine de bir insana anlatırım.
+
+Peki sen ne düşünüyorsun? Odadaki adam Çince biliyor mu?

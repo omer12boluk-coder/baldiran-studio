@@ -1,5 +1,7 @@
 # kayit-bloklari.md -> prompter.txt: her blok numaralı, büyük başlıklı, araları belirgin.
 # Ömer (13 Ara): "Bölümleri daha kesik yap, durup baştan başlayabileceğim kısımları daha belirgin yap."
+# 13 Ara gecesi: Ömer bu kutulu sürümü okumakta zorlandı ("çizgiler olmasın, satırları daha sık ayır"). Asıl prompter.txt
+# elle yazıldı (her cümle ayrı satır). Bu betik artık sadece prompter-bloklu.txt üretir; prompter.txt'nin üstüne yazmaz.
 # BLOK numarası sadece prompter içindir; kurgu C-kimliklerini kullanır (başlıkta ikisi de yazar).
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -30,5 +32,5 @@ for n, (i, bolum, t) in enumerate(B, 1):
         t = t.replace(a, b, 1)
     L += ['', CIZ, f'■ BLOK {n}      ({i})', CIZ, '', t]
 L += ['', '', '■■■ SON ■■■', '']
-open(os.path.join(KOK, 'prompter.txt'), 'w', encoding='utf-8').write('\n'.join(L))
+open(os.path.join(KOK, 'prompter-bloklu.txt'), 'w', encoding='utf-8').write('\n'.join(L))
 print(len(B), 'blok yazıldı')

@@ -1,11 +1,6 @@
 YAPAY ZEKÂ SENİ ANLIYOR MU? / PROMPTER (v3, 13 Aralık gecesi)
-
-NASIL OKUNUR
-- Metin 43 kısa bloğa bölündü. Her blok kendi başına okunur.
-- Her bloktan önce 1 saniye sus.
-- Takılırsan durma: 1 saniye sus, o BLOĞUN BAŞINDAN yeniden oku. Hatalı kısmı ben keserim.
-- İstersen her bloğu ayrı kaydet, istersen arka arkaya. Kaydın adı: ilk blok numarası (örnek: BLOK 8-15).
-- Arkadaşına anlatır gibi, yavaş oku. Her noktada kısa dur.
+Arkadaşına anlatır gibi, yavaş oku. Her noktada kısa dur.
+Takılırsan 1 saniye sus, o paragrafın başından yeniden oku.
 
 OKUNUŞLAR
 - Searle → Sörl   (Searle'ün → Sörl'ün, Searle'e → Sörl'e, Searle'ü → Sörl'ü)
@@ -15,296 +10,214 @@ OKUNUŞLAR
 - ELİZA → İlayza
 
 
+Yapay zekâ seni gerçekten anlıyor mu?
+Yoksa anlıyormuş gibi mi yapıyor?
 
-█████  GİRİŞ  █████
+Gece saat iki.
+Uyuyamıyorsun.
+Telefonu alıp derdini yazıyorsun.
+Cevap hemen geliyor: “Seni çok iyi anlıyorum.”
+Tıpkı bir arkadaşın yazacağı gibi.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 1      (C01)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Şimdi aklından iki şeyden biri geçiyor.
+Ya “Hadi canım, o bir makine, ne anlayacak” diyorsun.
+Ya da “Beni benden iyi anlıyor” diyorsun.
 
-Yapay zekâ seni gerçekten anlıyor mu? Yoksa anlıyormuş gibi mi yapıyor?
+Hangisini dersen de bir sorun var.
+Makinenin içine bakamıyorsun.
+Elinde sadece yazdığı cevaplar var.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 2      (C02)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Gece saat iki. Uyuyamıyorsun. Telefonu alıp derdini yazıyorsun. Cevap hemen geliyor: “Seni çok iyi anlıyorum.” Tıpkı bir arkadaşın yazacağı gibi.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 3      (C03)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Şimdi aklından iki şeyden biri geçiyor. Ya “Hadi canım, o bir makine, ne anlayacak” diyorsun. Ya da “Beni benden iyi anlıyor” diyorsun.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 4      (C04)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Hangisini dersen de bir sorun var. Makinenin içine bakamıyorsun. Elinde sadece yazdığı cevaplar var.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 5      (C05y)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Bu soruyu yıllar önce bir filozof, çok güzel bir hikâyeyle anlattı. Adı John Searle [Con Sörl]. Hikâyede bir oda var, bir adam var, bir de kalın bir kitap.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 6      (C06)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Bu soruyu yıllar önce bir filozof, çok güzel bir hikâyeyle anlattı.
+Adı John Searle [Con Sörl].
+Hikâyede bir oda var, bir adam var, bir de kalın bir kitap.
 
 Adı: Çin Odası.
 
 
-▼▼▼  BÖLÜM BİTTİ · 2 SANİYE SUS, NEFES AL  ▼▼▼
+— — — [2 SANİYE SUS, NEFES AL] — — —
 
 
-█████  I. ODA  █████
+Diyelim ki seni bir odaya kapattılar.
+Sen hiç Çince bilmiyorsun.
+Çince harfler senin gözünde sadece çizgi, karalama.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 7      (C20)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Odada kalın bir kitap var.
+Kitap Türkçe yazılmış.
+İçinde bir sürü talimat var, hepsi aynı kalıpta: “Kâğıtta bu işaretleri görürsen, cevap olarak şu işaretleri yaz.”
+İşaretlerin resmi de yanında çizili.
 
-Diyelim ki seni bir odaya kapattılar. Sen hiç Çince bilmiyorsun. Çince harfler senin gözünde sadece çizgi, karalama.
+Kapının altından bir kâğıt geliyor.
+Üstünde Çince bir soru var.
+Sen kitabı karıştırıp aynı işaretleri buluyorsun.
+Yanında hangi işaretler yazıyorsa, onları resim kopyalar gibi kâğıda geçiriyorsun.
+Kâğıdı da kapının altından geri itiyorsun.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 8      (C21)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Odada kalın bir kitap var. Kitap Türkçe yazılmış. İçinde bir sürü talimat var, hepsi aynı kalıpta: “Kâğıtta bu işaretleri görürsen, cevap olarak şu işaretleri yaz.” İşaretlerin resmi de yanında çizili.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 9      (C22)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Kapının altından bir kâğıt geliyor. Üstünde Çince bir soru var. Sen kitabı karıştırıp aynı işaretleri buluyorsun. Yanında hangi işaretler yazıyorsa, onları resim kopyalar gibi kâğıda geçiriyorsun. Kâğıdı da kapının altından geri itiyorsun.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 10      (C23)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Kapının dışında Çince bilen biri var. Cevabı okuyor. Cevap kusursuz, sanki Çinli biri yazmış. Diyor ki: “İçeride Çince bilen biri var.”
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 11      (C24)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Kapının dışında Çince bilen biri var.
+Cevabı okuyor.
+Cevap kusursuz, sanki Çinli biri yazmış.
+Diyor ki: “İçeride Çince bilen biri var.”
 
 Ama sen yazdığın şeyden tek kelime anlamadın.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 12      (C28)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Searle diyor ki: Bilgisayar da tam bu adam gibi çalışıyor. Kitaba bakıyor, hangi işaretleri yazacağını buluyor. Ama ne yazdığını bilmiyor.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 13      (C29)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Searle diyor ki: Bilgisayar da tam bu adam gibi çalışıyor.
+Kitaba bakıyor, hangi işaretleri yazacağını buluyor.
+Ama ne yazdığını bilmiyor.
 
 Yani doğru cevabı vermek, ne dediğini anlamak demek değil.
 
 
-▼▼▼  BÖLÜM BİTTİ · 2 SANİYE SUS, NEFES AL  ▼▼▼
+— — — [2 SANİYE SUS, NEFES AL] — — —
 
 
-█████  II. MAKİNEYE SINAV  █████
+Peki bir makinenin düşünüp düşünmediğini nasıl anlarız?
+Bin dokuz yüz elli yılında matematikçi Alan Turing [Elın Tyuring] basit bir oyun önerdi.
+Sen iki kişiyle yazışıyorsun.
+Biri insan, biri makine.
+Hangisinin makine olduğunu bulamıyorsan, Turing'e göre o makine düşünüyor demektir.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 14      (C08y)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Geçen yıl bu oyunu bugünün yapay zekâlarıyla oynattılar.
+Yapay zekâya “İnsan gibi davran” dediler.
+Sonuç şu: İnsanlar onu yüzde yetmiş üç oranında insan sandı.
+Gerçek insanlardan bile daha çok.
 
-Peki bir makinenin düşünüp düşünmediğini nasıl anlarız? Bin dokuz yüz elli yılında matematikçi Alan Turing [Elın Tyuring] basit bir oyun önerdi. Sen iki kişiyle yazışıyorsun. Biri insan, biri makine. Hangisinin makine olduğunu bulamıyorsan, Turing'e göre o makine düşünüyor demektir.
+Yani makine sınavı geçti.
+Ama bir dakika.
+Çin Odası da bu sınavı geçerdi.
+Dışarıdaki kişi kandırılırdı.
+Oysa içeride Çince anlayan kimse yok.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 15      (C16y)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Geçen yıl bu oyunu bugünün yapay zekâlarıyla oynattılar. Yapay zekâya “İnsan gibi davran” dediler. Sonuç şu: İnsanlar onu yüzde yetmiş üç oranında insan sandı. Gerçek insanlardan bile daha çok.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 16      (C30y)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Yani makine sınavı geçti. Ama bir dakika. Çin Odası da bu sınavı geçerdi. Dışarıdaki kişi kandırılırdı. Oysa içeride Çince anlayan kimse yok.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 17      (C31)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Searle'e sorsan o yüzde yetmiş üç için ne der, biliyor musun? “Makine çok iyi anlıyor” demez. “Kitabı çok iyi” der.
+Searle'e sorsan o yüzde yetmiş üç için ne der, biliyor musun?
+“Makine çok iyi anlıyor” demez.
+“Kitabı çok iyi” der.
 
 
-▼▼▼  BÖLÜM BİTTİ · 2 SANİYE SUS, NEFES AL  ▼▼▼
+— — — [2 SANİYE SUS, NEFES AL] — — —
 
 
-█████  III. İTİRAZLAR  █████
+Searle bu hikâyeyi bin dokuz yüz seksende yayımladı.
+Ortalık karıştı.
+Yirmi yedi bilim insanı cevap yazdı, çoğu itiraz ediyordu.
+Gel, en bilinen üç itiraza bakalım.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 18      (C33)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Birinci itiraz şöyle.
+Senin beyninde milyarlarca hücre var.
+Bu hücrelerin hiçbiri tek başına Türkçe bilmiyor.
+Ama hepsi bir araya gelince sen Türkçe konuşuyorsun.
 
-Searle bu hikâyeyi bin dokuz yüz seksende yayımladı. Ortalık karıştı. Yirmi yedi bilim insanı cevap yazdı, çoğu itiraz ediyordu. Gel, en bilinen üç itiraza bakalım.
+Oda da böyle olabilir, diyorlar.
+Adam tek başına Çince bilmiyor, tamam.
+Ama adam, kitap, kâğıtlar, hepsi birlikte belki Çince biliyordur.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 19      (C34)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Searle de diyor ki: Peki.
+Adam o kitabı baştan sona ezberlesin.
+Bütün kurallar kafasında olsun.
+Ne kitaba gerek kalsın, ne odaya.
 
-Birinci itiraz şöyle. Senin beyninde milyarlarca hücre var. Bu hücrelerin hiçbiri tek başına Türkçe bilmiyor. Ama hepsi bir araya gelince sen Türkçe konuşuyorsun.
+Artık her şey adamın kafasında.
+Çince soru geliyor, kuralı hatırlıyor, cevabı yazıyor.
+Peki şimdi Çince biliyor mu?
+Searle'e göre yine hayır.
+Yine ne yazdığını bilmiyor.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 20      (C35)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+İkinci itiraz şöyle.
+Adam kelimeleri anlamıyor, çünkü o kelimelerin anlattığı şeyleri hiç görmedi.
+O zaman makineye göz ve el verelim.
+Kamerası olsun, eli olsun.
+Bir elmayı görsün, tutsun.
+Belki o zaman “elma” kelimesi ona bir şey ifade eder.
 
-Oda da böyle olabilir, diyorlar. Adam tek başına Çince bilmiyor, tamam. Ama adam, kitap, kâğıtlar, hepsi birlikte belki Çince biliyordur.
+Bu itiraz bugün çok önemli.
+Çünkü bugünkü yapay zekâlar fotoğraf görebiliyor, ses duyabiliyor.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 21      (C36)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Searle'ün cevabı yine aynı.
+Kameranın gördüğü elma, odaya bir sürü sayı olarak giriyor.
+Adam bu sayılara bakıyor, kitaptan eşini buluyor.
+Ama elmayı hiç görmüyor.
+Sadece işi çoğaldı.
 
-Searle de diyor ki: Peki. Adam o kitabı baştan sona ezberlesin. Bütün kurallar kafasında olsun. Ne kitaba gerek kalsın, ne odaya.
+Üçüncü itiraz en iddialısı.
+Kitabı tamamen unutalım.
+Çince bilen birinin beynini alalım, parça parça birebir kopyalayalım.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 22      (C37)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Searle bunu su borularıyla anlattı.
+Beyindeki her hücrenin yerine bir musluk koy.
+Muslukları borularla birbirine bağla.
+Adam da muslukları açıp kapatsın.
+Su, beyindeki sinyallerin yolundan aksın.
+Şimdi sor kendine: Bu borular Çince biliyor mu?
 
-Artık her şey adamın kafasında. Çince soru geliyor, kuralı hatırlıyor, cevabı yazıyor. Peki şimdi Çince biliyor mu? Searle'e göre yine hayır. Yine ne yazdığını bilmiyor.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 23      (C38)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-İkinci itiraz şöyle. Adam kelimeleri anlamıyor, çünkü o kelimelerin anlattığı şeyleri hiç görmedi. O zaman makineye göz ve el verelim. Kamerası olsun, eli olsun. Bir elmayı görsün, tutsun. Belki o zaman “elma” kelimesi ona bir şey ifade eder.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 24      (C39)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Bu itiraz bugün çok önemli. Çünkü bugünkü yapay zekâlar fotoğraf görebiliyor, ses duyabiliyor.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 25      (C40)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Searle'ün cevabı yine aynı. Kameranın gördüğü elma, odaya bir sürü sayı olarak giriyor. Adam bu sayılara bakıyor, kitaptan eşini buluyor. Ama elmayı hiç görmüyor. Sadece işi çoğaldı.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 26      (C41)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Üçüncü itiraz en iddialısı. Kitabı tamamen unutalım. Çince bilen birinin beynini alalım, parça parça birebir kopyalayalım.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 27      (C42)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Searle bunu su borularıyla anlattı. Beyindeki her hücrenin yerine bir musluk koy. Muslukları borularla birbirine bağla. Adam da muslukları açıp kapatsın. Su, beyindeki sinyallerin yolundan aksın. Şimdi sor kendine: Bu borular Çince biliyor mu?
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 28      (C43)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Searle'e göre beyni kopyalamak, beyin olmak demek değil. Bilgisayarda bir fırtına yapabilirsin. Ama kimse ıslanmaz.
+Searle'e göre beyni kopyalamak, beyin olmak demek değil.
+Bilgisayarda bir fırtına yapabilirsin.
+Ama kimse ıslanmaz.
 
 
-▼▼▼  BÖLÜM BİTTİ · 2 SANİYE SUS, NEFES AL  ▼▼▼
+— — — [2 SANİYE SUS, NEFES AL] — — —
 
 
-█████  IV. TELEFONUNDAKİ ODA  █████
+Şimdi en başa dönelim.
+Gece ikide gelen o cevap: “Seni çok iyi anlıyorum.”
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 29      (C44)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Bu cümle aslında çok eski bir numara.
+Bin dokuz yüz altmışlarda Joseph Weizenbaum [Cozıf Vayzınbaum] diye biri, ELİZA [İlayza] adında basit bir program yazdı.
+Sen “Annemle kavga ettim” yazıyorsun.
+ELİZA soruyor: “Bana ailenden biraz bahseder misin?”
 
-Şimdi en başa dönelim. Gece ikide gelen o cevap: “Seni çok iyi anlıyorum.”
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 30      (C12y)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Bu cümle aslında çok eski bir numara. Bin dokuz yüz altmışlarda Joseph Weizenbaum [Cozıf Vayzınbaum] diye biri, ELİZA [İlayza] adında basit bir program yazdı. Sen “Annemle kavga ettim” yazıyorsun. ELİZA soruyor: “Bana ailenden biraz bahseder misin?”
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 31      (C13)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Weizenbaum'un sekreteri, bu programın nasıl yazıldığını görmüştü. Hiçbir şey anlamadığını biliyordu. Ama bir gün Weizenbaum'a dönüp şunu dedi: “Biraz odadan çıkar mısın? ELİZA'yla yalnız konuşmak istiyorum.”
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 32      (C14)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Weizenbaum'un sekreteri, bu programın nasıl yazıldığını görmüştü.
+Hiçbir şey anlamadığını biliyordu.
+Ama bir gün Weizenbaum'a dönüp şunu dedi: “Biraz odadan çıkar mısın?
+ELİZA'yla yalnız konuşmak istiyorum.”
 
 Yani anlaşıldığını hissetmek başka, gerçekten anlaşılmak başka.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 33      (C45)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Bugünkü yapay zekâlar nasıl çalışıyor, kabaca anlatayım.
+İnsanların yazdığı milyarlarca cümleyi okuyorlar.
+Sonra şunu tahmin ediyorlar: Bu kelimeden sonra en çok hangi kelime gelir?
+Sonra bir sonrakini, sonra bir sonrakini.
 
-Bugünkü yapay zekâlar nasıl çalışıyor, kabaca anlatayım. İnsanların yazdığı milyarlarca cümleyi okuyorlar. Sonra şunu tahmin ediyorlar: Bu kelimeden sonra en çok hangi kelime gelir? Sonra bir sonrakini, sonra bir sonrakini.
+Bu sana odadaki kitabı hatırlatmadı mı?
+Tek fark şu: Bu kitabı kimse oturup yazmadı.
+Makine, okuduklarından kendi çıkardı.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 34      (C46)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Searle'ü haklı bulanlar burada diyor ki: “İşte, bu da bir Çin Odası.
+Sadece çok daha büyüğü.”
 
-Bu sana odadaki kitabı hatırlatmadı mı? Tek fark şu: Bu kitabı kimse oturup yazmadı. Makine, okuduklarından kendi çıkardı.
+Karşı taraf da şunu soruyor: Peki senin beynin ne yapıyor?
+Hücrelerin elektrikle çalışıyor.
+Hiçbiri tek başına bir şey anlamıyor.
+O zaman sen nasıl anlıyorsun?
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 35      (C47)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Asıl rahatsız edici soru şu: En yakın arkadaşının seni anladığını nereden biliyorsun?
+Onun da içine bakamazsın.
+Ondan da sadece cevaplarını duyuyorsun.
 
-Searle'ü haklı bulanlar burada diyor ki: “İşte, bu da bir Çin Odası. Sadece çok daha büyüğü.”
+Searle'ün buna da cevabı vardı.
+Ona göre beyin sadece kural uygulamıyor.
+Anlamak, beynin kendisinden doğuyor.
+Bilgisayardaki program ise sadece kural uyguluyor.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 36      (C48)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Bence Searle bir konuda haklı.
+Birini kandırmak, onu anlamak demek değil.
+Ama “Makine asla anlayamaz” derken de haklı mı?
+Bunu hâlâ kimse kesin bilmiyor.
 
-Karşı taraf da şunu soruyor: Peki senin beynin ne yapıyor? Hücrelerin elektrikle çalışıyor. Hiçbiri tek başına bir şey anlamıyor. O zaman sen nasıl anlıyorsun?
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 37      (C49)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Asıl rahatsız edici soru şu: En yakın arkadaşının seni anladığını nereden biliyorsun? Onun da içine bakamazsın. Ondan da sadece cevaplarını duyuyorsun.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 38      (C50)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Searle'ün buna da cevabı vardı. Ona göre beyin sadece kural uygulamıyor. Anlamak, beynin kendisinden doğuyor. Bilgisayardaki program ise sadece kural uyguluyor.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 39      (C51)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Bence Searle bir konuda haklı. Birini kandırmak, onu anlamak demek değil. Ama “Makine asla anlayamaz” derken de haklı mı? Bunu hâlâ kimse kesin bilmiyor.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 40      (C52)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Searle iki bin yirmi beşte, doksan üç yaşında öldü. Bu hikâyeyi anlattığında, sohbet eden programlar oyuncak gibiydi. Öldüğünde ise herkesin cebinde bir Çin Odası vardı.
+Searle iki bin yirmi beşte, doksan üç yaşında öldü.
+Bu hikâyeyi anlattığında, sohbet eden programlar oyuncak gibiydi.
+Öldüğünde ise herkesin cebinde bir Çin Odası vardı.
 
 
-▼▼▼  BÖLÜM BİTTİ · 2 SANİYE SUS, NEFES AL  ▼▼▼
+— — — [2 SANİYE SUS, NEFES AL] — — —
 
 
-█████  KAPANIŞ  █████
+O yüzden bir dahaki sefere sana “Seni anlıyorum” dendiğinde bir dur.
+Karşında gerçekten anlayan biri mi var?
+Yoksa sadece çok iyi bir kitap mı?
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 41      (C53)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Ben de her gün yapay zekâyla yazışıyorum.
+Bazen öyle bir cevap veriyor ki, “Bu beni benden iyi anladı” diyorum.
+Sonra aynı şeyi tersinden soruyorum.
+Yine bana hak veriyor.
+İşte o an odadaki adam aklıma geliyor.
+O yüzden gece ikide derdimi yine de bir insana anlatırım.
 
-O yüzden bir dahaki sefere sana “Seni anlıyorum” dendiğinde bir dur. Karşında gerçekten anlayan biri mi var? Yoksa sadece çok iyi bir kitap mı?
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 42      (C54-gorus)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Ben de her gün yapay zekâyla yazışıyorum. Bazen öyle bir cevap veriyor ki, “Bu beni benden iyi anladı” diyorum. Sonra aynı şeyi tersinden soruyorum. Yine bana hak veriyor. İşte o an odadaki adam aklıma geliyor. O yüzden gece ikide derdimi yine de bir insana anlatırım.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-■ BLOK 43      (C54)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Peki sen ne düşünüyorsun? Odadaki adam Çince biliyor mu?
-
-
-■■■ SON ■■■
+Peki sen ne düşünüyorsun?
+Odadaki adam Çince biliyor mu?

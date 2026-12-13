@@ -5,7 +5,7 @@ Kurgu 13 Aralık gecesi v3 metnine göre bitti; yalnız Ömer'in sesi eksik. Ses
 yazılar, damgalar, telefon yazışması ve tuş sesleri kelime çapalarına bağlı.
 
 1. Kayıt: Ömer `prompter.txt` / `kayit-bloklari.md` sırasıyla okur, iPhone "Kayıpsız" .m4a gönderir. Orijinaller silinmez.
-   - Prompter numaralı bloklardan oluşur (BLOK 1-43, `montaj/prompter_yap.py` ile `kayit-bloklari.md`'den üretilir; metni değiştirince yeniden çalıştır). Her BLOK başlığında C-kimliği de yazar (örn. BLOK 3 = C03); `kayit-bloklari.md`'deki her blok satırında da BLOK numarası var. Kayıt adları BLOK numarasıyla gelir (örn. "BLOK 8-15"); voice_map'te C-kimliklerine çevir. Takıldığında bloğun başından yeniden okur: aynı bloğun son temiz okumasını al.
+   - Prompter (13 Ara gecesi, Ömer'in isteği): çizgi/başlık yok, her cümle ayrı satırda, paragraflar arasında boş satır, bölüm aralarında "— — — [2 SANİYE SUS, NEFES AL] — — —". Takılınca paragrafın başından yeniden okur: aynı paragrafın son temiz okumasını al. Numaralı kutulu sürüm (`montaj/prompter_yap.py` → prompter-bloklu.txt) ona okunması zor geldi, kullanma.
 2. Ses işleme: `baldiran/ses-isle.sh` zinciri (+ nefes/ağız tıkırtısı temizliği, kelime arası kapı yok). İşlenen dosya ayrı.
 3. Transkript (kelime zamanlı) → takılmaları temiz alımlarla değiştir (`ses_kurgu2.py` deseni)
    → `montaj/voice_map.json` (blok → file, a, b, words). Ses haritaları repoya girmez (.gitignore).

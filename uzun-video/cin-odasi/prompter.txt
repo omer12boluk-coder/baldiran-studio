@@ -1,6 +1,17 @@
 YAPAY ZEKÂ SENİ ANLIYOR MU? / PROMPTER METNİ
 (Sadece ses kaydı, kamera yok. 13 Aralık düzeni: oda 1. dakikadan önce başlıyor.)
 
+OKUNUŞLAR (köşeli parantez içi okunuş, okuma; metinde ilk geçtiği yerde de yazdım)
+- Searle → Sörl   (Searle'ün → Sörl'ün, Searle'e → Sörl'e, Searle'ü → Sörl'ü)
+- John Searle → Con Sörl
+- Alan Turing → Elın Tyuring   (Turing'in → Tyuring'in)
+- Joseph Weizenbaum → Cozıf Vayzınbaum
+- ELİZA → İlayza
+- MIT → Em Ay Ti
+- GPT → Ci Pi Ti
+- Theseus → Tezeus
+
+
 
 Yapay zekâ seni anlıyor mu? Yoksa sadece anlıyormuş gibi mi yapıyor?
 
@@ -10,7 +21,7 @@ Biliyorum, şimdi iki şeyden birini diyeceksin. Ya “Tabii ki anlamıyor, maki
 
 İkisini de kanıtlaman lazım. Ama nasıl? İçine bakamazsın. Elinde sadece cevaplar var.
 
-Kırk altı yıl önce Amerikalı filozof John Searle bu soruyu tek bir odaya sığdırdı. İçinde bir adam, bir kitap ve anlamadığı bir dil var.
+Kırk altı yıl önce Amerikalı filozof John Searle [Con Sörl] bu soruyu tek bir odaya sığdırdı. İçinde bir adam, bir kitap ve anlamadığı bir dil var.
 
 Çin Odası.
 
@@ -42,9 +53,9 @@ Searle'ün fikri tek cümlede şu: Söz dizimi anlam değildir. Yani şekilleri 
 — — — [2 SANİYE SUS] — — —
 
 
-Bu odanın bir de sınavı var. Bin dokuz yüz ellide İngiliz matematikçi Alan Turing bir oyun önerdi. Bir hakem iki ekranla yazışıyor. Birinin arkasında bir insan, ötekinin arkasında bir makine. Hakem ayırt edemiyorsa, makineye düşünüyor demeliyiz.
+Bu odanın bir de sınavı var. Bin dokuz yüz ellide İngiliz matematikçi Alan Turing [Elın Tyuring] bir oyun önerdi. Bir hakem iki ekranla yazışıyor. Birinin arkasında bir insan, ötekinin arkasında bir makine. Hakem ayırt edemiyorsa, makineye düşünüyor demeliyiz.
 
-Kaliforniya'da bilim insanları bu oyunu bugünün sohbet botlarıyla oynattı. Modele bir kişilik verdiler. GPT dört nokta beş, yüzde yetmiş üç oranında insan sanıldı. Hakemler onu, gerçek insandan daha sık insan diye seçti.
+Kaliforniya'da bilim insanları bu oyunu bugünün sohbet botlarıyla oynattı. Modele bir kişilik verdiler. GPT [Ci Pi Ti] dört nokta beş, yüzde yetmiş üç oranında insan sanıldı. Hakemler onu, gerçek insandan daha sık insan diye seçti.
 
 Turing'in sınavı geçildi. Ama Çin Odası da bu sınavı geçer. Dışarıdaki Çinli kandırılır. İçeride anlayan kimse yok.
 
@@ -84,7 +95,7 @@ Searle'e göre beynin taklidi beyin değil. Bilgisayarda bir yağmur fırtınas�
 
 Şimdi en başa dönelim. Ne demiştik? Gece ikideki o cevap. “Seni çok iyi anlıyorum.”
 
-Bu cümle yeni bir numara değil. Bin dokuz yüz altmışlarda MIT'de Joseph Weizenbaum ELİZA adında çok basit bir program yazdı. Sen “Annemle kavga ettim” yazıyorsun. O soruyor: “Bana ailenden biraz bahseder misin?”
+Bu cümle yeni bir numara değil. Bin dokuz yüz altmışlarda MIT'de [Em Ay Ti'de] Joseph Weizenbaum [Cozıf Vayzınbaum] ELİZA [İlayza] adında çok basit bir program yazdı. Sen “Annemle kavga ettim” yazıyorsun. O soruyor: “Bana ailenden biraz bahseder misin?”
 
 Weizenbaum bir olay anlatıyor. Sekreteri aylarca bu programın yazılışını izlemiş. Nasıl çalıştığını biliyormuş. Yine de bir gün ondan odadan çıkmasını istemiş. ELİZA'yla baş başa konuşabilmek için.
 
@@ -116,4 +127,4 @@ Ben de her gün yapay zekâyla yazışıyorum. Bazen öyle bir cevap veriyor ki,
 
 Peki sen ne düşünüyorsun? Odadaki adam Çince biliyor mu? Yorumlara yaz.
 
-Bir soru daha var, en az bunun kadar zor. Bütün parçaların değişse bile, sen hâlâ sen misin? Onu Theseus'un gemisinde konuştuk. Video ekranda. Haftaya görüşürüz.
+Bir soru daha var, en az bunun kadar zor. Bütün parçaların değişse bile, sen hâlâ sen misin? Onu Theseus'un [Tezeus'un] gemisinde konuştuk. Video ekranda. Haftaya görüşürüz.

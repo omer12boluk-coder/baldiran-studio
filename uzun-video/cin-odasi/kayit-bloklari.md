@@ -2,6 +2,8 @@
 
 Video 48 kısa bloğa bölündü. Her blok ekranda bir sahneye denk geliyor. Toplam yaklaşık 954 kelime, yavaş okumayla tahminen 8:25.
 
+- Okunuşlar: Searle = Sörl, John = Con, Alan Turing = Elın Tyuring, Joseph Weizenbaum = Cozıf Vayzınbaum, ELİZA = İlayza, MIT = Em Ay Ti, GPT = Ci Pi Ti, Theseus = Tezeus.
+
 ## Nasıl kaydedilir
 
 - **13 Aralık düzeni:** Oda artık 1. dakikadan önce başlıyor. Turing ve ELİZA kısaldı, odadan sonraya taşındı. Adında “y” olan bloklar (C05y, C08y, C16y, C30y, C12y) yeni ya da değişti. Eski metinle kaydettiğin bloklar boşa gitmez, aynı kalan bloklar olduğu gibi kullanılır.

@@ -16,12 +16,12 @@ for v in plan.VOICE:
     i = int(v['at'] * SR); s = s[:N - i]; V[i:i + len(s)] += s; act[i:i + len(s)] = True
 
 # 2) müzik: bölüm başına bir parça, -22 LUFS, 2.5 sn geçiş
-BOL = [(0.0, 'Komiku_-_08_-_Ambiant_Truth.ogg')] + [(t, f) for (_, t), f in zip(plan.CHAPTERS[1:], [
-    'Deliberate_Thought_(ISRC_USUAN1100261).mp3', 'Komiku_-_15_-_Ambiant_Inconvenient_Truth.ogg', 'Odyssey_(ISRC_USUAN1500012).mp3'])]
+# 13 Ara: Ömer önceki müziği beğenmedi ("klasik kullanalım"). Hepsi kamu malı piyano kayıtları (Wikimedia Commons).
+BOL = [(0.0, 'g3.ogg')] + [(t, f) for (_, t), f in zip(plan.CHAPTERS[1:], ['g2.ogg', 'noct19.flac', 'reverie.ogg'])]
 M = np.zeros((N, 2), np.float32); XF = 2.5
 for k, (t0, f) in enumerate(BOL):
     t1 = BOL[k + 1][0] if k + 1 < len(BOL) else plan.TOTAL + 0.5
-    m = oku('muz/' + f, 2, ('-af', 'loudnorm=I=-22:TP=-6:LRA=11'))
+    m = oku('klasik/' + f, 2, ('-af', 'loudnorm=I=-23:TP=-6:LRA=11'))
     a = max(0, int((t0 - XF / 2) * SR)); b = min(N, int((t1 + XF / 2) * SR)); L = b - a
     while len(m) < L: m = np.concatenate([m, m])
     m = m[:L]; f_ = int(XF * SR)

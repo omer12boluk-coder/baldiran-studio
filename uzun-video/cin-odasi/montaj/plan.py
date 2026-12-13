@@ -146,8 +146,14 @@ L = {
  'C55': [S('kapi', .5, .5, 1.0, 1.06, dark=.7, ov=[('end',)])],
 }
 
-BL = oku(); TXT = {i: t for i, _, t in BL}; ORDER = [i for i, _, _ in BL]
-WPS = 2.0; LEAD = 0.15; GAP = 0.40; FIRST_LEAD = 0.0; CHAPTER = 2.6
+BL = oku(); TXT = {i: t for i, _, t in BL}
+ATLA = {'C32'}                                  # 13 Ara: "abone olabilirsin" bloğu tamamen çıktı (Ömer)
+ORDER = [i for i, _, _ in BL if i not in ATLA]
+WPS = 2.0; LEAD = 0.15; GAP = 0.75; FIRST_LEAD = 0.0; CHAPTER = 2.6
+# 13 Ara: "biraz susmalıyım, dinleyiciye nefes" notu: fikir değişimlerinden sonra ekstra sessizlik (sn)
+EK_ARA = {'C06': 1.2, 'C24': 1.5, 'C29': 1.2, 'C31': 1.2, 'C37': 1.0, 'C43': 1.5, 'C44': 0.8, 'C14': 1.5,
+          'C47': 0.8, 'C49': 1.5, 'C51': 1.0, 'C52': 1.0, 'C53': 1.5}
+SESSIZ = {'C55': 15.0}                          # konuşmasız bitiş ekranı ("Haftaya görüşürüz" silindi)
 VMP = os.environ.get('VOICEMAP', os.path.join(KOK, 'voice_map.json'))
 VM = json.load(open(VMP)) if os.path.exists(VMP) else {}
 CTP = os.path.join(KOK, 'soylenen.json')     # altyazı: Ömer'in gerçekten söylediği metin (blok -> metin)
@@ -212,16 +218,17 @@ def build():
             s = CH(r, ttl, im, fx, fy); s.update(start=t, dur=CHAPTER, sid='c' + r); tl.append(s); chapters.append(('c' + r, t)); t = snap(t + CHAPTER)
         txt = TXT[bid]; shots = L[bid]
         lead = FIRST_LEAD if first else LEAD
-        if bid in VM:
+        if bid in SESSIZ:
+            D = SESSIZ[bid]
+        elif bid in VM:
             v = VM[bid]
-            D = lead + (v['b'] - v['a']) + GAP
+            D = lead + (v['b'] - v['a']) + GAP + EK_ARA.get(bid, 0)
             voice.append(dict(sid=bid, file=v['file'], a=v['a'], b=v['b'], at=t + lead))
             caps += caps_voiced(CAPTXT.get(bid, txt), v, t + lead)
         else:
             D = len(txt.split()) / WPS + 0.6; caps += caps_est(txt, t, D)
-        if bid == 'C55': D = max(D, 20.0)          # bitiş ekranı en az 20 sn
         first = False; D = snap(D)
-        if bid in VM:
+        if bid in VM and bid not in SESSIZ:
             WORDS[bid] = [(t + lead + w[0] - v['a'], t + lead + w[1] - v['a'], nrm(w[2])) for w in WC[v['words']] if v['a'] - 0.05 <= w[0] <= v['b']]
         BSTART[bid] = t
         tw = sum(s.get('w', 1) for s in shots); u = t

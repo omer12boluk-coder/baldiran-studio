@@ -1,23 +1,109 @@
 {
  "_not": "Sinematik yapı efektleri. Dosyalar Epidemic Sound'dan (Higgsfield üzerinden) her video için yeniden indirilir, repoya girmez. 'vurgu' kelimesi ses hizalamasından bulunur; vuruş o kelimenin başına oturur. 'vurus_sn' dosyanın içinde vuruşun kaçıncı saniyede olduğu.",
  "dosyalar": {
-  "intro":   {"baslik": "Designed, Impact, Cinematic, Riser, Mystical, Epic, Big, Deep Hit", "id": "epidemic_sound:10b449d5-b496-46d8-ba67-663ac6adf18f", "vurus_sn": 1.35},
-  "gecis":   {"baslik": "Swooshes, Whoosh, Boom, Scifi, Sub 03", "id": "epidemic_sound:c9bbff7a-a48e-4f09-ae0c-ee5ade76bed5", "vurus_sn": 1.0},
-  "vurus":   {"baslik": "Designed, Boom, Impact, Dark, Cinematic, Low HIt", "id": "epidemic_sound:d106e784-e06e-4673-ae48-a36e145a715d", "vurus_sn": 0.1},
-  "kapi":    {"baslik": "Doors, Dungeon, Metal, Heavy, Close, Thud, Reverb", "id": "epidemic_sound:ddf67d7f-7257-4c66-a8ae-3436b9ea3dad", "vurus_sn": 0.85},
-  "kapanis": {"baslik": "Designed, Stinger, Creaking Riser, Low Hit, Logo, Signature", "id": "epidemic_sound:8a6f92a9-e833-4f22-9e2c-0f13df989d9c", "vurus_sn": 1.7}
+  "intro": {
+   "baslik": "Designed, Impact, Cinematic, Riser, Mystical, Epic, Big, Deep Hit",
+   "id": "epidemic_sound:10b449d5-b496-46d8-ba67-663ac6adf18f",
+   "vurus_sn": 1.35
+  },
+  "gecis": {
+   "baslik": "Swooshes, Whoosh, Boom, Scifi, Sub 03",
+   "id": "epidemic_sound:c9bbff7a-a48e-4f09-ae0c-ee5ade76bed5",
+   "vurus_sn": 1.0
+  },
+  "vurus": {
+   "baslik": "Designed, Boom, Impact, Dark, Cinematic, Low HIt",
+   "id": "epidemic_sound:d106e784-e06e-4673-ae48-a36e145a715d",
+   "vurus_sn": 0.1
+  },
+  "kapi": {
+   "baslik": "Doors, Dungeon, Metal, Heavy, Close, Thud, Reverb",
+   "id": "epidemic_sound:ddf67d7f-7257-4c66-a8ae-3436b9ea3dad",
+   "vurus_sn": 0.85
+  },
+  "kapanis": {
+   "baslik": "Designed, Stinger, Creaking Riser, Low Hit, Logo, Signature",
+   "id": "epidemic_sound:8a6f92a9-e833-4f22-9e2c-0f13df989d9c",
+   "vurus_sn": 1.7
+  }
  },
  "yerler": [
-  {"blok": "C06",  "vurgu": "Çin Odası",          "ses": "intro",   "db": -4, "not": "Giriş sesi: yükselip başlık kartında patlar"},
-  {"blok": "C20",  "vurgu": "kapattılar",         "ses": "kapi",    "db": -8, "not": "Bölüm I: ağır demir kapı kapanır"},
-  {"blok": "C24",  "vurgu": "Oysa",               "ses": "vurus",   "db": -7, "not": "Tek kelimesini bile anlamadın"},
-  {"blok": "C08y", "vurgu": "Bu",                 "ses": "gecis",   "db": -6, "not": "Bölüm II kartı"},
-  {"blok": "C30y", "vurgu": "geçildi",            "ses": "vurus",   "db": -9, "not": "Turing'in sınavı geçildi"},
-  {"blok": "C33",  "vurgu": "Searle",             "ses": "gecis",   "db": -6, "not": "Bölüm III kartı"},
-  {"blok": "C37",  "vurgu": "hayır",              "ses": "vurus",   "db": -7, "not": "Searle'e göre hayır"},
-  {"blok": "C43",  "vurgu": "ıslanmaz",           "ses": "vurus",   "db": -9, "not": "Kimse ıslanmaz"},
-  {"blok": "C44",  "vurgu": "Şimdi",              "ses": "gecis",   "db": -6, "not": "Bölüm IV kartı"},
-  {"blok": "C52",  "vurgu": "cebinde",            "ses": "intro",   "db": -8, "not": "Herkesin cebinde bir Çin Odası: girişin yankısı"},
-  {"blok": "C55",  "vurgu": "Haftaya",            "ses": "kapanis", "db": -8, "not": "Kapanış imzası"}
+  {
+   "blok": "C06",
+   "vurgu": "Çin Odası",
+   "ses": "intro",
+   "db": -4,
+   "not": "Giriş sesi: yükselip başlık kartında patlar"
+  },
+  {
+   "blok": "C20",
+   "vurgu": "kapattılar",
+   "ses": "kapi",
+   "db": -8,
+   "not": "Bölüm I: ağır demir kapı kapanır"
+  },
+  {
+   "blok": "C24",
+   "vurgu": "Oysa",
+   "ses": "vurus",
+   "db": -7,
+   "not": "Tek kelimesini bile anlamadın"
+  },
+  {
+   "blok": "C08y",
+   "vurgu": "Bu",
+   "ses": "gecis",
+   "db": -6,
+   "not": "Bölüm II kartı"
+  },
+  {
+   "blok": "C30y",
+   "vurgu": "geçildi",
+   "ses": "vurus",
+   "db": -9,
+   "not": "Turing'in sınavı geçildi"
+  },
+  {
+   "blok": "C33",
+   "vurgu": "Searle",
+   "ses": "gecis",
+   "db": -6,
+   "not": "Bölüm III kartı"
+  },
+  {
+   "blok": "C37",
+   "vurgu": "hayır",
+   "ses": "vurus",
+   "db": -7,
+   "not": "Searle'e göre hayır"
+  },
+  {
+   "blok": "C43",
+   "vurgu": "ıslanmaz",
+   "ses": "vurus",
+   "db": -9,
+   "not": "Kimse ıslanmaz"
+  },
+  {
+   "blok": "C44",
+   "vurgu": "Şimdi",
+   "ses": "gecis",
+   "db": -6,
+   "not": "Bölüm IV kartı"
+  },
+  {
+   "blok": "C52",
+   "vurgu": "cebinde",
+   "ses": "intro",
+   "db": -8,
+   "not": "Herkesin cebinde bir Çin Odası: girişin yankısı"
+  },
+  {
+   "blok": "C55",
+   "vurgu": "Bir",
+   "ses": "kapanis",
+   "db": -8,
+   "not": "Kapanış imzası: konuşmasız bitiş ekranı başında"
+  }
  ]
 }

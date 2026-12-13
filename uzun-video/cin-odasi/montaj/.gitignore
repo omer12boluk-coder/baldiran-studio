@@ -1,0 +1,10 @@
+img/*.jpg
+muz/
+ses/
+voice*/
+*.mp4
+*.m4a
+*.wav
+sfx/
+voice_map.json
+__pycache__/

@@ -92,11 +92,11 @@ Görsel: Oda telefona dönüşür: kapının altından gelen kâğıtlar mesaj b
 
 Searle bu hikâyeyi o zamanın bilgisayarları için anlatmıştı. Ama bugün telefonundaki yapay zekâ, tam o odadaki adam gibi çalışıyor. Senin yazdığın mesaj, kapının altından gelen kâğıt. Onun kitabı da insanların yazdığı milyarlarca cümle.
 
-**C28b** · ~11 sn
-Ekranda: SIRADAKİ KELİME  
-Görsel: Kod çizimi: sayfalar bir huniye akar, huninin ucundan tek tek kelimeler çıkar.
+**C28b** · ~26 sn
+Ekranda: SIRADAKİ KELİME? · KÜÇÜK PARÇALAR · SOHBET EDİYOR, KOD YAZIYOR · NE YAZDIĞINI BİLMİYOR  
+Görsel: Önce yazı yığını; sonra “anlıyorum” kelimesi parçalara bölünür (an · lı · yor · um), her parçanın altında bir sayı, sonda yanıp sönen “?” kutusu; dizüstünde yazan eller; son olarak kitap başındaki adam.
 
-Yapay zekâ o cümlelere bakıp şunu tahmin ediyor: Bu kelimeden sonra en çok hangi kelime gelir? Cevabını böyle, kelime kelime yazıyor. Ama Searle'e göre ne yazdığını bilmiyor.
+Yapay zekâ o cümlelere bakıp şunu tahmin ediyor: Sırada hangi kelime gelmeli? Tabii bu çok basit bir özet. Aslında kelimeleri bile küçük parçalara bölüyor ve milyarlarca bağlantıyla bir sonraki parçayı seçiyor. Bu sayede sadece sohbet etmiyor, kod da yazıyor. Ama ne kadar karmaşık olursa olsun, Searle'e göre yaptığı şey aynı: İşaretleri kurala göre dizmek. Ne yazdığını bilmiyor.
 
 **C29** · ~6 sn
 Ekranda: DOĞRU CEVAP ≠ ANLAMAK  

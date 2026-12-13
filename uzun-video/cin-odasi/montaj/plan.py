@@ -109,7 +109,11 @@ L = {
  'C27y': [S('anton', .55, .6, 2.0, 2.2, ov=[tag('HAMBURGER NEDİR?', .5, 0.73, .4, -2, 60)])],
  'C28': [S('tel', .5, .5, 1.05, 1.2, son='onun', ov=[stamp('YAPAY ZEKÂ = ODADAKİ ADAM', .5, 0.36, 'telefonundaki', -3, 78), tag('MESAJIN = KÂĞIT', .5, 0.73, 'mesaj', -2, 56)]),
          S('anton', .49, .61, 2.0, 2.3, dark=.3, ov=[tag('KİTAP = MİLYARLARCA CÜMLE', .5, 0.73, .3, 2, 56)])],
- 'C28b': [S('kutup', .5, .5, 1.0, 1.15, ov=[tag('SIRADAKİ KELİME?', .5, 0.73, 'kelimeden', 2, 58), stamp('NE YAZDIĞINI BİLMİYOR', .5, 0.3, 'searle', -3, 74)])],
+ 'C28b': [S('kutup', .5, .5, 1.0, 1.12, son='aslında', ov=[tag('SIRADAKİ KELİME?', .5, 0.73, 'sırada', 2, 58)]),
+          S('kal', .5, .5, 1.15, 1.25, dark=.72, son='sayede', ov=[('parca', 'anlıyorum', ('an', 'lı', 'yor', 'um'), (412, 9081, 2207, 31), 'kelimeleri'),
+                                                                   tag('KÜÇÜK PARÇALAR', .5, 0.18, 'kelimeleri', -2, 56)]),
+          S('lap', .45, .55, 1.15, 1.3, dark=.35, son='ama', ov=[tag('SOHBET EDİYOR, KOD YAZIYOR', .5, 0.73, 'kod', -2, 56)]),
+          S('anton', .49, .61, 2.0, 2.4, dark=.3, ov=[tag('İŞARETLERİ KURALA GÖRE DİZMEK', .5, 0.73, 'işaretleri', 2, 54), stamp('NE YAZDIĞINI BİLMİYOR', .5, 0.3, 'yazdığını', -3, 74)])],
  'C29': [S('kal', .5, .5, 1.2, 1.3, dark=.62, ov=[quote('Doğru cevap vermek, anlamak demek değil.', 'John Searle', .5, .5, .3, 900)])],
  'C30y': [S('eliza', fit=True, z0=1.0, z1=1.05, dark=.35, ov=[stamp('SINAV GEÇİLDİ', .5, 0.36, 'geçti', -4, 90), stamp('ANLAYAN YOK', .5, 0.66, 'oysa', 3, 90)])],
  'C31': [S('lap', .45, .55, 1.3, 1.45, dark=.5, ov=[count('İNSAN SANILDI', 73, 73, .5, .4, 0, .1, '%{}'), tag('%73 = İYİ BİR KİTAP', .5, 0.7, 'kitabı', -2, 60)])],
@@ -404,8 +408,34 @@ def draw_overlays(fr, sh, t, box, geo):
             if t >= t0:
                 im = cached(('bub', kim, metin), lambda: bubble_img(kim, metin)); paste_pop(fr, im, x * W, y * H, t, t0, 0)
         elif k == 'piksel': _, t0, dur = o; draw_piksel(fr, t, t0, dur)
+        elif k == 'parca': _, kelime, parcalar, sayilar, t0 = o; draw_parca(fr, t, R(sh, t0), kelime, parcalar, sayilar)
         elif k == 'end': end_card(fr, t)
     return fr
+
+def draw_parca(fr, t, t0, kelime, parcalar, sayilar):
+    """Bir kelime küçük parçalara (token) bölünür, her parçanın altında bir sayı belirir, sonda sıradaki parça için '?' kutusu."""
+    d = ImageDraw.Draw(fr); f = F(CAR, 150); fs = F(FIR, 40)
+    a = ease((t - t0) / 0.9)                     # ayrılma
+    gap = 46 * a; ws = [f.getlength(p) for p in parcalar]
+    pad = 18; kutu_w = 120
+    soru = ease((t - t0 - 3.2) / 0.6)
+    top = sum(ws) + gap * (len(ws) - 1) + (soru * (gap + kutu_w))
+    x = W / 2 - top / 2; y = H * .42
+    for i, (p, w_) in enumerate(zip(parcalar, ws)):
+        d.text((x, y), p, font=f, fill=CREAM, anchor='lm')
+        if a > 0.05:
+            ca = tuple(int(c * a + 20 * (1 - a)) for c in GOLD)
+            d.rounded_rectangle((x - pad * a, y - 95, x + w_ + pad * a, y + 80), 14, outline=ca, width=4)
+        sa = ease((t - t0 - 1.3 - 0.35 * i) / 0.4)
+        if sa > 0:
+            sy = str(sayilar[i]); col = tuple(int(c * sa) for c in GOLD)
+            d.text((x + w_ / 2, y + 140), sy, font=fs, fill=col, anchor='mm')
+        x += w_ + gap
+    if soru > 0:
+        nab = 0.6 + 0.4 * abs(math.sin((t - t0) * 3))
+        col = tuple(int(c * soru * nab) for c in GOLD)
+        d.rounded_rectangle((x, y - 95, x + kutu_w, y + 80), 14, outline=col, width=4)
+        d.text((x + kutu_w / 2, y), '?', font=f, fill=col, anchor='mm')
 
 _RES = {}
 def resolved(sh, o):

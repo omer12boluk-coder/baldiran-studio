@@ -21,7 +21,7 @@ BOL = [(0.0, 'g3.ogg')] + [(t, f) for (_, t), f in zip(plan.CHAPTERS[1:], ['g2.o
 M = np.zeros((N, 2), np.float32); XF = 2.5
 for k, (t0, f) in enumerate(BOL):
     t1 = BOL[k + 1][0] if k + 1 < len(BOL) else plan.TOTAL + 0.5
-    m = oku('klasik/' + f, 2, ('-af', 'loudnorm=I=-23:TP=-6:LRA=11'))
+    m = oku('klasik/' + f, 2, ('-af', 'loudnorm=I=-25:TP=-8:LRA=11'))
     a = max(0, int((t0 - XF / 2) * SR)); b = min(N, int((t1 + XF / 2) * SR)); L = b - a
     while len(m) < L: m = np.concatenate([m, m])
     m = m[:L]; f_ = int(XF * SR)
@@ -29,20 +29,42 @@ for k, (t0, f) in enumerate(BOL):
     if k + 1 < len(BOL): m[-f_:] *= ramp(f_, False)
     else: fo = int(6 * SR); m[-fo:] *= ramp(fo, False)
     M[a:b] += m
-# ducking: ses varken -8 dB, 0.35 sn iniş / 0.9 sn çıkış
-g = np.where(act, db(-8), 1.0).astype(np.float32); hop = 480; gg = g[::hop].copy()
+# 13 Ara (Ömer: "müzik hem çok sesli hem durmadan çalıyor, bazı yerlerde durmalı"):
+# müzik yalnız giriş, bölüm başları, can alıcı cümleler ve kapanışta; anlatım bloklarında tamamen susar.
+# None = bloğun tamamı, sayı = bloğun ilk o kadar saniyesi.
+MUZIK = {'C01': None, 'C02': None, 'C03': None, 'C04': None, 'C06': None,
+         'cI': None, 'cII': None, 'cIII': None, 'cIV': None,
+         'C20': 6, 'C08y': 6, 'C33': 6, 'C44': 8,
+         'C24': None, 'C29': None, 'C37': None, 'C43': None, 'C14': None, 'C49': None, 'C52': None,
+         'C53': None, 'C54-gorus': None, 'C54': None}
+bas, son = {}, {}
+for sh in plan.TL:
+    bas.setdefault(sh['sid'], sh['start']); son[sh['sid']] = sh['start'] + sh['dur']
+son[plan.ORDER[-1]] = plan.TOTAL + 0.5
+kap = np.zeros(N, np.float32)
+for b, d in MUZIK.items():
+    if b not in bas: print('UYARI müzik bloğu yok', b, file=sys.stderr); continue
+    a = bas[b]; e = son[b] if d is None else min(son[b], a + d)
+    kap[int(a * SR):int(e * SR)] = 1
+# ducking: ses varken -13 dB; açılıp kapanma yumuşak (müzik kapısı 1.5 sn giriş / 2.5 sn çıkış)
+g = (np.where(act, db(-13), 1.0) * kap).astype(np.float32); hop = 480; gg = g[::hop].copy()
 for i in range(1, len(gg)):
-    c = 0.35 if gg[i] < gg[i - 1] else 0.9; al = 1 - np.exp(-hop / SR / c * 4.6); gg[i] = gg[i - 1] + (gg[i] - gg[i - 1]) * al
+    up = gg[i] > gg[i - 1]
+    c = (1.5 if up else 2.5) if (g[i * hop] == 0 or g[(i - 1) * hop] == 0) else (1.4 if up else 0.35)
+    al = 1 - np.exp(-hop / SR / c * 4.6); gg[i] = gg[i - 1] + (gg[i] - gg[i - 1]) * al
 M *= np.repeat(gg, hop)[:N, None]
 
 # 3) efektler: vuruş anı o kelimenin başına
 S = np.zeros((N, 2), np.float32); cfg = json.load(open('sfx.json')); yer = []
 for y in cfg['yerler']:
+    if y['blok'] not in plan.TXT: print('UYARI efekt bloğu yok', y['blok'], file=sys.stderr); continue
     d = cfg['dosyalar'][y['ses']]; kel = y['vurgu'].split()[0]
     t = plan.anc_abs(y['blok'], kel) - d['vurus_sn']; s = oku('sfx/' + y['ses'] + '.mp3', 2) * db(y['db'])
     i = max(0, int(t * SR)); s = s[:N - i]; S[i:i + len(s)] += s; yer.append((y['blok'], y['vurgu'], round(t + d['vurus_sn'], 2)))
 
-out = np.repeat(V, 2, 1) * db(-3.01) + M + S   # mono ses iki kanala: -3 dB ile -14 LUFS korunur
+import anim_sfx
+A, asay, nt, nr = anim_sfx.yap(N); print('animasyon sesi', asay, 'tuş örneği', nt, nr)
+out = np.repeat(V, 2, 1) * db(-3.01) + M + S + A   # mono ses iki kanala: -3 dB ile -14 LUFS korunur
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'alimiter=limit=0.89:level=false',
                 '-c:a', 'pcm_s24le', sys.argv[1]], input=out.astype(np.float32).tobytes(), check=True)
 for x in yer: print('efekt', *x)

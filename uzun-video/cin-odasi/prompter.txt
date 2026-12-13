@@ -59,9 +59,15 @@ Diyor ki: “İçeride Çince bilen biri var.”
 
 Ama sen yazdığın şeyden tek kelime anlamadın.
 
-Searle diyor ki: Bilgisayar da tam bu adam gibi çalışıyor.
-Kitaba bakıyor, hangi işaretleri yazacağını buluyor.
-Ama ne yazdığını bilmiyor.
+Searle bunu bilgisayarlar için anlatmıştı.
+Ama bugün aynı soruyu cebindeki yapay zekâ için soruyoruz.
+Oda, yapay zekâ.
+Kapının altından gelen kâğıtlar, senin mesajların.
+Kalın kitap da yapay zekânın okuduğu milyarlarca cümle.
+
+Yapay zekâ o cümlelere bakıp şunu tahmin ediyor: Bu kelimeden sonra en çok hangi kelime gelir?
+Cevabını böyle, kelime kelime yazıyor.
+Ama Searle'e göre ne yazdığını bilmiyor.
 
 Yani doğru cevabı vermek, ne dediğini anlamak demek değil.
 
@@ -80,14 +86,14 @@ Yapay zekâya “İnsan gibi davran” dediler.
 Sonuç şu: İnsanlar onu yüzde yetmiş üç oranında insan sandı.
 Gerçek insanlardan bile daha çok.
 
-Yani makine sınavı geçti.
+Yani yapay zekâ sınavı geçti.
 Ama bir dakika.
 Çin Odası da bu sınavı geçerdi.
 Dışarıdaki kişi kandırılırdı.
 Oysa içeride Çince anlayan kimse yok.
 
 Searle'e sorsan o yüzde yetmiş üç için ne der, biliyor musun?
-“Makine çok iyi anlıyor” demez.
+“Yapay zekâ çok iyi anlıyor” demez.
 “Kitabı çok iyi” der.
 
 
@@ -107,6 +113,7 @@ Ama hepsi bir araya gelince sen Türkçe konuşuyorsun.
 Oda da böyle olabilir, diyorlar.
 Adam tek başına Çince bilmiyor, tamam.
 Ama adam, kitap, kâğıtlar, hepsi birlikte belki Çince biliyordur.
+Yapay zekânın içindeki milyarlarca sayı için de aynısını söylüyorlar: Hiçbiri tek başına bir şey bilmiyor, ama hepsi birlikte belki biliyor.
 
 Searle de diyor ki: Peki.
 Adam o kitabı baştan sona ezberlesin.
@@ -138,6 +145,8 @@ Sadece işi çoğaldı.
 Üçüncü itiraz en iddialısı.
 Kitabı tamamen unutalım.
 Çince bilen birinin beynini alalım, parça parça birebir kopyalayalım.
+Bugünkü yapay zekâ da zaten beyinden esinlenmiş.
+Adı bile yapay sinir ağı.
 
 Searle bunu su borularıyla anlattı.
 Beyindeki her hücrenin yerine bir musluk koy.
@@ -169,14 +178,10 @@ ELİZA'yla yalnız konuşmak istiyorum.”
 
 Yani anlaşıldığını hissetmek başka, gerçekten anlaşılmak başka.
 
-Bugünkü yapay zekâlar nasıl çalışıyor, kabaca anlatayım.
-İnsanların yazdığı milyarlarca cümleyi okuyorlar.
-Sonra şunu tahmin ediyorlar: Bu kelimeden sonra en çok hangi kelime gelir?
-Sonra bir sonrakini, sonra bir sonrakini.
-
-Bu sana odadaki kitabı hatırlatmadı mı?
-Tek fark şu: Bu kitabı kimse oturup yazmadı.
-Makine, okuduklarından kendi çıkardı.
+Odadaki kitapla bir farkı var ama.
+O kitabı biri oturup yazmıştı.
+Yapay zekânın kitabını ise kimse yazmadı.
+Yapay zekâ, okuduğu cümlelerden kendi çıkardı.
 
 Searle'ü haklı bulanlar burada diyor ki: “İşte, bu da bir Çin Odası.
 Sadece çok daha büyüğü.”
@@ -193,7 +198,7 @@ Ondan da sadece cevaplarını duyuyorsun.
 Searle'ün buna da cevabı vardı.
 Ona göre beyin sadece kural uygulamıyor.
 Anlamak, beynin kendisinden doğuyor.
-Bilgisayardaki program ise sadece kural uyguluyor.
+Yapay zekâ ise ne kadar iyi olursa olsun, sadece kural uyguluyor.
 
 Bence Searle bir konuda haklı.
 Birini kandırmak, onu anlamak demek değil.

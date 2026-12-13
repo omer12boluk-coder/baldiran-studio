@@ -86,11 +86,17 @@ Görsel: Odadaki adama dönüş. Elle çizilen altın bir çember adamın etraf�
 
 Ama sen yazdığın şeyden tek kelime anlamadın.
 
-**C28** · ~10 sn
-Ekranda: BİLGİSAYAR = ODADAKİ ADAM  
-Görsel: Adamın yerine bir işlemci çizimi geçer; kâğıtlar bu kez kablolardan akar.
+**C28** · ~14 sn
+Ekranda: ODA = YAPAY ZEKÂ · KÂĞITLAR = MESAJLARIN · KİTAP = MİLYARLARCA CÜMLE  
+Görsel: Oda telefona dönüşür: kapının altından gelen kâğıtlar mesaj baloncuğu olur, kitabın sayfaları bir yazı yığınına döner.
 
-Searle diyor ki: Bilgisayar da tam bu adam gibi çalışıyor. Kitaba bakıyor, hangi işaretleri yazacağını buluyor. Ama ne yazdığını bilmiyor.
+Searle bunu bilgisayarlar için anlatmıştı. Ama bugün aynı soruyu cebindeki yapay zekâ için soruyoruz. Oda, yapay zekâ. Kapının altından gelen kâğıtlar, senin mesajların. Kalın kitap da yapay zekânın okuduğu milyarlarca cümle.
+
+**C28b** · ~11 sn
+Ekranda: SIRADAKİ KELİME  
+Görsel: Kod çizimi: sayfalar bir huniye akar, huninin ucundan tek tek kelimeler çıkar.
+
+Yapay zekâ o cümlelere bakıp şunu tahmin ediyor: Bu kelimeden sonra en çok hangi kelime gelir? Cevabını böyle, kelime kelime yazıyor. Ama Searle'e göre ne yazdığını bilmiyor.
 
 **C29** · ~6 sn
 Ekranda: DOĞRU CEVAP ≠ ANLAMAK  
@@ -116,13 +122,13 @@ Geçen yıl bu oyunu bugünün yapay zekâlarıyla oynattılar. Yapay zekâya �
 Ekranda: SINAV GEÇİLDİ · ANLAYAN YOK  
 Görsel: ELİZA terminali, üstüne iki damga.
 
-Yani makine sınavı geçti. Ama bir dakika. Çin Odası da bu sınavı geçerdi. Dışarıdaki kişi kandırılırdı. Oysa içeride Çince anlayan kimse yok.
+Yani yapay zekâ sınavı geçti. Ama bir dakika. Çin Odası da bu sınavı geçerdi. Dışarıdaki kişi kandırılırdı. Oysa içeride Çince anlayan kimse yok.
 
 **C31** · ~11 sn
 Ekranda: %73 = İYİ BİR KİTAP  
 Görsel: C16'daki %73 geri gelir, üstüne kitap simgesi oturur.
 
-Searle'e sorsan o yüzde yetmiş üç için ne der, biliyor musun? “Makine çok iyi anlıyor” demez. “Kitabı çok iyi” der.
+Searle'e sorsan o yüzde yetmiş üç için ne der, biliyor musun? “Yapay zekâ çok iyi anlıyor” demez. “Kitabı çok iyi” der.
 
 ## III. İtirazlar
 
@@ -138,11 +144,11 @@ Görsel: Kamera geri çekilir: adam, kitap, kâğıtlar, oda; hepsi tek bir alt�
 
 Birinci itiraz şöyle. Senin beyninde milyarlarca hücre var. Bu hücrelerin hiçbiri tek başına Türkçe bilmiyor. Ama hepsi bir araya gelince sen Türkçe konuşuyorsun.
 
-**C35** · ~11 sn
+**C35** · ~17 sn
 Ekranda: TEK BİR HÜCREN TÜRKÇE BİLMİYOR  
 Görsel: Santiago Ramón y Cajal'ın sinir hücresi çizimleri (kamu malı). Tek bir hücre yakın plan.
 
-Oda da böyle olabilir, diyorlar. Adam tek başına Çince bilmiyor, tamam. Ama adam, kitap, kâğıtlar, hepsi birlikte belki Çince biliyordur.
+Oda da böyle olabilir, diyorlar. Adam tek başına Çince bilmiyor, tamam. Ama adam, kitap, kâğıtlar, hepsi birlikte belki Çince biliyordur. Yapay zekânın içindeki milyarlarca sayı için de aynısını söylüyorlar: Hiçbiri tek başına bir şey bilmiyor, ama hepsi birlikte belki biliyor.
 
 **C36** · ~12 sn
 Ekranda: KİTABI EZBERLE · AÇIK HAVADA ÇALIŞ  
@@ -174,11 +180,11 @@ Görsel: Kapının altından bu kez elmanın görüntüsü, sayı şeritleri hal
 
 Searle'ün cevabı yine aynı. Kameranın gördüğü elma, odaya bir sürü sayı olarak giriyor. Adam bu sayılara bakıyor, kitaptan eşini buluyor. Ama elmayı hiç görmüyor. Sadece işi çoğaldı.
 
-**C41** · ~9 sn
+**C41** · ~14 sn
 Ekranda: 3 · BEYNİ TAKLİT ET  
 Görsel: Ramón y Cajal'ın sinir ağı çizimi, ağın üstünde altın ışıklar yanıp söner.
 
-Üçüncü itiraz en iddialısı. Kitabı tamamen unutalım. Çince bilen birinin beynini alalım, parça parça birebir kopyalayalım.
+Üçüncü itiraz en iddialısı. Kitabı tamamen unutalım. Çince bilen birinin beynini alalım, parça parça birebir kopyalayalım. Bugünkü yapay zekâ da zaten beyinden esinlenmiş. Adı bile yapay sinir ağı.
 
 **C42** · ~18 sn
 Ekranda: SU BORULARI · VANALAR  
@@ -218,17 +224,11 @@ Görsel: Yazı, terminal ekranının üstüne altın renkte oturur.
 
 Yani anlaşıldığını hissetmek başka, gerçekten anlaşılmak başka.
 
-**C45** · ~16 sn
-Ekranda: DEV BİR YAZI YIĞINI · SIRADAKİ KELİME  
-Görsel: Kod çizimi: sayfalar bir huniye akar, huninin ucundan tek tek kelime parçaları çıkar.
-
-Bugünkü yapay zekâlar nasıl çalışıyor, kabaca anlatayım. İnsanların yazdığı milyarlarca cümleyi okuyorlar. Sonra şunu tahmin ediyorlar: Bu kelimeden sonra en çok hangi kelime gelir? Sonra bir sonrakini, sonra bir sonrakini.
-
 **C46** · ~10 sn
-Ekranda: KİTAP KENDİNİ YAZDI  
+Ekranda: BU KİTABI KİMSE YAZMADI  
 Görsel: C21'deki kitap geri gelir, sayfaları kendi kendine yazılır.
 
-Bu sana odadaki kitabı hatırlatmadı mı? Tek fark şu: Bu kitabı kimse oturup yazmadı. Makine, okuduklarından kendi çıkardı.
+Odadaki kitapla bir farkı var ama. O kitabı biri oturup yazmıştı. Yapay zekânın kitabını ise kimse yazmadı. Yapay zekâ, okuduğu cümlelerden kendi çıkardı.
 
 **C47** · ~9 sn
 Ekranda: “ODANIN DAHA BÜYÜĞÜ”  
@@ -252,7 +252,7 @@ Asıl rahatsız edici soru şu: En yakın arkadaşının seni anladığını ner
 Ekranda: ANLAMAK BEYİNDEN DOĞAR  
 Görsel: Kod çizimi: bir beyin silüeti ile bir kitap, aralarında altın bir çizgi kopar.
 
-Searle'ün buna da cevabı vardı. Ona göre beyin sadece kural uygulamıyor. Anlamak, beynin kendisinden doğuyor. Bilgisayardaki program ise sadece kural uyguluyor.
+Searle'ün buna da cevabı vardı. Ona göre beyin sadece kural uygulamıyor. Anlamak, beynin kendisinden doğuyor. Yapay zekâ ise ne kadar iyi olursa olsun, sadece kural uyguluyor.
 
 **C51** · ~13 sn
 Ekranda: KANDIRMAK ≠ ANLAMAK  

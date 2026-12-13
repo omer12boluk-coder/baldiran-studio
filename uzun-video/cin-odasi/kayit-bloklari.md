@@ -1,6 +1,6 @@
 # Yapay zekâ seni anlıyor mu? Kayıt blokları
 
-Video 45 kısa bloğa bölündü. Her blok ekranda bir sahneye denk geliyor. Toplam yaklaşık 1054 kelime, yavaş okumayla tahminen 9 dakika.
+Video 45 kısa bloğa bölündü. Her blok ekranda bir sahneye denk geliyor. Toplam yaklaşık 1090 kelime, yavaş okumayla tahminen 9 dakika.
 
 - Okunuşlar: Searle = Sörl, John = Con, Alan Turing = Elın Tyuring, Joseph Weizenbaum = Cozıf Vayzınbaum, ELİZA = İlayza, MIT = Em Ay Ti, GPT = Ci Pi Ti, Theseus = Tezeus.
 
@@ -148,31 +148,31 @@ Searle bu fikrini bin dokuz yüz seksende bir bilim dergisinde yayımladı. Derg
 Ekranda: 1 · ADAM DEĞİL, BÜTÜN ODA  
 Görsel: Kamera geri çekilir: adam, kitap, kâğıtlar, oda; hepsi tek bir altın çerçevenin içinde.
 
-Birinci itiraz şöyle: Evet, odadaki adam Çince anlamıyor. Ama adam işin sadece bir parçası. Adamı, kitabı, kâğıtları ve odayı tek bir bütün olarak düşün. Çince anlayan şey işte bu bütün.
+Birinci itiraz bir benzetmeyle başlıyor. Senin beyninde milyarlarca küçük hücre var. Bu hücrelerden hiçbiri tek başına Türkçe bilmiyor. Ama hepsi birlikte çalışınca sen Türkçe konuşabiliyorsun.
 
 **C35** · ~7 sn
 Ekranda: TEK BİR HÜCREN TÜRKÇE BİLMİYOR  
 Görsel: Santiago Ramón y Cajal'ın sinir hücresi çizimleri (kamu malı). Tek bir hücre yakın plan.
 
-Bu ilk bakışta garip gelebilir ama mantıklı bir yanı var. Senin beyin hücrelerinden hiçbiri tek başına Türkçe bilmiyor. Ama hepsi bir araya gelince sen Türkçe konuşabiliyorsun.
+İtiraz edenler odaya da böyle baktı. Tamam, adam tek başına Çince anlamıyor. Ama belki adam ve kural kitabı birlikte Çince anlıyordur. Tıpkı hücrelerinin birlikte Türkçe bilmesi gibi.
 
 **C36** · ~9 sn
 Ekranda: KİTABI EZBERLE · AÇIK HAVADA ÇALIŞ  
 Görsel: Tablo: Caspar David Friedrich, Sis Denizi Üzerindeki Gezgin (1818). Adam artık odada değil, açıkta.
 
-Searle buna şöyle cevap verdi: O zaman adam bütün kitabı ezberlesin. Bütün kurallar onun kafasında olsun. Odaya da gerek kalmasın, adam dışarıda çalışsın.
+Searle buna şöyle cevap verdi: Peki, o zaman adam kitabın tamamını ezberlesin. Bütün kurallar onun kafasında olsun. Artık ne kitaba ihtiyacı var, ne de odaya.
 
 **C37** · ~8 sn
 Ekranda: ARTIK SİSTEM O · YİNE ANLAMIYOR  
 Görsel: Tablonun üstüne Çince işaretler uçuşur, adamın etrafında döner.
 
-Artık o bütünün tamamı adamın kendisi. Kitap da, kurallar da onun aklında. Peki şimdi Çince anlıyor mu? Searle'e göre hâlâ tek kelimesini anlamıyor.
+Şimdi her şey adamın kafasında. Çince bir soru geliyor, kuralları hatırlıyor, cevabı yazıyor. Peki Çince anlıyor mu? Searle'e göre hayır. Yazdığı cevabın yine tek kelimesini bilmiyor.
 
 **C38** · ~10 sn
 Ekranda: 2 · ONA GÖZ VE EL VER  
 Görsel: Kod çizimi: odadaki kitabın yerine kameralı, kollu basit bir robot.
 
-İkinci itiraz şöyle: Programı bir odaya değil, bir robota koyalım. Robotun gözleri ve elleri olsun. Bir hamburgeri görsün, eline alsın. O zaman “hamburger” kelimesi gerçek bir şeye bağlanır.
+İkinci itiraz şöyle: Odadaki adam kelimeleri anlamıyor, çünkü o kelimelerin anlattığı şeyleri hiç görmedi. Peki programı bir robota koysak? Robotun kamerası ve elleri olsa. Gerçek bir hamburgeri görse, eline alsa. Belki o zaman “hamburger” kelimesi onun için bir anlam taşır.
 
 **C39** · ~6 sn
 Ekranda: BUGÜN: GÖRÜYOR, DUYUYOR  
@@ -184,19 +184,19 @@ Bu itiraz bugün çok önemli. Çünkü bugünkü yapay zekâlar fotoğrafa baka
 Ekranda: ADAM İÇİN DAHA FAZLA İŞ  
 Görsel: Kapının altından bu kez görüntü pikselleri, sayı şeritleri halinde içeri akar.
 
-Searle'ün buna da cevabı hazırdı. Ona göre kameradan gelen görüntü de odaya giren yeni şekillerden ibaret. Odadaki adam için bu sadece daha fazla iş demek.
+Searle'ün buna da cevabı hazırdı. Kameranın gördüğü şey de odaya bir sürü sayı olarak giriyor. Adam bu sayıların neyi gösterdiğini yine bilmiyor. Sadece kitaba bakıp eşleştiriyor. Yani ortada daha fazla iş var, ama anlamak yok.
 
 **C41** · ~9 sn
 Ekranda: 3 · BEYNİ TAKLİT ET  
 Görsel: Ramón y Cajal'ın sinir ağı çizimi, ağın üstünde altın ışıklar yanıp söner.
 
-Üçüncü itiraz en cesur olanı. Kural kitabını bir kenara bırakalım. Çince bilen birinin beynindeki sinir hücrelerini tek tek taklit edelim.
+Üçüncü itiraz en cesur olanı. Kural kitabını tamamen bırakalım. Onun yerine Çince bilen gerçek bir insanın beynini birebir kopyalayalım. Beyindeki her sinir hücresini taklit edelim.
 
 **C42** · ~13 sn
 Ekranda: SU BORULARI · VANALAR  
 Görsel: Kod çizimi: odayı dolduran borular ve vanalar, adam vanaları açıp kapar.
 
-Searle burada su borularını hayal etti. Her sinir hücresinin yerine bir vana koyalım. Adam vanaları açıp kapatsın. Borulardaki su, beyindeki sinyaller gibi aksın. Sence bu borular Çince anlıyor mu?
+Searle bunu su borularıyla anlattı. Beyindeki her sinir hücresinin yerine bir musluk koyalım. Musluklar borularla birbirine bağlı olsun. Adam da kurallara göre muslukları açıp kapatsın. Su, beyindeki sinyallerle aynı yolu izlesin. Sence bu borular Çince anlıyor mu?
 
 **C43** · ~7 sn
 Ekranda: SİMÜLASYON ISLATMAZ  

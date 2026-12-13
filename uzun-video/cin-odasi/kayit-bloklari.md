@@ -4,7 +4,8 @@ Video 55 kısa bloğa bölündü. Her blok ekranda bir sahneye denk geliyor. Top
 
 ## Nasıl kaydedilir
 
-- **Kameraya üç kez çıkılır** (12 Aralık kararı, başka yerde yok): açılış C01, IV. bölümün başı C44, kapanış (Ömer'in kendi görüşü + C54). Bu bloklar ses kaydında da okunur; montajda kamera görüntüsü kullanılır, ses kaydı yedek.
+- **Sadece ses, kamera yok** (13 Aralık kararı). Bütün bloklar ses kaydıyla okunur.
+- İstersen C54'ten önce kendi kısa görüşünü de sesli ekleyebilirsin. Kaydın adı **C54-gorus** olsun. Eklemezsen video yine tamam.
 
 - Her bloğu ayrı kayıt olarak okuyabilirsin. Kaydın adını bloğun numarası yap: **C01**, **C02** gibi.
 - İstersen birkaç bloğu tek kayıtta oku. Bloklar arasında 2 saniye sus, kaydın adını ilk bloğun numarası yap (örnek: **C07-C18**).
@@ -20,7 +21,7 @@ Video 55 kısa bloğa bölündü. Her blok ekranda bir sahneye denk geliyor. Top
 
 ## Giriş
 
-**C01** · ~7 sn · 🎥 KAMERA (ayrıca ses kaydında da oku)
+**C01** · ~7 sn
 Ekranda: YAPAY ZEKÂ SENİ ANLIYOR MU?  
 Görsel: İlk kare: karanlık ekranda bir sohbet kutusu, içine harf harf aynı soru yazılıyor. Ses ve yazı aynı anda, birebir aynı kelimeler.
 
@@ -283,7 +284,7 @@ Searle'e göre beynin taklidi beyin değil. Bilgisayarda bir yağmur fırtınas�
 
 ## IV. Telefonundaki oda
 
-**C44** · ~8 sn · 🎥 KAMERA (ayrıca ses kaydında da oku)
+**C44** · ~8 sn
 Ekranda: “SENİ ÇOK İYİ ANLIYORUM.”  
 Görsel: C02'deki telefon ekranı geri gelir, saat yine 02.00.
 
@@ -345,7 +346,7 @@ Görsel: C02'deki ekran son kez; baloncuğun arkasında oda belirir. Tema öne �
 
 O yüzden sana “Seni anlıyorum” diyen o cümleye bir daha bak. Belki içinde biri var. Belki de sadece çok iyi bir kitap.
 
-**C54** · ~7 sn · 🎥 KAMERA (kapanış: önce Ömer'in kendi görüşü, sonra bu blok)
+**C54** · ~7 sn
 Ekranda: ODADAKİ ADAM ÇİNCE BİLİYOR MU?  
 Görsel: Soru ekranda tek başına kalır.
 

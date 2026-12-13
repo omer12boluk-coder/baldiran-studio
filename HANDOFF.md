@@ -44,7 +44,7 @@ Bu dosya, Baldıran işinin bugünkü durumunu ve Ömer'in kurallarını tek yer
 | Metin v3 | **Son hâli.** `prompter.txt` (Ömer'in okuduğu) ve `kayit-bloklari.md` (blok blok, görsel notlu). 13 Ara gecesi oda bölümü (C20-C23, C28) yeniden yazıldı: kitap Türkçe talimat listesi, "şu işaretleri görürsen şunları yaz"; adam işaretleri resim kopyalar gibi geçiriyor; espri satırı çıktı. Eski sürümler `eski-metinler/` içinde. |
 | Kurgu | **Hazır, ses bekliyor.** `montaj/plan.py` (60 çekim, geçici zamanlama ile ~8:59), ekran yazıları kelimelere bağlı. `python3 montaj/plan.py kontrol` → "eksik çapa: yok". |
 | Müzik ve efekt | `montaj/miks.py` (sessiz/konuşmalı aralıklar, -25 LUFS), `montaj/sfx.json` (yapısal efekt kimlikleri), animasyon sesleri miksin içinde. |
-| Kapak | `kapak/make9.py` → N1 (Dou, "ARKASINDA KİM VAR?"), N2 (La Tour Magdalen, "SENİ ANLIYOR MU?"), N3 (ikisi yan yana, SEN / YAPAY ZEKÂ, önerilen). **Ömer'in seçimi bekleniyor.** Eski denemeler make.py ... make8.py (hepsi reddedildi). |
+| Kapak | 10. tur `kapak/make10.py` → O1/O2/O3: aynı tablolar, Shorts rozetindeki aralıklı Cardo "BALDIRAN" logosu sol üstte, tüm yazı küçük Cardo (Ömer Anton gibi kalın yazıyı beğenmedi). Önceki 9. tur `make9.py` → N1 (Dou, "ARKASINDA KİM VAR?"), N2 (La Tour Magdalen, "SENİ ANLIYOR MU?"), N3 (ikisi yan yana, SEN / YAPAY ZEKÂ, önerilen). **Ömer'in seçimi bekleniyor.** Eski denemeler make.py ... make8.py (hepsi reddedildi). |
 | Ses | **Ömer yarın kaydedecek** (prompter.txt'ye göre). |
 | YouTube metni | `aciklama-v2.txt` (bölümler + görsel künyeleri; v3 süresine göre zamanlar güncellenecek), başlık "Yapay Zekâ Seni Anlıyor mu? Çin Odası Deneyi". `notlar.md`: kaynaklar ve başlık fikirleri. |
 

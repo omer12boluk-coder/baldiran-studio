@@ -268,5 +268,14 @@
   "kunye": "Altair BASIC delikli şeridi · 1975",
   "w": 3264,
   "h": 2448
+ },
+ "elma": {
+  "baslik": "Paul Cézanne, Still Life With Apples, c. 1890.jpg",
+  "sayfa": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne,_Still_Life_With_Apples,_c._1890.jpg",
+  "lisans": "Public domain",
+  "yazar": "Paul Cézanne",
+  "kunye": "Paul Cézanne · Elmalı natürmort · 1890 civarı",
+  "w": 2250,
+  "h": 1695
  }
 }

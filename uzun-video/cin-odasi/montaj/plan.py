@@ -41,7 +41,7 @@ def count(label, v0, v1, x, y, t0=.2, dur=2.5, fmt='{:,}'): return ('count', lab
 def title(big, sub=None, size=140): return ('title', big, sub, size)
 def hook(big, size=150): return ('hook', big, size)
 def chat(items, saat='02:00', x=.5): return ('chat', items, saat, x)     # items: (kim, metin, t0); kim 'sen' | 'o'
-def cjk(t0=.2, n=26, seed=1, renk=(222, 178, 92)): return ('cjk', t0, n, seed, renk)
+def cjk(t0=.2, n=26, seed=1, renk=(222, 178, 92), harf=None): return ('cjk', t0, n, seed, renk, harf)
 def num(n, t): return ('num', n, t)
 def phone(olaylar, **kw): return ('phone', olaylar, kw)        # sohbet.py: gerçekçi telefon sohbeti
 def term(satirlar, t_in=0): return ('term', satirlar, t_in)   # sohbet.py: ELİZA terminali
@@ -59,21 +59,21 @@ BOLUM = {'C20': ('I', 'Oda', 'kapi', .5, .5),
 
 L = {
  # 13 Aralık düzeni: oda 1. dakikadan önce, Turing ve ELİZA kısa ve sonra
- 'C05y': [S('remb', .5, .5, 1.0, 1.1, ov=[plate('JOHN SEARLE', 'Amerikalı filozof · 1980'), tag('BİR ADAM, BİR KİTAP, BİR ODA', .5, .73, 1.2, -2, 50)]),
+ 'C05y': [S('remb', .5, .5, 1.0, 1.1, ov=[plate('JOHN SEARLE', 'Amerikalı filozof · 1980'), tag('BİR ODA, BİR ADAM, BİR KİTAP', .5, .73, 'oda', -2, 50)]),
           S('remb', .36, .62, 1.6, 2.0, fx1=.4, fy1=.6)],
- 'C08y': [S('turing', fit=True, z0=1.0, z1=1.05, ov=[plate('ALAN TURING', 'İngiliz matematikçi · 1912–1954'), tag('1950 · TAKLİT OYUNU', .78, .73, .9, 2)]),
+ 'C08y': [S('turing', fit=True, z0=1.0, z1=1.05, ov=[plate('ALAN TURING', 'İngiliz matematikçi · 1912–1954'), tag('1950 · İNSAN MI, MAKİNE Mİ?', .7, .73, .9, 2)]),
           S('ibm', .5, .5, 1.0, 1.15, ov=[tag('BİR HAKEM, İKİ EKRAN', .5, .14, .3, -2, 58)]),
           S('serit', .5, .5, 1.05, 1.25, dark=.35, ov=[quote('Ayırt edemiyorsan, makine düşünüyor demektir.', 'Turing’in ölçüsü, özetle', .5, .55, .3, 860)])],
  'C16y': [S('lap', .5, .5, 1.0, 1.12, ov=[tag('BUGÜN · AYNI OYUN', .5, .16, .4, -2, 60)]),
           S('lap', .45, .55, 1.25, 1.4, dark=.5, ov=[count('İNSAN SANILDI', 0, 73, .5, .42, 1.2, 2.0, '%{}'), tag('GPT-4.5 · 2025', .5, .72, 2.0, 2, 52)])],
- 'C12y': [S('eliza', fit=True, z0=1.0, z1=1.06, son='örneğin-0.4', ov=[plate('ELİZA', 'Joseph Weizenbaum · MIT · 1966')]),
+ 'C12y': [S('eliza', fit=True, z0=1.0, z1=1.06, son='sen-0.4', ov=[plate('ELİZA', 'Joseph Weizenbaum · MIT · 1966')]),
           S('eliza', fit=True, ov=[term([('ELIZA  -  MIT  -  1966', -1, -1), ('', -1, -1), ('ELIZA: MERHABA. SORUNUN NEDIR?', -1, -1),
                                        ('> ANNEMLE KAVGA ETTIM', 'annemle', 'ettim>'), ('ELIZA: BANA AILENDEN BIRAZ BAHSEDER MISIN?', 'bana', 'misin>')])])],
  'C01': [S('tel', .5, .5, 1.0, 1.06, dark=.45, ov=[hook('YAPAY ZEKÂ SENİ ANLIYOR MU?')])],
- 'C02': [S('tel', .5, .5, 1.0, 1.0, ov=[phone([('yaz', MSG1, 'gece', 'yazd>'), ('akis', AI1, 'seni', 'anlıyorum>')])])],
+ 'C02': [S('tel', .5, .5, 1.0, 1.0, ov=[phone([('yaz', MSG1, 'telefonu', 'yazıyorsun>'), ('akis', AI1, 'seni', 'anlıyorum>')])])],
  'C03': [SP(dict(img='mark1', fx=.5, fy=.4, z0=1.2, z1=1.3), dict(img='tel', fx=.5, fy=.5, z0=1.2, z1=1.3),
             la='MAKİNE O', lb='BENİ BENDEN İYİ ANLIYOR')],
- 'C04': [S('tel', .5, .5, 1.0, 1.0, ov=[phone(GEC + [('akis', 'Ne hissettiğini biliyorum.', 'peki', 'nasıl>'), ('akis', 'Yalnız değilsin.', 'makinenin', 'bakamazsın>')]),
+ 'C04': [S('tel', .5, .5, 1.0, 1.0, ov=[phone(GEC + [('akis', 'Ne hissettiğini biliyorum.', 'hangisini', 'sorun>'), ('akis', 'Yalnız değilsin.', 'makinenin', 'bakamıyorsun>')]),
                                                  stamp('ELİNDE SADECE CEVAPLAR VAR', .81, .42, 'elinde', -6, 50)])],
  'C05': [S('remb', .5, .5, 1.0, 1.1, ov=[tag('1980 · BİR ADAM, BİR KİTAP, BİR ODA', .5, 0.16, .6, -2, 50)]),
          S('remb', .36, .62, 1.6, 2.0, fx1=.4, fy1=.6)],
@@ -108,9 +108,9 @@ L = {
  'C26y': [S('burger', .45, .5, 1.0, 1.12, dark=.45, ov=[quote('Adam hamburgeri yedi mi?', 'soru', .5, .4, .3, 760), stamp('HAYIR.', .5, 0.7, 3.2, -4, 120)])],
  'C27y': [S('anton', .55, .6, 2.0, 2.2, ov=[tag('HAMBURGER NEDİR?', .5, 0.73, .4, -2, 60)])],
  'C28': [S('cpu', .5, .5, 1.05, 1.25, ov=[stamp('BİLGİSAYAR = ODADAKİ ADAM', .5, 0.5, 2.0, -3, 84)])],
- 'C29': [S('kal', .5, .5, 1.2, 1.3, dark=.62, ov=[quote('Söz dizimi anlam değildir.', 'John Searle', .5, .5, .3, 820)])],
- 'C30y': [S('eliza', fit=True, z0=1.0, z1=1.05, dark=.35, ov=[stamp('SINAV GEÇİLDİ', .5, 0.36, .4, -4, 90), stamp('ANLAYAN YOK', .5, 0.66, 3.0, 3, 90)])],
- 'C31': [S('lap', .45, .55, 1.3, 1.45, dark=.5, ov=[count('İNSAN SANILDI', 73, 73, .5, .4, 0, .1, '%{}'), tag('İYİ BİR KURAL KİTABININ PUANI', .5, 0.7, 1.6, -2, 54)])],
+ 'C29': [S('kal', .5, .5, 1.2, 1.3, dark=.62, ov=[quote('Doğru cevap vermek, anlamak demek değil.', 'John Searle', .5, .5, .3, 900)])],
+ 'C30y': [S('eliza', fit=True, z0=1.0, z1=1.05, dark=.35, ov=[stamp('SINAV GEÇİLDİ', .5, 0.36, 'geçti', -4, 90), stamp('ANLAYAN YOK', .5, 0.66, 'oysa', 3, 90)])],
+ 'C31': [S('lap', .45, .55, 1.3, 1.45, dark=.5, ov=[count('İNSAN SANILDI', 73, 73, .5, .4, 0, .1, '%{}'), tag('%73 = İYİ BİR KİTAP', .5, 0.7, 'kitabı', -2, 60)])],
  'C32': [S('kapi', .5, .5, 1.04, 1.1, dark=.55, ov=[title('ABONE OL', 'Her hafta bir soru daha', 150)])],
  # III
  'C33': [S('piran', .5, .5, 1.0, 1.15, ov=[count('İTİRAZ', 0, 27, .5, .3, .8, 2.2, '{}')])],
@@ -118,13 +118,16 @@ L = {
  'C35': [S('anton', .53, .6, 2.2, 1.0, ov=[tag('ADAM VE KİTAP BİRLİKTE?', .5, 0.73, .6, -2, 58)])],
  'C36': [S('fried', .5, .35, 1.0, 1.12, fy1=.3, ov=[tag('BÜTÜN KİTAP KAFASINDA', .5, 0.73, .5, -2, 52)])],
  'C37': [S('fried', .5, .3, 1.4, 1.6, ov=[cjk(.2, 34, 5), stamp('YİNE ANLAMIYOR', .5, 0.3, 9.1, -3, 84)])],
- 'C38': [S('robot', .5, .45, 1.0, 1.15, ov=[num('2', 'ONA GÖZ VE EL VER')])],
- 'C39': [S('robot', .55, .4, 1.4, 1.55, ov=[tag('BUGÜN: GÖRÜYOR, DUYUYOR', .5, 0.73, .3, -2, 56)])],
- 'C40': [S('kal', .5, .5, 1.5, 1.7, dark=.4, ov=[cjk(.1, 60, 9, (239, 230, 212)), tag('ADAM İÇİN DAHA FAZLA İŞ', .5, 0.73, 2.5, 2, 58)])],
+ 'C38': [S('robot', .5, .45, 1.0, 1.15, son='bir', ov=[num('2', 'ONA GÖZ VE EL VER')]),
+         S('elma', .62, .45, 1.0, 1.25, fx1=.6, fy1=.4, ov=[tag('“ELMA”', .5, 0.2, 'belki', -3, 70)])],
+ 'C39': [S('robot', .55, .4, 1.4, 1.55, son='fotoğraf-0.3', ov=[tag('BUGÜN: GÖRÜYOR, DUYUYOR', .5, 0.73, .3, -2, 56)]),
+         S('elma', .62, .45, 1.1, 1.3, fx1=.62, fy1=.42, ov=[('vizor', .62, .42, .2), ('balon', 'o', 'Bu bir elma.', .72, .2, 1.4)])],
+ 'C40': [S('elma', .62, .45, 1.3, 1.4, son='adam', ov=[('piksel', .3, 2.6)]),
+         S('kal', .5, .5, 1.5, 1.7, dark=.4, ov=[cjk(.1, 60, 9, (239, 230, 212), '0123456789'), tag('ADAM İÇİN DAHA FAZLA İŞ', .5, 0.73, 'sadece', 2, 58)])],
  'C41': [S('cajal_r', .5, .5, 1.0, 1.15, ov=[num('3', 'BEYNİ TAKLİT ET')])],
  'C42': [S('pompa', .5, .5, 1.0, 1.18, ov=[tag('HER SİNİR HÜCRESİ BİR MUSLUK', .5, 0.73, .8, -2, 54)]),
          S('pompa', .4, .45, 1.5, 1.7, ov=[stamp('BORULAR ÇİNCE ANLIYOR MU?', .5, 0.5, .6, -3, 78)])],
- 'C43': [S('turner', .5, .5, 1.0, 1.15, ov=[stamp('SİMÜLASYON ISLATMAZ', .5, 0.68, 2.5, -4, 88)])],
+ 'C43': [S('turner', .5, .5, 1.0, 1.15, ov=[stamp('KOPYA FIRTINA ISLATMAZ', .5, 0.68, 'kimse', -4, 88)])],
  # IV
  'C44': [S('tel2', .5, .5, 1.0, 1.0, ov=[phone(GEC + [('vurgu', 'seni')], z0=1.0, z1=1.3, odak=(0.35, 0.78))])],
  'C45': [S('kutup', .5, .5, 1.0, 1.15, ov=[tag('DEV BİR YAZI YIĞINI', .5, 0.18, .5, -2, 58), tag('SIRADAKİ KELİME', .5, 0.73, 5.0, 2, 58)])],
@@ -133,14 +136,14 @@ L = {
  'C48': [SP(dict(img='cajal_r', fx=.5, fy=.5, z0=1.2, z1=1.3), dict(img='anton', fx=.49, fy=.61, z0=2.2, z1=2.4),
             la='BEYİN', lb='KİTAP', ov=[stamp('ANLAM NEREDE BAŞLIYOR?', .5, 0.68, 5.0, -3, 74)])],
  'C49': [S('vermeer', .5, .5, 1.0, 1.15, ov=[tag('ONUN DA İÇİNE BAKAMAZSIN', .5, 0.73, 4.0, -2, 54)])],
- 'C50': [S('beyin', .5, .5, 1.0, 1.12, ov=[quote('Anlamayı yalnız bir program üretemez.', 'Searle', .5, .78, 1.5, 820)])],
- 'C51': [S('remb', .4, .6, 1.5, 1.8, dark=.35, ov=[tag('BENCE', .5, 0.2, .3, -3, 64)])],
+ 'C50': [S('beyin', .5, .5, 1.0, 1.12, ov=[quote('Anlamak, beynin kendisinden doğar.', 'Searle', .5, .78, 'anlamak', 820)])],
+ 'C51': [S('remb', .4, .6, 1.5, 1.8, dark=.35, ov=[tag('BENCE', .5, 0.2, .3, -3, 64), stamp('KANDIRMAK ≠ ANLAMAK', .5, 0.66, 'kandırmak', -3, 88)])],
  'C52': [S('kapi', .5, .5, 1.1, 1.25, dark=.5, ov=[plate('JOHN SEARLE', '1932–2025'), title('Herkesin cebinde bir Çin Odası', None, 100)])],
  # Kapanış
- 'C53': [S('tel', .5, .5, 1.0, 1.0, ov=[phone(GEC + [('vurgu', 'cümleye')], cx=.32, z0=1.0, z1=1.12),
-                                        tag('ANLAYAN BİRİ Mİ?', .74, .38, 'belki', -3, 60), tag('İYİ BİR KURAL KİTABI MI?', .74, .58, 'belki#2', 2, 60)])],
- 'C54-gorus': [S('tel', .5, .5, 1.0, 1.0, son='tam-0.2', ov=[phone([('yaz', 'Bu planım sence mantıklı mı?', 'ben', 'yazışıyorum>'), ('akis', 'Harika bir plan. Kesinlikle haklısın.', 'bazen+0.6', 'diyorum>'),
-                                                                  ('yaz', 'Bence bu plan kötü, değil mi?', 'sonra', 'soruyorum>-0.4'), ('akis', 'Haklısın, bu planın ciddi sorunları var.', 'yine+0.4', 'tam-0.4')], saat='23:40')]),
+ 'C53': [S('tel', .5, .5, 1.0, 1.0, ov=[phone(GEC + [('vurgu', 'seni')], cx=.32, z0=1.0, z1=1.12),
+                                        tag('ANLAYAN BİRİ Mİ?', .74, .38, 'karşında', -3, 60), tag('ÇOK İYİ BİR KİTAP MI?', .74, .58, 'yoksa', 2, 60)])],
+ 'C54-gorus': [S('tel', .5, .5, 1.0, 1.0, son='işte-0.2', ov=[phone([('yaz', 'Bu planım sence mantıklı mı?', 'ben', 'yazışıyorum>'), ('akis', 'Harika bir plan. Kesinlikle haklısın.', 'bazen+0.6', 'diyorum>'),
+                                                                  ('yaz', 'Bence bu plan kötü, değil mi?', 'sonra', 'soruyorum>-0.4'), ('akis', 'Haklısın, bu planın ciddi sorunları var.', 'yine+0.4', 'veriyor#2>')], saat='23:40')]),
                S('remb', .5, .5, 1.0, 1.12)],
  'C54': [S('kapi', .5, .5, 1.08, 1.16, dark=.62, ov=[title('Odadaki adam Çince biliyor mu?', None, 104)])],
  'C55': [S('kapi', .5, .5, 1.0, 1.06, dark=.7, ov=[('end',)])],
@@ -148,7 +151,7 @@ L = {
 
 BL = oku(); TXT = {i: t for i, _, t in BL}
 ATLA = {'C32'}                                  # 13 Ara: "abone olabilirsin" bloğu tamamen çıktı (Ömer)
-ORDER = [i for i, _, _ in BL if i not in ATLA]
+ORDER = [i for i, _, _ in BL if i not in ATLA] + ['C55']; TXT['C55'] = ''   # 15 sn konuşmasız bitiş ekranı
 WPS = 2.0; LEAD = 0.15; GAP = 0.75; FIRST_LEAD = 0.0; CHAPTER = 2.6
 # 13 Ara: "biraz susmalıyım, dinleyiciye nefes" notu: fikir değişimlerinden sonra ekstra sessizlik (sn)
 EK_ARA = {'C06': 1.2, 'C24': 1.5, 'C29': 1.2, 'C31': 1.2, 'C37': 1.0, 'C43': 1.5, 'C44': 0.8, 'C14': 1.5,
@@ -226,7 +229,8 @@ def build():
             voice.append(dict(sid=bid, file=v['file'], a=v['a'], b=v['b'], at=t + lead))
             caps += caps_voiced(CAPTXT.get(bid, txt), v, t + lead)
         else:
-            D = len(txt.split()) / WPS + 0.6; caps += caps_est(txt, t, D)
+            # kayıt yokken geçici süre: Ömer'in v2 hızı ~2.0 kelime/sn + aynı nefes araları (kayıt gelince gerçeğiyle değişir)
+            D = lead + len(txt.split()) / WPS + GAP + EK_ARA.get(bid, 0); caps += caps_est(txt, t + lead, D - lead - GAP - EK_ARA.get(bid, 0))
         first = False; D = snap(D)
         if bid in VM and bid not in SESSIZ:
             WORDS[bid] = [(t + lead + w[0] - v['a'], t + lead + w[1] - v['a'], nrm(w[2])) for w in WC[v['words']] if v['a'] - 0.05 <= w[0] <= v['b']]
@@ -303,17 +307,49 @@ def draw_chat(fr, items, saat, x, t):
         fr.paste(im2, (round(xx), round(y + (1 - a) * 24)), im2); y += im.height + 26
 
 _GL = '的一是不了人我在有他这中大来上国个到说们为子和你地出道也时年得就那要下以生会自着去之过家学对可里后小么心多天而能好都然没日于起还发成事只作当想看文无开手十用主行方又如前所本见经头面公同三已老从动两长知民样现分将外但身些与高意进把法此实回二理美点月明其种声全工己话儿者向情部正名定女问力机给等几很业最间新什打便位因重被走电四第门相次东政海口使教西再平真听世气信北少关并内加化由却代军产入先山五太水万市眼体别处总才场师书比住员九笑性通目华报立马命张活难神数件安表原车白应路期叫死常提感金何更反合放做系计或司利受光王果亲界及今京务制解各任至清物台象记边共风战干接它许八特觉望直服毛林题建南度统色字请交爱让认算论百吃义科怎元社术结六功指思非流每青管夫连远资队跟带花快条院变联言权往展该领传近留红治决周保达办运武半候七必城父强步完革深区即求品士转量空甚众技轻程告江语英基派满式李息写呢识极令黄德收脸钱党倒未持取设始版双历越史商千片容研像找友孩站广改议形委早房音火际则首单据导影失拿网香似斯专石若兵弟谁校读志飞观争究包组造落视济买听'
-def draw_cjk(fr, t, t0, n, seed, renk):
+def draw_cjk(fr, t, t0, n, seed, renk, harf=None):
     if t < t0: return
+    havuz = harf or _GL
     import random as _r
     R = _r.Random(seed); a = min(1, (t - t0) / 0.8)
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for i in range(n):
-        ch = _GL[R.randrange(len(_GL))]; sz = R.choice((60, 80, 110, 140))
+        ch = havuz[R.randrange(len(havuz))]; sz = R.choice((60, 80, 110, 140))
         x0 = R.uniform(0, W); y0 = R.uniform(0, H); vx = R.uniform(-30, 30); vy = R.uniform(-40, -10)
         x = (x0 + vx * (t - t0)) % W; y = (y0 + vy * (t - t0)) % H
         al = int(a * R.uniform(90, 200))
-        d.text((x, y), ch, font=ImageFont.truetype(CJK, sz), fill=tuple(renk) + (al,))
+        d.text((x, y), ch, font=(ImageFont.truetype(CJK, sz) if not harf else F(FIR, sz)), fill=tuple(renk) + (al,))
+    fr.paste(lay, (0, 0), lay)
+
+def draw_vizor(fr, t, c, t0):
+    """Telefon kamerası vizörü: köşe çizgileri, kırmızı kayıt noktası, elmaya kapanan odak karesi."""
+    if t < t0: return
+    d = ImageDraw.Draw(fr); a = eout((t - t0) / 0.5); L_ = 90; m = 70; col = (255, 255, 255)
+    for (x, y, sx, sy) in ((m, m, 1, 1), (W - m, m, -1, 1), (m, H - m, 1, -1), (W - m, H - m, -1, -1)):
+        d.line((x, y, x + sx * L_ * a, y), fill=col, width=6); d.line((x, y, x, y + sy * L_ * a), fill=col, width=6)
+    if int(t * 2) % 2 == 0: d.ellipse((m + 30, m + 30, m + 58, m + 58), fill=(230, 40, 40))
+    d.text((m + 72, m + 22), 'KAMERA', font=F(FIR, 36), fill=col)
+    u = eout((t - t0 - 0.3) / 0.6); r = 420 - 250 * u; cx, cy = c
+    if t > t0 + 0.3:
+        renk = (255, 214, 60) if u >= 1 else col
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                x0, y0 = cx + sx * r, cy + sy * r
+                d.line((x0, y0, x0 - sx * 50, y0), fill=renk, width=5); d.line((x0, y0, x0, y0 - sy * 50), fill=renk, width=5)
+
+def draw_piksel(fr, t, t0, dur):
+    """Elmanın görüntüsü sayı şeritlerine dönüşür: her hücreye o noktanın parlaklık değeri yazılır, satır satır akar."""
+    if t < t0: return
+    cs = 36; cols, rows = W // cs, H // cs; sm = fr.resize((cols, rows), Image.BILINEAR); px = sm.load()
+    a = min(1, (t - t0) / dur); lay = Image.new('RGBA', (W, H), (4, 6, 12, int(235 * min(1, a * 1.6)))); d = ImageDraw.Draw(lay); f = F(FIR, 22)
+    for j in range(rows):
+        vis = (a * 1.4 * rows) - j
+        if vis <= 0: continue
+        for i in range(cols):
+            r_, g_, b_ = px[i, j]; v = (r_ * 299 + g_ * 587 + b_ * 114) // 1000
+            kay = int(((t - t0) * 6 + i * 0.37 + j) % 10)
+            v2 = (v + kay * 17) % 256 if vis < 3 else v
+            d.text((i * cs + 2, j * cs + 7), f'{v2:03d}', font=f, fill=(min(255, r_ + 40), min(255, g_ + 40), min(255, b_ + 40), int(255 * min(1, vis / 2))))
     fr.paste(lay, (0, 0), lay)
 
 def end_card(fr, t):
@@ -339,7 +375,7 @@ def draw_overlays(fr, sh, t, box, geo):
             im = cached(('plate', n, s_), lambda: name_plate(n, s_)); dt = t - t0
             if dt >= 0: fr.paste(im, (round(-im.width + (90 + im.width) * eout(dt / 0.35)), 90), im)
         elif k == 'quote':
-            _, tx, who, x, y, t0, width = o
+            _, tx, who, x, y, t0, width = o; t0 = R(sh, t0)
             im = cached(('q', tx, who, width), lambda: lines_card([tx], width, 50, CARI, who)); paste_pop(fr, im, x * W, y * H, t, t0, -1.5)
         elif k == 'circle':
             _, px, py, rx, ry, t0 = o
@@ -359,7 +395,13 @@ def draw_overlays(fr, sh, t, box, geo):
         elif k == 'num':
             _, n, tx = o; im = cached(('num', n, tx), lambda: num_img(n, tx)); fr.paste(im, (round(W / 2 - im.width / 2), 60), im)
         elif k == 'chat': _, items, saat, x = o; draw_chat(fr, items, saat, x, t)
-        elif k == 'cjk': _, t0, n, seed, renk = o; draw_cjk(fr, t, t0, n, seed, renk)
+        elif k == 'cjk': _, t0, n, seed, renk, harf = o; draw_cjk(fr, t, t0, n, seed, renk, harf)
+        elif k == 'vizor': _, px, py, t0 = o; draw_vizor(fr, t, ipt(sh, box, geo, px, py), t0)
+        elif k == 'balon':
+            _, kim, metin, x, y, t0 = o; t0 = R(sh, t0)
+            if t >= t0:
+                im = cached(('bub', kim, metin), lambda: bubble_img(kim, metin)); paste_pop(fr, im, x * W, y * H, t, t0, 0)
+        elif k == 'piksel': _, t0, dur = o; draw_piksel(fr, t, t0, dur)
         elif k == 'end': end_card(fr, t)
     return fr
 
@@ -450,6 +492,24 @@ if __name__ == '__main__':
             ImageDraw.Draw(fr).text((6, 4), f"{i} {s['sid']}", font=F(FIR, 20), fill=(255, 255, 0))
             sh_.paste(fr, ((j % cols) * tw, (j // cols) * th))
         sh_.save(out, quality=72)
+    elif cmd == 'kontrol':   # metindeki çapa kelimeleri (yazı/damga/telefon zamanları) bloğun metninde var mı
+        def bul(b, spec):
+            m = re.match(r"^([^#>+\-]+)(?:#(\d+))?(>)?([+\-][0-9.]+)?$", spec); ww = nrm(m.group(1))
+            return len([w for w in TXT[b].split() if nrm(w).startswith(ww)]) >= int(m.group(2) or 1)
+        kotu = []
+        for b in ORDER:
+            for sh in L.get(b, []):
+                sp = [sh['son']] if 'son' in sh else []
+                for o in sh['ov']:
+                    if o[0] in ('tag', 'stamp'): sp.append(o[4])
+                    elif o[0] in ('quote', 'balon'): sp.append(o[5])
+                    elif o[0] == 'phone':
+                        for e in o[1]:
+                            if e[0] in ('yaz', 'akis'): sp += [e[2], e[3]]
+                            elif e[0] == 'vurgu': sp.append(e[1])
+                    elif o[0] == 'term': sp += [x for _, a_, b_ in o[1] for x in (a_, b_) if isinstance(x, str)]
+                kotu += [(b, x) for x in sp if isinstance(x, str) and not bul(b, x)]
+        print('eksik çapa:', kotu or 'yok')
     elif cmd == 'kare':
         frame_at(float(sys.argv[2])).save(sys.argv[3], quality=88)
     elif cmd == 'render':

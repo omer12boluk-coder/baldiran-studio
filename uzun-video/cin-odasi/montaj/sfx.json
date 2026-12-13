@@ -44,7 +44,7 @@
   },
   {
    "blok": "C24",
-   "vurgu": "Oysa",
+   "vurgu": "Ama",
    "ses": "vurus",
    "db": -7,
    "not": "Tek kelimesini bile anlamadın"
@@ -58,7 +58,7 @@
   },
   {
    "blok": "C30y",
-   "vurgu": "geçildi",
+   "vurgu": "geçti",
    "ses": "vurus",
    "db": -9,
    "not": "Turing'in sınavı geçildi"

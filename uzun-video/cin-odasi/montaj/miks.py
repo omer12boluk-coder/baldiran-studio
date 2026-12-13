@@ -9,7 +9,10 @@ def db(x): return 10 ** (x / 20)
 def ramp(n, up=True): r = np.linspace(0, 1, n, dtype=np.float32)[:, None]; return r if up else r[::-1]
 
 # 1) ses
-V = np.zeros((N, 1), np.float32); src = oku(plan.VOICE[0]['file'], 1); act = np.zeros(N, bool)
+V = np.zeros((N, 1), np.float32); act = np.zeros(N, bool)
+src = oku(plan.VOICE[0]['file'], 1) if plan.VOICE else None
+if not plan.VOICE:   # kayıt gelmeden önizleme: ses yok, müzik kısma yerleri tahmini altyazı sürelerinden
+    for a_, b_, _ in plan.CAPS: act[int(a_ * SR):int(b_ * SR)] = True
 for v in plan.VOICE:
     s = src[int(v['a'] * SR):int(v['b'] * SR)].copy(); f = int(0.01 * SR)
     s[:f] *= ramp(f); s[-f:] *= ramp(f, False)

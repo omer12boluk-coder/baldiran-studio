@@ -6,6 +6,6 @@ voice*/
 *.m4a
 *.wav
 sfx/
-voice_map.json
+voice_map*.json
 __pycache__/
 klasik/

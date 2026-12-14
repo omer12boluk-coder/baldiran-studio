@@ -1,4 +1,6 @@
-# Bu videoyu sen mi açtın? Özgür irade · kayıt blokları (v1, 14 Aralık 2026)
+# Bu videoyu sen mi açtın? Spinoza ve özgür irade · kayıt blokları (v1, 14 Aralık 2026)
+
+Başlık (Ömer seçti, 14 Ara): "Bu videoyu sen mi açtın? Spinoza ve özgür irade". Kapak: tek ışıkla aydınlanan yüz + "SEÇEN KİM?".
 
 Laplace'ın cini üzerinden özgür irade. Theseus gibi tek bir düşünce deneyi: soru 0:45'te soruluyor, adım adım sıkışıyor, ortada bir ters köşe (zar), sonra üç kısa cevap ve yine izleyicinin kendisi.
 Hedef uzunluk: yaklaşık 7 dakika (sayım aşağıda). Çin Odası 1163 kelimeyle 11:43 sürdü; bu metin onun yaklaşık üçte ikisi.

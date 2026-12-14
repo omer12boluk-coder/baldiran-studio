@@ -38,7 +38,7 @@ for k, (t0, f) in enumerate(BOL):
 MUZIK = {'C01': None, 'C02': None, 'C03': None, 'C04': None, 'C06': None,
          'cI': None, 'cII': None, 'cIII': None, 'cIV': None,
          'C20': 6, 'C08y': 6, 'C33': 6, 'C44': 8,
-         'C24': None, 'C29': None, 'C37': None, 'C43': None, 'C14': None, 'C49': None, 'C52': None,
+         'C24': None, 'C29': None, 'C37': None, 'C43': None, 'C43t': None, 'C14': None, 'C49': None, 'C52': None,
          'C53': None, 'C54-gorus': None, 'C54': None}
 bas, son = {}, {}
 for sh in plan.TL:

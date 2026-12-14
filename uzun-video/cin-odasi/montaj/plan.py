@@ -88,7 +88,7 @@ L = {
                                                    count('DOĞRU BULMA', 0, 70, .76, .3, 6.2, 1.6, '%{}')])],
  'C12': [S('eliza', fit=True, z0=1.0, z1=1.06, ov=[plate('ELİZA', 'Joseph Weizenbaum · MIT · 1966')])],
  'C13': [S('weiz', fit=True, z0=1.0, z1=1.06, ov=[quote('Beni onunla yalnız bırakır mısın?', 'Weizenbaum’un sekreteri', .5, .72, 2.4, 820)])],
- 'C14': [S('eliza', fit=True, z0=1.06, z1=1.12, dark=.55, ov=[title('Anlaşıldığını hissetmek', 'anlaşılmak demek değil.', 120)])],
+ 'C14': [S('eliza', fit=True, z0=1.06, z1=1.12, dark=.55, ov=[title('Anlaşıldığını hissetmek', 'kanıt değil.', 120)])],
  'C15': [S('lap', .5, .5, 1.0, 1.12, ov=[tag('BUGÜN · AYNI OYUN', .5, 0.16, .4, -2, 60)])],
  'C16': [S('lap', .45, .55, 1.25, 1.4, dark=.5, ov=[count('İNSAN SANILDI', 0, 73, .5, .42, 2.2, 2.0, '%{}'),
                                                      tag('GPT-4.5 · 2025', .5, 0.72, 1.0, 2, 52)])],
@@ -121,17 +121,21 @@ L = {
  'C35': [S('anton', .53, .6, 2.2, 1.0, son='yapay', ov=[tag('ADAM VE KİTAP BİRLİKTE?', .5, 0.73, .6, -2, 58)]),
          S('kal', .5, .5, 1.4, 1.6, dark=.45, ov=[cjk(.1, 60, 11, (239, 230, 212), '0123456789'), tag('MİLYARLARCA SAYI BİRLİKTE?', .5, 0.73, .5, 2, 56)])],
  'C36': [S('fried', .5, .35, 1.0, 1.12, fy1=.3, ov=[tag('BÜTÜN KİTAP KAFASINDA', .5, 0.73, .5, -2, 52)])],
- 'C37': [S('fried', .5, .3, 1.4, 1.6, ov=[cjk(.2, 34, 5), stamp('YİNE ANLAMIYOR', .5, 0.3, 9.1, -3, 84)])],
+ 'C37': [S('fried', .5, .3, 1.4, 1.6, son='yani', ov=[cjk(.2, 34, 5), stamp('YİNE ANLAMIYOR', .5, 0.3, 'yine#2', -3, 84)]),
+         S('cajal1', fit=True, z0=1.06, z1=1.12, dark=.35, ov=[tag('PARÇALAR BİRLEŞİNCE DE ANLAMIYOR', .5, 0.73, 'kimse', -2, 54)])],
  'C38': [S('robot', .5, .45, 1.0, 1.15, son='bir', ov=[num('2', 'ONA GÖZ VE EL VER')]),
          S('elma', .62, .45, 1.0, 1.25, fx1=.6, fy1=.4, ov=[tag('“ELMA”', .5, 0.2, 'belki', -3, 70)])],
  'C39': [S('robot', .55, .4, 1.4, 1.55, son='fotoğraf-0.3', ov=[tag('BUGÜN: GÖRÜYOR, DUYUYOR', .5, 0.73, .3, -2, 56)]),
          S('elma', .62, .45, 1.1, 1.3, fx1=.62, fy1=.42, ov=[('vizor', .62, .42, .2), ('balon', 'o', 'Bu bir elma.', .72, .2, 1.4)])],
  'C40': [S('elma', .62, .45, 1.3, 1.4, son='adam', ov=[('piksel', .3, 2.6)]),
-         S('kal', .5, .5, 1.5, 1.7, dark=.4, ov=[cjk(.1, 60, 9, (239, 230, 212), '0123456789'), tag('ADAM İÇİN DAHA FAZLA İŞ', .5, 0.73, 'sadece', 2, 58)])],
+         S('kal', .5, .5, 1.5, 1.7, dark=.4, ov=[cjk(.1, 60, 9, (239, 230, 212), '0123456789'), tag('ADAM İÇİN DAHA FAZLA İŞ', .5, 0.73, 'sadece', 2, 58)], son='yani'),
+         S('elma', .62, .45, 1.0, 1.15, ov=[stamp('GÖRMEK, BİLMEK DEĞİL', .5, 0.3, 'bildiği', -3, 80)])],
  'C41': [S('cajal_r', .5, .5, 1.0, 1.15, ov=[num('3', 'BEYNİ TAKLİT ET')])],
  'C42': [S('pompa', .5, .5, 1.0, 1.18, ov=[tag('HER SİNİR HÜCRESİ BİR MUSLUK', .5, 0.73, .8, -2, 54)]),
          S('pompa', .4, .45, 1.5, 1.7, ov=[stamp('BORULAR ÇİNCE ANLIYOR MU?', .5, 0.5, .6, -3, 78)])],
- 'C43': [S('turner', .5, .5, 1.0, 1.15, ov=[stamp('KOPYA FIRTINA ISLATMAZ', .5, 0.68, 'kimse', -4, 88)])],
+ 'C43': [S('turner', .5, .5, 1.0, 1.15, son='yani', ov=[stamp('KOPYA FIRTINA ISLATMAZ', .5, 0.68, 'kimse', -4, 88)]),
+         S('cajal_r', .5, .5, 1.15, 1.3, dark=.35, ov=[tag('BENZETME, BEYİN DEĞİL', .5, 0.73, 'benzetme', -2, 56)])],
+ 'C43t': [S('anton', .53, .6, 2.2, 1.6, dark=.25, ov=[stamp('İÇERİDE HÂLÂ ANLAYAN YOK', .5, 0.3, 'anlayan', -3, 76)])],
  # IV
  'C44': [S('tel2', .5, .5, 1.0, 1.0, ov=[phone(GEC + [('vurgu', 'seni')], z0=1.0, z1=1.3, odak=(0.35, 0.78))])],
  'C46': [S('anton', .49, .61, 2.2, 2.6, dark=.35, ov=[stamp('BU KİTABI KİMSE YAZMADI', .5, 0.68, 'kimse', -3, 74)])],
@@ -157,7 +161,7 @@ ATLA = {'C32'}                                  # 13 Ara: "abone olabilirsin" bl
 ORDER = [i for i, _, _ in BL if i not in ATLA] + ['C55']; TXT['C55'] = ''   # 15 sn konuşmasız bitiş ekranı
 WPS = 2.0; LEAD = 0.15; GAP = 0.75; FIRST_LEAD = 0.0; CHAPTER = 2.6
 # 13 Ara: "biraz susmalıyım, dinleyiciye nefes" notu: fikir değişimlerinden sonra ekstra sessizlik (sn)
-EK_ARA = {'C06': 1.2, 'C24': 1.5, 'C29': 1.2, 'C31': 1.2, 'C37': 1.0, 'C43': 1.5, 'C44': 0.8, 'C14': 1.5,
+EK_ARA = {'C06': 1.2, 'C24': 1.5, 'C29': 1.2, 'C31': 1.2, 'C37': 1.0, 'C43': 0.6, 'C43t': 1.5, 'C44': 0.8, 'C14': 1.5,
           'C47': 0.8, 'C49': 1.5, 'C51': 1.0, 'C52': 1.0, 'C53': 1.5}
 SESSIZ = {'C55': 15.0}                          # konuşmasız bitiş ekranı ("Haftaya görüşürüz" silindi)
 VMP = os.environ.get('VOICEMAP', os.path.join(KOK, 'voice_map.json'))

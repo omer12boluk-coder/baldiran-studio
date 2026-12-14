@@ -156,11 +156,11 @@ Görsel: Tablo: Caspar David Friedrich, Sis Denizi Üzerindeki Gezgin (1818). Ad
 
 Searle de diyor ki: Peki. Adam o kitabı baştan sona ezberlesin. Bütün kurallar kafasında olsun. Ne kitaba gerek kalsın, ne odaya.
 
-**C37** · ~14 sn
+**C37** · ~20 sn
 Ekranda: ARTIK SİSTEM O · YİNE ANLAMIYOR  
 Görsel: Tablonun üstüne Çince işaretler uçuşur, adamın etrafında döner.
 
-Artık her şey adamın kafasında. Çince soru geliyor, kuralı hatırlıyor, cevabı yazıyor. Peki şimdi Çince biliyor mu? Searle'e göre yine hayır. Yine ne yazdığını bilmiyor.
+Artık her şey adamın kafasında. Çince soru geliyor, kuralı hatırlıyor, cevabı yazıyor. Peki şimdi Çince biliyor mu? Searle'e göre yine hayır. Yine ne yazdığını bilmiyor. Yani parçaları bir araya getirmek, anlamayı getirmiyor. Kimse anlamıyorsa, hepsi birden de anlamıyor.
 
 **C38** · ~20 sn
 Ekranda: 2 · ONA GÖZ VE EL VER  
@@ -174,11 +174,11 @@ Görsel: Telefon kamerası bir elma fotoğrafı çeker, sohbet baloncuğu “Bu 
 
 Bu itiraz bugün çok önemli. Çünkü bugünkü yapay zekâlar fotoğraf görebiliyor, ses duyabiliyor.
 
-**C40** · ~14 sn
+**C40** · ~18 sn
 Ekranda: ADAM İÇİN DAHA FAZLA İŞ  
 Görsel: Kapının altından bu kez elmanın görüntüsü, sayı şeritleri halinde içeri akar.
 
-Searle'ün cevabı yine aynı. Kameranın gördüğü elma, odaya bir sürü sayı olarak giriyor. Adam bu sayılara bakıyor, kitaptan eşini buluyor. Ama elmayı hiç görmüyor. Sadece işi çoğaldı.
+Searle'ün cevabı yine aynı. Kameranın gördüğü elma, odaya bir sürü sayı olarak giriyor. Adam bu sayılara bakıyor, kitaptan eşini buluyor. Ama elmayı hiç görmüyor. Sadece işi çoğaldı. Yani telefonun “Bu bir elma” demesi, elmayı bildiği anlamına gelmiyor.
 
 **C41** · ~14 sn
 Ekranda: 3 · BEYNİ TAKLİT ET  
@@ -192,11 +192,17 @@ Görsel: Kod çizimi: odayı dolduran borular ve vanalar, adam vanaları açıp 
 
 Searle bunu su borularıyla anlattı. Beyindeki her hücrenin yerine bir musluk koy. Muslukları borularla birbirine bağla. Adam da muslukları açıp kapatsın. Su, beyindeki sinyallerin yolundan aksın. Şimdi sor kendine: Bu borular Çince biliyor mu?
 
-**C43** · ~8 sn
+**C43** · ~13 sn
 Ekranda: KOPYA FIRTINA ISLATMAZ  
 Görsel: Tablo: William Turner, Kar Fırtınası, Limandan Çıkan Buharlı Gemi (1842).
 
-Searle'e göre beyni kopyalamak, beyin olmak demek değil. Bilgisayarda bir fırtına yapabilirsin. Ama kimse ıslanmaz.
+Searle'e göre beyni kopyalamak, beyin olmak demek değil. Bilgisayarda bir fırtına yapabilirsin. Ama kimse ıslanmaz. Yani yapay zekâ beyne ne kadar benzerse benzesin, Searle'e göre yine sadece bir benzetme.
+
+**C43t** · ~10 sn
+Ekranda: İÇERİDE HÂLÂ ANLAYAN YOK  
+Görsel: Odadaki adam, kitabın başında.
+
+Üç itiraz, üç cevap, hep aynı sonuç. Makineyi ne kadar büyütürsen büyüt, ne kadar akıllı yaparsan yap, Searle'e göre içeride hâlâ anlayan kimse yok.
 
 ## IV. Telefonundaki oda
 
@@ -206,11 +212,11 @@ Görsel: C02'deki telefon ekranı geri gelir, saat yine 02.00.
 
 Şimdi en başa dönelim. Gece ikide gelen o cevap: “Seni çok iyi anlıyorum.”
 
-**C12y** · ~18 sn
+**C12y** · ~23 sn
 Ekranda: ELİZA · MIT · 1966  
 Görsel: ELİZA terminal ekranı.
 
-Bu cümle aslında çok eski bir numara. Bin dokuz yüz altmışlarda Joseph Weizenbaum diye biri, ELİZA adında basit bir program yazdı. Sen “Annemle kavga ettim” yazıyorsun. ELİZA soruyor: “Bana ailenden biraz bahseder misin?”
+Bu cümle aslında çok eski bir numara. Bin dokuz yüz altmışlarda Joseph Weizenbaum diye biri, ELİZA adında basit bir program yazdı. ELİZA hiçbir şey anlamıyordu. Sadece senin cümleni alıp soruya çeviriyordu. Sen “Annemle kavga ettim” yazıyorsun. ELİZA soruyor: “Bana ailenden biraz bahseder misin?”
 
 **C13** · ~14 sn
 Ekranda: “ODADAN ÇIKAR MISIN?”  
@@ -218,11 +224,11 @@ Görsel: Kod çizimi: terminalin başında bir kadın silüeti, kapıda duran bi
 
 Weizenbaum'un sekreteri, bu programın nasıl yazıldığını görmüştü. Hiçbir şey anlamadığını biliyordu. Ama bir gün Weizenbaum'a dönüp şunu dedi: “Biraz odadan çıkar mısın? ELİZA'yla yalnız konuşmak istiyorum.”
 
-**C14** · ~4 sn
-Ekranda: ANLAŞILMAK ≠ ANLAŞILDIĞINI HİSSETMEK  
+**C14** · ~9 sn
+Ekranda: HİSSETMEK KANIT DEĞİL  
 Görsel: Yazı, terminal ekranının üstüne altın renkte oturur.
 
-Yani anlaşıldığını hissetmek başka, gerçekten anlaşılmak başka.
+Yani makinenin anlamadığını bilsek bile, anlaşıldığımızı hissediyoruz. O gece ikide “Beni anlıyor” demen de bu yüzden bir kanıt değil.
 
 **C46** · ~10 sn
 Ekranda: BU KİTABI KİMSE YAZMADI  

@@ -125,6 +125,9 @@ Peki şimdi Çince biliyor mu?
 Searle'e göre yine hayır.
 Yine ne yazdığını bilmiyor.
 
+Yani parçaları bir araya getirmek, anlamayı getirmiyor.
+Kimse anlamıyorsa, hepsi birden de anlamıyor.
+
 İkinci itiraz şöyle.
 Adam kelimeleri anlamıyor, çünkü o kelimelerin anlattığı şeyleri hiç görmedi.
 O zaman makineye göz ve el verelim.
@@ -140,6 +143,8 @@ Kameranın gördüğü elma, odaya bir sürü sayı olarak giriyor.
 Adam bu sayılara bakıyor, kitaptan eşini buluyor.
 Ama elmayı hiç görmüyor.
 Sadece işi çoğaldı.
+
+Yani telefonun “Bu bir elma” demesi, elmayı bildiği anlamına gelmiyor.
 
 Üçüncü itiraz en iddialısı.
 Kitabı tamamen unutalım.
@@ -158,6 +163,11 @@ Searle'e göre beyni kopyalamak, beyin olmak demek değil.
 Bilgisayarda bir fırtına yapabilirsin.
 Ama kimse ıslanmaz.
 
+Yani yapay zekâ beyne ne kadar benzerse benzesin, Searle'e göre yine sadece bir benzetme.
+
+Üç itiraz, üç cevap, hep aynı sonuç.
+Makineyi ne kadar büyütürsen büyüt, ne kadar akıllı yaparsan yap, Searle'e göre içeride hâlâ anlayan kimse yok.
+
 
 — — — [2 SANİYE SUS, NEFES AL] — — —
 
@@ -167,6 +177,8 @@ Gece ikide gelen o cevap: “Seni çok iyi anlıyorum.”
 
 Bu cümle aslında çok eski bir numara.
 Bin dokuz yüz altmışlarda Joseph Weizenbaum [Cozıf Vayzınbaum] diye biri, ELİZA [İlayza] adında basit bir program yazdı.
+ELİZA hiçbir şey anlamıyordu.
+Sadece senin cümleni alıp soruya çeviriyordu.
 Sen “Annemle kavga ettim” yazıyorsun.
 ELİZA soruyor: “Bana ailenden biraz bahseder misin?”
 
@@ -175,7 +187,8 @@ Hiçbir şey anlamadığını biliyordu.
 Ama bir gün Weizenbaum'a dönüp şunu dedi: “Biraz odadan çıkar mısın?
 ELİZA'yla yalnız konuşmak istiyorum.”
 
-Yani anlaşıldığını hissetmek başka, gerçekten anlaşılmak başka.
+Yani makinenin anlamadığını bilsek bile, anlaşıldığımızı hissediyoruz.
+O gece ikide “Beni anlıyor” demen de bu yüzden bir kanıt değil.
 
 Odadaki kitapla bir farkı var ama.
 O kitabı biri oturup yazmıştı.

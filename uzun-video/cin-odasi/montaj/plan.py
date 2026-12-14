@@ -121,7 +121,7 @@ L = {
  'C35': [S('anton', .53, .6, 2.2, 1.0, son='yapay', ov=[tag('ADAM VE KİTAP BİRLİKTE?', .5, 0.73, .6, -2, 58)]),
          S('kal', .5, .5, 1.4, 1.6, dark=.45, ov=[cjk(.1, 60, 11, (239, 230, 212), '0123456789'), tag('MİLYARLARCA SAYI BİRLİKTE?', .5, 0.73, .5, 2, 56)])],
  'C36': [S('fried', .5, .35, 1.0, 1.12, fy1=.3, ov=[tag('BÜTÜN KİTAP KAFASINDA', .5, 0.73, .5, -2, 52)])],
- 'C37': [S('fried', .5, .3, 1.4, 1.6, son='yani', ov=[cjk(.2, 34, 5), stamp('YİNE ANLAMIYOR', .5, 0.3, 'yine#2', -3, 84)]),
+ 'C37': [S('fried', .5, .3, 1.4, 1.6, son='parçaları', ov=[cjk(.2, 34, 5), stamp('YİNE ANLAMIYOR', .5, 0.3, 'yine', -3, 84)]),
          S('cajal1', fit=True, z0=1.06, z1=1.12, dark=.35, ov=[tag('PARÇALAR BİRLEŞİNCE DE ANLAMIYOR', .5, 0.73, 'kimse', -2, 54)])],
  'C38': [S('robot', .5, .45, 1.0, 1.15, son='bir', ov=[num('2', 'ONA GÖZ VE EL VER')]),
          S('elma', .62, .45, 1.0, 1.25, fx1=.6, fy1=.4, ov=[tag('“ELMA”', .5, 0.2, 'belki', -3, 70)])],
@@ -166,7 +166,7 @@ EK_ARA = {'C06': 1.2, 'C24': 1.5, 'C29': 1.2, 'C31': 1.2, 'C37': 1.0, 'C43': 0.6
 SESSIZ = {'C55': 15.0}                          # konuşmasız bitiş ekranı ("Haftaya görüşürüz" silindi)
 VMP = os.environ.get('VOICEMAP', os.path.join(KOK, 'voice_map.json'))
 VM = json.load(open(VMP)) if os.path.exists(VMP) else {}
-CTP = os.path.join(KOK, 'soylenen.json')     # altyazı: Ömer'in gerçekten söylediği metin (blok -> metin)
+CTP = os.environ.get('SOYLENEN', os.path.join(KOK, 'soylenen.json'))     # altyazı: Ömer'in gerçekten söylediği metin (blok -> metin)
 CAPTXT = json.load(open(CTP)) if os.path.exists(CTP) else {}
 def snap(x): return round(x * FPS) / FPS
 

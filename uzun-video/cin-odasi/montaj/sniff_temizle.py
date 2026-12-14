@@ -14,9 +14,12 @@ yasak = np.zeros(nf, bool)
 for w in W: yasak[max(0, int(w[0] * 100) - 5):int(w[1] * 100) + 5] = True
 spans = []
 for e in E:
-    pe = max([w[1] for w in W if w[1] <= e['s'] + 0.05], default=0)
-    s0 = max(e['s'] - 0.03, pe + 0.04)
-    e0 = min(e['e'] + 0.03, e['e'] + e.get('gap', 1) - 0.03)
+    if 'gl' in e:  # spektral tarama: olay konuşmadan enerji çukuruyla ayrılmış; whisper'ın uzattığı kelime sonlarına güvenme
+        s0 = e['s'] - 0.02; e0 = min(e['e'] + 0.03, e['e'] + e['gr'] - 0.07)
+    else:
+        pe = max([w[1] for w in W if w[1] <= e['s'] + 0.05], default=0)
+        s0 = max(e['s'] - 0.03, pe + 0.04)
+        e0 = min(e['e'] + 0.03, e['e'] + e.get('gap', 1) - 0.03)
     spans.append((s0, e0))
     yasak[int(s0 * 100) - 2:int(e0 * 100) + 2] = True
 y = x.copy(); rap = []

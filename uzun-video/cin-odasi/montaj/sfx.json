@@ -9,7 +9,8 @@
   "gecis": {
    "baslik": "Swooshes, Whoosh, Boom, Scifi, Sub 03",
    "id": "epidemic_sound:c9bbff7a-a48e-4f09-ae0c-ee5ade76bed5",
-   "vurus_sn": 1.0
+   "vurus_sn": 1.0,
+   "kuyruk_sn": 0.6
   },
   "vurus": {
    "baslik": "Designed, Boom, Impact, Dark, Cinematic, Low HIt",
@@ -105,5 +106,6 @@
    "db": -8,
    "not": "Kapanış imzası: konuşmasız bitiş ekranı başında"
   }
- ]
+ ],
+ "_not_kuyruk": "kuyruk_sn: vuruştan bu kadar saniye sonra efekt 0.5 sn'de söner. gecis'in 4 sn'lik çıtırtılı alt bas kuyruğu konuşmanın altında karın guruldaması gibi duyuldu (Ömer, 4:10)."
 }

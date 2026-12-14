@@ -92,6 +92,9 @@ for y in cfg['yerler']:
     if y['blok'] not in plan.TXT: print('UYARI efekt bloğu yok', y['blok'], file=sys.stderr); continue
     d = cfg['dosyalar'][y['ses']]; kel = y['vurgu'].split()[0]
     t = plan.anc_abs(y['blok'], kel) - d['vurus_sn']; s = oku('sfx/' + y['ses'] + '.mp3', 2) * db(y['db'])
+    if 'kuyruk_sn' in d:  # vuruştan sonraki uzun alçak frekans kuyruğu (mide guruldaması gibi duyuluyor) kısa kesilir
+        k0 = int((d['vurus_sn'] + d['kuyruk_sn']) * SR); kf = int(0.5 * SR); s = s[:k0 + kf].copy()
+        s[k0:] *= np.cos(np.linspace(0, np.pi / 2, len(s) - k0))[:, None] ** 2
     i = max(0, int(t * SR)); s = s[:N - i]; S[i:i + len(s)] += s; yer.append((y['blok'], y['vurgu'], round(t + d['vurus_sn'], 2)))
 
 import anim_sfx

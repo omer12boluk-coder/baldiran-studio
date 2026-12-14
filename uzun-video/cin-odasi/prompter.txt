@@ -118,8 +118,6 @@ Searle de diyor ki: Peki.
 Adam o kitabı baştan sona ezberlesin.
 Bütün kurallar kafasında olsun.
 Ne kitaba gerek kalsın, ne odaya.
-Şu tablodaki adama bak.
-Odadan çıkmış, dağın tepesinde tek başına duruyor.
 
 Artık her şey adamın kafasında.
 Çince soru geliyor, kuralı hatırlıyor, cevabı yazıyor.
@@ -136,7 +134,6 @@ Belki o zaman “elma” kelimesi ona bir şey ifade eder.
 
 Bu itiraz bugün çok önemli.
 Çünkü bugünkü yapay zekâlar fotoğraf görebiliyor, ses duyabiliyor.
-Ekrana bak: Telefon elmanın fotoğrafını çekiyor ve “Bu bir elma” diyor.
 
 Searle'ün cevabı yine aynı.
 Kameranın gördüğü elma, odaya bir sürü sayı olarak giriyor.
@@ -158,10 +155,8 @@ Su, beyindeki sinyallerin yolundan aksın.
 Şimdi sor kendine: Bu borular Çince biliyor mu?
 
 Searle'e göre beyni kopyalamak, beyin olmak demek değil.
-Şu tabloya bak.
-Turner burada bir kar fırtınası resmetmiş.
-Ama tabloya dokunsan elin ıslanmaz.
-Bilgisayardaki fırtına da kimseyi ıslatmaz.
+Bilgisayarda bir fırtına yapabilirsin.
+Ama kimse ıslanmaz.
 
 
 — — — [2 SANİYE SUS, NEFES AL] — — —
@@ -172,7 +167,6 @@ Gece ikide gelen o cevap: “Seni çok iyi anlıyorum.”
 
 Bu cümle aslında çok eski bir numara.
 Bin dokuz yüz altmışlarda Joseph Weizenbaum [Cozıf Vayzınbaum] diye biri, ELİZA [İlayza] adında basit bir program yazdı.
-Ekrana bak.
 Sen “Annemle kavga ettim” yazıyorsun.
 ELİZA soruyor: “Bana ailenden biraz bahseder misin?”
 
@@ -195,12 +189,6 @@ Karşı taraf da şunu soruyor: Peki senin beynin ne yapıyor?
 Hücrelerin elektrikle çalışıyor.
 Hiçbiri tek başına bir şey anlamıyor.
 O zaman sen nasıl anlıyorsun?
-
-Şu tabloya bak.
-Kadının elinde bir mektup var.
-Başını kaldırmış, hizmetçisine bakıyor.
-Aklından ne geçiyor?
-Bilemiyoruz.
 
 Asıl rahatsız edici soru şu: En yakın arkadaşının seni anladığını nereden biliyorsun?
 Onun da içine bakamazsın.

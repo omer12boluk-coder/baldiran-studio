@@ -150,11 +150,11 @@ Görsel: Santiago Ramón y Cajal'ın sinir hücresi çizimleri (kamu malı). Tek
 
 Oda da böyle olabilir, diyorlar. Adam tek başına Çince bilmiyor, tamam. Ama adam, kitap, kâğıtlar, hepsi birlikte belki Çince biliyordur. Yapay zekânın içindeki milyarlarca sayı için de aynısını söylüyorlar: Hiçbiri tek başına bir şey bilmiyor, ama hepsi birlikte belki biliyor.
 
-**C36** · ~17 sn
+**C36** · ~12 sn
 Ekranda: KİTABI EZBERLE · AÇIK HAVADA ÇALIŞ  
 Görsel: Tablo: Caspar David Friedrich, Sis Denizi Üzerindeki Gezgin (1818). Adam artık odada değil, açıkta.
 
-Searle de diyor ki: Peki. Adam o kitabı baştan sona ezberlesin. Bütün kurallar kafasında olsun. Ne kitaba gerek kalsın, ne odaya. Şu tablodaki adama bak. Odadan çıkmış, dağın tepesinde tek başına duruyor.
+Searle de diyor ki: Peki. Adam o kitabı baştan sona ezberlesin. Bütün kurallar kafasında olsun. Ne kitaba gerek kalsın, ne odaya.
 
 **C37** · ~14 sn
 Ekranda: ARTIK SİSTEM O · YİNE ANLAMIYOR  
@@ -168,11 +168,11 @@ Görsel: Kod çizimi: odadaki kitabın yerine kameralı, kollu basit bir robot.
 
 İkinci itiraz şöyle. Adam kelimeleri anlamıyor, çünkü o kelimelerin anlattığı şeyleri hiç görmedi. O zaman makineye göz ve el verelim. Kamerası olsun, eli olsun. Bir elmayı görsün, tutsun. Belki o zaman “elma” kelimesi ona bir şey ifade eder.
 
-**C39** · ~12 sn
+**C39** · ~8 sn
 Ekranda: BUGÜN: GÖRÜYOR, DUYUYOR  
 Görsel: Telefon kamerası bir elma fotoğrafı çeker, sohbet baloncuğu “Bu bir elma” der.
 
-Bu itiraz bugün çok önemli. Çünkü bugünkü yapay zekâlar fotoğraf görebiliyor, ses duyabiliyor. Ekrana bak: Telefon elmanın fotoğrafını çekiyor ve “Bu bir elma” diyor.
+Bu itiraz bugün çok önemli. Çünkü bugünkü yapay zekâlar fotoğraf görebiliyor, ses duyabiliyor.
 
 **C40** · ~14 sn
 Ekranda: ADAM İÇİN DAHA FAZLA İŞ  
@@ -192,11 +192,11 @@ Görsel: Kod çizimi: odayı dolduran borular ve vanalar, adam vanaları açıp 
 
 Searle bunu su borularıyla anlattı. Beyindeki her hücrenin yerine bir musluk koy. Muslukları borularla birbirine bağla. Adam da muslukları açıp kapatsın. Su, beyindeki sinyallerin yolundan aksın. Şimdi sor kendine: Bu borular Çince biliyor mu?
 
-**C43** · ~14 sn
+**C43** · ~8 sn
 Ekranda: KOPYA FIRTINA ISLATMAZ  
 Görsel: Tablo: William Turner, Kar Fırtınası, Limandan Çıkan Buharlı Gemi (1842).
 
-Searle'e göre beyni kopyalamak, beyin olmak demek değil. Şu tabloya bak. Turner burada bir kar fırtınası resmetmiş. Ama tabloya dokunsan elin ıslanmaz. Bilgisayardaki fırtına da kimseyi ıslatmaz.
+Searle'e göre beyni kopyalamak, beyin olmak demek değil. Bilgisayarda bir fırtına yapabilirsin. Ama kimse ıslanmaz.
 
 ## IV. Telefonundaki oda
 
@@ -210,7 +210,7 @@ Görsel: C02'deki telefon ekranı geri gelir, saat yine 02.00.
 Ekranda: ELİZA · MIT · 1966  
 Görsel: ELİZA terminal ekranı.
 
-Bu cümle aslında çok eski bir numara. Bin dokuz yüz altmışlarda Joseph Weizenbaum diye biri, ELİZA adında basit bir program yazdı. Ekrana bak. Sen “Annemle kavga ettim” yazıyorsun. ELİZA soruyor: “Bana ailenden biraz bahseder misin?”
+Bu cümle aslında çok eski bir numara. Bin dokuz yüz altmışlarda Joseph Weizenbaum diye biri, ELİZA adında basit bir program yazdı. Sen “Annemle kavga ettim” yazıyorsun. ELİZA soruyor: “Bana ailenden biraz bahseder misin?”
 
 **C13** · ~14 sn
 Ekranda: “ODADAN ÇIKAR MISIN?”  
@@ -242,11 +242,11 @@ Görsel: Ramón y Cajal çizimi ile kural kitabı yan yana.
 
 Karşı taraf da şunu soruyor: Peki senin beynin ne yapıyor? Hücrelerin elektrikle çalışıyor. Hiçbiri tek başına bir şey anlamıyor. O zaman sen nasıl anlıyorsun?
 
-**C49** · ~19 sn
+**C49** · ~12 sn
 Ekranda: ONUN DA İÇİNE BAKAMAZSIN  
 Görsel: Tablo: Johannes Vermeer, Mektup (yaklaşık 1669-70, Rijksmuseum). İki kişi arasında bir kâğıt.
 
-Şu tabloya bak. Kadının elinde bir mektup var. Başını kaldırmış, hizmetçisine bakıyor. Aklından ne geçiyor? Bilemiyoruz. Asıl rahatsız edici soru şu: En yakın arkadaşının seni anladığını nereden biliyorsun? Onun da içine bakamazsın. Ondan da sadece cevaplarını duyuyorsun.
+Asıl rahatsız edici soru şu: En yakın arkadaşının seni anladığını nereden biliyorsun? Onun da içine bakamazsın. Ondan da sadece cevaplarını duyuyorsun.
 
 **C50** · ~12 sn
 Ekranda: ANLAMAK BEYİNDEN DOĞAR  

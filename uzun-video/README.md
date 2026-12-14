@@ -7,6 +7,7 @@ Yöntemin tamamı: `.claude/skills/baldiran-uzun-video/SKILL.md` (önce onu oku)
 | `theseus/` | Theseus'un Gemisi (YouTube AvhcztHQWzM, 11 Aralık 2026). Çalışan kodun tamamı: çekim planı, render, ses hizalama, miks, kapak, Shorts. Yeni video için bu klasörü kopyala. |
 | `theseus/metin/` | Okuma metni, kayıt blokları, YouTube başlık/açıklama/etiketleri. |
 | `cin-odasi/` | Sıradaki video: "Yapay zekâ seni anlıyor mu?" (Searle'ün Çin Odası). Senaryo, kayıt blokları, notlar ve noir sahneler (`anim/`). Ömer'in kaydı bekleniyor. |
+| `ozgur-irade/` | Sıradaki video: özgür irade, Laplace'ın cini (14 Aralık 2026). Kayıt blokları, prompter, başlık/kapak fikirleri. Ömer'in kaydı bekleniyor. |
 | `ortak/noir/` | Noir silüet animasyon motoru ve figürler (beceri: `.claude/skills/baldiran-noir/`). |
 | `cin-odasi/anim/` | Çin Odası'nın noir sahneleri: `python3 ciz.py C22 out.mp4`. |
 | `cin-odasi/montaj/` | Çin Odası v3 kurgusu (`plan.py`, `miks.py`, `sfx.json`). Kayıt günü: `cin-odasi/kayit-gunu.md`. |

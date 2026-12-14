@@ -161,8 +161,11 @@ ATLA = {'C32'}                                  # 13 Ara: "abone olabilirsin" bl
 ORDER = [i for i, _, _ in BL if i not in ATLA] + ['C55']; TXT['C55'] = ''   # 15 sn konuşmasız bitiş ekranı
 WPS = 2.0; LEAD = 0.15; GAP = 0.75; FIRST_LEAD = 0.0; CHAPTER = 2.6
 # 13 Ara: "biraz susmalıyım, dinleyiciye nefes" notu: fikir değişimlerinden sonra ekstra sessizlik (sn)
-EK_ARA = {'C06': 1.2, 'C24': 1.5, 'C29': 1.2, 'C31': 1.2, 'C37': 1.0, 'C43': 0.6, 'C43t': 1.5, 'C44': 0.8, 'C14': 1.5,
-          'C47': 0.8, 'C49': 1.5, 'C51': 1.0, 'C52': 1.0, 'C53': 1.5}
+# Nefes durakları (14 Ara, Ömer: "bazı yerlerde sustur, duraklat, izleyici nefes alsın"): sonuç cümlelerinden
+# ("Yani ..."), itiraz/cevap kapanışlarından ve bölüm geçişlerinden sonra 1-2 sn sessizlik. Müzik bu anlarda susar (miks.py).
+EK_ARA = {'C06': 1.2, 'C24': 1.8, 'C28b': 1.0, 'C29': 1.8, 'C16y': 1.0, 'C30y': 1.0, 'C31': 1.5, 'C37': 1.8, 'C40': 1.5,
+          'C43': 1.0, 'C43t': 2.0, 'C44': 1.0, 'C13': 1.2, 'C14': 1.8, 'C47': 0.8, 'C49': 1.8, 'C51': 1.5, 'C52': 1.2, 'C53': 1.8}
+NEFES = 1.0                                       # EK_ARA bundan büyükse o duraklamada müzik de susar
 SESSIZ = {'C55': 15.0}                          # konuşmasız bitiş ekranı ("Haftaya görüşürüz" silindi)
 VMP = os.environ.get('VOICEMAP', os.path.join(KOK, 'voice_map.json'))
 VM = json.load(open(VMP)) if os.path.exists(VMP) else {}

@@ -48,6 +48,7 @@ kap = np.zeros(N, np.float32)
 for b, d in MUZIK.items():
     if b not in bas: print('UYARI müzik bloğu yok', b, file=sys.stderr); continue
     a = bas[b]; e = son[b] if d is None else min(son[b], a + d)
+    if plan.EK_ARA.get(b, 0) >= plan.NEFES: e = min(e, son[b] - plan.GAP - plan.EK_ARA[b] + 0.2)   # nefes durağında müzik susar
     kap[int(a * SR):int(e * SR)] = 1
 # ducking: ses varken -13 dB; açılıp kapanma yumuşak (müzik kapısı 1.5 sn giriş / 2.5 sn çıkış)
 g = (np.where(act, db(-13), 1.0) * kap).astype(np.float32); hop = 480; gg = g[::hop].copy()

@@ -16,6 +16,7 @@ Bu dosya, Baldıran işinin bugünkü durumunu ve Ömer'in kurallarını tek yer
 - Sade, açık, doğal cümleler; Ömer'in bile anlamadığı yer kalmasın. Espri ya da imalı laf yok (Çin Odası'ndaki "cevap komik" satırı bu yüzden çıkarıldı).
 - Ana soruya ~1:00'e kadar varılır; arka plan araya serpiştirilir (Theseus izlenme verisi: mit bölümünde düşüş).
 - Kapanışta "Yorumlara yaz", "abone ol", "haftaya görüşürüz" gibi zorlama satırlar YOK.
+- Anlatım ekranla konuşsun (14 Ara, her video için): metne birkaç "Şu tabloya bak", "Ekrana bak" anı konur ve ekran tam o anda o şeyi gösterir (tablo, telefon sohbeti, terminal, not). Önce metne/prompter'a yazılır; Ömer okuduktan sonra görsel onun gerçek zamanlamasına oturtulur. Betimlemeyi abartma: oda sahnesini "kapı tıklanıyor, pencere yok" diye canlandırma denemesini "fazla betimlenmiş" diye geri çevirdi.
 
 **Görsel**
 - Yalnız **gerçek, kamu malı tablolar/fotoğraflar** (Wikimedia Commons). Yapay zekâ görseli, noir ya da düz çizim "AI slop" sayıldı, kullanılmıyor.

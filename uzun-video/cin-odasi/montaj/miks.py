@@ -13,10 +13,32 @@ V = np.zeros((N, 1), np.float32); act = np.zeros(N, bool)
 src = oku(plan.VOICE[0]['file'], 1) if plan.VOICE else None
 if not plan.VOICE:   # kayıt gelmeden önizleme: ses yok, müzik kısma yerleri tahmini altyazı sürelerinden
     for a_, b_, _ in plan.CAPS: act[int(a_ * SR):int(b_ * SR)] = True
+def oda_yatagi(x, n):
+    # 14 Ara (Ömer: "kesimlerde her şey tamamen sessiz, konuşurken ise ufacık arka plan sesi var, sürekli cut hissi"):
+    # bloklar arası boşluklar dijital sessizlik yerine Ömer'in kendi oda sesiyle dolar. İşlenmiş kaydın en sessiz
+    # karelerinden spektrum çıkarılır, aynı renkte gürültü üretilir ve seviyesi eşlenir.
+    x = x[:, 0].astype(np.float64); fr = 480; m = len(x) // fr
+    d = 20 * np.log10(np.sqrt((x[:m * fr].reshape(m, fr) ** 2).mean(1)) + 1e-12)
+    q = np.where(d <= np.percentile(d, 8))[0]; L = 2048; w = np.hanning(L); P = np.zeros(L // 2 + 1); k = 0
+    for j in q:
+        c = x[j * fr: j * fr + L]
+        if len(c) == L: P += np.abs(np.fft.rfft(c * w)) ** 2; k += 1
+    hedef = np.sqrt(np.mean(np.concatenate([x[j * fr:(j + 1) * fr] for j in q]) ** 2))
+    B = 1 << 18; H = np.interp(np.linspace(0, 1, B // 2 + 1), np.linspace(0, 1, L // 2 + 1), np.sqrt(P / k))
+    y = np.zeros(n + B); hw = np.hanning(B); rng = np.random.default_rng(7)
+    for i in range(0, n + B // 2, B // 2):
+        z = np.fft.irfft(H * np.exp(2j * np.pi * rng.random(B // 2 + 1)), B) * hw
+        y[i:i + B] += z[:len(y) - i]
+    y = y[B // 2:B // 2 + n]; y *= hedef / (np.sqrt(np.mean(y ** 2)) + 1e-12)
+    print('oda yatağı', round(20 * np.log10(hedef), 1), 'dB', file=sys.stderr)
+    return y.astype(np.float32)[:, None]
+wv = np.zeros((N, 1), np.float32)
 for v in plan.VOICE:
-    s = src[int(v['a'] * SR):int(v['b'] * SR)].copy(); f = int(0.01 * SR)
-    s[:f] *= ramp(f); s[-f:] *= ramp(f, False)
-    i = int(v['at'] * SR); s = s[:N - i]; V[i:i + len(s)] += s; act[i:i + len(s)] = True
+    s = src[int(v['a'] * SR):int(v['b'] * SR)].copy(); f = int(0.04 * SR)
+    i = int(v['at'] * SR); s = s[:N - i]; r = np.ones((len(s), 1), np.float32)
+    r[:f] = np.sin(np.linspace(0, np.pi / 2, f, dtype=np.float32))[:, None] ** 2; r[-f:] = r[:f][::-1]
+    V[i:i + len(s)] += s * r; wv[i:i + len(s)] = np.maximum(wv[i:i + len(s)], r); act[i:i + len(s)] = True
+if plan.VOICE: V += oda_yatagi(src, N) * (1 - wv)   # sesin olmadığı her yerde oda sesi, 40 ms çapraz geçişle
 
 # 2) müzik: bölüm başına bir parça, -22 LUFS, 2.5 sn geçiş
 # 13 Ara: Ömer önceki müziği beğenmedi ("klasik kullanalım"). Hepsi kamu malı piyano kayıtları (Wikimedia Commons).
@@ -48,13 +70,19 @@ kap = np.zeros(N, np.float32)
 for b, d in MUZIK.items():
     if b not in bas: print('UYARI müzik bloğu yok', b, file=sys.stderr); continue
     a = bas[b]; e = son[b] if d is None else min(son[b], a + d)
-    if plan.EK_ARA.get(b, 0) >= plan.NEFES: e = min(e, son[b] - plan.GAP - plan.EK_ARA[b] + 0.2)   # nefes durağında müzik susar
     kap[int(a * SR):int(e * SR)] = 1
-# ducking: ses varken -13 dB; açılıp kapanma yumuşak (müzik kapısı 1.5 sn giriş / 2.5 sn çıkış)
+# 14 Ara (Ömer: "bölümün tamamında müziği kapatmak değildi, sadece cümleyi tahayyül edecek ufak bir zaman"):
+# müzik artık anlatım bloklarında da susmaz; MUZIK dışındaki yerlerde 7 dB daha alçak çalar.
+# Nefes duraklarında müzik yükselmez, sesin altındaki seviyede kalır (kısa bir alçalma gibi duyulur).
+kap = np.maximum(kap, db(-7)).astype(np.float32)
+for b in plan.ORDER:
+    if plan.EK_ARA.get(b, 0) >= plan.NEFES and b in son:
+        t = son[b] - plan.GAP - plan.EK_ARA[b]; act[int(t * SR):int((son[b]) * SR)] = True
+# ducking: ses varken -13 dB; yükselme 1.4 sn, alçalma 0.35 sn
 g = (np.where(act, db(-13), 1.0) * kap).astype(np.float32); hop = 480; gg = g[::hop].copy()
 for i in range(1, len(gg)):
     up = gg[i] > gg[i - 1]
-    c = (1.5 if up else 2.5) if (g[i * hop] == 0 or g[(i - 1) * hop] == 0) else (1.4 if up else 0.35)
+    c = 1.4 if up else 0.35
     al = 1 - np.exp(-hop / SR / c * 4.6); gg[i] = gg[i - 1] + (gg[i] - gg[i - 1]) * al
 M *= np.repeat(gg, hop)[:N, None]
 

@@ -112,7 +112,9 @@ L = {
  'C28b': [S('kutup', .5, .5, 1.0, 1.12, son='ama', ov=[tag('SIRADAKİ KELİME?', .5, 0.73, 'sırada', 2, 58)]),
           S('anton', .49, .61, 2.0, 2.3, dark=.3, ov=[stamp('NE YAZDIĞINI BİLMİYOR', .5, 0.3, 'yazdığını', -3, 74)])],
  'C29': [S('kal', .5, .5, 1.2, 1.3, dark=.62, ov=[quote('Doğru cevap vermek, anlamak demek değil.', 'John Searle', .5, .5, .3, 900)])],
- 'C30y': [S('eliza', fit=True, z0=1.0, z1=1.05, dark=.35, ov=[stamp('SINAV GEÇİLDİ', .5, 0.36, 'geçti', -4, 90), stamp('ANLAYAN YOK', .5, 0.66, 'oysa', 3, 90)])],
+ # 14 Ara (Ömer: "ELİZA kısmı çok alakasız bir yerde giriyor"): ELİZA görseli yalnız ELİZA anlatılırken (C12y-C14).
+ 'C30y': [S('lap', .45, .55, 1.4, 1.5, dark=.4, son='çin', ov=[stamp('SINAV GEÇİLDİ', .5, 0.4, 'geçti', -4, 90)]),
+          S('kapi', .5, .5, 1.0, 1.08, dark=.4, ov=[stamp('ANLAYAN YOK', .5, 0.6, 'oysa', 3, 90)])],
  'C31': [S('lap', .45, .55, 1.3, 1.45, dark=.5, ov=[count('İNSAN SANILDI', 73, 73, .5, .4, 0, .1, '%{}'), tag('%73 = İYİ BİR KİTAP', .5, 0.7, 'kitabı', -2, 60)])],
  'C32': [S('kapi', .5, .5, 1.04, 1.1, dark=.55, ov=[title('ABONE OL', 'Her hafta bir soru daha', 150)])],
  # III
@@ -162,10 +164,11 @@ ORDER = [i for i, _, _ in BL if i not in ATLA] + ['C55']; TXT['C55'] = ''   # 15
 WPS = 2.0; LEAD = 0.15; GAP = 0.75; FIRST_LEAD = 0.0; CHAPTER = 2.6
 # 13 Ara: "biraz susmalıyım, dinleyiciye nefes" notu: fikir değişimlerinden sonra ekstra sessizlik (sn)
 # Nefes durakları (14 Ara, Ömer: "bazı yerlerde sustur, duraklat, izleyici nefes alsın"): sonuç cümlelerinden
-# ("Yani ..."), itiraz/cevap kapanışlarından ve bölüm geçişlerinden sonra 1-2 sn sessizlik. Müzik bu anlarda susar (miks.py).
+# ("Yani ..."), itiraz/cevap kapanışlarından ve bölüm geçişlerinden sonra 1-2 sn duraklama. Boşluk oda sesiyle dolar;
+# müzik susmaz, sesin altındaki seviyede kalır (miks.py; 14 Ara: "bölümün tamamında müziği kapatmak değildi").
 EK_ARA = {'C06': 1.2, 'C24': 1.8, 'C28b': 1.0, 'C29': 1.8, 'C16y': 1.0, 'C30y': 1.0, 'C31': 1.5, 'C37': 1.8, 'C40': 1.5,
           'C43': 1.0, 'C43t': 2.0, 'C44': 1.0, 'C13': 1.2, 'C14': 1.8, 'C47': 0.8, 'C49': 1.8, 'C51': 1.5, 'C52': 1.2, 'C53': 1.8}
-NEFES = 1.0                                       # EK_ARA bundan büyükse o duraklamada müzik de susar
+NEFES = 1.0                                       # EK_ARA bundan büyükse o duraklamada müzik yükselmez (miks.py)
 SESSIZ = {'C55': 15.0}                          # konuşmasız bitiş ekranı ("Haftaya görüşürüz" silindi)
 VMP = os.environ.get('VOICEMAP', os.path.join(KOK, 'voice_map.json'))
 VM = json.load(open(VMP)) if os.path.exists(VMP) else {}

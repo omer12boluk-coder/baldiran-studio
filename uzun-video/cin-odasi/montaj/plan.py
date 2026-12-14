@@ -73,7 +73,7 @@ L = {
  'C02': [S('tel', .5, .5, 1.0, 1.0, ov=[phone([('yaz', MSG1, 'telefonu', 'yazıyorsun>'), ('akis', AI1, 'seni', 'anlıyorum>')])])],
  'C03': [SP(dict(img='mark1', fx=.5, fy=.4, z0=1.2, z1=1.3), dict(img='tel', fx=.5, fy=.5, z0=1.2, z1=1.3),
             la='MAKİNE O', lb='BENİ BENDEN İYİ ANLIYOR')],
- 'C04': [S('tel', .5, .5, 1.0, 1.0, ov=[phone(GEC + [('akis', 'Ne hissettiğini biliyorum.', 'hangisini', 'sorun>'), ('akis', 'Yalnız değilsin.', 'makinenin', 'bakamıyorsun>')]),
+ 'C04': [S('tel', .5, .5, 1.0, 1.0, ov=[phone(GEC + [('akis', 'Ne hissettiğini biliyorum.', 'hangisin', 'sorun>'), ('akis', 'Yalnız değilsin.', 'makinenin', 'bak>')]),
                                                  stamp('ELİNDE SADECE CEVAPLAR VAR', .81, .42, 'elinde', -6, 50)])],
  'C05': [S('remb', .5, .5, 1.0, 1.1, ov=[tag('1980 · BİR ADAM, BİR KİTAP, BİR ODA', .5, 0.16, .6, -2, 50)]),
          S('remb', .36, .62, 1.6, 2.0, fx1=.4, fy1=.6)],

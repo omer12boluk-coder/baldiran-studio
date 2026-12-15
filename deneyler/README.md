@@ -1,6 +1,6 @@
-# Deneyler (REDDEDİLDİ — yalnız referans)
+# Deneyler (referans)
 
-Ömer bu tarzları beğenmedi ("AI slop" / "karakalemi beğenmedim"). Yeni videolarda kullanılmaz; gerçek kamu malı tablolar kullanılır (bkz. `HANDOFF.md`).
+Eski tarz denemeleri. O videolar için Ömer'e uymamıştı ("AI slop" / "karakalemi beğenmedim"); bu bir yorum, yasak değil. İstenirse yeniden kullanılabilir.
 
 | Klasör | Ne |
 |---|---|

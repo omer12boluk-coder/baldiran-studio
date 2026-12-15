@@ -1,15 +1,13 @@
 ---
 name: baldiran-noir
-description: Baldıran kanalının animasyonlu sahneleri (Turing deneyi, Çin Odası gibi kurgu sahneleri) için zorunlu tarz. Noir silüet: karanlık oda, tek sıcak ışık, siyah silüetler, kodla çizilir, kredisiz. Uzun video, Shorts ya da kapakta animasyon/canlandırma gerektiğinde kullan.
+description: Baldıran kanalı için noir silüet animasyon motoru (karanlık oda, tek sıcak ışık, siyah silüetler, kodla çizilir, kredisiz). Bir videoda bu tarz seçilirse kullan; tarz seçimi serbest.
 ---
 
 # Baldıran noir silüet tarzı
 
-Ömer 12 Aralık 2026'da altı tarz arasından (noir, kâğıt kesik, hamur, düz vektör, suluboya, tebeşir) **noir silüeti** seçti. Bundan sonraki bütün animasyonlu sahneler bu tarzla yapılır. Başka tarz denemek için önce Ömer'e sor.
+Bu tarz 12 Aralık 2026'da Çin Odası için seçilip denendi. Bir araç olarak burada duruyor; hangi videoda hangi tarzın kullanılacağı serbest.
 
-Elenenler: karakalem (beğenmedi), yapay zekâ görseli, "paint çizimi" gibi duran düz çizimler, tamamen kodla yapılmış yavaş videolar.
-
-## Görsel kurallar
+## Tarzın görünüşü
 - **Fon:** lacivert-siyah (#090b12 civarı), zemin çizgisinin altı biraz açık. Sis, film greni ve vinyet her karede.
 - **Tek ana ışık:** altın (#ffdb99 civarı) asılı lamba veya kapı aralığı. Işık hacimli koni olarak görünür, yerde ışık havuzu yapar, hafifçe titrer.
 - **İkinci ışık gerekirse soğuk mavi:** kapı altı, ekran, telefon. Asla üçüncü bir renk yok (terminal yazısı gibi küçük ayrıntılar hariç).
@@ -18,7 +16,7 @@ Elenenler: karakalem (beğenmedi), yapay zekâ görseli, "paint çizimi" gibi du
 - **Vurgu öğeleri** (soru işareti, elle çizilen çember, başlık, %73 gibi rakam) parlayan altın, Anton fontu.
 - Kanal renkleri: lacivert #0e1220, altın #deb25c, krem #efe6d4.
 
-## Hareket kuralları
+## Hareket
 - Durağan kare yok: her planda en az hafif kamera kayması/yakınlaşma (`kamera()`), lamba titremesi ve sis kayması zaten var.
 - Hızlı, sade hareketler: kâğıt kayar, baş döner, sayfa çevrilir, kapı kapanır, perde titrer. Ayrıntılı el/yüz animasyonu yok.
 - Uzun aksiyonu (ör. kâğıt gelir → eşleştirilir → geri gider) 2-3 plana böl, planlar arası kesme.
@@ -35,5 +33,5 @@ Elenenler: karakalem (beğenmedi), yapay zekâ görseli, "paint çizimi" gibi du
 ## Kontrol listesi
 1. Her yeni sahneden önce `--kare` ile 2-3 kare çiz, bak: silüet okunuyor mu, ışık tek kaynaktan mı geliyor, yazı kırpılmış mı.
 2. `kontak` ile bütün sahneleri yan yana gör; aynı odadaki sahnelerde lamba, kapı, masa aynı yerde kalsın (süreklilik).
-3. Kredi harcama, yapay zekâ görseli kullanma. Ömer'in onayı olmadan hiçbir şeyi yükleme ya da yayınlama.
+3. Kredi harcamadan önce maliyeti Ömer'e söyle. Ömer'in onayı olmadan herkese açık yayın yok.
 4. Maskot fikri: aynı silüet adam (profil, lamba altında) ileride kanal maskotu/profil resmi olabilir; Ömer karar verince burada not et.

@@ -13,9 +13,9 @@ Yöntemin tamamı: `.claude/skills/baldiran-uzun-video/SKILL.md` (önce onu oku)
 | `cin-odasi/montaj/` | Çin Odası v3 kurgusu (`plan.py`, `miks.py`, `sfx.json`). Kayıt günü: `cin-odasi/kayit-gunu.md`. |
 | `cin-odasi/kapak/` | Kapak betikleri; güncel olan `make9.py` (N1/N2/N3). |
 | `cin-odasi/eski-metinler/` | Metnin eski sürümleri (kameralı, v2, hamburgerli). |
-| `ses-kurallari.md` | Müzik ve efekt kuralları (güncel tam hâli: `../ses/ses-kurallari.md`). |
+| `ses-kurallari.md` | Müzik ve efekt lisans notları (tam hâli: `../ses/ses-kurallari.md`). |
 
-Güncel durum ve Ömer'in kuralları: `../HANDOFF.md`.
+Güncel durum ve çalışma notları: `../HANDOFF.md`.
 
 ## Hızlı başlangıç (Theseus'u yeniden üretmek)
 ```bash

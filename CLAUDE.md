@@ -1,7 +1,8 @@
 # Baldıran — kanal stüdyosu (Claude Code devir notu)
 
 Ömer Bölük'ün yüzsüz, Türkçe felsefe/tarih YouTube kanalı **Baldıran** için video üretim projesi.
-Bu dosyayı her oturumun başında oku. **En güncel durum ve Ömer'in kuralları: `HANDOFF.md` (13 Aralık 2026). Bu dosyayla çelişirse HANDOFF geçerlidir.** Bu projede Superpowers kullanılıyor: yeni bir video = önce `brainstorming`, sonra plan, sonra onay.
+Bu dosyayı her oturumun başında oku. **En güncel durum ve çalışma notları: `HANDOFF.md` (13 Aralık 2026).**
+**Ömer'in yorumları öneri, kural değil; yaratıcı kararlar serbest.** Yeni bir tarz, yapı ya da fikir denemek için izin gerekmez; yalnız para, yayın ve büyük yeni işler önce Ömer'le konuşulur (aşağıda). Bu projede Superpowers kullanılıyor: yeni bir video = önce `brainstorming`, sonra plan, sonra onay.
 Superpowers becerileri projenin içinde: `.claude/skills/` (sürüm notu `.claude/skills/SUPERPOWERS.md`). **Oturumun başında `.claude/skills/using-superpowers/SKILL.md` oku**; beceri listesinde görünmüyorsa ilgili `SKILL.md` dosyasını elle aç (yeni video → `brainstorming` → `writing-plans` → onay → `executing-plans`; hata → `systematic-debugging`; bitti demeden önce → `verification-before-completion`).
 
 ## Kanal
@@ -10,38 +11,33 @@ Superpowers becerileri projenin içinde: `.claude/skills/` (sürüm notu `.claud
 - Hedef: para kazanmayı açmak (ilk kapı: 500 abone + 90 günde 3 yükleme + 12 ayda 3.000 saat uzun video VEYA 90 günde 3M Shorts izlenmesi). Para önemli değil, açılması önemli.
 - Karargâh sayfası (claude.ai artifact): slug `2e1f8273-2f36-4064-8361-c153be142a50` — videolar tablosu, konu sırası, yapılacaklar.
 
-## ALTIN KURAL: Önce onay
-Ömer'in sohbette söylediği fikirler ("ileride…", "deneyelim", "karma olsun") **üretim izni değildir**.
-Yeni bir video için kredi harcamadan / render başlatmadan önce **video künyesi** sun ve "yap" bekle:
-konu · açı · kanala uyumu · başlık · ilk cümle (kanca) · stil (kod / tablo / karma) · süre · tahmini kredi.
-Konsept dışı konularda (savaşlar, Osmanlı vb.) ayrıca "kanala uyar mı?" diye sor.
-Bitmiş videoyu önce Ömer'e göster; "planla / yayınla" demeden yayına alma.
-Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
+## Ömer'e sorulacaklar
+- Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
+- Yayın kararı Ömer'in: bitmiş videoyu önce göster, "yayınla" demeden herkese açık yayına alma.
+- Büyük bir yeni işe (yeni video, yön değişikliği) girmeden önce Ömer'le kısaca konuş, sonra yap.
 
 ## Instagram (5 Aralık 2026)
 - Hesap: **@baldirantv** (eski omerboluk.tech), Üretici hesap, Ertel hesaplarından AYRI Hesaplar Merkezi'nde (5 Ara taşındı). vidIQ'ya bağlı: platformAccountId `29138653849151023`, canPublish true.
 - İletişim e-postası hâlâ doseersatis@ (Ertel); Ömer kendi Gmail'ine geçirecek — Meta değişikliği geçici kilitledi, 24-48 saat sonra accountscenter.instagram.com'dan denenecek.
 - vidIQ bağlantı adresi iPhone'da Instagram uygulamasına atlıyor ("profil mevcut değil") → adresi Safari adres çubuğuna YAPIŞTIR ya da bilgisayarda aç.
 - Reels sırası (her gün 19:30, günde 1): 5 Ara Sokrates (Ömer isteğiyle 12:55'te atıldı: https://www.instagram.com/reel/DgkACDiKhHS/) · 6 Marcus · 7 Diyojen · 8 Farabi · 9 Platon · 10 Theseus (YouTube'a çıktıysa). Hatırlatıcılar claude.ai zamanlanmış görevleri 'Baldıran Reels: …' (yeni sohbete bağlı).
-- **Kapak sorunu (5 Ara):** vidIQ Reels aracı kapak resmi seçtirmiyor, Instagram videonun ilk karesini alıyor (Sokrates Reels'i kapaksız/silik göründü). Kural: Reels için YouTube linki yerine kendi mp4'ümüzü ver (`vidiq_video_upload` localFile) ve videonun İLK 1-2 karesi kapak gibi olsun (başlık + görsel, kararmadan başlamasın). Eski videolar için Ömer kapağı uygulamadan elle değiştirir.
+- **Kapak sorunu (5 Ara):** vidIQ Reels aracı kapak resmi seçtirmiyor, Instagram videonun ilk karesini alıyor (Sokrates Reels'i kapaksız/silik göründü). Çözüm: Reels için YouTube linki yerine kendi mp4'ümüzü ver (`vidiq_video_upload` localFile) ve videonun İLK 1-2 karesi kapak gibi olsun (başlık + görsel, kararmadan başlamasın). Eski videolar için Ömer kapağı uygulamadan elle değiştirir.
 - **Ömer'in kalıcı izni:** YouTube'a yayınlanmasına onay verilen her Shorts, YouTube'dan ~1 gün sonra aynı Reels olarak Instagram'a da gider; ayrıca onay sorulmaz (`vidiq_instagram_publish_reel`, videoUrl = YouTube linki). Açıklama Türkçe + 5-8 etiket + kaynak. Onaylanmamış hiçbir şey gitmez.
 - Ertel / telefon tamiri içerikleri bu hesapta da yok; eski gönderiler arşivlenir.
 
-## Diğer kurallar (deneyimle öğrenildi)
-- Senaryoda kısaltma yok: "MS 161" → "Milattan sonra 161" (ses motoru "em es" dedi).
-- Ünlü sözlerde Türkçede yerleşmiş hali ("Gölge etme, başka ihsan istemem").
+## Pratik notlar (deneyimle öğrenildi)
+- Senaryoda kısaltma yazma: "MS 161" yerine "Milattan sonra 161" (okurken takılmasın; ses motoru "em es" demişti).
 - Yayından önce sesi faster-whisper (`small`, `language="tr"`) ile yazıya dök, yanlış okumaları yakala.
 - **Yayındaki bir videoyu düzeltmek için aynı videoyu tekrar yükleme.** Diyojen'in 2. yüklemesi akışa hiç girmedi; ilk sürümü gizliden açmak işe yaradı.
-- Günde en fazla 1–2 video; aynı gün iki Shorts yok.
-- Yorum içeren iddialar "birçok yoruma/anlatıma göre". Açıklamada kaynak.
-- Shorts açılışı: ilk cümle tek nefes (≤ 6–7 kelime), ilk karede hareket, hedef 30–40 sn.
+- Yorum içeren iddialar yorum olarak söylenir ("birçok yoruma göre"). Açıklamada kaynak.
 
-## Stil
-- **Shorts: kod çizimi** (Ömer bu tarzı daha tutarlı buluyor). Parçalar `src/kit.tsx`: Person, Column, Fire, Ud, Letter, Bubble, Label, Notes, Stage, Captions, Hook, BigQuote, Chrome, Scenes. Lacivert #0e1220, altın #deb25c, krem #efe6d4; fontlar Anton / Cardo / Fira Sans.
-- **Uzun video: Theseus yöntemi** (11 Aralık 2026'dan beri): Ömer'in kendi sesi + kamu malı tablolar (Wikimedia Commons) üzerinde 3-4 sn'lik hızlı kesmeler ve Ken Burns + kodla çizilen kartlar (etiket, mühür, isim plakası, harita rotası, kırmızı ip) + Satie piyanosu + Epidemic efektleri. Python/Pillow/ffmpeg ile, Remotion'sız. **Beceri: `.claude/skills/baldiran-uzun-video/SKILL.md`**, kod: `uzun-video/theseus/`. Yapay zekâ görseli ve düz yapay ses uzun videoda kullanılmıyor (Ömer beğenmedi).
-- ~~Animasyonlu sahneler: noir silüet~~ (12 Aralık 2026) — **13 Aralık itibarıyla kullanılmıyor**: Ömer noir ve düz çizimleri "AI slop" buldu; yerine gerçek kamu malı tablolar. Motor referans için duruyor: `uzun-video/ortak/noir/`.
-- Eski uzun video yöntemi (vidIQ image_generate tablo tarzı AI görseller + Remotion; Sokrates uzun videosu) artık kullanılmıyor. Diyojen uzun video denemesi birleştirilmemiş dalda: `claude/diogenes-long-video-yahhjt`.
-- **Karma** (deneme, onaylanmadı): tablo görselleri + kod haritası/madalyon — bkz. `src/Mohac.tsx`.
+## Şimdiye kadarki yöntemler (araç, zorunlu değil)
+- **Kod çizimi Shorts:** parçalar `src/kit.tsx`: Person, Column, Fire, Ud, Letter, Bubble, Label, Notes, Stage, Captions, Hook, BigQuote, Chrome, Scenes. Kanal renkleri lacivert #0e1220, altın #deb25c, krem #efe6d4; fontlar Anton / Cardo / Fira Sans.
+- **Theseus yöntemi (uzun video):** Ömer'in sesi + kamu malı tablolar üzerinde hızlı kesmeler ve Ken Burns + kodla çizilen kartlar + Satie + Epidemic efektleri. Python/Pillow/ffmpeg, Remotion'sız. Beceri: `.claude/skills/baldiran-uzun-video/SKILL.md`, kod: `uzun-video/theseus/`.
+- **Noir silüet animasyon motoru:** `uzun-video/ortak/noir/` (beceri `.claude/skills/baldiran-noir/`).
+- **Eski yöntem:** vidIQ image_generate görselleri + Remotion (Sokrates uzun videosu). Diyojen uzun video denemesi birleştirilmemiş dalda: `claude/diogenes-long-video-yahhjt`.
+- **Karma:** tablo görselleri + kod haritası/madalyon — bkz. `src/Mohac.tsx`.
+- Hangisinin kullanılacağına video video karar verilir; yeni bir tarz da denenebilir.
 
 ## Araçlar
 - **vidIQ MCP** (Boost planı, ayda 2.000 kredi, her ayın 4'ünde yenilenir):
@@ -66,7 +62,7 @@ Kredi harcayan her işten önce maliyeti söyle (Ömer bunu istedi).
 
 ## Durum (13 Aralık 2026 gecesi)
 - Çin Odası: metin v3 son hâli, kurgu hazır, kapak seçimi (N1/N2/N3) ve Ömer'in ses kaydı bekleniyor. Ayrıntı ve adımlar: `HANDOFF.md`, `uzun-video/cin-odasi/kayit-gunu.md`.
-- Görsel kuralı değişti: yalnız gerçek kamu malı tablolar; noir/çizim/AI görsel yok. Yeni videolar Ömer'in sesiyle.
+- Yeni videolar Ömer'in sesiyle.
 
 ## Durum (12 Aralık 2026 eki)
 - **Theseus'un Gemisi (uzun, Ömer'in sesi)** AvhcztHQWzM — 11 Ara ~20:45 yayında. 16 saatte 163 izlenme, 3,1 saat izlenme, ort. 3:05 (%39), TO %2,1. Kod: `uzun-video/theseus/`.

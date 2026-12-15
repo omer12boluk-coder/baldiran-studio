@@ -7,9 +7,9 @@ description: Baldıran kanalı için uzun video (7-10 dk) üretirken kullan. The
 
 Bu beceri, kanalın ilk tuttuğu uzun videonun (Theseus'un Gemisi, 7:52, ilk gün 3,1 saat izlenme) nasıl yapıldığını adım adım anlatır. Kodun tamamı `uzun-video/theseus/` içinde. Yeni bir uzun video için bu klasörü kopyala (ör. `uzun-video/cin-odasi/`), sahne listesini ve tabloları değiştir.
 
-**Önce `CLAUDE.md` oku.** Altın kural geçerli: künye sun, "yap" bekle, kredi harcamadan önce maliyeti söyle, yayın kararı Ömer'in.
+**Önce `CLAUDE.md` oku.** Kredi harcamadan önce maliyeti söyle, yayın kararı Ömer'in. Bu beceri bir yöntem anlatıyor, zorunlu bir kalıp değil: yapı, görsel tarz, müzik ve kurgu video video değişebilir.
 
-## Ömer'in beğendiği ve beğenmediği
+## Theseus'ta Ömer'in yorumları (öneri, kural değil)
 
 - Beğendi: gerçek tablolar üzerinde 3-4 saniyelik hızlı kesmeler, yavaş zoom/kaydırma (Ken Burns), kodla çizilen küçük kartlar (kâğıt etiket, kırmızı mühür, isim plakası, alıntı kartı, harita rotası, kırmızı ip, sayaç), kendi sesi, Satie piyanosu.
 - Beğenmedi: tamamen kodla çizilmiş yavaş video ("paint çizimi gibi"), yapay zekâ görselleri ("AI slop"), düz yapay ses (Doga sesi uzun videoda soğuk kaldı), her yazıda kalem sesi.
@@ -18,8 +18,8 @@ Bu beceri, kanalın ilk tuttuğu uzun videonun (Theseus'un Gemisi, 7:52, ilk gü
 ## Akış
 
 ### 1. Senaryo ve okuma blokları
-- Senaryo Türkçe, konuşur gibi, kısaltmasız ("Milattan sonra 161"). Bölümler I-V, her bölümün başında 2 sn sessizlik.
-- İki dosya üret: `okuma-metni.md` (Ömer'in telefondan tek seferde okuyacağı temiz metin, okuma ipuçlarıyla) ve `kayit-bloklari.md` (aynı metin, kimlikli bloklar: T01, T02… veya C01…). Örnekler: `uzun-video/theseus/metin/`, `uzun-video/cin-odasi/`.
+- Senaryo Türkçe, konuşur gibi, kısaltmasız ("Milattan sonra 161"). Theseus'ta bölümler I-V idi, her bölüm başında 2 sn sessizlik vardı.
+- İki dosya üret: prompter (Ömer'in telefondan okuyacağı temiz metin: her cümle ayrı satırda, paragraflar arasında boş satır; ayrıntı `HANDOFF.md`) ve `kayit-bloklari.md` (aynı metin, kimlikli bloklar: T01, T02… veya C01…). Örnekler: `uzun-video/theseus/metin/`, `uzun-video/cin-odasi/`.
 - Blokları `sesli/blocks.json` içine `{id, text}` olarak koy. `script_tr.py` içindeki SHOTS listesi her bloğun ekranda hangi tabloyla gösterileceğini tutar.
 
 ### 2. Kayıt (Ömer yapar)
@@ -41,7 +41,7 @@ python3 voice/qa.py voice/omer447.m4a                     # ses kontrolü: tepe,
 - Kaynak: Wikimedia Commons, yalnız kamu malı (PD) veya CC0. `gorsel/q.py` arama, `gorsel/queries.json` örnek aramalar.
 - Her görsel `img/meta.json` içine: ad, Commons adresi (`u`), genişlik, lisans. Ekranda sağ üstte künye satırı çıkar: `plan2.py` içindeki `CRED` sözlüğü (ressam · eser · yıl · müze).
 - Bir videoda ~25-30 tablo yeter; aynı tablo farklı kadrajlarla tekrar kullanılır.
-- Yapay zekâ görseli kullanma. Kurgu sahneleri (ör. Turing deneyi, Çin Odası) noir silüet tarzında kodla çizilir (bkz. aşağıda "Animasyonlu sahneler" ve `baldiran-noir` becerisi).
+- Kurgu sahneleri (ör. Turing deneyi, Çin Odası) için seçeneklerden biri noir silüet motoru (bkz. aşağıda "Animasyonlu sahneler" ve `baldiran-noir` becerisi).
 
 ### 5. Çekim planı (`plan2.py`)
 - Her anlatım bloğu 3-4 sn'lik çekimlere bölünür. Çekim kurucuları:
@@ -66,7 +66,7 @@ SFXDIR=snd_v6/ bash sesli/build.sh   # değişen bölümleri 4 paralel çizer, b
 - Müzik: Erik Satie, Gymnopédie No. 1 (Robin Alciatore) ve Gnossienne No. 1 (La Pianista), Commons'ta kamu malı (`snd_pd/meta.json`, `getir.py` indirir). Konuşma altında kısılır; tema yalnız açılış, bölüm geçişleri, doruk ve kapanışta öne çıkar.
 - Efektler: Epidemic Sound, Higgsfield `search_sound_effects` + `download_sound_effect` (ücretsiz). **Her yeni video için yeniden indir** (lisans video başına), yeni klasöre (`snd_v7/`…), `SFXDIR` ile ver. Repoya konmaz. Kullanılan adlar ve aramalar:
   - `sfx_hull` gemi gövdesi gıcırtısı (ship hull creak), `whoosh` bölüm/başlık, `card` kart kayması (card slide), `stamp1/2` mühür (stamp), `rope` ip, `pencil_fast` kalem (yalnız rota ve çember!), `nail` çekiç (nail hammer), `clock` tik tak (clock tick).
-- Kurallar: `uzun-video/ses-kurallari.md`. Kalem sesi yalnız elle çizim anlarında, videoda birkaç kez. Kevin MacLeod kullanılırsa CC BY 3.0 atfı.
+- Lisans notları: `ses/ses-kurallari.md`. Kevin MacLeod kullanılırsa CC BY 3.0 atfı.
 
 ### 8. Kontrol
 - `ffmpeg -i out.mp4 -af ebur128 -f null -` ile ses düzeyi.
@@ -87,7 +87,7 @@ SFXDIR=snd_v6/ bash sesli/build.sh   # değişen bölümleri 4 paralel çizer, b
 ### 11. Uzun videodan Shorts (`short1/`)
 - `short1/build.py`: uzun videodan zaman aralıkları (SEGS) seçer, aynı miks tamponlarını kullanır.
 - `short1/render.sh`: 1080x1920, bulanık arka plan, ön bant y=640, altın çizgiler, ASS altyazı, kapanış kartı, altın ilerleme çubuğu.
-- Ders (Theseus Shorts lRVhU6zLJs0): tablo ile açılış zayıf kaldı (%23,7 kalma, öncekiler %40-55). İlk karede büyük soru + hareket olmalı.
+- Veri (Theseus Shorts lRVhU6zLJs0): tablo ile açılış %23,7 kalmada kaldı (öncekiler %40-55).
 
 ## Maliyet
 - Bu yöntemin kendisi kredisiz: tablolar, Satie, Epidemic efektleri, render ve Higgsfield sandbox ücretsiz.
@@ -100,7 +100,7 @@ SFXDIR=snd_v6/ bash sesli/build.sh   # değişen bölümleri 4 paralel çizer, b
 - Kelime zamanları: `voice/tr2.py` ile yeniden üretilir.
 
 ## Animasyonlu sahneler
-Kurgu sahneleri (Turing'in taklit oyunu, Çin Odası, düşünce deneyleri) **noir silüet** tarzında, kodla ve kredisiz çizilir. Ömer 12 Aralık 2026'da bu tarzı seçti; kurallar ve kod `baldiran-noir` becerisinde (`.claude/skills/baldiran-noir/SKILL.md`). Önce o beceriyi oku.
+Kurgu sahneleri (Turing'in taklit oyunu, Çin Odası, düşünce deneyleri) kodla ve kredisiz çizilebilir. Hazır araçlardan biri noir silüet motoru (`.claude/skills/baldiran-noir/SKILL.md`); başka bir tarz da seçilebilir.
 - Sahne listesi kayıt bloklarındaki "Görsel: Kod çizimi" satırlarından çıkar; her blok bir sahne fonksiyonu olur, süresi Ömer'in o bloğu okuma süresidir.
 - Gerçek tablo ve kamu malı fotoğraf olan bloklar (Rembrandt, Ramón y Cajal vb.) Theseus yöntemiyle kalır; noir sahneler aralarına girer.
 

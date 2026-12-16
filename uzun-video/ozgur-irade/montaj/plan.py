@@ -114,7 +114,8 @@ BOLUM = {'O09': ('I', 'Laplace’ın cini', S('orrery', .3, .45)),
          'O32': ('IV', 'Üç cevap', S('atina', .5, .42)),
          'O42': ('V', 'Sen', N('mahkeme', {}, base='O42'))}
 
-LIB = dict(dalga='O21:beyin', bilek='O19:oynatmalarını', isaret='O19:saat')
+LIB = dict(dalga='O21:beyin', bilek='O19:oynatmalarını', isaret='O19:saat', simdi='O19:söylemelerini',
+           olc='O20:elektriği', yaz1='O20:ölçtü', yaz2='O21:yaklaşık', simdi2='O21:demeden')
 HUME = S('hume', .5, .3, 1.0, 1.14, ov=[plate('David Hume', 'İskoç filozof, 1711–1776')]) if var('hume') else \
        N('tek', {}, ov=[not_('David Hume, İskoç filozof, 1711–1776', .5, .12, .3, 48)])
 UC = TRI('spinoza', 'hume', 'descartes', labels=('Spinoza', 'Hume', 'Descartes')) if var('hume') else S('atina', .5, .42, 1.12, 1.0)
@@ -147,7 +148,7 @@ L = {
  'O20': [N('libet', LIB, base='O18')],
  'O21': [N('libet', LIB, base='O18', ov=[not_('beyin hazırlanıyor: yaklaşık 0,55 saniye önce', .3, .1, 'beyin', 42),
                                          not_('“karar verdim”: yaklaşık 0,2 saniye önce', .3, .17, 'şimdi', 42)])],
- 'O22': [N('kafa', {}, base='O22', ov=[not_('Soon ve ekibi, 2008', .76, .12, '2008', 44)])],
+ 'O22': [N('dugme', dict(yan='O22:düğme', tahmin='O22:hangisini', bas='O22:tahmin'), base='O22', ov=[not_('Soon ve ekibi, 2008', .76, .12, '2008', 44)])],   # Ömer: deney gözle görülsün
  'O23': [S('havapompasi', .5, .33, 1.6, 1.1, fx1=.5, fy1=.5)],   # deney: bilim insanları emin değil
  'O24': [N('telefon', {}, ov=[baslik('Karar, sen farkına varmadan verilmiş olabilir mi?', 'karar', 88)])],
  # III. Zar

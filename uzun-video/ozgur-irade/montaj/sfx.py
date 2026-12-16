@@ -93,6 +93,17 @@ def cirtirti(sr, sure=2.5, yogun=22):
     return tepe(x * env)
 
 
+def kalem(sr, sure=1.5):
+    """Kâğıtta kurşun kalem: kısa, kuru hışırtı vuruşları."""
+    n = int(sure * sr); rng = np.random.default_rng(7); x = rng.standard_normal(n).astype(np.float32)
+    x = np.diff(np.concatenate([[0], x])).astype(np.float32)          # tiz
+    t = np.arange(n) / sr; z = np.zeros(n, np.float32); a = 0.0
+    while a < sure - 0.15:
+        d = rng.uniform(0.08, 0.22); i0, i1 = int(a * sr), int(min(a + d, sure) * sr)
+        z[i0:i1] = np.sin(np.linspace(0, np.pi, i1 - i0)) ** 0.6 * rng.uniform(0.5, 1.0); a += d + rng.uniform(0.03, 0.12)
+    y = x * z * 0.25
+    return np.stack([y * 0.9, y], 1)
+
 def ugultu(sr, sure=2.4, f=55):
     """Beyin dalgası: alttan kabaran yumuşak uğultu."""
     t = np.arange(int(sure * sr)) / sr; env = np.sin(np.pi * t / sure) ** 2
@@ -132,6 +143,15 @@ def olaylar():
             if 'isaret' in ev: E.append((t0 + ev['isaret'], 'isaret', -21))
             if 'bilek' in ev: E.append((t0 + ev['bilek'], 'bilek', -25))
             if 'dalga' in ev: E.append((t0 + ev['dalga'], 'dalga', -22))
+            for k_ in ('simdi', 'simdi2'):
+                if k_ in ev: E.append((t0 + ev[k_], 'dokun', -24))
+            for k_ in ('yaz1', 'yaz2'):
+                if k_ in ev: E.append((t0 + ev[k_], 'kalem', -27))
+            if 'olc' in ev: E.append((t0 + ev['olc'], 'cirti', -29))
+        elif anim == 'dugme':
+            if 'yan' in ev: E.append((t0 + ev['yan'], 'yan', -25))
+            if 'tahmin' in ev: E.append((t0 + ev['tahmin'], 'dalga', -24))
+            if 'bas' in ev: E.append((t0 + ev['bas'], 'isaret', -17))
         elif anim == 'tek':
             if 'duvar' in ev: E.append((t0 + ev['duvar'], 'duvar', -21))
             if 'sikis' in ev: E.append((t0 + ev['sikis'] - 0.25, 'sikis', -18))
@@ -177,7 +197,7 @@ def katman(N, sr):
         kapan=oda(np.concatenate([lib['yan'], np.zeros((int(.05 * sr), 2), np.float32)]) * .6, sr, 1.6, .5),
         istaka=oda(bilardo_vurus(sr), sr, .7, .25), toptop=oda(top_topa(sr), sr, .7, .25),
         say=tik(sr, 3100, .006), saat_a=oda(tik(sr, 2100, .01, -.3), sr, .5, .3), saat_b=oda(tik(sr, 1650, .012, .3), sr, .5, .3),
-        disli=oda(tik(sr, 2600, .008), sr, .5, .3), cirti=oda(cirtirti(sr), sr, .8, .3), dalga=ugultu(sr),
+        disli=oda(tik(sr, 2600, .008), sr, .5, .3), cirti=oda(cirtirti(sr), sr, .8, .3), dalga=ugultu(sr), kalem=oda(kalem(sr), sr, .4, .12),
         cin=oda(parilti(sr), sr, 1.8, .4), evren=oda(parilti(sr, 4.5, 440) * .7, sr, 2.0, .5))
     bolumler = [lib['w_uzun'], lib['w_orta'], lib['w_uzun'][::-1].copy(), lib['w_orta'], lib['w_uzun']]
     nb = 0; ozet = {}

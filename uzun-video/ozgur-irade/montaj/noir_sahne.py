@@ -4,7 +4,7 @@ import numpy as np, cv2
 KOK = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(KOK, '..', '..', 'ortak', 'noir'))
 import noir
-from noir import bos, poly, elips, dik, cizgi, yazi, kamera, aralik, ease, ALTIN, SOGUK, KREM, W, H
+from noir import bos, poly, elips, dik, cizgi, yazi, kamera, aralik, ease, ALTIN, SOGUK, KREM, W, H, tasi
 from figur import adam_oturan, adam_ayakta, masa, lamba
 from PIL import Image, ImageDraw, ImageFont
 ANTON = os.path.join(KOK, '..', '..', 'theseus', 'fonts', 'Anton-Regular.ttf')
@@ -146,9 +146,98 @@ def libet(t, sure, ev):
     for i in range(7):
         aa = math.radians(-160 + i * 26); elips(hx + 66 * math.cos(aa), hy - 10 + 70 * math.sin(aa), 9, 9, m=bas)
     k.silu(bas)
-    kab = cizgi([(hx + 40, hy - 30), (hx + 150, hy + 40), (1000, 560), (1150, 640)], 4); k.silu(kab)
+    kab_pts = [(hx + 40, hy - 30), (hx + 150, hy + 40), (1000, 560), (1150, 640)]
+    kab = cizgi(kab_pts, 4); k.silu(kab)
+    # ölçüm: elektrotlar sırayla yanar, kablodan sinyal akar
+    olc = ev.get('olc', 1e9)
+    if t >= olc:
+        for i in range(7):
+            aa = math.radians(-160 + i * 26); g = aralik(t, olc + i * 0.12, olc + i * 0.12 + 0.25)
+            k.parla(elips(hx + 66 * math.cos(aa), hy - 10 + 70 * math.sin(aa), 6, 6), SOGUK, 1.3 * g, 8)
+        sig = bos()
+        for j in range(3):
+            u = ((t - olc) * 0.7 + j / 3) % 1.0
+            n_ = len(kab_pts) - 1; q = u * n_; i0 = min(int(q), n_ - 1); f = q - i0
+            x = kab_pts[i0][0] + (kab_pts[i0 + 1][0] - kab_pts[i0][0]) * f; y = kab_pts[i0][1] + (kab_pts[i0 + 1][1] - kab_pts[i0][1]) * f
+            elips(x, y, 7, 7, m=sig)
+        k.parla(sig, SOGUK, 1.1 * aralik(t, olc, olc + 0.4), 10)
+    # not alan doktor (sağda, ekranın ışığında): yaz anlarında kalem oynar
+    dx_, dy_ = 1760, 800
+    yaz = any(a <= t < a + 1.6 for k_, a in ev.items() if k_.startswith('yaz'))
+    k.isik(elips(dx_ - 40, 470, 200, 300), SOGUK, 0.12, 60, False)
+    dok = adam_ayakta(W - dx_, dy_, 0.82, bakis=0.6, kol='one')[:, ::-1].copy(); k.silu(dok)
+    px, py = dx_ - 182 * 0.82, dy_ - 440 * 0.82            # pano elinde, kişiye dönük
+    pano = poly([(px - 52, py - 70), (px + 20, py - 76), (px + 26, py + 40), (px - 46, py + 46)]); k.kagit(pano, KREM, 0.55)
+    kal = 1.0 if yaz else 0.0
+    ph = (t * 2.7) % 1.0
+    kx = px - 36 + 44 * kal * ph; ky = py - 50 + 22 * kal * math.floor((t * 2.7) % 4) / 4 + 3 * kal * math.sin(t * 45)
+    k.silu(cizgi([(dx_ - 30, dy_ - 380 * 0.82), (kx + 30, ky + 46), (kx + 4, ky + 6)], 15))
+    k.silu(cizgi([(kx + 4, ky + 6), (kx - 6, ky - 6)], 4))
+    # ŞİMDİ!: kişinin söylediği an
+    for a in [ev.get('simdi', 1e9), ev.get('simdi2', 1e9)]:
+        if a <= t < a + 2.2:
+            g = aralik(t, a, a + 0.15) * (1 - aralik(t, a + 1.7, a + 2.2)); s_ = 1 + 0.25 * (1 - aralik(t, a, a + 0.25))
+            k.parla(tasi(yazi('ŞİMDİ!', hx + 230, hy - 120, 78, font='fira'), olcek=s_, merkez=(hx + 230, hy - 120)), KREM if a == ev.get('simdi') else ALTIN, 1.3 * g, 8)
     img = k.bitir()
     return kamera(img, 1.02 + 0.06 * ease(t / sure), 960, 520)
+
+def _isilti(k, m, renk, guc, yay=6):
+    """Yalnız ışıma (parla gibi maskeyi opak boyamaz)."""
+    if guc > 0: k.img += renk * (cv2.GaussianBlur(noir.f32(m), (0, 0), yay) * guc)[..., None]
+
+# ------------------------------------------------------------------ 2008: sağ / sol düğme
+@sahne
+def dugme(t, sure, ev):
+    """Lamba altında masa; iki el, iki düğme (SOL / SAĞ). Üstte ekranda beyin taraması.
+    yan: düğmeler yanar · tahmin: ekranda 'SOL?' belirir, beynin sol yarısı ışır · bas: sol el basar (tık)."""
+    k = Kare(t, zemin_cizgi=None)
+    lm, koni = lamba(960, 120, 0, 90)
+    k.isik(koni(900, 380), guc=0.55); k.lamba(960, 124, guc=0.9); k.havuz(960, 860, 560, 90, ALTIN, 0.35)
+    # masa yüzeyi
+    k.silu(poly([(0, 760), (1920, 760), (1920, 1080), (0, 1080)]))
+    k.kagit(poly([(330, 760), (1590, 760), (1700, 1080), (220, 1080)]), np.array((0.20, 0.14, 0.09), np.float32), 0.55)
+    # ekran: beyin taraması
+    e0, e1, ey0, ey1 = 700, 1220, 230, 600
+    k.isik(dik(e0, ey0, e1, ey1), SOGUK, 0.3, 40, False)
+    k.boya(dik(e0, ey0, e1, ey1), np.array((0.04, 0.07, 0.11), np.float32), 1.0)
+    bx, by = (e0 + e1) / 2, (ey0 + ey1) / 2 + 6
+    # beyin (üstten): iki yarım küre çizgisi + kıvrımlar
+    cizim = bos(); rng = np.random.default_rng(11)
+    for sg in (-1, 1):
+        pts = [(bx + sg * (6 + 135 * abs(math.sin(a_)) ** 0.9), by - 125 * math.cos(a_)) for a_ in np.linspace(0, math.pi, 30)]
+        cv2.polylines(cizim, [np.array(pts, np.int32)], False, 255, 3, cv2.LINE_AA)
+        for j in range(7):
+            y0 = by - 95 + j * 30; L = 100 - abs(j - 3) * 14
+            q = [(bx + sg * (20 + u * L), y0 + 9 * math.sin(u * 9 + j)) for u in np.linspace(0, 1, 14)]
+            cv2.polylines(cizim, [np.array(q, np.int32)], False, 255, 2, cv2.LINE_AA)
+    k.parla(cizim, SOGUK, 0.55 + 0.08 * math.sin(t * 5), 3)
+    th = ev.get('tahmin', 1e9); gt = aralik(t, th, th + 0.8)
+    sol = np.where(dik(0, 0, bx - 3, H) > 0, elips(bx, by, 140, 125), 0).astype(np.uint8)
+    _isilti(k, sol, ALTIN, 0.32 * gt * (0.85 + 0.15 * math.sin(t * 7)), 30)
+    if gt > 0.02: _isilti(k, np.where(sol > 0, cizim, 0).astype(np.uint8), ALTIN, 1.4 * gt, 4); k.boya(np.where(sol > 0, cizim, 0).astype(np.uint8), ALTIN, gt)
+    tara = int(ey0 + (ey1 - ey0) * ((t * 0.45) % 1.0))          # tarama çizgisi
+    _isilti(k, dik(e0 + 8, tara - 2, e1 - 8, tara + 2), SOGUK, 0.5 * (1 - gt), 6)
+    if gt > 0: k.parla(yazi('SOL?', bx - 185, ey0 + 62, 50, font='fira'), ALTIN, 1.2 * gt, 6)
+    k.silu(dik(e0 - 14, ey0 - 14, e1 + 14, ey0) | dik(e0 - 14, ey1, e1 + 14, ey1 + 14) | dik(e0 - 14, ey0, e0, ey1) | dik(e1, ey0, e1 + 14, ey1) | dik(950, ey1 + 14, 970, 760))
+    # düğmeler
+    yan = aralik(t, ev.get('yan', 0.5), ev.get('yan', 0.5) + 0.4)
+    bs = ev.get('bas', 1e9); inis = aralik(t, bs - 0.18, bs) * (1 - aralik(t, bs + 0.35, bs + 0.7))
+    BY = 830
+    for cx, ad, isol in [(700, 'SOL', True), (1220, 'SAĞ', False)]:
+        k.silu(elips(cx, BY + 16, 118, 40))
+        d = 10 * inis if isol else 0
+        k.kagit(elips(cx, BY + d, 92, 30), np.array((0.62, 0.22, 0.12) if isol else (0.50, 0.42, 0.30), np.float32), 0.45 + 0.5 * yan)
+        _isilti(k, elips(cx, BY + d, 92, 30), ALTIN, (0.18 * yan + (0.9 * aralik(t, bs, bs + 0.08) * (1 - aralik(t, bs + 0.4, bs + 1.6)) if isol else 0)), 18)
+        m_ = yazi(ad, cx, BY + 80, 34, font='fira'); _isilti(k, m_, KREM, 0.4 * yan, 3); k.boya(m_, KREM * 0.8, yan)
+    # tek el: ortada bekler, tahminden sonra sola kayar, basar
+    git = aralik(t, bs - 0.9, bs - 0.25)
+    hx_ = 960 + (700 - 960) * git + 14 * math.sin(t * 1.3) * (1 - git)
+    hy_ = 700 + 50 * git + 34 * inis
+    k.silu(cizgi([(1180, 1080), (1080, 900), (hx_ + 40, hy_ + 10)], 62))
+    k.silu(elips(hx_ + 22, hy_ + 8, 52, 36, ang=-20))
+    k.silu(cizgi([(hx_ + 2, hy_ + 18), (hx_ - 4, hy_ + 62 + 6 * inis)], 20))
+    img = k.bitir()
+    return kamera(img, 1.04 + 0.05 * ease(t / sure), 960, 600)
 
 # ------------------------------------------------------------------ kafa: sinir hücreleri
 @sahne

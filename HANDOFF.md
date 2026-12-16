@@ -1,3 +1,23 @@
+# EN GÜNCEL (16 Aralık 2026 akşamı): Özgür irade + laptopa geçiş
+
+**Yeni oturum Ömer'in laptopunda açılırsa (Windows, RTX 4060):**
+- Klasör GitHub'dan ZIP olarak indirildi (dal `claude/keen-mccarthy-la73nk`), içinde `.git` yok. Önce Git for Windows'u kur (`winget install Git.Git`), sonra klasörde:
+  `git init && git remote add origin https://github.com/omer12boluk-coder/baldiran-studio.git && git fetch origin claude/keen-mccarthy-la73nk && git reset --soft FETCH_HEAD && git checkout -B claude/keen-mccarthy-la73nk && git branch -u origin/claude/keen-mccarthy-la73nk`
+  (ilk push'ta tarayıcıda GitHub girişi ister).
+- Gerekenler: Python 3.11, ffmpeg (`winget install Gyan.FFmpeg`), `pip install pillow numpy opencv-python faster-whisper bpy` (bpy sürümü Python'a uymalı). `.sh` betikleri Git Bash ile çalışır.
+- Blender/Cycles'ı GPU'ya al: `oda3d.py` içinde `cycles.device='GPU'` + Preferences'ta OPTIX. Bulutta 3D ~1 saat sürüyordu, 4060'ta dakikalar olmalı.
+- Hızlandırma sözü (yapılmadı): noir sahneleri yarı çözünürlükte hesaplayıp büyütmek; değişen sahneyi yalnız o parçayı çizip üstüne bindirmek.
+- Medya git'te YOK (ses, tablolar, 3D kareler, render'lar). Ses kayıtları Ömer'de (Drive). Tablolar Commons'tan, 3D kareler `k3d_yap.sh` / `k3d_yavas.sh` ile yeniden üretilir.
+
+**Özgür irade videosu (`uzun-video/ozgur-irade/`), durum:**
+- Ses: Ömer'in 2. kaydı (Drive 1S2TTfBE8vI6H_rGMlem5egih28RjEoq_). `ses_kurgu.py v2` → `ses_temizle.py` → `plan.py` (VOICEMAP=voice/voice_map_v2.json) → `yap_ses.sh` (4 parça + `miks.py` + `sfx.py`). Cin satırları filtresi `hafif` (Ömer seçti). Süre 6:57.
+- Görsel: noir (insan sahneleri) + 3D Blender (bilardo, gezegen modeli, evren, zar, taş) + kamu malı portreler. Kart/kâğıt/neon tarzlarını Ömer beğenmedi; lacivert "AI slop" dedi.
+- Tempo: uzun noir/3D çekimlerde cümle sınırında kadraj kesmeleri (`plan.py` KESME_*, ilk dakikada GIRIS_* daha sık). Müzik sadece bölgelerde (`miks.py` BOLGE).
+- vidIQ (16 Ara, 5 kredi): Theseus'un tutma eğrisi — izleyicinin yarısı ilk ~40 sn'de gidiyor, sonrası benzer videoların ortalaması/üstü. Ders: giriş hızlı ve görsel olarak değişken olmalı.
+- Başlık/kapak (Ömer bana bıraktı): başlık **"Bu Videoyu Sen Açmadın"**; kapak Caravaggio, Aziz Matta'nın Çağrılışı + "BEN Mİ?" (`kapak/v2/caravaggio_kapak.py`, Commons 1920px). Yedek "SEÇEN KİM?" — yayından sonra Studio "Test ve karşılaştır". Açıklama "Özgür irade bir yanılsama mı? Spinoza, Laplace'ın cini ve Libet deneyi…" ile başlar.
+- Shorts: Libet bölümü, dikey 57 sn, "BEYNİN SENDEN ÖNCE Mİ KARAR VERİYOR?" (`montaj/kisa.py`, `kisa_yap.sh`).
+- Yapılacak: Ömer önizlemeyi izleyip onay verecek; yükleme/yayın Ömer'in "yayınla"sıyla. vidIQ'da 5 kredi kaldı (4 Ocak'ta yenilenir).
+
 # HANDOFF — işi başka bir Claude hesabında sürdürmek için (13 Aralık 2026 gecesi)
 
 Bu dosya, Baldıran işinin bugünkü durumunu ve çalışma notlarını tek yerde toplar.

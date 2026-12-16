@@ -1,0 +1,54 @@
+{
+ "orrery": {
+  "baslik": "Wright of Derby, The Orrery.jpg",
+  "kunye": "Joseph Wright of Derby · Gezegen Modeli Üzerine Ders Veren Filozof · 1766 · Derby Müzesi",
+  "lisans": "Kamu malı",
+  "sayfa": "https://commons.wikimedia.org/wiki/File:Wright_of_Derby%2C_The_Orrery.jpg"
+ },
+ "hume": {
+  "baslik": "Allan Ramsay - David Hume, 1711 - 1776. Historian and philosopher - Google Art Project.jpg",
+  "kunye": "Allan Ramsay · David Hume · 1766 · İskoçya Ulusal Galerileri",
+  "lisans": "Kamu malı",
+  "sayfa": "https://commons.wikimedia.org/wiki/File:Allan_Ramsay_-_David_Hume%2C_1711_-_1776._Historian_and_philosopher_-_Google_Art_Project.jpg"
+ },
+ "descartes": {
+  "baslik": "Frans Hals - Portret van René Descartes.jpg",
+  "kunye": "Frans Hals'ın ardılı · René Descartes · 1649 sonrası · Louvre",
+  "lisans": "Kamu malı",
+  "sayfa": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg"
+ },
+ "spinoza": {
+  "kunye": "Baruch Spinoza portresi · yaklaşık 1665 · Herzog August Kütüphanesi, Wolfenbüttel",
+  "lisans": "Kamu malı",
+  "baslik": "Spinoza.jpg",
+  "sayfa": "https://commons.wikimedia.org/wiki/File:Spinoza.jpg"
+ },
+ "laplace": {
+  "kunye": "Jean-Baptiste Paulin Guérin · Pierre-Simon Laplace · 1838 · Versay Sarayı",
+  "lisans": "Kamu malı",
+  "baslik": "Pierre-Simon Laplace.jpg",
+  "sayfa": "https://commons.wikimedia.org/wiki/File:Pierre-Simon_Laplace.jpg"
+ },
+ "schopenhauer": {
+  "kunye": "Johann Schäfer · Arthur Schopenhauer (fotoğraf) · 1859",
+  "lisans": "Kamu malı",
+  "baslik": "Arthur Schopenhauer by J Schäfer, 1859b.jpg",
+  "sayfa": "https://commons.wikimedia.org/wiki/File:Arthur_Schopenhauer_by_J_Sch%C3%A4fer%2C_1859b.jpg"
+ },
+ "atina": {
+  "baslik": "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
+  "sayfa": "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+  "lisans": "Kamu malı",
+  "kunye": "Raffaello · Atina Okulu · 1509–1511 · Vatikan",
+  "w": 3820,
+  "h": 2964
+ },
+ "olum": {
+  "baslik": "David - The Death of Socrates.jpg",
+  "sayfa": "https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg",
+  "lisans": "Kamu malı",
+  "kunye": "Jacques-Louis David · Sokrates'in Ölümü · 1787 · Metropolitan Müzesi",
+  "w": 3896,
+  "h": 2559
+ }
+}

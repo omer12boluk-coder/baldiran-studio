@@ -1,16 +1,3 @@
-BU VİDEOYU SEN Mİ AÇTIN? SPİNOZA VE ÖZGÜR İRADE · PROMPTER (v1, 14 Aralık, satır satır)
-Yaklaşık 7 dakika. Arkadaşına anlatır gibi, yavaş oku.
-Her satır sonunda kısa dur. Boş satırda biraz daha uzun dur.
-Takılırsan 1 saniye sus, o cümlenin başından yeniden oku.
-
-OKUNUŞLAR
-- Laplace → Laplas   (Laplace'ın → Laplas'ın, Laplace'a → Laplas'a)
-- David Hume → Deyvid Hyum   (Hume'a → Hyum'a)
-- Descartes → Dekart
-- Schopenhauer → Şopenhauer
-- Spinoza → Spinoza
-
-
 Bu videoyu açmaya sen mi karar verdin?
 
 Muhtemelen “Tabii ki ben” diyorsun.
@@ -46,9 +33,6 @@ iki yüz yıl önce bir Fransız matematikçi yazdı.
 Adı: Laplace'ın cini.
 
 
-— — — [2 SANİYE SUS, NEFES AL] — — —
-
-
 Laplace bir gökbilimciydi.
 Gezegenlerin gökte nerede olacağını
 yıllar önceden hesaplayabiliyordu.
@@ -68,9 +52,11 @@ bir zekâ hayal etti.
 Evrendeki her parçacığın yerini
 ve onu iten her kuvveti bilen bir zekâ.
 
-Laplace'a göre böyle bir zekâ için
-hiçbir şey belirsiz olmazdı.
-Geleceği, geçmişi görür gibi görürdü.
+Laplace'a göre böyle bir zekâ,
+kendini anlatsa şöyle derdi.
+
+(cin) Benim için hiçbir şey belirsiz değil.
+Geleceği, geçmişi gördüğüm gibi görüyorum.
 
 Sonradan bu zekâya bir ad taktılar:
 Laplace'ın cini.
@@ -82,15 +68,14 @@ ona gelen elektrik ve kimya ne diyorsa onu yapıyor.
 O da karar vermiyor.
 O da itiliyor.
 
-Yani cin, sen daha doğmadan,
-bu videoyu bugün açacağını biliyordu.
+Cin sana baksaydı, şöyle derdi.
+
+(cin) Bu videoyu bugün açacağını,
+sen daha doğmadan biliyordum.
 
 Senin “Ben seçtim” dediğin şey,
 dışarıdan bakınca
 bir bilardo topunun yuvarlanması olabilir.
-
-
-— — — [2 SANİYE SUS, NEFES AL] — — —
 
 
 Bu sadece bir düşünce oyunu olarak kalmadı.
@@ -128,9 +113,6 @@ Karar, sen farkına varmadan
 verilmiş olabilir mi?
 
 
-— — — [2 SANİYE SUS, NEFES AL] — — —
-
-
 Belki şimdi bir çıkış yolu arıyorsun.
 Fizikte bir çıkış var gibi görünüyor.
 
@@ -161,9 +143,6 @@ yine senin değil.
 
 Özgür irade,
 bu iki duvarın arasında sıkışmış gibi.
-
-
-— — — [2 SANİYE SUS, NEFES AL] — — —
 
 
 Peki filozoflar ne dedi?
@@ -213,9 +192,6 @@ Bence üç cevabın da zayıf bir yeri var.
 Bu soruyu iki yüz yıldır canlı tutan da bu.
 
 
-— — — [2 SANİYE SUS, NEFES AL] — — —
-
-
 Bu soru felsefe dersinde kalmıyor.
 Mahkemede bir hâkim,
 birini cezalandırırken şunu varsayar:
@@ -238,9 +214,6 @@ Bu kadarı senindi.
 Peki o isteği sana kim verdi?
 
 
-— — — [2 SANİYE SUS, NEFES AL] — — —
-
-
 Laplace'ın cini hâlâ bir düşünce deneyi.
 Kimse onu kuramadı.
 Belki de hiçbir zaman kuramayacak.
@@ -249,4 +222,4 @@ Sen bu videonun sonuna geldin.
 Kapatıp kapatmamaya
 şimdi sen karar vereceksin.
 
-Ya da öyle sanacaksın.
+(cin) Ya da öyle sanacaksın.

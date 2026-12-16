@@ -1,0 +1,7 @@
+img/*.jpg
+img/*.dl
+klasik/
+out/
+voice/
+voice_map.json
+k3d/

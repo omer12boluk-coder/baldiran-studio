@@ -1,4 +1,4 @@
-# Bu videoyu sen mi açtın? Spinoza ve özgür irade · kayıt blokları (v1, 14 Aralık 2026)
+# Bu videoyu sen mi açtın? Spinoza ve özgür irade · kayıt blokları (v2, 16 Aralık 2026: cin satırları eklendi)
 
 Başlık (Ömer seçti, 14 Ara): "Bu videoyu sen mi açtın? Spinoza ve özgür irade". Kapak: tek ışıkla aydınlanan yüz + "SEÇEN KİM?".
 
@@ -72,7 +72,11 @@ Laplace 1814'te yazdığı bir kitapta bir zekâ hayal etti. Evrendeki her parç
 **O13** · Ekranda: "GELECEK DE GEÇMİŞ GİBİ GÖZÜNÜN ÖNÜNDE OLURDU."
 Görsel: Alıntı kartı büyür.
 
-Laplace'a göre böyle bir zekâ için hiçbir şey belirsiz olmazdı. Geleceği, geçmişi görür gibi görürdü.
+Laplace'a göre böyle bir zekâ, kendini anlatsa şöyle derdi.
+
+**O13c** · Cin sesi (Ömer'in sesi, işlenmiş). Görsel: altın parçacıklar, her birinin önünde geleceği çizgi olarak.
+
+Benim için hiçbir şey belirsiz değil. Geleceği, geçmişi gördüğüm gibi görüyorum.
 
 **O14** · Ekranda: LAPLACE'IN CİNİ
 
@@ -84,7 +88,11 @@ Sonradan bu zekâya bir ad taktılar: Laplace'ın cini.
 
 **O16** · Görsel: Telefon çizimi geri gelir, dokunma anı.
 
-Yani cin, sen daha doğmadan, bu videoyu bugün açacağını biliyordu.
+Cin sana baksaydı, şöyle derdi.
+
+**O16c** · Cin sesi. Görsel: telefon ekranı kendiliğinden aydınlanır.
+
+Bu videoyu bugün açacağını, sen daha doğmadan biliyordum.
 
 **O17** · Görsel: Bilardo topu yuvarlanır, durur. [sonra 1-2 sn nefes durağı]
 
@@ -230,7 +238,11 @@ Laplace'ın cini hâlâ bir düşünce deneyi. Kimse onu kuramadı. Belki de hi�
 **O47** · Ekranda: SEÇEN KİM?
 Görsel: Son soru kartı ve BALDIRAN etiketi.
 
-Sen bu videonun sonuna geldin. Kapatıp kapatmamaya şimdi sen karar vereceksin. Ya da öyle sanacaksın.
+Sen bu videonun sonuna geldin. Kapatıp kapatmamaya şimdi sen karar vereceksin.
+
+**O47c** · Cin sesi. Görsel: lamba söner, karanlıkta altın yazı.
+
+Ya da öyle sanacaksın.
 
 ## Kaynaklar (açıklamaya)
 

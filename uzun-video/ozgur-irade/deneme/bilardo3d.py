@@ -130,7 +130,7 @@ for f, cp, hp in ((1, (-8.6, -5.6, 1.5), (-2.6, -0.6, 0.2)), (T_VUR, (-8.0, -4.6
 
 # --- çizim ---
 r = sc.render; r.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SAMP
-sc.cycles.use_denoising = True; r.resolution_x = RW; r.resolution_y = RW * 9 // 16
+sc.cycles.use_denoising = True; sc.cycles.max_bounces = int(os.environ.get('BOUNCE', 12)); sc.render.use_persistent_data = True; sc.cycles.use_adaptive_sampling = True; r.resolution_x = RW; r.resolution_y = RW * 9 // 16
 r.film_transparent = False; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - High Contrast'
 r.image_settings.file_format = 'PNG'
 for f in range(F0, F1 + 1):

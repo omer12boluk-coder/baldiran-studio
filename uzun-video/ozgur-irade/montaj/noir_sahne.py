@@ -3,13 +3,26 @@ import sys, os, math
 import numpy as np, cv2
 KOK = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(KOK, '..', '..', 'ortak', 'noir'))
-from noir import Kare, bos, poly, elips, dik, cizgi, yazi, kamera, aralik, ease, ALTIN, SOGUK, KREM, W, H
+import noir
+from noir import bos, poly, elips, dik, cizgi, yazi, kamera, aralik, ease, ALTIN, SOGUK, KREM, W, H
 from figur import adam_oturan, adam_ayakta, masa, lamba
 from PIL import Image, ImageDraw, ImageFont
 ANTON = os.path.join(KOK, '..', '..', 'theseus', 'fonts', 'Anton-Regular.ttf')
 
 SAHNE = {}
-def sahne(f): SAHNE[f.__name__] = f; return f
+# Sıcak palet: zemin lacivert-siyah yerine koyu kahve/kehribar, silüetler sıcak siyah; telefonun soğuk ışığı kontrast olarak kalır.
+SICAK_ZEMIN = np.array([0.085, 0.052, 0.03], np.float32)
+SICAK_SILU = np.array([0.03, 0.019, 0.012], np.float32)
+class Kare(noir.Kare):
+    def __init__(self, t=0.0, zemin=SICAK_ZEMIN, **kw): super().__init__(t, zemin=zemin, **kw)
+    def silu(self, m, renk=SICAK_SILU): super().silu(m, renk)
+def _sicak(img):
+    f = img.astype(np.float32) / 255; lum = f.mean(axis=2, keepdims=True); w = (1 - lum) ** 2
+    f = f * (1 - 0.35 * w) + 0.35 * w * f * np.array([1.4, 1.0, 0.62], np.float32)
+    f = f * np.array([1.05, 1.0, 0.9], np.float32) + np.array([0.012, 0.006, 0.0], np.float32)
+    return (np.clip(f, 0, 1) * 255).astype(np.uint8)
+def sahne(f):
+    SAHNE[f.__name__] = lambda t, sure, ev: _sicak(f(t, sure, ev)); return f
 
 def _rot(m, cx, cy, aci):
     return cv2.warpAffine(m, cv2.getRotationMatrix2D((cx, cy), aci, 1.0), (W, H))

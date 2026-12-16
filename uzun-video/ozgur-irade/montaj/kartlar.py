@@ -1,21 +1,43 @@
 # Özgür irade: kodla çizilen bilgi kartları. Her kart: f(t, sure, ev) -> PIL RGB 1920x1080.
-# Noir dünyasıyla aynı palet: koyu lacivert zemin, altın vurgu, soğuk mavi ikinci renk.
+# Eski bilim defteri görünümü: krem kâğıt (doku, leke, silik kareli çizgi), kahverengi mürekkep, kiremit kırmızısı vurgu,
+# ikinci renk koyu mürekkep mavisi. Tablolarla aynı dönemin havası; düz dijital lacivert yok.
 import os, sys, math, random
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'theseus'))
 from r2 import F, ANT, CAR, CARI, FIR, FIRR, GOLD, CREAM, ease, eout
 W, H = 1920, 1080
-SOG = (120, 160, 220); KOYU = (9, 11, 20); SOLUK = (60, 66, 88)
+KAGIT = (226, 211, 178)
+GOLD = (168, 62, 34)      # vurgu: kiremit kırmızısı
+CREAM = (48, 32, 20)      # ana mürekkep: koyu kahve
+SOG = (44, 70, 104)       # ikinci renk: mürekkep mavisi
+KOYU = KAGIT              # yazı/geçişlerin karıştığı zemin rengi
+SOLUK = (150, 126, 94)    # silik kahve
+DOLGU = (205, 186, 150)   # kâğıt üstünde koyu dolgu
 KART = {}
 def kart(f): KART[f.__name__] = f; return f
 
+_KAGIT = None
+def _kagit():
+    global _KAGIT
+    if _KAGIT is None:
+        rng = np.random.default_rng(11)
+        def lf(n, s):  # düşük frekanslı gürültü
+            a = rng.random((H // s + 2, W // s + 2)).astype(np.float32)
+            return np.array(Image.fromarray((a * 255).astype(np.uint8)).resize((W + s, H + s), Image.BICUBIC).crop((0, 0, W, H)), np.float32) / 255
+        base = np.ones((H, W, 3), np.float32) * np.array(KAGIT, np.float32) / 255
+        leke = lf(0, 160) * 0.6 + lf(0, 40) * 0.4
+        base *= (0.93 + 0.07 * leke)[..., None]
+        lif = rng.normal(0, 1, (H, W)).astype(np.float32); base += (lif * 0.018)[..., None]
+        Y, X = np.mgrid[0:H, 0:W].astype(np.float32); r = np.sqrt(((X - W / 2) / (W * 0.62)) ** 2 + ((Y - H / 2) / (H * 0.62)) ** 2)
+        base *= (1 - 0.32 * np.clip(r - 0.45, 0, 1) ** 1.4)[..., None] * np.array([1.0, 0.96, 0.9], np.float32)
+        im = Image.fromarray((np.clip(base, 0, 1) * 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+        for x in range(0, W, 48): d.line((x, 0, x, H), fill=(206, 190, 156), width=1)
+        for y in range(0, H, 48): d.line((0, y, W, y), fill=(206, 190, 156), width=1)
+        _KAGIT = im.filter(ImageFilter.GaussianBlur(0.6))
+    return _KAGIT
 def _zemin(isik=(0.5, 0.42), guc=1.0):
-    im = Image.new('RGB', (W, H), KOYU)
-    g = Image.new('L', (W // 8, H // 8), 0); d = ImageDraw.Draw(g)
-    cx, cy = isik[0] * W / 8, isik[1] * H / 8
-    for r in range(90, 0, -3): d.ellipse((cx - r * 1.5, cy - r, cx + r * 1.5, cy + r), fill=int(70 * guc * (1 - r / 90) ** 1.4))
-    g = g.resize((W, H), Image.BILINEAR).filter(ImageFilter.GaussianBlur(30))
-    return Image.composite(Image.new('RGB', (W, H), (44, 40, 46)), im, g)
+    return _kagit().copy()
 
 def _a(t, t0, d=0.4): return max(0.0, min(1.0, (t - t0) / d))
 def _yazi(d, xy, s, f, renk, a=1.0, anchor='mm'):
@@ -48,12 +70,12 @@ def iki_duvar(t, sure, ev):
     s = ease(_a(t, ev.get('sikis', 1e9), 2.2)); g = 560 - 300 * s
     for side in (-1, 1):
         x_in = W / 2 + side * g; x_out = W / 2 + side * 1100
-        d.rectangle((min(x_in, x_out), 120, max(x_in, x_out), 940), fill=(22, 24, 36), outline=SOLUK, width=3)
+        d.rectangle((min(x_in, x_out), 120, max(x_in, x_out), 940), fill=DOLGU, outline=CREAM, width=3)
         for yy in range(150, 940, 52):
             off = 0 if (yy // 52) % 2 else 60
             for xx in range(int(min(x_in, x_out)) - 120 + off, int(max(x_in, x_out)), 120):
-                d.line((max(xx, min(x_in, x_out)), yy, min(xx + 114, max(x_in, x_out)), yy), fill=(30, 33, 48), width=2)
-        d.line((x_in, 120, x_in, 940), fill=GOLD, width=4)
+                d.line((max(xx, min(x_in, x_out)), yy, min(xx + 114, max(x_in, x_out)), yy), fill=SOLUK, width=2)
+        d.line((x_in, 120, x_in, 940), fill=GOLD, width=5)
     fa = 1.0
     cx = W / 2; d.ellipse((cx - 26, 560, cx + 26, 612), fill=CREAM); d.rounded_rectangle((cx - 34, 620, cx + 34, 780), 20, fill=CREAM)
     d.line((cx - 20, 780, cx - 28, 900), fill=CREAM, width=22); d.line((cx + 20, 780, cx + 28, 900), fill=CREAM, width=22)
@@ -102,8 +124,8 @@ def dugme(t, sure, ev):
     for i, (lab, x) in enumerate((('SOL', 700), ('SAĞ', 1220))):
         on = tah if i == 0 else 0
         rim = tuple(int(SOLUK[j] + (GOLD[j] - SOLUK[j]) * on) for j in range(3))
-        d.ellipse((x - 150, 300, x + 150, 600), fill=(20, 22, 34), outline=rim, width=8)
-        d.ellipse((x - 105, 345, x + 105, 555), fill=tuple(int(30 + (c - 30) * on * 0.5) for c in GOLD))
+        d.ellipse((x - 150, 300, x + 150, 600), fill=DOLGU, outline=rim, width=8)
+        d.ellipse((x - 105, 345, x + 105, 555), fill=tuple(int(d0 + (c - d0) * on * 0.85) for c, d0 in zip(GOLD, DOLGU)))
         _yazi(d, (x, 650), lab, F(ANT, 64), CREAM if not on else GOLD)
     a = _a(t, ev.get('sayac', 0.2))
     if a > 0:
@@ -130,8 +152,8 @@ def uc_yol(t, sure, ev):
         if a <= 0: continue
         dy = (1 - eout(a)) * 40
         d.rectangle((x - 170, 260 + dy, x + 170, 760 + dy), outline=tuple(int(KOYU[j] + (GOLD[j] - KOYU[j]) * a) for j in range(3)), width=5)
-        g = Image.new('L', (W, H), 0); ImageDraw.Draw(g).rectangle((x - 160, 270 + dy, x + 160, 750 + dy), fill=int(60 * a))
-        im.paste(Image.new('RGB', (W, H), (90, 70, 40)), (0, 0), g.filter(ImageFilter.GaussianBlur(30))); d = ImageDraw.Draw(im)
+        d.rectangle((x - 158, 272 + dy, x + 158, 748 + dy), fill=tuple(int(k + (c - k) * a) for c, k in zip(DOLGU, KAGIT)))
+        d.rectangle((x - 170, 260 + dy, x + 170, 760 + dy), outline=tuple(int(k + (c - k) * a) for c, k in zip(GOLD, KAGIT)), width=5)
         _yazi(d, (x, 450 + dy), n, F(ANT, 200), GOLD, a)
         fw = F(ANT, 40); words = lab.split(); lines = []; cur = ''
         for w_ in words:
@@ -148,7 +170,7 @@ def anket(t, sure, ev):
     """2020 PhilPapers anketi (özgür irade sorusu, yaklaşık oranlar). ciz: çubuklar dolar."""
     im = _zemin((0.35, 0.4), 0.8); d = ImageDraw.Draw(im)
     _yazi(d, (W / 2, 140), 'FELSEFECİLERE SORULDU · 2020', F(ANT, 60), CREAM, _a(t, 0.1))
-    rows = (('VAR, AMA SANDIĞIMIZ GİBİ DEĞİL (HUME’UN YOLU)', 59, GOLD), ('GERÇEK BİR SEÇİM VAR', 19, SOG), ('ÖZGÜR İRADE YOK', 11, CREAM))
+    rows = (('VAR, AMA SANDIĞIMIZ GİBİ DEĞİL (HUME’UN YOLU)', 59, GOLD), ('GERÇEK BİR SEÇİM VAR', 19, SOG), ('ÖZGÜR İRADE YOK', 11, SOLUK))
     for i, (lab, p, c) in enumerate(rows):
         y = 300 + i * 200; a = _a(t, ev.get('ciz', 0.4) + i * 0.35, 0.4)
         _yazi(d, (260, y), lab, F(ANT, 44), c, a, anchor='lm')

@@ -258,7 +258,7 @@ for sh in TL:
 
 # ---------- çizim ----------
 def eksik(ad):
-    fr = Image.new('RGB', (W, H), NAVY); d = ImageDraw.Draw(fr)
+    fr = Image.new('RGB', (W, H), (24, 16, 10)); d = ImageDraw.Draw(fr)
     d.text((W / 2, H / 2), f'[{ad} bekleniyor]', font=F(FIR, 48), fill=GOLD, anchor='mm'); return fr
 
 K3C = {}
@@ -348,13 +348,13 @@ def draw_overlays(fr, sh, t):
             a = min(1.0, (t - t0) / 0.25 if t0 > 0 else 1.0, max(0.0, (t1 + 0.4 - t) / 0.4))
             if a <= 0: continue
             im2 = _alpha(cached(('hk', big, size), lambda: hook_img(big, size)), a)
-            dim = Image.new('RGBA', (W, H), (8, 10, 18, int(150 * a))); fr.paste(dim, (0, 0), dim)
+            dim = Image.new('RGBA', (W, H), (20, 12, 6, int(150 * a))); fr.paste(dim, (0, 0), dim)
             fr.paste(im2, (0, round(H * .45 - im2.height / 2)), im2)
         elif k == 'cin':
             _, tx, t0 = o; t0 = R(sh, t0)
             if t < t0: continue
             a = min(1.0, (t - t0) / 0.8)
-            dim = Image.new('RGBA', (W, H), (6, 7, 12, int(110 * a))); fr.paste(dim, (0, 0), dim)
+            dim = Image.new('RGBA', (W, H), (16, 10, 5, int(110 * a))); fr.paste(dim, (0, 0), dim)
             im2 = _alpha(cached(('cin', tx), lambda: cin_img(tx)), a)
             fr.paste(im2, (0, round(H * .5 - im2.height / 2 + (1 - a) * 16)), im2)
         elif k == 'end': end_card(fr, t)
@@ -382,7 +382,7 @@ def frame_at(T):
     sh = TL[lo]; t = T - sh['start']
     fr = kaynak(sh, T)
     if sh.get('dark') and 'img' not in sh:
-        fr = Image.blend(fr, Image.new('RGB', (W, H), (6, 8, 14)), sh['dark'])
+        fr = Image.blend(fr, Image.new("RGB", (W, H), (16, 10, 6)), sh['dark'])
     draw_overlays(fr, sh, t)
     keys = [sh['img']] if 'img' in sh else list(sh['tri']) if 'tri' in sh else []
     if not sh.get('chapter') and keys:

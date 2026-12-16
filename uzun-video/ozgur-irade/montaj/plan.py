@@ -430,16 +430,21 @@ def kaynak(sh, T):
 # Uzun noir/3D çekimlerde kurgu kesmeleri (16 Ara, tempo): aynı sahnenin içinde
 # altyazı (cümle parçası) sınırlarında ~3,5 sn'de bir yakın/geniş kadraja atlanır.
 KESME_MIN = 6.5; KESME_ARALIK = 3.4
+# Theseus'un izleyici tutma eğrisi (vidIQ, 16 Ara): izleyicinin yarısı ilk ~40 sn'de gidiyor;
+# ilk dakikada kesmeler daha sık.
+GIRIS = 55.0; GIRIS_MIN = 3.5; GIRIS_ARALIK = 1.8
 KADRAJ = [(1.0, 0.5, 0.5), (1.22, 0.5, 0.42), (1.11, 0.42, 0.48), (1.3, 0.56, 0.44)]
 _kesme = {}
 
 def kesmeler(i):
     if i in _kesme: return _kesme[i]
     sh = TL[i]; a, b = sh['start'], sh['start'] + sh['dur']; k = [a]
-    if sh.get('tur') in ('n', 'd') and not sh.get('chapter') and sh['dur'] >= KESME_MIN:
-        sinir = sorted({c[0] for c in CAPS if a + 2.0 < c[0] < b - 1.8})
+    giris = a < GIRIS
+    mn, ar, pay = (GIRIS_MIN, GIRIS_ARALIK, 1.2) if giris else (KESME_MIN, KESME_ARALIK, 2.0)
+    if sh.get('tur') in ('n', 'd') and not sh.get('chapter') and sh['dur'] >= mn:
+        sinir = sorted({c[0] for c in CAPS if a + pay < c[0] < b - pay})
         for s in sinir:
-            if s - k[-1] >= KESME_ARALIK: k.append(s)
+            if s - k[-1] >= ar: k.append(s)
     _kesme[i] = k; return k
 
 def kadraj(fr, i, T):

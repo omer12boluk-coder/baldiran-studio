@@ -427,6 +427,31 @@ def kaynak(sh, T):
     if not os.path.exists(os.path.join(r2.IMG, sh['img'] + '.jpg')): return eksik('tablo: ' + sh['img'])
     return render_image(sh, t)[0]
 
+# Uzun noir/3D çekimlerde kurgu kesmeleri (16 Ara, tempo): aynı sahnenin içinde
+# altyazı (cümle parçası) sınırlarında ~3,5 sn'de bir yakın/geniş kadraja atlanır.
+KESME_MIN = 6.5; KESME_ARALIK = 3.4
+KADRAJ = [(1.0, 0.5, 0.5), (1.22, 0.5, 0.42), (1.11, 0.42, 0.48), (1.3, 0.56, 0.44)]
+_kesme = {}
+
+def kesmeler(i):
+    if i in _kesme: return _kesme[i]
+    sh = TL[i]; a, b = sh['start'], sh['start'] + sh['dur']; k = [a]
+    if sh.get('tur') in ('n', 'd') and not sh.get('chapter') and sh['dur'] >= KESME_MIN:
+        sinir = sorted({c[0] for c in CAPS if a + 2.0 < c[0] < b - 1.8})
+        for s in sinir:
+            if s - k[-1] >= KESME_ARALIK: k.append(s)
+    _kesme[i] = k; return k
+
+def kadraj(fr, i, T):
+    k = kesmeler(i)
+    if len(k) < 2: return fr
+    n = sum(1 for s in k if s <= T) - 1
+    z, cx, cy = KADRAJ[(n + i) % len(KADRAJ)] if n else KADRAJ[0]
+    if z == 1.0: return fr
+    w, h = W / z, H / z
+    x0 = min(max(cx * W - w / 2, 0), W - w); y0 = min(max(cy * H - h / 2, 0), H - h)
+    return fr.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + w, y0 + h))
+
 def frame_at(T):
     lo, hi_ = 0, len(TL) - 1
     while lo < hi_:
@@ -434,7 +459,7 @@ def frame_at(T):
         if TL[m]['start'] <= T: lo = m
         else: hi_ = m - 1
     sh = TL[lo]; t = T - sh['start']
-    fr = kaynak(sh, T)
+    fr = kadraj(kaynak(sh, T), lo, T)
     if sh.get('dark') and 'img' not in sh:
         fr = Image.blend(fr, Image.new("RGB", (W, H), (16, 10, 6)), sh['dark'])
     draw_overlays(fr, sh, t)

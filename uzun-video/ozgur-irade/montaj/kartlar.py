@@ -1,43 +1,48 @@
 # Özgür irade: kodla çizilen bilgi kartları. Her kart: f(t, sure, ev) -> PIL RGB 1920x1080.
-# Eski bilim defteri görünümü: krem kâğıt (doku, leke, silik kareli çizgi), kahverengi mürekkep, kiremit kırmızısı vurgu,
-# ikinci renk koyu mürekkep mavisi. Tablolarla aynı dönemin havası; düz dijital lacivert yok.
+# Bilardo sahnesiyle aynı dünya: karanlık sıcak oda, tepeden tek lamba, havada toz; çizgi ve yazılar pirinç/altın, hafif parıltılı.
+# İkinci renk: telefon ışığı gibi soğuk camgöbeği (kontrast).
 import os, sys, math, random
-import numpy as np
+import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'theseus'))
 from r2 import F, ANT, CAR, CARI, FIR, FIRR, GOLD, CREAM, ease, eout
 W, H = 1920, 1080
-KAGIT = (226, 211, 178)
-GOLD = (168, 62, 34)      # vurgu: kiremit kırmızısı
-CREAM = (48, 32, 20)      # ana mürekkep: koyu kahve
-SOG = (44, 70, 104)       # ikinci renk: mürekkep mavisi
-KOYU = KAGIT              # yazı/geçişlerin karıştığı zemin rengi
-SOLUK = (150, 126, 94)    # silik kahve
-DOLGU = (205, 186, 150)   # kâğıt üstünde koyu dolgu
+KAGIT = (26, 18, 12)      # zemin (lamba havuzunun dışı)
+GOLD = (214, 160, 82)     # vurgu: pirinç/altın
+CREAM = (226, 212, 186)   # yazı: sıcak krem
+SOG = (104, 156, 166)     # ikinci renk: soğuk camgöbeği
+KOYU = KAGIT
+SOLUK = (112, 92, 70)     # silik pirinç
+DOLGU = (46, 34, 24)      # koyu dolgu (duvar, düğme içi)
 KART = {}
-def kart(f): KART[f.__name__] = f; return f
+def kart(f): KART[f.__name__] = lambda t, sure, ev: _parilti(f(t, sure, ev)); return f
 
-_KAGIT = None
-def _kagit():
-    global _KAGIT
-    if _KAGIT is None:
-        rng = np.random.default_rng(11)
-        def lf(n, s):  # düşük frekanslı gürültü
-            a = rng.random((H // s + 2, W // s + 2)).astype(np.float32)
-            return np.array(Image.fromarray((a * 255).astype(np.uint8)).resize((W + s, H + s), Image.BICUBIC).crop((0, 0, W, H)), np.float32) / 255
-        base = np.ones((H, W, 3), np.float32) * np.array(KAGIT, np.float32) / 255
-        leke = lf(0, 160) * 0.6 + lf(0, 40) * 0.4
-        base *= (0.93 + 0.07 * leke)[..., None]
-        lif = rng.normal(0, 1, (H, W)).astype(np.float32); base += (lif * 0.018)[..., None]
-        Y, X = np.mgrid[0:H, 0:W].astype(np.float32); r = np.sqrt(((X - W / 2) / (W * 0.62)) ** 2 + ((Y - H / 2) / (H * 0.62)) ** 2)
-        base *= (1 - 0.32 * np.clip(r - 0.45, 0, 1) ** 1.4)[..., None] * np.array([1.0, 0.96, 0.9], np.float32)
-        im = Image.fromarray((np.clip(base, 0, 1) * 255).astype(np.uint8)); d = ImageDraw.Draw(im)
-        for x in range(0, W, 48): d.line((x, 0, x, H), fill=(206, 190, 156), width=1)
-        for y in range(0, H, 48): d.line((0, y, W, y), fill=(206, 190, 156), width=1)
-        _KAGIT = im.filter(ImageFilter.GaussianBlur(0.6))
-    return _KAGIT
+_ZEM = None
 def _zemin(isik=(0.5, 0.42), guc=1.0):
-    return _kagit().copy()
+    """Karanlık oda + tepeden lamba havuzu + ışıkta asılı toz. (Tek kez hesaplanır.)"""
+    global _ZEM
+    if _ZEM is None:
+        rng = np.random.default_rng(5)
+        Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
+        r = np.sqrt(((X - W * .5) / (W * .48)) ** 2 + ((Y - H * .46) / (H * .62)) ** 2)
+        havuz = np.clip(1 - r, 0, 1) ** 1.8
+        koni = np.clip(1 - np.abs(X - W * .5) / (W * (.12 + .3 * Y / H)), 0, 1) ** 2 * (0.35 + 0.65 * (1 - Y / H))
+        img = np.array(KAGIT, np.float32)[None, None] / 255 + havuz[..., None] * np.array([0.36, 0.24, 0.13]) + koni[..., None] * np.array([0.06, 0.045, 0.028])
+        toz = np.zeros((H, W), np.float32)
+        for _ in range(260):
+            x, y = rng.uniform(0, W), rng.uniform(0, H * .9)
+            k = koni[int(y), int(x)] + 0.3 * havuz[int(y), int(x)]
+            if k > 0.08: cv2.circle(toz, (int(x), int(y)), int(rng.integers(1, 3)), float(k * rng.uniform(.4, 1)), -1, cv2.LINE_AA)
+        img += cv2.GaussianBlur(toz, (0, 0), 1.2)[..., None] * np.array([0.5, 0.4, 0.28])
+        _ZEM = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
+    return _ZEM.copy()
+
+def _parilti(im):
+    """Parlak çizgi ve yazılara yumuşak hale (pirinç ışığı)."""
+    a = np.asarray(im, np.float32) / 255; l = a.max(axis=2)
+    m = np.clip((l - 0.6) / 0.4, 0, 1)[..., None] * a
+    g = cv2.GaussianBlur(m, (0, 0), 8) * 0.22 + cv2.GaussianBlur(m, (0, 0), 30) * 0.16
+    return Image.fromarray((np.clip(a + g, 0, 1) * 255).astype(np.uint8))
 
 def _a(t, t0, d=0.4): return max(0.0, min(1.0, (t - t0) / d))
 def _yazi(d, xy, s, f, renk, a=1.0, anchor='mm'):

@@ -114,7 +114,7 @@ BOLUM = {'O09': ('I', 'Laplace’ın cini', S('orrery', .3, .45)),
          'O32': ('IV', 'Üç cevap', S('atina', .5, .42)),
          'O42': ('V', 'Sen', N('mahkeme', {}, base='O42'))}
 
-LIB = dict(dalga='O21:beyin', bilek='O19:oynatmalarını', isaret='O19:saatten')
+LIB = dict(dalga='O21:beyin', bilek='O19:oynatmalarını', isaret='O19:saate')
 HUME = S('hume', .5, .3, 1.0, 1.14, ov=[plate('David Hume', 'İskoç filozof, 1711–1776')]) if var('hume') else \
        N('tek', {}, ov=[not_('David Hume, İskoç filozof, 1711–1776', .5, .12, .3, 48)])
 UC = TRI('spinoza', 'hume', 'descartes', labels=('Spinoza', 'Hume', 'Descartes')) if var('hume') else S('atina', .5, .42, 1.12, 1.0)
@@ -127,18 +127,18 @@ L = {
  'O05': [N('telefon', dict(say0='O04:anı', say1='O05:$'), base='O04')],
  'O06': [N('kafa', {})],
  'O07': [N('telefon', {}, ov=[baslik('Peki seçen kim?', 'peki', 120)])],
- 'O08': [S('orrery', .5, .5, 1.0, 1.12, ov=[baslik('Laplace’ın cini', 'laplace', 120)])],
+ 'O08': [S('orrery', .5, .5, 1.0, 1.12, ov=[baslik('Laplace’ın cini', 'laplas', 120)])],
  # I. Laplace'ın cini
  'O09': [S('laplace', .5, .35, 1.0, 1.12, ov=[plate('Pierre-Simon Laplace', 'Fransız matematikçi ve gökbilimci, 1749–1827')])],
  'O10': [D('gezegen_a')],
  'O11': [D('bilardo_a')],
  'O12': [S('orrery', .62, .5, 1.5, 1.7, dark=.3, ov=[not_('Olasılıklar Üzerine Felsefi Deneme, 1814', .5, .12, '1814', 44)])],
  'O13': [D('evren_a', base='O13')],
- 'O13c': [D('evren_a', base='O13', ov=[cin('Benim için hiçbir şey belirsiz değil. Geleceği, geçmişi gördüğüm gibi görüyorum.')])],
+ 'O13c': [D('evren_a', base='O13', ov=[cin('Benim için hiçbir şey belirsiz değil. Geleceği, aynı geçmişi gördüğüm gibi görüyorum.')])],
  'O14': [D('evren_a', base='O13')],
  'O15': [N('kafa', {})],
  'O16': [N('telefon', dict(yan='O16c:@'), base='O16')],
- 'O16c': [N('telefon', dict(yan='O16c:@'), base='O16', ov=[cin('Bu videoyu bugün açacağını, sen daha doğmadan biliyordum.')])],
+ 'O16c': [N('telefon', dict(yan='O16c:@'), base='O16', ov=[cin('Bu videoyu bugün açacağını, sen daha doğmadan önce biliyordum.')])],
  'O17': [D('bilardo_dur')],
  # II. Üçte bir saniye
  'O18': [N('libet', LIB, base='O18', ov=[plate('Benjamin Libet', 'Amerikalı sinirbilimci, deney 1983', 'libet')])],
@@ -171,8 +171,8 @@ L = {
  'O40': [N('tek', {})],
  'O41': [UC],
  # V. Sen
- 'O42': [N('mahkeme', dict(vur='O43:mahkûmdu'), base='O42')],
- 'O43': [N('mahkeme', dict(vur='O43:mahkûmdu'), base='O42', ov=[baslik('Suç kimin? Övgü kimin?', 'suç', 112)])],
+ 'O42': [N('mahkeme', dict(vur='O43:mahk'), base='O42')],
+ 'O43': [N('mahkeme', dict(vur='O43:mahk'), base='O42', ov=[baslik('Suç kimin? Övgü kimin?', 'suç', 112)])],
  'O44': [S('schopenhauer', .5, .3, 1.0, 1.14, ov=[plate('Arthur Schopenhauer', 'Alman filozof, 1788–1860'),
                                                   soz('İnsan istediğini yapabilir, ama istediğini isteyemez.', 'Schopenhauer, 1839', 'insan')])],
  'O45': [N('telefon', dict(dokun='açtın'), ov=[baslik('O isteği sana kim verdi?', 'peki', 110)])],
@@ -192,6 +192,8 @@ SESSIZ = {'SON': 15.0}
 CIN = {'O13c', 'O16c', 'O47c'}      # cin sesi (efektli) bloklar: altyazı yerine ekranda cin yazısı
 VMP = os.environ.get('VOICEMAP', os.path.join(KOK, 'voice_map.json'))
 VM = json.load(open(VMP)) if os.path.exists(VMP) else {}
+for _k, _v in VM.items():
+    if _v.get('text'): TXT[_k] = _v['text']      # altyazı: kayıtta gerçekten söylenen cümle
 def snap(x): return round(x * FPS) / FPS
 
 def chunks_of(txt):

@@ -115,7 +115,7 @@ class Kare:
             img = img * (1 - cv2.GaussianBlur(p, (0, 0), 3)[..., None]) + np.array([1, 0.97, 0.88]) * cv2.GaussianBlur(p, (0, 0), 3)[..., None]
             img += renk * self.fl * (cv2.GaussianBlur(p, (0, 0), 30) * 1.2 * guc)[..., None]
         if vinyet: img = img * _vig()[..., None]
-        img = img + _grain(int(self.t * 12))[..., None] * gren
+        img = img + _grain(int(round(self.t * 24)))[..., None] * gren   # her karede yeni gren (12 fps gren takılma gibi görünüyordu)
         return (np.clip(img, 0, 1) * 255).astype(np.uint8)
 
 # --- şekil yardımcıları ---------------------------------------------------------

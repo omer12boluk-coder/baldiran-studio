@@ -97,7 +97,7 @@ SECIM_V2 = {
     'O25': [(490.06, 495.24)],
     'O26': [(526.00, 536.66)],
     'O27': [(567.82, 572.38)],
-    'O28': [(617.82, 627.16)],
+    'O28': [(619.28, 627.16, 'a')],   # 618.3'teki yarım 'Ama bu bi…' denemesi dışarıda
     'O29': [(628.38, 635.96)],
     'O30': [(642.08, 651.46)],
     'O31': [(655.45, 658.78, 'ab')],
@@ -122,12 +122,18 @@ SECIM_V2 = {
 }
 SURUM = {'v1': ('ses-v1-orijinal.m4a', SECIM_V1), 'v2': ('ses-v2-orijinal.m4a', SECIM_V2)}
 CIN = {'O13c', 'O16c', 'O47c'}
-KORO = ('asplit=3[a][b][c];[b]rubberband=pitch=0.5:formant=preserved,volume=0.45[b2];'
-        '[c]rubberband=pitch=2.0:formant=preserved,volume=0.18[c2];'
-        '[a][b2][c2]amix=inputs=3:normalize=0,aecho=0.8:0.6:60|120|240|400:0.3|0.25|0.18|0.1,highpass=f=70,volume=1.2')
-PARCA_ARA = 0.32       # aynı blokta iki alım arası
+# Cin sesi. Ömer koroyu beğenmedi (16 Ara); seçenekler (süre hepsinde aynı, değişince yalnız ses yenilenir):
+CIN_FILTRE = {
+    'koro': 'asplit=3[a][b][c];[b]rubberband=pitch=0.5:formant=preserved,volume=0.45[b2];[c]rubberband=pitch=2.0:formant=preserved,volume=0.18[c2];'
+            '[a][b2][c2]amix=inputs=3:normalize=0,aecho=0.8:0.6:60|120|240|400:0.3|0.25|0.18|0.1,highpass=f=70,volume=1.2',
+    'dogal': 'highpass=f=80',
+    'hafif': 'highpass=f=80,equalizer=f=160:t=q:w=1:g=2,aecho=0.85:0.55:55|110|170:0.22|0.14|0.08',
+    'derin': 'highpass=f=70,rubberband=pitch=0.89:formant=preserved,equalizer=f=140:t=q:w=1:g=2,aecho=0.85:0.6:70|140|260|400:0.25|0.18|0.12|0.06',
+}
+KORO = CIN_FILTRE[os.environ.get('CIN_SES', 'hafif')]
+PARCA_ARA = 0.25       # aynı blokta iki alım arası
 BLOK_ARA = 1.0         # kurgu dosyasında bloklar arası (plan zaten kendi boşluğunu koyar)
-UZUN = 0.70; KISA = 0.42   # cümle içi bundan uzun duraksama bu kadara iner
+UZUN = 0.55; KISA = 0.32   # cümle içi bundan uzun duraksama bu kadara iner (Ömer: tempo düşük)
 
 
 def oku(f, extra=()):

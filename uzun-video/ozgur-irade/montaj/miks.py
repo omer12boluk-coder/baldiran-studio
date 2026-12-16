@@ -47,6 +47,19 @@ for i in range(1, len(gg)):
     c = 1.4 if gg[i] > gg[i - 1] else 0.35
     gg[i] = gg[i - 1] + (gg[i] - gg[i - 1]) * (1 - np.exp(-hop / SR / c * 4.6))
 M *= np.repeat(gg, hop)[:N, None]
+# Ömer (16 Ara): 'sürekli müzik zoraki' -> müzik yalnız belirli anlarda: açılış, bölüm kartları, cin, Spinoza sözü, kapanış.
+# Arada müzik susar (efektler ve ses kalır). Geçişler 2.5 sn.
+def _b(k): return plan.BSTART[k]
+def _e(k): return plan.BEND[k]
+BOLGE = [(0, _e('O05') + 1.5), (_b('O13c') - 1.0, _e('O14') + 1.0), (_b('O16c') - 1.0, _e('O16c') + 1.5),
+         (_b('O35') + 3.0, _e('O35') + 1.5), (_b('O44') - 0.5, plan.TOTAL + 1)]
+BOLGE += [(t - 1.0, t + plan.CHAPTER + 5.0) for _, t in plan.CHAPTERS]
+ac = np.zeros(N, bool)
+for a_, b_ in BOLGE: ac[max(0, int(a_ * SR)):min(N, int(b_ * SR))] = True
+h = ac[::hop].astype(np.float32)
+for i in range(1, len(h)): h[i] = h[i - 1] + (h[i] - h[i - 1]) * (1 - np.exp(-hop / SR / 2.5 * 4.6))
+M *= np.repeat(h, hop)[:N, None]
+print('müzik çalan süre:', round(float(np.mean(h > 0.5)) * 100), '%')
 import sfx
 FX = sfx.katman(N, SR) if os.environ.get('EFEKT', '1') == '1' else 0
 out = np.repeat(V, 2, 1) + M + FX

@@ -120,11 +120,12 @@ HUME = S('hume', .5, .3, 1.0, 1.14, ov=[plate('David Hume', 'İskoç filozof, 17
 UC = TRI('spinoza', 'hume', 'descartes', labels=('Spinoza', 'Hume', 'Descartes')) if var('hume') else S('atina', .5, .42, 1.12, 1.0)
 L = {
  # Açılış: telefon ışığındaki kişi
- 'O01': [N('telefon', dict(dokun='açmaya'), ov=[baslik('Bu videoyu sen mi açtın?', 'sen', 110)])],
- 'O02': [N('telefon', dict(dokun='dokundun'))],
- 'O03': [N('telefon', dict(dokun=-0.4, sar0='geri', sar1='geri+2.2'))],
- 'O04': [N('telefon', dict(say0='O04:anı', say1='O05:$'), base='O04')],
- 'O05': [N('telefon', dict(say0='O04:anı', say1='O05:$'), base='O04')],
+ # Ömer: 6. saniyede sahne baştan başlıyordu -> O01-O05 tek sahne (aynı zaman tabanı, kamera kesintisiz)
+ 'O01': [N('telefon', dict(dokun='O01:açmaya'), base='O01', ov=[baslik('Bu videoyu sen mi açtın?', 'sen', 110)])],
+ 'O02': [N('telefon', dict(dokun='O02:dokundun'), base='O01')],
+ 'O03': [N('telefon', dict(dokun='O02:dokundun', sar0='O03:geri', sar1='O03:geri+2.2'), base='O01')],
+ 'O04': [N('telefon', dict(say0='O04:anı', say1='O05:$'), base='O01')],
+ 'O05': [N('telefon', dict(say0='O04:anı', say1='O05:$'), base='O01')],
  'O06': [N('kafa', {})],
  'O07': [N('telefon', {}, ov=[baslik('Peki seçen kim?', 'peki', 120)])],
  'O08': [S('orrery', .5, .5, 1.0, 1.12, ov=[baslik('Laplace’ın cini', 'lapla', 120)])],
@@ -133,9 +134,9 @@ L = {
  'O10': [D('gezegen_a')],
  'O11': [D('bilardo_a')],
  'O12': [S('orrery', .62, .5, 1.5, 1.7, dark=.3, ov=[not_('Olasılıklar Üzerine Felsefi Deneme, 1814', .5, .12, '1814', 44)])],
- 'O13': [D('evren_a', base='O13')],
- 'O13c': [D('evren_a', base='O13', ov=[cin('Benim için hiçbir şey belirsiz değil. Ben geleceği, aynı geçmişi gördüğüm gibi görüyorum.')])],
- 'O14': [D('evren_a', base='O13')],
+ 'O13': [D('evren_b', base='O13')],
+ 'O13c': [D('evren_b', base='O13', ov=[cin('Benim için hiçbir şey belirsiz değil. Ben geleceği, aynı geçmişi gördüğüm gibi görüyorum.')])],
+ 'O14': [D('evren_b', base='O13')],
  'O15': [N('kafa', {})],
  'O16': [N('telefon', dict(yan='O16c:@'), base='O16')],
  'O16c': [N('telefon', dict(yan='O16c:@'), base='O16', ov=[cin('Bu videoyu bugün açacağını, sen daha doğmadan önce biliyordum.')])],
@@ -151,10 +152,10 @@ L = {
  'O24': [N('telefon', {}, ov=[baslik('Karar, sen farkına varmadan verilmiş olabilir mi?', 'karar', 88)])],
  # III. Zar
  'O25': [N('tek', {})],
- 'O26': [D('evren_a', base='O26', dark=.3)],
- 'O27': [D('evren_a', base='O26', dark=.3)],
- 'O28': [D('zar_a', base='O28')],
- 'O29': [D('zar_a', base='O28')],
+ 'O26': [D('evren_b', base='O26', dark=.3)],
+ 'O27': [D('evren_b', base='O26', dark=.3)],
+ 'O28': [D('zar_b', base='O28')],
+ 'O29': [D('zar_b', base='O28')],
  'O30': [N('tek', dict(duvar='O30:her', sikis='O31:@'), base='O30')],
  'O31': [N('tek', dict(duvar='O30:her', sikis='O31:@'), base='O30')],
  # IV. Üç cevap
@@ -185,14 +186,10 @@ L = {
 
 BL = oku(); TXT = {i: t for i, _, t in BL}
 ORDER = [i for i, _, _ in BL] + ['SON']; TXT['SON'] = ''
-WPS = 2.0; LEAD = 0.15; GAP = 0.6; FIRST_LEAD = 1.2; CHAPTER = 2.6
-EK_ARA = {'O01': 0.6, 'O04': 1.2, 'O07': 1.0, 'O08': 1.2, 'O13': 0.8, 'O13c': 1.4, 'O14': 1.0, 'O16': 0.6, 'O16c': 1.4, 'O17': 0.8,
-          'O21': 1.0, 'O24': 1.2, 'O27': 0.6, 'O29': 0.8, 'O31': 1.2, 'O34': 1.0, 'O35': 0.8, 'O41': 1.0, 'O43': 1.0, 'O44': 1.2, 'O45': 1.2, 'O46': 0.8, 'O47': 0.6, 'O47c': 1.6}
-# Ömer: 'bazen susayım, insanlara idrak edecek zaman verelim'. Ağır cümlelerden sonra sessiz an (müzik yükselir).
-SUSKU = {'O01': 1.0, 'O04': 1.2, 'O07': 2.0, 'O08': 1.0, 'O11': 1.2, 'O13c': 1.5, 'O16c': 1.8, 'O17': 2.0, 'O21': 2.0,
-         'O24': 2.5, 'O29': 1.2, 'O31': 2.5, 'O35': 1.5, 'O40': 1.2, 'O43': 2.0, 'O44': 2.5, 'O45': 3.0, 'O47': 0.8}
-for _k, _v in SUSKU.items(): EK_ARA[_k] = EK_ARA.get(_k, 0) + _v
-SESSIZ = {'SON': 15.0}
+WPS = 2.0; LEAD = 0.15; GAP = 0.3; FIRST_LEAD = 0.5; CHAPTER = 2.2
+# Ömer (16 Ara): 'tempo düşük, izleyici sıkılıp kaçacak gibi' -> bloklar arası kısa; yalnız dört büyük soruda nefes payı.
+EK_ARA = {'O07': 1.0, 'O13c': 0.5, 'O16c': 0.6, 'O24': 1.2, 'O31': 0.6, 'O43': 1.0, 'O45': 1.2, 'O47': 0.3, 'O47c': 1.2}
+SESSIZ = {'SON': 12.0}
 CIN = {'O13c', 'O16c', 'O47c'}      # cin sesi (efektli) bloklar: altyazı yerine ekranda cin yazısı
 VMP = os.environ.get('VOICEMAP', os.path.join(KOK, 'voice_map.json'))
 VM = json.load(open(VMP)) if os.path.exists(VMP) else {}

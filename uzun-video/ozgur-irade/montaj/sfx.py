@@ -109,14 +109,13 @@ def koy(Y, x, t, g_db, sr):
 
 def olaylar():
     """(zaman, ses_adı, dB) listesi — plan zaman çizelgesinden."""
-    E = []; ilk = {}
-    for sh in plan.TL:
-        k = (sh.get('anim'), sh.get('t0'))                 # aynı sahnenin en çok olay taşıyan çekimi
-        if k not in ilk or len(sh.get('evr') or {}) > len(ilk[k].get('evr') or {}): ilk[k] = sh
-    for (anim, t0), sh in ilk.items():
+    E = []
+    for sh in plan.TL:                                   # her çekim kendi olaylarını verir; aynı olay bir kez sayılır
+        anim, t0 = sh.get('anim'), sh.get('t0')
         if not anim: continue
         ev = sh.get('evr') or {}; hiz = sh.get('hiz', 1.0)
-        c = lambda tt: t0 + tt / hiz                     # 3D klip içi zaman -> video zamanı
+        K = {'zar_b': 4.62 / 2.6}.get(anim, 1.0)          # yeniden çizilen klipte olaylar bu kadar uzatıldı
+        c = lambda tt: t0 + tt * K / hiz                 # 3D klip içi zaman -> video zamanı
         if anim == 'telefon':
             if 'dokun' in ev and ev['dokun'] >= 0: E.append((t0 + ev['dokun'], 'dokun', -20))
             if 'sar0' in ev: E.append((t0 + ev['sar0'], ('sar', ev['sar1'] - ev['sar0']), -24))
@@ -145,7 +144,7 @@ def olaylar():
             E += [(c(3.4), 'istaka', -17), (c(4.7), 'toptop', -17)]
         elif anim == 'bilardo_dur':
             E += [(c(1.4), 'istaka', -18)]
-        elif anim == 'zar_a':                              # at=0.8, kalis=2.6: sekmeler gittikçe sıklaşıp söner
+        elif anim in ('zar_a', 'zar_b'):                              # at=0.8, kalis=2.6: sekmeler gittikçe sıklaşıp söner
             if hiz >= 0.99: continue                       # bölüm kartının altındaki kısa parça: kartın sesi yeter
             # oda3d.zar: yere ilk iniş u=1/3.2, ikinci u=3/3.2, durma u=1 (u = (t-0.8)/2.6); arada yuvarlanma
             for j, (tt, g) in enumerate([(1.61, -15), (1.64, -18), (2.95, -27), (3.08, -26), (3.24, -21), (3.27, -24), (3.34, -29), (3.4, -31)]):
@@ -153,13 +152,15 @@ def olaylar():
             E.append((c(0.8), 'firlat', -26))
         elif anim == 'tas_a':                              # at=3.0, ucus=4.2
             E += [(c(3.0) - 0.2, 'firlat_tas', -21), (c(7.2) - 0.05, 'tas_in', -20)]
-        elif anim == 'evren_a':
+        elif anim in ('evren_a', 'evren_b'):
             E.append((t0 + 0.2, 'evren', -30))
     for sh in plan.TL:
         for o in sh.get('ov', ()):
             if o[0] == 'chapter': E.append((sh['start'] + 0.05, 'bolum', -21))
             if o[0] == 'cin': E.append((sh['start'] - 0.15, 'cin', -23))
-    return sorted(E, key=lambda e: e[0])
+    tek = {}
+    for e in E: tek.setdefault((round(e[0], 3), str(e[1])), e)
+    return sorted(tek.values(), key=lambda e: e[0])
 
 
 def katman(N, sr):

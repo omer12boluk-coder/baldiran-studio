@@ -264,7 +264,7 @@ def finish(fr, t):
             g = Image.effect_noise((W // 2, H // 2), 22).resize((W, H), Image.NEAREST)
             _grain.append(g)
     fr = Image.composite(fr, Image.new('RGB', (W, H), (0, 0, 0)), _vig)
-    g = _grain[int(t * FPS) % 4]
+    g = _grain[int(round(t * FPS)) % 4]
     fr = Image.blend(fr, Image.merge('RGB', (g, g, g)), 0.045)
     return fr
 

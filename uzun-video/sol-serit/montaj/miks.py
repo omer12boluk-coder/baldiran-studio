@@ -23,6 +23,8 @@ if os.environ.get('SES') == '1' and plan.VOICE:
 
 # 2) müzik: bölüm başına bir parça, 2.5 sn çapraz geçiş
 SIRA = ['gymno1.ogg', 'g3.ogg', 'gnoss1.ogg', 'gymno1.ogg', 'g3.ogg', 'reverie.ogg']
+# Gnossienne 1 yoksa (indirilemediyse) II. bölümde Rêverie çalar
+SIRA = [f if os.path.exists(os.path.join(plan.KOK, 'klasik', f)) else 'reverie.ogg' for f in SIRA]
 BOL = [(0.0, SIRA[0])] + [(t, f) for (_, t), f in zip(plan.CHAPTERS, SIRA[1:])]
 M = np.zeros((N, 2), np.float32); XF = 2.5; OFS = {}
 for k, (t0, f) in enumerate(BOL):

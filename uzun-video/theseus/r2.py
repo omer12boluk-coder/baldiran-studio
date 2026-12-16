@@ -286,7 +286,8 @@ def cover(key, fx, fy, z, w, h):
     cw = w / (s0 * z); ch = h / (s0 * z)
     cx = min(max(fx * im.width, cw / 2), im.width - cw / 2)
     cy = min(max(fy * im.height, ch / 2), im.height - ch / 2)
-    return im.resize((w, h), Image.BICUBIC, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+    box = (max(0, cx - cw / 2), max(0, cy - ch / 2), min(im.width, cx + cw / 2), min(im.height, cy + ch / 2))  # z=1'de kayan nokta taşmasın
+    return im.resize((w, h), Image.BICUBIC, box=box)
 
 def title_img(big, sub=None, size=140):
     f1 = F(ANT, size); f2 = F(CARI, 58)

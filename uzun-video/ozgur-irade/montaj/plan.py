@@ -10,6 +10,28 @@ import r2
 from r2 import *
 r2.IMG = os.environ.get('IMGDIR', os.path.join(KOK, 'img'))
 r2.BRIGHT = {}
+
+# Sıcak palet: isim levhası ve altyazı kutusu lacivert yerine koyu kahve (r2 Theseus'la ortak, ona dokunulmaz)
+KAHVE = (30, 20, 12)
+def name_plate(name, sub):
+    f1 = F(ANT, 64); f2 = F(CARI, 34)
+    w = max(f1.getlength(name), f2.getlength(sub)) + 70
+    im = Image.new('RGBA', (int(w) + 20, 160), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, int(w), 150), fill=KAHVE + (220,)); d.rectangle((0, 0, 9, 150), fill=GOLD + (255,))
+    d.text((34, 14), name, font=f1, fill=GOLD); d.text((36, 98), sub, font=f2, fill=CREAM)
+    return im
+def cap_img(text):
+    f = F(FIR, 40); lines = []; cur = ''
+    for w_ in text.split():
+        tt = (cur + ' ' + w_).strip()
+        if f.getlength(tt) > 1500 and cur: lines.append(cur); cur = w_
+        else: cur = tt
+    lines.append(cur)
+    lh = 54; w = int(max(f.getlength(l) for l in lines)) + 56; h = lh * len(lines) + 26
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w, h), 10, fill=KAHVE + (175,)); y = 12
+    for l in lines: d.text(((w - f.getlength(l)) / 2, y), l, font=f, fill=(245, 240, 228)); y += lh
+    return im
 sys.path.insert(0, KOK)
 from bloklar import oku
 from noir_sahne import SAHNE as NOIR

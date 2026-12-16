@@ -72,9 +72,7 @@ def burun_cekisleri(x, kel=()):
         m = np.abs(np.fft.rfft(y[i * HF:j * HF] * np.hanning((j - i) * HF))); fr = np.fft.rfftfreq((j - i) * HF, 1 / sr)
         c = (m * fr).sum() / m.sum(); hi = (m[fr > 4000] ** 2).sum() / (m ** 2).sum()
         keskin = rms[i:j].max() - sp >= -22
-        if c < 1800:                                                       # mikrofona çarpan hava (pıt): yalnız iki yanı boşsa
-            if keskin and sonra >= 300: out.append((i * HF * 3, j * HF * 3, True))
-            continue
+        if c < 1800: continue                                              # alçak tınılı: kelime sonu sesli harfi olabilir ('tuttu'nun u'su), dokunma
         if once < 150 or hi > 0.5: continue                                # saf 's' sesi
         yapisik = sonra < 80                                               # hemen arkasından konuşma başlıyor
         if yapisik:
@@ -106,6 +104,15 @@ def main():
         g[a:b] = np.minimum(g[a:b], kis)
         g[a0:a] = np.minimum(g[a0:a], np.linspace(1, kis, a - a0))
         g[b:b0] = np.minimum(g[b:b0], np.linspace(kis, 1, b0 - b))
+    # elle susturulan yerler (yarım kalmış denemeler): oda sesiyle değiştirilir, süre aynı kalır
+    if len(sys.argv) > 5:
+        f = int(0.02 * SR); k = int(0.4 * SR); e = np.convolve(x ** 2, np.ones(k) / k, 'valid')
+        j = int(np.argmin(e[::k // 4]) * (k // 4)); oda = x[j:j + k]
+        for a_, b_ in json.load(open(sys.argv[5])):
+            a, b = int(a_ * SR), int(b_ * SR); d = np.tile(oda, (b - a) // k + 1)[:b - a]
+            w = np.zeros(b - a); w[:f] = np.linspace(1, 0, f); w[-f:] = np.linspace(0, 1, f)
+            x[a:b] = x[a:b] * w + d * (1 - w)
+        print('elle susturulan:', len(json.load(open(sys.argv[5]))))
     y = x * g
     zincir = ','.join([
         'highpass=f=80',

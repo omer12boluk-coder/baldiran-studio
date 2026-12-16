@@ -322,6 +322,164 @@ def tas(sure, ev):
     nokta_isik((10, 20, 2), 1800, (1.0, 0.45, 0.18), 3.0)
     kamera([(0, (-3.5, -15, 1.6), (-3.5, 4, 2.6)), (t_at, (-2.5, -15, 1.8), (-2.0, 4, 3.4)), (sure, (2.5, -16, 2.0), (3.0, 4, 3.0))], 32, 4.0)
 
+# ================================================================ kartların yerine geçen fiziksel sahneler
+EKRAN = {}   # ad -> 3D nokta; main bunları ekran oranına çevirip <out>/ekran.json'a yazar (plan.py etiketleri oraya koyar)
+
+def masa(LX=22, LY=14, renk=(0.07, 0.03, 0.014)):
+    kutu((0, 0, -0.15), (LX, LY, 0.3), ahsap('masa', renk), 0.05); zemin(-3)
+
+def pirinc(ad='pirinc', renk=(0.78, 0.52, 0.22), rough=0.28): return mat(ad, renk, rough, metal=1.0)
+
+def para(loc, r, h, govde, ust, alt):
+    """Para: pirinç gövde, üst yüz parlak pirinç kabartma, alt yüz yeşil-mavi pas. Döndürmek için kök boşluğu döner."""
+    k = bpy.data.objects.new('para', None); bpy.context.scene.collection.objects.link(k); k.location = loc
+    g = silindir((0, 0, 0), r, h, govde, v=40); g.parent = k
+    a = silindir((0, 0, h / 2 + 0.004), r * 0.82, 0.012, ust, v=40); a.parent = k
+    bpy.ops.mesh.primitive_torus_add(major_radius=r * 0.5, minor_radius=r * 0.05, location=(0, 0, h / 2 + 0.012)); tor = bpy.context.object
+    bpy.ops.object.shade_smooth(); tor.data.materials.append(ust); tor.parent = k
+    b = silindir((0, 0, -h / 2 - 0.004), r * 0.82, 0.012, alt, v=40); b.parent = k
+    k.rotation_mode = 'XYZ'; return k
+
+@sahne
+def paralar(sure, ev):
+    """Masada 10x6 para, hepsi aynı yüz. dus: paralar sırayla masaya düşer. cevir: rastgele dörtte biri havada dönüp öbür yüze düşer."""
+    sc = sifirla(sure); masa()
+    GOV = pirinc(); UST = pirinc('ust', (0.95, 0.68, 0.3), 0.22); ALT = mat('pas', (0.05, 0.2, 0.2), 0.45, metal=0.6)
+    r, h = 0.42, 0.09; nx, ny = 10, 6; sp = 1.06; rng = random.Random(4)
+    t_dus = ev.get('dus'); t_cev = ev.get('cevir')
+    sec = set(rng.sample(range(nx * ny), 16))
+    for i in range(nx * ny):
+        ix, iy = i % nx, i // nx
+        p = Vector(((ix - (nx - 1) / 2) * sp, (iy - (ny - 1) / 2) * sp, h / 2)); k = para(p, r, h, GOV, UST, ALT)
+        k.rotation_euler = (0, 0, rng.uniform(0, 6.28))
+        if t_dus is not None:
+            t0 = t_dus + (iy * nx + ix) * 0.035
+            k.location = p + Vector((0, 0, 3.0)); k.keyframe_insert('location', frame=1); k.keyframe_insert('location', frame=max(1, F(t0)))
+            k.location = p; k.keyframe_insert('location', frame=F(t0 + 0.28))
+            k.location = p + Vector((0, 0, 0.12)); k.keyframe_insert('location', frame=F(t0 + 0.36)); k.location = p; k.keyframe_insert('location', frame=F(t0 + 0.44))
+        if t_cev is not None and i in sec:
+            t0 = t_cev + rng.uniform(0, 1.6); z0 = k.rotation_euler.z
+            k.keyframe_insert('location', frame=F(t0)); k.keyframe_insert('rotation_euler', frame=F(t0))
+            k.location = p + Vector((0, 0, 1.3)); k.keyframe_insert('location', frame=F(t0 + 0.35))
+            k.rotation_euler = (math.pi * 3, 0.4, z0); k.keyframe_insert('rotation_euler', frame=F(t0 + 0.7))
+            k.location = p; k.keyframe_insert('location', frame=F(t0 + 0.7))
+    lamba((0.5, -0.5, 7.5), (4.0, 2.0), 1100, yayilma=55); nokta_isik((-10, -12, 3), 60, (0.5, 0.65, 1.0))
+    kamera([(0, (-7.5, -7.8, 3.4), (-0.8, 0.2, 0.0)), (sure, (-4.6, -8.4, 2.6), (0.6, 0.2, 0.0))], 38, 1.6)
+
+@sahne
+def duvarlar(sure, ev):
+    """İki ağır duvar arasında fildişi bir piyon. sikis: duvarlar yaklaşır. Sol duvar sıcak ışıkta, sağ duvar soğuk ışıkta."""
+    sc = sifirla(sure); masa(30, 20, (0.05, 0.025, 0.012))
+    t_s = ev.get('sikis', sure * 0.4); g0, g1 = 4.2, 1.15
+    SOL = ahsap('soldvr', (0.3, 0.12, 0.05)); SAG = mat('sagdvr', (0.26, 0.28, 0.3), 0.65)
+    dv = []
+    for side, m in ((-1, SOL), (1, SAG)):
+        d = kutu((side * (g0 + 0.8), 0.5, 2.2), (1.6, 7.0, 4.4), m, 0.06); dv.append((d, side))
+        d.keyframe_insert('location', frame=1); d.keyframe_insert('location', frame=F(t_s))
+        d.location.x = side * (g1 + 0.8); d.keyframe_insert('location', frame=F(t_s + 3.2))
+    FIL = mat('fildisi', (0.82, 0.74, 0.6), 0.32, coat=0.6)
+    silindir((0, 0, 0.09), 0.5, 0.18, FIL); silindir((0, 0, 0.24), 0.38, 0.12, FIL)
+    bpy.ops.mesh.primitive_cone_add(radius1=0.34, radius2=0.13, depth=1.0, location=(0, 0, 0.8), vertices=48); o = bpy.context.object; bpy.ops.object.shade_smooth(); o.data.materials.append(FIL)
+    silindir((0, 0, 1.33), 0.26, 0.07, FIL); kure((0, 0, 1.6), 0.27, FIL)
+    lamba((0, -1.0, 7.0), (2.2, 2.2), 700, yayilma=40)
+    nokta_isik((1.6, -3.2, 3.2), 700, (1.0, 0.6, 0.28), 0.8); nokta_isik((-1.6, -3.2, 3.2), 700, (0.35, 0.7, 0.85), 0.8)
+    EKRAN.update(sol=(-g0 - 0.8, -3.0, 3.2), sag=(g0 + 0.8, -3.0, 3.2), piyon=(0, 0, 2.2))
+    kamera([(0, (0, -11.5, 2.6), (0, 0, 1.1)), (sure, (0, -9.0, 2.0), (0, 0, 1.0))], 34, 2.8)
+
+@sahne
+def dugmeler(sure, ev):
+    """Ahşap panelde iki büyük düğme. tahmin: sol düğmenin içi altın yanar (beyin önceden biliyor). bas: sol düğmeye basılır."""
+    sc = sifirla(sure); masa(26, 16)
+    t_t = ev.get('tahmin', 2.0); t_b = ev.get('bas', t_t + 3.0)
+    BEZ = pirinc('bezel', (0.75, 0.5, 0.2), 0.3)
+    for side in (-1, 1):
+        x = side * 2.2
+        silindir((x, 0, 0.12), 1.05, 0.24, BEZ)
+        m = mat('kapak%d' % side, (0.07, 0.018, 0.012), 0.3, coat=1.0, emis=(1.0, 0.36, 0.03), guc=0.0)
+        c = silindir((x, 0, 0.42), 0.8, 0.4, m)
+        if side < 0:
+            s = m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+            for t, v in ((0, 0.0), (t_t, 0.0), (t_t + 0.6, 0.9), (t_b, 0.9), (t_b + 0.15, 2.0), (sure, 1.4)):
+                s.default_value = v; s.keyframe_insert('default_value', frame=F(t))
+            c.keyframe_insert('location', frame=F(t_b)); c.location.z = 0.26; c.keyframe_insert('location', frame=F(t_b + 0.12))
+            c.location.z = 0.32; c.keyframe_insert('location', frame=F(t_b + 0.5))
+        EKRAN['sol' if side < 0 else 'sag'] = (x, -1.4, 0.3)
+    lamba((0, -0.8, 7.0), (4.0, 2.0), 650, yayilma=50); nokta_isik((-9, -10, 3), 50, (0.5, 0.65, 1.0))
+    kamera([(0, (0, -8.6, 4.8), (0, 0, 0.3)), (sure, (1.2, -7.4, 4.0), (0, 0.2, 0.3))], 40, 2.2)
+
+@sahne
+def libet_cetvel(sure, ev):
+    """Masada pirinç zaman cetveli (bir saniye). Üstünde camgöbeği beyin dalgası çizilir; hazir/karar/hareket anlarında iğneler dikilir; fark: aradaki altın çubuk."""
+    sc = sifirla(sure); masa(30, 16)
+    def X(ms): return -6.0 + (ms + 1000) / 1100 * 12.0
+    BR = pirinc('cetvel', (0.7, 0.47, 0.2), 0.35)
+    kutu((0, 0, 0.05), (13.0, 0.7, 0.1), BR, 0.02)
+    for ms in range(-1000, 101, 100):
+        kutu((X(ms), 0.15, 0.12), (0.04, 0.4 if ms % 500 == 0 else 0.22, 0.05), mat('cizik', (0.05, 0.03, 0.015), 0.6), 0)
+    # beyin dalgası: masanın üstünde dikey düzlemde (y=0.6) eğri
+    cu = bpy.data.curves.new('dalga', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.035; cu.bevel_resolution = 3
+    sp_ = cu.splines.new('POLY'); pts = []
+    for ms in range(-1000, 101, 10):
+        rp = 0 if ms < -550 else ((ms + 550) / 550) ** 2 * 2.2
+        pts.append((X(ms), 0.6, 0.9 + rp + 0.08 * math.sin(ms * 0.05) * math.sin(ms * 0.013)))
+    sp_.points.add(len(pts) - 1)
+    for i, q in enumerate(pts): sp_.points[i].co = (*q, 1)
+    o = bpy.data.objects.new('dalga', cu); sc.collection.objects.link(o); o.data.materials.append(isik_mat('camgobegi', (0.1, 0.7, 0.85), 1.3))
+    t_c = ev.get('ciz', 0.3)
+    cu.bevel_factor_end = 0.0; cu.keyframe_insert('bevel_factor_end', frame=max(1, F(t_c)))
+    cu.bevel_factor_end = 1.0; cu.keyframe_insert('bevel_factor_end', frame=F(t_c + ev.get('ciz_sure', 3.0)))
+    for key, ms, renk, hh in (('hazir', -550, (0.1, 0.7, 0.85), 2.6), ('karar', -200, (1.0, 0.45, 0.05), 3.3), ('hareket', 0, (1.0, 0.85, 0.6), 3.9)):
+        t = ev.get(key)
+        if t is None: continue
+        im = isik_mat('igne_' + key, renk, 1.3)
+        ig = silindir((X(ms), 0.0, hh / 2), 0.03, hh, im); bas = kure((X(ms), 0.0, hh), 0.11, im, 24)
+        for ob in (ig, bas):
+            ob.scale = (1, 1, 0) if ob is ig else (0, 0, 0); ob.keyframe_insert('scale', frame=max(1, F(t)))
+            ob.scale = (1, 1, 1); ob.keyframe_insert('scale', frame=F(t + 0.35))
+        ig.location.z = 0; bpy.context.view_layer.update()
+        EKRAN[key] = (X(ms), 0.0, hh + 0.35)
+    if ev.get('fark') is not None:
+        fb = kutu(((X(-550) + X(-200)) / 2, -0.75, 0.06), (X(-200) - X(-550), 0.12, 0.06), isik_mat('fark', (1.0, 0.45, 0.05), 1.6), 0)
+        bpy.ops.object.transform_apply(scale=True)
+        fb.scale = (0, 1, 1); fb.keyframe_insert('scale', frame=F(ev['fark'])); fb.scale = (1, 1, 1); fb.keyframe_insert('scale', frame=F(ev['fark'] + 0.6))
+        EKRAN['fark'] = ((X(-550) + X(-200)) / 2, -1.2, 0.0)
+    EKRAN['bas'] = (X(-1000), -0.6, 0.0)
+    lamba((0, -1.5, 7.5), (8.0, 2.0), 650, yayilma=60); nokta_isik((-9, -10, 3), 50, (0.5, 0.65, 1.0))
+    kamera([(0, (-0.4, -14.0, 4.6), (0, 0.3, 1.5)), (sure, (0.4, -13.4, 4.3), (0.1, 0.3, 1.5))], 32, 5.0)
+    # iğneler zemine otursun diye ölçek tabanı: silindirin merkezi hh/2; z ölçeği 0'dan 1'e büyürken ortadan büyür — bu yüzden konumu da anahtarlıyoruz
+    for ob in bpy.data.objects:
+        if ob.name.startswith('Cylinder') and ob.data.materials and ob.data.materials[0].name.startswith('igne_'):
+            hh = ob.dimensions.z if ob.dimensions.z > 0 else 1
+            # orijini tabana taşı
+            me = ob.data; z0 = min(v.co.z for v in me.vertices)
+            for v in me.vertices: v.co.z -= z0
+            ob.location.z = 0
+
+@sahne
+def yigin(sure, ev):
+    """2020 anketi: üç para kulesi (%59, %19, %11). ciz: paralar sırayla kulelere düşer."""
+    sc = sifirla(sure); masa(26, 16)
+    t0 = ev.get('ciz', 0.5); r, h = 0.62, 0.09
+    MS = [(pirinc('k1', (0.85, 0.6, 0.26), 0.25), 59), (mat('k2', (0.12, 0.42, 0.45), 0.35, metal=0.8), 19), (mat('k3', (0.4, 0.3, 0.2), 0.5, metal=0.7), 11)]
+    for j, (m, p) in enumerate(MS):
+        x = (j - 1) * 2.4; n = max(1, round(p / 2))
+        for i in range(n):
+            z = h / 2 + i * h * 1.02; tt = t0 + j * 0.5 + i * 0.045
+            c = silindir((x, 0, z), r, h, m, v=40); c.rotation_euler = (0, 0, random.uniform(0, 6.3))
+            c.location.z = z + 4.0; c.keyframe_insert('location', frame=1); c.keyframe_insert('location', frame=max(1, F(tt)))
+            c.location.z = z; c.keyframe_insert('location', frame=F(tt + 0.22))
+        EKRAN['k%d' % (j + 1)] = (x, -0.9, n * h + 0.5)
+    lamba((0, -1.0, 8.0), (5.0, 2.5), 1100, yayilma=55); nokta_isik((-9, -10, 3), 50, (0.5, 0.65, 1.0))
+    kamera([(0, (-1.4, -10.0, 4.0), (0, 0, 1.3)), (sure, (1.4, -9.2, 3.4), (0, 0, 1.4))], 36, 3.2)
+
+def ekran_yaz(out, sure):
+    if not EKRAN: return
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene; d = {}
+    for t in (0.0, sure / 2, sure):
+        sc.frame_set(F(t)); d[str(round(t, 2))] = {k: [round(v.x, 4), round(1 - v.y, 4)] for k, v in ((k, world_to_camera_view(sc, sc.camera, Vector(p))) for k, p in EKRAN.items())}
+    os.makedirs(out, exist_ok=True); json.dump(d, open(os.path.join(out, 'ekran.json'), 'w'), indent=1)
+
 if __name__ == '__main__':
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     ad, sure, out = a[0], float(a[1]), a[2]
@@ -329,5 +487,6 @@ if __name__ == '__main__':
     w = int(a[4]) if len(a) > 4 else 1280; orn = int(a[5]) if len(a) > 5 else 8
     f0 = int(a[6]) if len(a) > 6 else None; f1 = int(a[7]) if len(a) > 7 else None
     SAHNE[ad](sure, ev)
+    ekran_yaz(out, sure)
     cizdir(out, w, orn, f0, f1)
     print('bitti', ad)

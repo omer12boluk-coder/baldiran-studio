@@ -93,6 +93,12 @@ def cirtirti(sr, sure=2.5, yogun=22):
     return tepe(x * env)
 
 
+def para_ting(sr):          # başparmakla fırlatılan madeni para: ince, uzun çınlama
+    return rezonans(sr, [5200, 8100, 11300], [0.5, 0.3, 0.15], 1.3, 0.0015) * 0.7
+
+def para_dus(sr):           # masaya düşen para: tok tık + kısa çınlama
+    return rezonans(sr, [2600, 5400, 8800], [0.06, 0.12, 0.05], 0.5, 0.002)
+
 def kalem(sr, sure=1.5):
     """Kâğıtta kurşun kalem: kısa, kuru hışırtı vuruşları."""
     n = int(sure * sr); rng = np.random.default_rng(7); x = rng.standard_normal(n).astype(np.float32)
@@ -174,6 +180,12 @@ def olaylar():
             E += [(c(3.0) - 0.2, 'firlat_tas', -21), (c(7.2) - 0.05, 'tas_in', -20)]
         elif anim in ('evren_a', 'evren_b'):
             E.append((t0 + 0.2, 'evren', -30))
+    if len(plan.ARA) <= 1: plan.ARA.clear(); plan._ara_kur()
+    for a, b, ad, k0, hiz in plan.ARA:                    # stok ara görüntüler
+        if ad == 'para1': E += [(a + 0.12, 'ting', -25), (a + 1.72, 'dus', -21)]
+        elif ad == 'para4':                                # dönerek yatışan para: hızlanan tıkırtı
+            t = a + 0.15; ara_ = 0.16
+            while t < b - 0.1: E.append((t, 'dus', -33 + 8 * (t - a) / (b - a))); t += ara_; ara_ = max(0.035, ara_ * 0.82)
     for sh in plan.TL:
         for o in sh.get('ov', ()):
             if o[0] == 'chapter': E.append((sh['start'] + 0.05, 'bolum', -21))
@@ -197,7 +209,7 @@ def katman(N, sr):
         kapan=oda(np.concatenate([lib['yan'], np.zeros((int(.05 * sr), 2), np.float32)]) * .6, sr, 1.6, .5),
         istaka=oda(bilardo_vurus(sr), sr, .7, .25), toptop=oda(top_topa(sr), sr, .7, .25),
         say=tik(sr, 3100, .006), saat_a=oda(tik(sr, 2100, .01, -.3), sr, .5, .3), saat_b=oda(tik(sr, 1650, .012, .3), sr, .5, .3),
-        disli=oda(tik(sr, 2600, .008), sr, .5, .3), cirti=oda(cirtirti(sr), sr, .8, .3), dalga=ugultu(sr), kalem=oda(kalem(sr), sr, .4, .12),
+        disli=oda(tik(sr, 2600, .008), sr, .5, .3), cirti=oda(cirtirti(sr), sr, .8, .3), dalga=ugultu(sr), kalem=oda(kalem(sr), sr, .4, .12), ting=oda(para_ting(sr), sr, .5, .15), dus=oda(para_dus(sr), sr, .5, .15),
         cin=oda(parilti(sr), sr, 1.8, .4), evren=oda(parilti(sr, 4.5, 440) * .7, sr, 2.0, .5))
     bolumler = [lib['w_uzun'], lib['w_orta'], lib['w_uzun'][::-1].copy(), lib['w_orta'], lib['w_uzun']]
     nb = 0; ozet = {}

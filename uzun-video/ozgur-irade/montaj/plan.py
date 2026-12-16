@@ -460,6 +460,33 @@ def kadraj(fr, i, T):
     x0 = min(max(cx * W - w / 2, 0), W - w); y0 = min(max(cy * H - h / 2, 0), H - h)
     return fr.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + w, y0 + h))
 
+# ---- stok ara görüntüler (Pexels, vidIQ ile bulundu; künye açıklamada). Ömer: anlatılan şey bir an gerçekten görünsün.
+# (çapa, süre, kare öneki, ilk kare, hız)
+HERE = os.path.dirname(os.path.abspath(__file__))
+ARA_TANIM = [('O02:gördün', 2.3, 'tel1', 1, 1.0),
+             ('O06:yazı', 2.0, 'para1', 8, 2.0),
+             ('O23:yazı', 2.0, 'para4', 40, 2.6)]
+ARA = []
+def _ara_kur():
+    for spec, sure, ad, k0, hiz in ARA_TANIM:
+        if not os.path.exists(os.path.join(HERE, 'broll', f'{ad}_0001.jpg')): continue
+        bid, w = spec.split(':', 1)
+        if bid not in BSTART: continue
+        a = anc_abs(bid, w) - 0.15
+        ARA.append((a, a + sure, ad, k0, hiz))
+def ara_kare(T):
+    for a, b, ad, k0, hiz in ARA:
+        if a <= T < b:
+            n = k0 + int((T - a) * FPS * hiz)
+            f = os.path.join(HERE, 'broll', f'{ad}_{n:04d}.jpg')
+            while not os.path.exists(f) and n > 1: n -= 1; f = os.path.join(HERE, 'broll', f'{ad}_{n:04d}.jpg')
+            im = np.asarray(Image.open(f).convert('RGB'))
+            import noir_sahne
+            im = noir_sahne._sicak((im.astype(np.float32) * 0.92).astype(np.uint8))
+            g = min(1.0, (T - a) / 0.12, (b - T) / 0.12)
+            return Image.fromarray(im), g
+    return None, 0
+
 def frame_at(T):
     lo, hi_ = 0, len(TL) - 1
     while lo < hi_:
@@ -468,11 +495,14 @@ def frame_at(T):
         else: hi_ = m - 1
     sh = TL[lo]; t = T - sh['start']
     fr = kadraj(kaynak(sh, T), lo, T)
+    if not ARA: _ara_kur(); ARA.append((-9, -9, '', 0, 1))   # gözcü: bir kez kur
+    ar, ag = ara_kare(T)
+    if ar is not None: fr = Image.blend(fr, ar, ag) if ag < 1 else ar
     if sh.get('dark') and 'img' not in sh:
         fr = Image.blend(fr, Image.new("RGB", (W, H), (16, 10, 6)), sh['dark'])
     draw_overlays(fr, sh, t)
     keys = [sh['img']] if 'img' in sh else list(sh['tri']) if 'tri' in sh else []
-    if not sh.get('chapter') and keys:
+    if not sh.get('chapter') and keys and ar is None:
         ctext = '  |  '.join(dict.fromkeys(c for c in (CRED(k) for k in keys) if c))
         if ctext:
             im = cached(('cr', ctext), lambda: credit_img(ctext)); fr.paste(im, (W - im.width - 24, 22), im)

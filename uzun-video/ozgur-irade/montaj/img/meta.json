@@ -50,5 +50,23 @@
   "kunye": "Jacques-Louis David · Sokrates'in Ölümü · 1787 · Metropolitan Müzesi",
   "w": 3896,
   "h": 2559
+ },
+ "anatomi": {
+  "baslik": "Rembrandt - The Anatomy Lesson of Dr Nicolaes Tulp.jpg",
+  "kunye": "Rembrandt · Dr. Tulp'un Anatomi Dersi · 1632 · Mauritshuis",
+  "lisans": "Kamu malı",
+  "sayfa": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg"
+ },
+ "hile": {
+  "baslik": "Le Tricheur à l'as de carreau - Georges de La Tour - Musée du Louvre Peintures RF 1972 8.jpg",
+  "kunye": "Georges de La Tour · Karo Aslı Hileci · 1636–1638 · Louvre",
+  "lisans": "Kamu malı",
+  "sayfa": "https://commons.wikimedia.org/wiki/File:Le_Tricheur_%C3%A0_l%27as_de_carreau_-_Georges_de_La_Tour_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1972_8.jpg"
+ },
+ "matta": {
+  "baslik": "The Calling of Saint Matthew-Caravaggo (1599-1600).jpg",
+  "kunye": "Caravaggio · Aziz Matta'nın Çağrılışı · 1599–1600 · San Luigi dei Francesi, Roma",
+  "lisans": "Kamu malı",
+  "sayfa": "https://commons.wikimedia.org/wiki/File:The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg"
  }
 }

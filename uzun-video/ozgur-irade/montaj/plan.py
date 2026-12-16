@@ -126,8 +126,8 @@ L = {
  'O03': [N('telefon', dict(dokun='O02:dokundun', sar0='O03:geri', sar1='O03:geri+2.2'), base='O01')],
  'O04': [N('telefon', dict(say0='O04:anı', say1='O05:$'), base='O01')],
  'O05': [N('telefon', dict(say0='O04:anı', say1='O05:$'), base='O01')],
- 'O06': [N('kafa', {})],
- 'O07': [N('telefon', {}, ov=[baslik('Peki seçen kim?', 'peki', 120)])],
+ 'O06': [S('hile', .16, .62, 1.55, 1.12, fx1=.55, fy1=.5)],   # gizli kart: o farkı ne yarattı?
+ 'O07': [S('matta', .42, .5, 1.25, 1.42, fx1=.5, fy1=.47, ov=[baslik('Peki seçen kim?', 'peki', 120)])],
  'O08': [S('orrery', .5, .5, 1.0, 1.12, ov=[baslik('Laplace’ın cini', 'lapla', 120)])],
  # I. Laplace'ın cini
  'O09': [S('laplace', .5, .35, 1.0, 1.12, ov=[plate('Pierre-Simon Laplace', 'Fransız matematikçi ve gökbilimci, 1749–1827')])],
@@ -137,7 +137,7 @@ L = {
  'O13': [D('evren_b', base='O13')],
  'O13c': [D('evren_b', base='O13', ov=[cin('Benim için hiçbir şey belirsiz değil. Ben geleceği, aynı geçmişi gördüğüm gibi görüyorum.')])],
  'O14': [D('evren_b', base='O13')],
- 'O15': [N('kafa', {})],
+ 'O15': [S('anatomi', .4, .66, 1.7, 1.12, fx1=.45, fy1=.5)],   # kas ve tendon: sadece itiliyor
  'O16': [N('telefon', dict(yan='O16c:@'), base='O16')],
  'O16c': [N('telefon', dict(yan='O16c:@'), base='O16', ov=[cin('Bu videoyu bugün açacağını, sen daha doğmadan önce biliyordum.')])],
  'O17': [D('bilardo_dur')],
@@ -429,6 +429,7 @@ def kaynak(sh, T):
 
 # Uzun noir/3D çekimlerde kurgu kesmeleri (16 Ara, tempo): aynı sahnenin içinde
 # altyazı (cümle parçası) sınırlarında ~3,5 sn'de bir yakın/geniş kadraja atlanır.
+KESME_AKTIF = False   # Ömer: düz çizimde açı değişmesi rahatsız ediyor (16 Ara); kesmeler kapalı
 KESME_MIN = 6.5; KESME_ARALIK = 3.4
 # Theseus'un izleyici tutma eğrisi (vidIQ, 16 Ara): izleyicinin yarısı ilk ~40 sn'de gidiyor;
 # ilk dakikada kesmeler daha sık.
@@ -439,6 +440,7 @@ _kesme = {}
 def kesmeler(i):
     if i in _kesme: return _kesme[i]
     sh = TL[i]; a, b = sh['start'], sh['start'] + sh['dur']; k = [a]
+    if not KESME_AKTIF: _kesme[i] = k; return k
     giris = a < GIRIS
     mn, ar, pay = (GIRIS_MIN, GIRIS_ARALIK, 1.2) if giris else (KESME_MIN, KESME_ARALIK, 2.0)
     if sh.get('tur') in ('n', 'd') and not sh.get('chapter') and sh['dur'] >= mn:

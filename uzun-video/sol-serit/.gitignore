@@ -1,0 +1,8 @@
+# Ömer'in sesi, kelime zamanları, indirilen görsel/müzik, render çıktıları repoya girmez (repo herkese açık)
+montaj/voice/
+montaj/voice_map.json
+montaj/img/*.jpg
+montaj/klasik/
+montaj/out/
+*.dl
+__pycache__/

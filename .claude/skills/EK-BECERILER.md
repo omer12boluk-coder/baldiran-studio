@@ -9,3 +9,11 @@
 | ffmpeg | digitalsamba/agent-video-toolkit (8938de1) | Parça render'ları birleştirme (concat), sıkıştırma, ses ayırma. |
 
 Kurulmadı (şişirilmiş/kopya): `*/superpowers/ai-video-generation`, `*/superpowers/youtube-thumbnail-design` — asıl Superpowers ile ilgisiz.
+
+## 16 Aralık 2026 eki (Ömer: "AI slop olmasın, gerekirse beceri bul indir kullan")
+
+| Beceri | Kaynak | Bu projede nasıl kullanılır |
+|---|---|---|
+| frontend-design | anthropics/skills, `skills/frontend-design` (main, 16 Ara 2026) · Apache 2.0 | Web için yazılmış ama "yapay zekâ işi" görsel tasarımın işaretlerini sayıyor; videodaki ekran yazıları ve kartlar için kontrol listesi olarak kullan: krem kâğıt + kiremit vurgu, siyah zemin + tek parlak vurgu, her yerde BÜYÜK HARF etiket, "A · B · C" orta noktalı künye, "KELİME — parça", her öğede ayrı fırlama efekti → hepsi varsayılan, seçim değil. Kural: cesaret tek yerde (bu videoda cinin altın yazısı), gerisi sade; yazı yalnız bilgi katıyorsa (isim, tarih, gerçek alıntı); çıkmadan önce "bir aksesuar çıkar". |
+
+skills.sh arama servisi bu bulut ortamından erişilemiyor (`npx skills find` boş döner); beceriler GitHub'dan (raw.githubusercontent.com) doğrudan alındı.

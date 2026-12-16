@@ -13,13 +13,39 @@ r2.BRIGHT = {}
 
 # Sıcak palet: isim levhası ve altyazı kutusu lacivert yerine koyu kahve (r2 Theseus'la ortak, ona dokunulmaz)
 KAHVE = (30, 20, 12)
+def _golgeli(im, yaricap=10, guc=200):
+    """RGBA yazının arkasına yumuşak koyu gölge (kutusuz okunurluk)."""
+    al = im.split()[3].filter(ImageFilter.GaussianBlur(yaricap)).point(lambda v: min(255, int(v * guc / 100)))
+    g = Image.new('RGBA', im.size, (12, 8, 4, 0)); g.putalpha(al)
+    return Image.alpha_composite(g, im)
+
+def satirla(text, f, maxw):
+    lines = []; cur = ''
+    for w_ in text.split():
+        tt = (cur + ' ' + w_).strip()
+        if f.getlength(tt) > maxw and cur: lines.append(cur); cur = w_
+        else: cur = tt
+    return lines + [cur]
+
+def yazi_blok(text, f, renk, maxw=1500, lh=None, hiza='mm', pad=40):
+    lines = satirla(text, f, maxw); lh = lh or int(f.size * 1.22)
+    w = int(max(f.getlength(l) for l in lines)) + 2 * pad; h = lh * len(lines) + 2 * pad
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for k, l in enumerate(lines):
+        x = w / 2 if hiza == 'mm' else pad
+        d.text((x, pad + k * lh + lh / 2), l, font=f, fill=renk + (255,), anchor='mm' if hiza == 'mm' else 'lm')
+    return _golgeli(im)
+
+SOLUK_ALTIN = (214, 178, 112)
 def name_plate(name, sub):
-    f1 = F(ANT, 64); f2 = F(CARI, 34)
-    w = max(f1.getlength(name), f2.getlength(sub)) + 70
-    im = Image.new('RGBA', (int(w) + 20, 160), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, int(w), 150), fill=KAHVE + (220,)); d.rectangle((0, 0, 9, 150), fill=GOLD + (255,))
-    d.text((34, 14), name, font=f1, fill=GOLD); d.text((36, 98), sub, font=f2, fill=CREAM)
+    f1 = F(CAR, 62); f2 = F(CARI, 34); pad = 40
+    w = int(max(f1.getlength(name), f2.getlength(sub))) + 2 * pad + 30; h = 170
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.text((pad + 30, pad + 30), name, font=f1, fill=CREAM + (255,), anchor='lm')
+    d.text((pad + 32, pad + 92), sub, font=f2, fill=SOLUK_ALTIN + (255,), anchor='lm')
+    im = _golgeli(im, 14, 230); ImageDraw.Draw(im).rectangle((pad, pad + 6, pad + 3, pad + 112), fill=GOLD + (255,))
     return im
+
 def cap_img(text):
     f = F(FIR, 40); lines = []; cur = ''
     for w_ in text.split():
@@ -38,7 +64,7 @@ from noir_sahne import SAHNE as NOIR
 from kartlar import KART
 
 META = json.load(open(os.path.join(r2.IMG, 'meta.json')))
-def CRED(k): return META.get(k, {}).get('kunye', '')
+def CRED(k): return META.get(k, {}).get('kunye', '').replace(' · ', ', ')
 K3D = os.path.join(KOK, 'k3d')
 
 # ---------- çekim tipleri ----------
@@ -70,88 +96,89 @@ def CH(roman, ttl, src):
     if 'img' in d: d.update(z0=1.05, z1=1.12)
     return d
 
-def tag(t, x, y, t0=.3, rot=-3, size=54): return ('tag', t, x, y, t0, rot, size)
-def stamp(t, x, y, t0=.4, rot=-5, size=96): return ('stamp', t, x, y, t0, rot, size)
-def plate(n, s, t0=.15): return ('plate', n, s, t0)
-def quote(t, who, x, y, t0=.3, width=760): return ('quote', t, who, x, y, t0, width)
-def hook(big, size=130, cik=None, t0=0): return ('hook', big, size, cik, t0)
+# Ekran yazısı dili (frontend-design becerisinin "yapay zekâ işi" uyarılarına göre): kâğıt etiket, damga, BÜYÜK HARF etiket,
+# "A · B" orta noktası yok. Yazı yalnız bilgi katıyorsa: isim, tarih, gerçek alıntı. Serif (Cardo), cümle düzeni, yumuşak belirme.
+# Büyük başlık az (açılış sorusu, cinin adı, suç/övgü, son soru). Tek gösterişli öğe: cinin altın yazısı.
+def plate(n, s, t0=.3): return ('plate', n, s, t0)
+def soz(t, who, t0=.3): return ('soz', t, who, t0)
+def baslik(t, t0=0.3, size=104): return ('baslik', t, t0, size)
+def not_(t, x, y, t0=.3, size=46): return ('not', t, x, y, t0, size)
 def cin(t, t0=0.1): return ('cin', t, t0)
 
+def var(k): return os.path.exists(os.path.join(r2.IMG, k + '.jpg'))
+
 # ---------- plan ----------
-BOLUM = {'O09': ('I', 'Laplace’ın cini', D('gezegen_a')),
+BOLUM = {'O09': ('I', 'Laplace’ın cini', S('orrery', .3, .45)),
          'O18': ('II', 'Üçte bir saniye', N('libet', {}, base='O18')),
          'O25': ('III', 'Zar', D('zar_a')),
          'O32': ('IV', 'Üç cevap', S('atina', .5, .42)),
          'O42': ('V', 'Sen', N('mahkeme', {}, base='O42'))}
 
-LIB = dict(dalga='O19:istedikleri+0.6', bilek='O19:oynatmalarını', isaret='O19:saatten')
+LIB = dict(dalga='O21:beyin', bilek='O19:oynatmalarını', isaret='O19:saatten')
+HUME = S('hume', .5, .3, 1.0, 1.14, ov=[plate('David Hume', 'İskoç filozof, 1711–1776')]) if var('hume') else \
+       N('tek', {}, ov=[not_('David Hume, İskoç filozof, 1711–1776', .5, .12, .3, 48)])
+UC = TRI('spinoza', 'hume', 'descartes', labels=('Spinoza', 'Hume', 'Descartes')) if var('hume') else S('atina', .5, .42, 1.12, 1.0)
 L = {
  # Açılış: telefon ışığındaki kişi
- 'O01': [N('telefon', dict(dokun='açmaya'), ov=[hook('BU VİDEOYU SEN Mİ AÇTIN?', 130, None, 'sen')])],
- 'O02': [N('telefon', dict(dokun='dokundun'), ov=[tag('“TABİİ Kİ BEN”', .76, .2, 'tabii', -3, 60), tag('GÖRDÜN · MERAK ETTİN · DOKUNDUN', .5, .86, 'başlığı', 2, 50)])],
- 'O03': [N('telefon', dict(dokun=-0.4, sar0='geri', sar1='geri+2.2'),
-           ov=[tag('AYNI SEN', .2, .2, 'aynı', -3, 52), tag('AYNI YORGUNLUK', .22, .33, 'aynı#2', 2, 52), tag('AYNI RUH HÂLİ', .2, .46, 'aynı#3', -2, 52),
-               tag('AYNI DÜŞÜNCELER', .23, .59, 'düşünce', 3, 52)])],
- 'O04': [N('telefon', dict(say0='anı', say1='$'))],
- 'O05': [D('paralar_a', ov=[stamp('1000 DENEMEDE 1000 AYNI', .5, .3, 'binde', -4, 88), tag('BAŞKA TÜRLÜSÜ MÜMKÜN DEĞİLDİ', .5, .78, 'mümkün', 2, 52)])],
- 'O06': [D('paralar_b', ov=[tag('O FARKI NE YARATTI?', .5, .12, 'farkı', -2, 56), stamp('YAZI TURA?', .5, .4, 'yazı', -5, 110)])],
- 'O07': [N('telefon', {}, ov=[hook('PEKİ SEÇEN KİM?', 150, None, 'peki')])],
- 'O08': [S('orrery', .5, .48, 1.0, 1.12, ov=[tag('İKİ YÜZ YIL ÖNCE', .5, .12, 'iki', -2, 56), hook('LAPLACE’IN CİNİ', 150, None, 'laplace')])],
+ 'O01': [N('telefon', dict(dokun='açmaya'), ov=[baslik('Bu videoyu sen mi açtın?', 'sen', 110)])],
+ 'O02': [N('telefon', dict(dokun='dokundun'))],
+ 'O03': [N('telefon', dict(dokun=-0.4, sar0='geri', sar1='geri+2.2'))],
+ 'O04': [N('telefon', dict(say0='O04:anı', say1='O05:$'), base='O04')],
+ 'O05': [N('telefon', dict(say0='O04:anı', say1='O05:$'), base='O04')],
+ 'O06': [N('kafa', {})],
+ 'O07': [N('telefon', {}, ov=[baslik('Peki seçen kim?', 'peki', 120)])],
+ 'O08': [S('orrery', .5, .5, 1.0, 1.12, ov=[baslik('Laplace’ın cini', 'laplace', 120)])],
  # I. Laplace'ın cini
- 'O09': [S('laplace', .5, .35, 1.0, 1.12, ov=[plate('PIERRE-SIMON LAPLACE', 'Fransız matematikçi ve gökbilimci · 1749–1827'),
-                                              tag('GEZEGENLERİ YILLAR ÖNCEDEN HESAPLADI', .5, .84, 'gezegenlerin', 2, 50)])],
- 'O10': [D('gezegen_a', ov=[tag('GÖKYÜZÜ BİR KURALA UYAR', .5, .12, 'kurala', -2, 56), stamp('NEDEN SADECE GÖKYÜZÜ?', .5, .5, 'neden', -4, 90)])],
- 'O11': [D('bilardo_a', ov=[tag('GÜÇ + AÇI = ROTA', .5, .12, 'açıyla', -2, 58), stamp('TOP KARAR VERMEZ', .5, .78, 'karar', -4, 84)])],
- 'O12': [S('laplace', .5, .3, 1.3, 1.45, dark=.35, ov=[tag('1814', .5, .12, '1814', -2, 64),
-         quote('Evrendeki her parçacığın yerini ve onu iten her kuvveti bilen bir zekâ.', 'Laplace, 1814', .5, .7, 'evrendeki', 1000)])],
+ 'O09': [S('laplace', .5, .35, 1.0, 1.12, ov=[plate('Pierre-Simon Laplace', 'Fransız matematikçi ve gökbilimci, 1749–1827')])],
+ 'O10': [D('gezegen_a')],
+ 'O11': [D('bilardo_a')],
+ 'O12': [S('orrery', .62, .5, 1.5, 1.7, dark=.3, ov=[not_('Olasılıklar Üzerine Felsefi Deneme, 1814', .5, .12, '1814', 44)])],
  'O13': [D('evren_a', base='O13')],
  'O13c': [D('evren_a', base='O13', ov=[cin('Benim için hiçbir şey belirsiz değil. Geleceği, geçmişi gördüğüm gibi görüyorum.')])],
- 'O14': [D('evren_a', base='O13', ov=[hook('LAPLACE’IN CİNİ', 150, None, 'laplace')])],
- 'O15': [N('kafa', {}, ov=[tag('ELEKTRİK + KİMYA', .78, .2, 'elektrik', -2, 56), stamp('O DA İTİLİYOR', .78, .62, 'itiliyor', -4, 84)])],
+ 'O14': [D('evren_a', base='O13')],
+ 'O15': [N('kafa', {})],
  'O16': [N('telefon', dict(yan='O16c:@'), base='O16')],
  'O16c': [N('telefon', dict(yan='O16c:@'), base='O16', ov=[cin('Bu videoyu bugün açacağını, sen daha doğmadan biliyordum.')])],
- 'O17': [D('bilardo_dur', ov=[quote('“Ben seçtim.”', None, .5, .22, 'ben', 600), tag('DIŞARIDAN BAKINCA: YUVARLANAN BİR TOP', .5, .86, 'dışarıdan', 2, 50)])],
+ 'O17': [D('bilardo_dur')],
  # II. Üçte bir saniye
- 'O18': [N('libet', LIB, base='O18', ov=[tag('1983', .2, .14, '1983', -2, 64), plate('BENJAMIN LIBET', 'Amerikalı sinirbilimci · 1916–2007', 'libet')])],
- 'O19': [N('libet', LIB, base='O18', ov=[tag('İSTEDİĞİN AN BİLEĞİNİ OYNAT', .3, .14, 'bileklerini', -2, 50), tag('KARAR ANINI SAATTEN OKU', .7, .86, 'saatten', 2, 50)])],
- 'O20': [N('libet', LIB, base='O18', ov=[tag('KAFADAKİ ELEKTRİK ÖLÇÜLÜYOR', .7, .86, 'elektriği', 2, 52)])],
- 'O21': [D('libet_c', ov=[tag('BEYİN HAZIRLANIYOR', .43, .25, 1.3, -2, 44), tag('“ŞİMDİ KARAR VERDİM”', .67, .16, 2.3, 2, 44), tag('BİLEK OYNAR', .84, .08, 3.3, -2, 40),
-                            stamp('ÜÇTE BİR SANİYE', .55, .7, 4.8, -3, 80)])],
- 'O22': [N('kafa', {}, base='O22', ov=[tag('2008', .78, .12, '2008', -3, 64), tag('SAĞ MI, SOL MU?', .78, .3, 'sağ', 2, 56), tag('10 SANİYEYE KADAR ÖNCE', .78, .5, 'on', -2, 52)])],
- 'O23': [N('kafa', {}, base='O22', ov=[stamp('%60 · YAZI TURADAN BİRAZ İYİ', .74, .35, 'yüzde', -3, 64), tag('YOKSA BEYNİN SÜREKLİ KIPIRTISI MI?', .5, .12, 'kıpırtısı', -2, 50)])],
- 'O24': [N('kafa', {}, ov=[stamp('ÖZGÜR İRADE BİTMEDİ', .76, .3, 'bitirmedi', -4, 70), hook('KARAR, SEN FARKINA VARMADAN VERİLMİŞ OLABİLİR Mİ?', 100, None, 'karar')])],
+ 'O18': [N('libet', LIB, base='O18', ov=[plate('Benjamin Libet', 'Amerikalı sinirbilimci, deney 1983', 'libet')])],
+ 'O19': [N('libet', LIB, base='O18')],
+ 'O20': [N('libet', LIB, base='O18')],
+ 'O21': [N('libet', LIB, base='O18', ov=[not_('beyin hazırlanıyor: yaklaşık 0,55 saniye önce', .3, .1, 'beyin', 42),
+                                         not_('“karar verdim”: yaklaşık 0,2 saniye önce', .3, .17, 'şimdi', 42)])],
+ 'O22': [N('kafa', {}, base='O22', ov=[not_('Soon ve ekibi, 2008', .76, .12, '2008', 44)])],
+ 'O23': [N('kafa', {}, base='O22')],
+ 'O24': [N('telefon', {}, ov=[baslik('Karar, sen farkına varmadan verilmiş olabilir mi?', 'karar', 88)])],
  # III. Zar
- 'O25': [N('tek', {}, ov=[tag('BİR ÇIKIŞ YOLU?', .5, .12, 'çıkış', -2, 60)])],
- 'O26': [D('evren_a', base='O26', dark=.3, ov=[tag('YİRMİNCİ YÜZYIL FİZİĞİ', .5, .12, 'yirminci', -2, 56), stamp('SADECE İHTİMALLER', .5, .5, 'ihtimalleri', -4, 90)])],
- 'O27': [D('evren_a', base='O26', dark=.3, ov=[stamp('CİN BİLE BİLEMEZ', .5, .45, 'cin', -4, 96), tag('GELECEK TAM YAZILI DEĞİL', .5, .84, 'gelecek', 2, 56)])],
- 'O28': [D('zar_a', base='O28', ov=[tag('KAFANIN İÇİNDE KÜÇÜK BİR ZAR', .5, .12, 'zar', -2, 54)])],
- 'O29': [D('zar_a', base='O28', ov=[quote('“Ben seçtim.”', 'bir zar için kimse demez', .5, .22, 'zarın', 600)])],
- 'O30': [D('duvar_a', base='O30', ov=[tag('HER ŞEY SEBEPLİ → SENİN DEĞİL', .25, .12, 'her', -2, 46), tag('HİÇBİR ŞEY SEBEPLİ DEĞİL → YİNE SENİN DEĞİL', .7, .24, 'hiçbir', 2, 46)])],
- 'O31': [D('duvar_a', base='O30', ov=[tag('ÖZGÜR İRADE', .5, .14, 0.3, -2, 60), tag('İKİ DUVARIN ARASINDA', .5, .78, 'duvarın', 2, 52)])],
+ 'O25': [N('tek', {})],
+ 'O26': [D('evren_a', base='O26', dark=.3)],
+ 'O27': [D('evren_a', base='O26', dark=.3)],
+ 'O28': [D('zar_a', base='O28')],
+ 'O29': [D('zar_a', base='O28')],
+ 'O30': [N('tek', dict(duvar='O30:her', sikis='O31:@'), base='O30')],
+ 'O31': [N('tek', dict(duvar='O30:her', sikis='O31:@'), base='O30')],
  # IV. Üç cevap
- 'O32': [S('atina', .5, .42, 1.0, 1.1, ov=[tag('PEKİ FİLOZOFLAR NE DEDİ?', .5, .12, 'filozoflar', -2, 58), stamp('ÜÇ YOL', .5, .6, 'üç', -4, 110)])],
- 'O33': [S('spinoza', .5, .32, 1.0, 1.14, ov=[plate('BARUCH SPINOZA', 'Hollandalı filozof · 1632–1677'), tag('1 · ÖZGÜR İRADE YOK', .5, .86, 'birincisi', 2, 56)])],
- 'O34': [D('tas_a', base='O34', ov=[quote('“Ben gitmek istediğim için gidiyorum.”', 'düşünebilen bir taş', .5, .2, 'ben', 900)])],
- 'O35': [D('tas_a', base='O34', son='ne', ov=[tag('BİZ DE O TAŞ GİBİYİZ', .5, .86, 'taş', 2, 56)]),
-         S('spinoza', .5, .3, 1.3, 1.45, dark=.35, ov=[quote('İsteklerimizin farkındayız, ama onları doğuran sebeplerden habersiziz. Bu yüzden kendimizi özgür sanıyoruz.', 'Spinoza, Etika (özet)', .5, .7, 'ne', 1100)])],
- 'O36': [S('hume', .5, .3, 1.0, 1.14, ov=[plate('DAVID HUME', 'İskoç filozof · 1711–1776'), tag('2 · VAR, AMA SANDIĞIMIZ GİBİ DEĞİL', .5, .86, 'ikincisi', 2, 52),
-                                          stamp('SEBEPSİZ SEÇMEK DEĞİL', .72, .45, 'sebepsiz', -4, 70)])],
- 'O37': [N('telefon', dict(dokun='açmak'), ov=[tag('İSTEDİĞİNİ YAPABİLMEK', .22, .18, 'istediğini', -2, 54), tag('KİMSE ZORLAMIYORSA → SENİN SEÇİMİN', .5, .86, 'kimse', 2, 50)])],
- 'O38': [S('atina', .5, .55, 1.15, 1.3, dark=.45, ov=[tag('FELSEFECİLERE SORULDU · 2020', .5, .12, 0.3, -2, 54), stamp('%59', .5, .42, 'yarıdan', -4, 150),
-                                                   tag('VAR, AMA SANDIĞIMIZ GİBİ DEĞİL', .5, .7, 'yolu', 2, 52)])],
- 'O39': [S('descartes', .5, .3, 1.0, 1.14, ov=[plate('RENÉ DESCARTES', 'Fransız filozof · 1596–1650'), tag('3 · GERÇEK BİR SEÇİM VAR', .5, .86, 'üçüncüsü', 2, 56),
-                                               quote('İrade, Tanrı’ya en çok benzeyen yanımız.', 'Descartes’a göre', .5, .62, 'tanrı', 900)])],
- 'O40': [N('tek', {}, ov=[tag('NE BİLARDO TOPU · NE ZAR', .5, .12, 'bilardo', -2, 56), stamp('SENSİN', .74, .45, 'sensin', -4, 120), tag('AMA NASIL?', .5, .9, 'ama', 2, 56)])],
- 'O41': [TRI('spinoza', 'hume', 'descartes', labels=('YOK', 'VAR, AMA…', 'GERÇEK SEÇİM'), ov=[stamp('ÜÇÜNÜN DE ZAYIF YERİ VAR', .5, .5, 'zayıf', -3, 76)])],
+ 'O32': [S('atina', .5, .42, 1.0, 1.1)],
+ 'O33': [S('spinoza', .5, .32, 1.0, 1.14, ov=[plate('Baruch Spinoza', 'Hollandalı filozof, 1632–1677')])],
+ 'O34': [D('tas_a', base='O34')],
+ 'O35': [D('tas_a', base='O34', son='ne'),
+         S('spinoza', .5, .3, 1.3, 1.45, dark=.35, ov=[soz('İnsanlar kendilerini özgür sanır, çünkü yaptıklarının farkındadırlar ama onları belirleyen sebepleri bilmezler.',
+                                                          'Spinoza, Etika, II. kısım', 'ne')])],
+ 'O36': [HUME],
+ 'O37': [N('telefon', dict(dokun='açmak'))],
+ 'O38': [S('atina', .5, .55, 1.15, 1.3, dark=.4, ov=[not_('PhilPapers anketi, 2020: felsefecilerin yaklaşık yüzde 59’u', .5, .12, 'ankette', 46)])],
+ 'O39': [S('descartes', .5, .3, 1.0, 1.14, ov=[plate('René Descartes', 'Fransız filozof, 1596–1650')])],
+ 'O40': [N('tek', {})],
+ 'O41': [UC],
  # V. Sen
- 'O42': [N('mahkeme', dict(vur='O43:mahkûmdu'), base='O42', ov=[quote('“Başka türlü davranabilirdin.”', 'hâkimin varsayımı', .5, .2, 'başka', 760)])],
- 'O43': [N('mahkeme', dict(vur='O43:mahkûmdu'), base='O42', ov=[hook('SUÇ KİMİN? ÖVGÜ KİMİN?', 130, None, 'suç')])],
- 'O44': [S('schopenhauer', .5, .3, 1.0, 1.14, ov=[plate('ARTHUR SCHOPENHAUER', 'Alman filozof · 1788–1860'),
-                                                  quote('İnsan istediğini yapabilir. Ama istediğini isteyemez.', 'Schopenhauer', .5, .72, 'insan', 1000)])],
- 'O45': [N('telefon', dict(dokun='açtın'), ov=[tag('BU KADARI SENİNDİ', .22, .2, 'kadarı', -2, 56), hook('O İSTEĞİ SANA KİM VERDİ?', 120, None, 'peki')])],
+ 'O42': [N('mahkeme', dict(vur='O43:mahkûmdu'), base='O42')],
+ 'O43': [N('mahkeme', dict(vur='O43:mahkûmdu'), base='O42', ov=[baslik('Suç kimin? Övgü kimin?', 'suç', 112)])],
+ 'O44': [S('schopenhauer', .5, .3, 1.0, 1.14, ov=[plate('Arthur Schopenhauer', 'Alman filozof, 1788–1860'),
+                                                  soz('İnsan istediğini yapabilir, ama istediğini isteyemez.', 'Schopenhauer, 1839', 'insan')])],
+ 'O45': [N('telefon', dict(dokun='açtın'), ov=[baslik('O isteği sana kim verdi?', 'peki', 110)])],
  # Kapanış
- 'O46': [D('gezegen_a', dark=.25, ov=[tag('HÂLÂ BİR DÜŞÜNCE DENEYİ', .5, .12, 'düşünce', -2, 56)])],
- 'O47': [N('telefon', dict(kapan='O47c:@+0.6'), base='O47', ov=[tag('KARAR SENDE', .22, .2, 'karar', -2, 60)])],
+ 'O46': [S('orrery', .5, .5, 1.12, 1.0, dark=.15)],
+ 'O47': [N('telefon', dict(kapan='O47c:@+0.6'), base='O47')],
  'O47c': [N('telefon', dict(kapan='O47c:@+0.6'), base='O47', ov=[cin('Ya da öyle sanacaksın.')])],
  'SON': [N('tek', {}, dark=.55, ov=[('end',)])],
 }
@@ -301,24 +328,18 @@ def render_tri(sh, t):
         z = 1.0 + 0.08 * ease(u)
         fr.paste(cover(k, .5, .3, z, w3, H), (i * w3, 0))
     d = ImageDraw.Draw(fr)
-    for i in (1, 2): d.rectangle((i * w3 - 3, 0, i * w3 + 3, H), fill=GOLD)
+    for i in (1, 2): d.rectangle((i * w3 - 1, 0, i * w3 + 1, H), fill=(20, 13, 8))
     for i, lab in enumerate(sh['labels']):
-        im = cached(('tag', lab, 50), lambda: paper_tag(lab, 50)); paste_pop(fr, im, w3 * i + w3 / 2, H * 0.86, t, 0.2 + 0.3 * i, (-2, 2, -2)[i])
+        _belir(fr, cached(('not', lab, 52), lambda: yazi_blok(lab, F(CAR, 52), CREAM)), w3 * i + w3 / 2, H * 0.74, t, 0.3 + 0.3 * i)
     return fr
 
-def hook_img(big, size):
-    f = F(ANT, size); lines = []; cur = ''
-    for w_ in big.split():
-        tt = (cur + ' ' + w_).strip()
-        if f.getlength(tt) > 1500 and cur: lines.append(cur); cur = w_
-        else: cur = tt
-    lines.append(cur); lh = int(size * 1.08); h = lh * len(lines) + 40
-    im = Image.new('RGBA', (W, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); y = 10
-    for ln in lines:
-        x = (W - f.getlength(ln)) / 2
-        for dx, dy in ((5, 7), (-2, 3)): d.text((x + dx, y + dy), ln, font=f, fill=(0, 0, 0, 200))
-        d.text((x, y), ln, font=f, fill=CREAM if ln != lines[-1] else GOLD); y += lh
-    return im
+def baslik_img(text, size):
+    return yazi_blok(text, F(CAR, size), CREAM, 1500, int(size * 1.15))
+
+def chapter_img(rr, ttl):
+    a = yazi_blok(rr, F(CAR, 64), GOLD, pad=10); b = yazi_blok(ttl, F(CAR, 124), CREAM, pad=20)
+    im = Image.new('RGBA', (max(a.width, b.width), a.height + b.height), (0, 0, 0, 0))
+    im.paste(a, ((im.width - a.width) // 2, 0), a); im.paste(b, ((im.width - b.width) // 2, a.height), b); return im
 
 def cin_img(text):
     """Cinin sözü: altın italik, yumuşak parıltılı."""
@@ -335,49 +356,53 @@ def cin_img(text):
     return out
 
 def end_card(fr, t):
-    d = ImageDraw.Draw(fr); f = F(ANT, 64)
-    d.rounded_rectangle((1010, 330, 1750, 746), 18, outline=GOLD, width=5)
-    d.ellipse((260, 360, 620, 720), outline=GOLD, width=5)
-    s = 'SIRADAKİ'; d.text((1380 - f.getlength(s) / 2, 230), s, font=f, fill=GOLD)
-    s = 'ABONE OL'; d.text((440 - f.getlength(s) / 2, 230), s, font=f, fill=GOLD)
+    d = ImageDraw.Draw(fr); f = F(CAR, 52)
+    d.rounded_rectangle((1010, 330, 1750, 746), 6, outline=SOLUK_ALTIN, width=2)
+    d.ellipse((260, 360, 620, 720), outline=SOLUK_ALTIN, width=2)
+    d.text((1380, 270), 'Sıradaki video', font=f, fill=CREAM, anchor='mm'); d.text((440, 270), 'Abone ol', font=f, fill=CREAM, anchor='mm')
 
 def _alpha(im, a):
     if a >= 1: return im
     im2 = im.copy(); im2.putalpha(im.split()[3].point(lambda v: int(v * a))); return im2
 
+def _belir(fr, im, cx, cy, t, t0, d=0.6, yuksel=14):
+    if t < t0: return
+    a = ease(min(1.0, (t - t0) / d)); im2 = _alpha(im, a)
+    fr.paste(im2, (round(cx - im.width / 2), round(cy - im.height / 2 + (1 - a) * yuksel)), im2)
+
+def _karart(fr, a, guc=120):
+    dim = Image.new('RGBA', (W, H), (18, 11, 6, int(guc * a))); fr.paste(dim, (0, 0), dim)
+
 def draw_overlays(fr, sh, t):
     for o in sh['ov']:
         k = o[0]
-        if k == 'tag':
-            _, tx, x, y, t0, rot, size = o; t0 = R(sh, t0); y = min(y, .78)   # altyazının üstünde kalsın
-            im = cached(('tag', tx, size), lambda: paper_tag(tx, size)); paste_pop(fr, im, x * W, y * H, t, t0, rot)
-        elif k == 'stamp':
-            _, tx, x, y, t0, rot, size = o; t0 = R(sh, t0)
-            im = cached(('stamp', tx, size), lambda: stamp_img(tx, size)); paste_pop(fr, im, x * W, y * H, t, t0, rot, kind='slam')
+        if k == 'not':
+            _, tx, x, y, t0, size = o; t0 = R(sh, t0)
+            _belir(fr, cached(('not', tx, size), lambda: yazi_blok(tx, F(CARI, size), CREAM, 1200)), x * W, y * H, t, t0)
         elif k == 'plate':
             _, n, s_, t0 = o; t0 = R(sh, t0)
-            im = cached(('plate', n, s_), lambda: name_plate(n, s_)); dt = t - t0
-            if dt >= 0: fr.paste(im, (round(-im.width + (90 + im.width) * eout(dt / 0.35)), 90), im)
-        elif k == 'quote':
-            _, tx, who, x, y, t0, width = o; t0 = R(sh, t0)
-            im = cached(('q', tx, who, width), lambda: lines_card([tx], width, 50, CARI, who)); paste_pop(fr, im, x * W, y * H, t, t0, -1.5)
-        elif k == 'chapter':
-            _, rr, ttl = o; im = cached(('ch', rr, ttl), lambda: title_img(rr, ttl, 220))
-            a = ease(min(1, t / 0.4))
-            im2 = _alpha(im, a); fr.paste(im2, (0, round(H * .47 - im.height / 2 + (1 - a) * 30)), im2)
-        elif k == 'hook':
-            _, big, size, cik, t0 = o; t0 = R(sh, t0); t1 = R(sh, cik) if cik is not None else 1e9
+            im = cached(('plate', n, s_), lambda: name_plate(n, s_))
+            if t >= t0:
+                a = ease(min(1.0, (t - t0) / 0.7)); im2 = _alpha(im, a); fr.paste(im2, (round(50 - (1 - a) * 20), 820 - im.height // 2 - 60), im2)
+        elif k == 'soz':
+            _, tx, who, t0 = o; t0 = R(sh, t0)
             if t < t0: continue
-            a = min(1.0, (t - t0) / 0.25 if t0 > 0 else 1.0, max(0.0, (t1 + 0.4 - t) / 0.4))
-            if a <= 0: continue
-            im2 = _alpha(cached(('hk', big, size), lambda: hook_img(big, size)), a)
-            dim = Image.new('RGBA', (W, H), (20, 12, 6, int(150 * a))); fr.paste(dim, (0, 0), dim)
-            fr.paste(im2, (0, round(H * .45 - im2.height / 2)), im2)
+            a = ease(min(1.0, (t - t0) / 0.8)); _karart(fr, a, 90)
+            q = cached(('soz', tx), lambda: yazi_blok('“' + tx + '”', F(CARI, 58), CREAM, 1300))
+            w_ = cached(('sozk', who), lambda: yazi_blok(who, F(CAR, 34), SOLUK_ALTIN, 1300, pad=16))
+            _belir(fr, q, W / 2, H * .4, t, t0, 0.8); _belir(fr, w_, W / 2, H * .4 + q.height / 2 + 10, t, t0 + 0.4, 0.8)
+        elif k == 'chapter':
+            _, rr, ttl = o; im = cached(('ch', rr, ttl), lambda: chapter_img(rr, ttl))
+            _belir(fr, im, W / 2, H * .47, t, 0.0, 0.7, 20)
+        elif k == 'baslik':
+            _, tx, t0, size = o; t0 = R(sh, t0)
+            if t < t0: continue
+            a = ease(min(1.0, (t - t0) / 0.7)); _karart(fr, a, 130)
+            _belir(fr, cached(('bas', tx, size), lambda: baslik_img(tx, size)), W / 2, H * .45, t, t0, 0.7, 18)
         elif k == 'cin':
             _, tx, t0 = o; t0 = R(sh, t0)
             if t < t0: continue
-            a = min(1.0, (t - t0) / 0.8)
-            dim = Image.new('RGBA', (W, H), (16, 10, 5, int(110 * a))); fr.paste(dim, (0, 0), dim)
+            a = min(1.0, (t - t0) / 0.8); _karart(fr, a, 110)
             im2 = _alpha(cached(('cin', tx), lambda: cin_img(tx)), a)
             fr.paste(im2, (0, round(H * .5 - im2.height / 2 + (1 - a) * 16)), im2)
         elif k == 'end': end_card(fr, t)
@@ -464,11 +489,9 @@ if __name__ == '__main__':
                 sp = [sh['son']] if 'son' in sh else []
                 if 'anim' in sh: sp += [v if ':' in v else (sh['base'] or b) + ':' + v for v in sh['ev'].values() if isinstance(v, str)]
                 for o in sh['ov']:
-                    if o[0] in ('tag', 'stamp'): sp.append(o[4])
-                    elif o[0] == 'quote': sp.append(o[5])
-                    elif o[0] == 'plate': sp.append(o[3])
-                    elif o[0] == 'cin': sp.append(o[2])
-                    elif o[0] == 'hook': sp += [x for x in (o[3], o[4]) if x is not None]
+                    if o[0] == 'not': sp.append(o[4])
+                    elif o[0] in ('plate', 'soz'): sp.append(o[3])
+                    elif o[0] in ('cin', 'baslik'): sp.append(o[2])
                 kotu += [(b, x) for x in sp if isinstance(x, str) and not bul(b, x)]
         print('eksik çapa:', kotu or 'yok')
     elif cmd == 'kare':

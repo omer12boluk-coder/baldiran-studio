@@ -8,6 +8,8 @@ from noir import bos, poly, elips, dik, cizgi, yazi, kamera, aralik, ease, ALTIN
 from figur import adam_oturan, adam_ayakta, masa, lamba
 from PIL import Image, ImageDraw, ImageFont
 ANTON = os.path.join(KOK, '..', '..', 'theseus', 'fonts', 'Anton-Regular.ttf')
+CARDO = os.path.join(KOK, '..', '..', 'theseus', 'fonts', 'Cardo-Regular.ttf')
+CARDOI = os.path.join(KOK, '..', '..', 'theseus', 'fonts', 'Cardo-Italic.ttf')
 
 SAHNE = {}
 # Sıcak palet: zemin lacivert-siyah yerine koyu kahve/kehribar, silüetler sıcak siyah; telefonun soğuk ışığı kontrast olarak kalır.
@@ -85,8 +87,8 @@ def telefon(t, sure, ev):
         img = kamera(np.clip(img, 0, 255).astype(np.uint8), 1.04 + 0.05 * ease(s), 960, 500)
         n = 1 if s <= 0 else int(min(1000, round(1000 ** s)))
         pim = Image.fromarray(img); dr = ImageDraw.Draw(pim)
-        dr.text((1560, 150), f'{n}', font=ImageFont.truetype(ANTON, 120), fill=tuple(int(255 * v) for v in ALTIN), anchor='mm')
-        dr.text((1560, 236), 'KERE', font=ImageFont.truetype(ANTON, 38), fill=tuple(int(200 * v) for v in ALTIN), anchor='mm')
+        dr.text((1560, 150), f'{n}', font=ImageFont.truetype(CARDO, 120), fill=(232, 220, 196), anchor='mm')
+        dr.text((1560, 232), 'kere', font=ImageFont.truetype(CARDOI, 44), fill=(214, 178, 112), anchor='mm')
         return np.array(pim)
     if 'sar0' in ev and ev['sar0'] <= t < ev['sar1']:
         a, b = ev['sar0'], ev['sar1']; g = 1 - abs((t - a) / (b - a) * 2 - 1)
@@ -204,11 +206,20 @@ def mahkeme(t, sure, ev):
 # ------------------------------------------------------------------ ışıkta tek kişi
 @sahne
 def tek(t, sure, ev):
-    """Karanlıkta tek ışık konisinin altında duran biri; yukarı bakar (Descartes: seçen sensin)."""
+    """Karanlıkta tek ışık konisinin altında duran biri; yukarı bakar.
+    duvar: iki yandan karanlık duvarlar belirir · sikis: duvarlar ışığın kenarına kadar yaklaşır."""
     k = Kare(t, zemin_cizgi=860)
     lm, koni = lamba(960, 240, 0, 90)
     k.isik(koni(860, 330), guc=0.65); k.lamba(960, 244, guc=1.0); k.havuz(960, 870, 330, 55, ALTIN, 0.5)
     k.silu(lm)
     k.silu(adam_ayakta(930, 870, 0.95, bakis=0.5 * aralik(t, 0.5, 2.0)))
+    if 'duvar' in ev:
+        g = aralik(t, ev['duvar'], ev['duvar'] + 1.2); s_ = aralik(t, ev.get('sikis', 1e9), ev.get('sikis', 1e9) + 3.0)
+        ic = 760 - 330 * s_
+        for yon in (-1, 1):
+            x_ic = 960 + yon * ic; x_dis = 960 + yon * (ic + 900)
+            m = dik(min(x_ic, x_dis), 60 - (1 - g) * 400, max(x_ic, x_dis), 900)
+            k.silu(m)
+            kenar = dik(x_ic - 3, 60, x_ic + 3, 900); k.parla(kenar, ALTIN, 0.35 * g, 8)
     img = k.bitir()
     return kamera(img, 1.0 + 0.10 * ease(t / sure), 960, 600)

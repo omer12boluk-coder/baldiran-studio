@@ -148,7 +148,7 @@ L = {
  'O21': [N('libet', LIB, base='O18', ov=[not_('beyin hazırlanıyor: yaklaşık 0,55 saniye önce', .3, .1, 'beyin', 42),
                                          not_('“karar verdim”: yaklaşık 0,2 saniye önce', .3, .17, 'şimdi', 42)])],
  'O22': [N('kafa', {}, base='O22', ov=[not_('Soon ve ekibi, 2008', .76, .12, '2008', 44)])],
- 'O23': [N('kafa', {}, base='O22')],
+ 'O23': [S('havapompasi', .5, .33, 1.6, 1.1, fx1=.5, fy1=.5)],   # deney: bilim insanları emin değil
  'O24': [N('telefon', {}, ov=[baslik('Karar, sen farkına varmadan verilmiş olabilir mi?', 'karar', 88)])],
  # III. Zar
  'O25': [N('tek', {})],
@@ -166,7 +166,7 @@ L = {
          S('spinoza', .5, .3, 1.3, 1.45, dark=.35, ov=[soz('İnsanlar kendilerini özgür sanır, çünkü yaptıklarının farkındadırlar ama onları belirleyen sebepleri bilmezler.',
                                                           'Spinoza, Etika, II. kısım', 'ne')])],
  'O36': [HUME],
- 'O37': [N('telefon', dict(dokun='açmak'))],
+ 'O37': [S('salincak', .52, .6, 1.05, 1.16, fx1=.5, fy1=.58)],   # istediğini yapabilmek
  'O38': [S('atina', .5, .55, 1.15, 1.3, dark=.4, ov=[not_('PhilPapers anketi, 2020: felsefecilerin yaklaşık yüzde 59’u', .5, .12, 'ankette', 46)])],
  'O39': [S('descartes', .5, .3, 1.0, 1.14, ov=[plate('René Descartes', 'Fransız filozof, 1596–1650')])],
  'O40': [N('tek', {})],

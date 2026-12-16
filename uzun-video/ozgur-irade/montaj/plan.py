@@ -188,6 +188,10 @@ ORDER = [i for i, _, _ in BL] + ['SON']; TXT['SON'] = ''
 WPS = 2.0; LEAD = 0.15; GAP = 0.6; FIRST_LEAD = 1.2; CHAPTER = 2.6
 EK_ARA = {'O01': 0.6, 'O04': 1.2, 'O07': 1.0, 'O08': 1.2, 'O13': 0.8, 'O13c': 1.4, 'O14': 1.0, 'O16': 0.6, 'O16c': 1.4, 'O17': 0.8,
           'O21': 1.0, 'O24': 1.2, 'O27': 0.6, 'O29': 0.8, 'O31': 1.2, 'O34': 1.0, 'O35': 0.8, 'O41': 1.0, 'O43': 1.0, 'O44': 1.2, 'O45': 1.2, 'O46': 0.8, 'O47': 0.6, 'O47c': 1.6}
+# Ömer: 'bazen susayım, insanlara idrak edecek zaman verelim'. Ağır cümlelerden sonra sessiz an (müzik yükselir).
+SUSKU = {'O01': 1.0, 'O04': 1.2, 'O07': 2.0, 'O08': 1.0, 'O11': 1.2, 'O13c': 1.5, 'O16c': 1.8, 'O17': 2.0, 'O21': 2.0,
+         'O24': 2.5, 'O29': 1.2, 'O31': 2.5, 'O35': 1.5, 'O40': 1.2, 'O43': 2.0, 'O44': 2.5, 'O45': 3.0, 'O47': 0.8}
+for _k, _v in SUSKU.items(): EK_ARA[_k] = EK_ARA.get(_k, 0) + _v
 SESSIZ = {'SON': 15.0}
 CIN = {'O13c', 'O16c', 'O47c'}      # cin sesi (efektli) bloklar: altyazı yerine ekranda cin yazısı
 VMP = os.environ.get('VOICEMAP', os.path.join(KOK, 'voice_map.json'))

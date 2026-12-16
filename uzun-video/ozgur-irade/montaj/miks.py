@@ -46,7 +46,9 @@ for i in range(1, len(gg)):
     c = 1.4 if gg[i] > gg[i - 1] else 0.35
     gg[i] = gg[i - 1] + (gg[i] - gg[i - 1]) * (1 - np.exp(-hop / SR / c * 4.6))
 M *= np.repeat(gg, hop)[:N, None]
-out = np.repeat(V, 2, 1) * db(-3.01) + M
+import sfx
+FX = sfx.katman(N, SR) if os.environ.get('EFEKT', '1') == '1' else 0
+out = np.repeat(V, 2, 1) * db(-3.01) + M + FX
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'alimiter=limit=0.89:level=false',
                 '-c:a', 'pcm_s24le', sys.argv[1]], input=out.astype(np.float32).tobytes(), check=True)
 print('miks', sys.argv[1], round(plan.TOTAL, 1), 'sn', 'bölümler', [(round(t, 1), f) for t, f in BOL])

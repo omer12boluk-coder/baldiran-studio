@@ -4,18 +4,17 @@ Her blok için seçilen alımlar (ham kayıtta saniye) birleştirilir:
   - cümle içindeki uzun duraksamalar kısaltılır,
   - nefesler ve boşluklar oda sesine indirilir (sıfır sessizlik yok),
   - cin blokları (CIN) 'koro' efektiyle ayrı dosyaya işlenir.
-Çıktı: voice/ses-v1-kurgu.wav + voice/kurgu_bloklar.json (blok -> kurgu dosyasında a,b).
+Çıktı: voice/ses-<sürüm>-kurgu.wav + voice/kurgu_bloklar_<sürüm>.json (blok -> kurgu dosyasında a,b).
 Ham kayıt değiştirilmez.
-Kullanım: python3 ses_kurgu.py <kelimeler.json (faster-whisper, ham kayıt)>"""
+Kullanım: python3 ses_kurgu.py <v1|v2> <kelimeler.json (faster-whisper, ham kayıt)>"""
 import json, os, subprocess, sys, numpy as np
 
 KOK = os.path.dirname(os.path.abspath(__file__))
-HAM = os.path.join(KOK, 'voice', 'ses-v1-orijinal.m4a')
 SR = 48000; HOP = 240                      # 5 ms zarf
 
 # blok -> [(ilk kelimenin başı, son kelimenin başı[, bayrak]), ...]  (ham kayıt saniyeleri, faster-whisper kelime zamanları)
 # bayrak: 'a' = başlangıç tam bu saniye (oturtma yok), 'b' = bitiş tam bu saniye (ikinci sayı bitiş anıdır)
-SECIM = {
+SECIM_V1 = {
     'O01': [(6.74, 8.38)],
     'O02': [(14.72, 20.00)],
     'O03': [(20.86, 28.14)],
@@ -67,6 +66,61 @@ SECIM = {
     'O47': [(740.98, 745.44)],
     'O47c': [(749.22, 750.50)],
 }
+# 2. kayıt (16 Aralık, Ömer'e daha iyi geldi). Whisper bazı yerleri atladı: oralar 'ab' ile ses adalarından elle verildi.
+SECIM_V2 = {
+    'O01': [(3.48, 5.72)],
+    'O02': [(6.98, 14.16)],
+    'O03': [(32.20, 41.56)],
+    'O04': [(55.24, 60.58)],
+    'O05': [(62.34, 70.72)],
+    'O06': [(72.18, 80.62), (99.78, 103.88)],
+    'O07': [(112.00, 115.50)],
+    'O08': [(125.92, 132.78, 'a')],                               # önceki 'Bu sorunun…' yeniden başlamaları atıldı
+    'O09': [(137.78, 143.38)],
+    'O10': [(153.96, 160.22)],
+    'O11': [(200.50, 201.75, 'ab'), (214.45, 218.98, 'ab'), (219.65, 222.60, 'ab')],
+    'O12': [(223.52, 233.16)],
+    'O13': [(234.84, 237.90)],
+    'O13c': [(239.12, 244.44)],
+    'O14': [(245.98, 249.78)],
+    'O15': [(251.56, 266.20)],
+    'O16': [(267.82, 269.86)],
+    'O16c': [(271.06, 274.14)],
+    'O17': [(284.04, 289.84)],
+    'O18': [(291.86, 300.48)],
+    'O19': [(317.38, 320.62), (329.66, 333.40)],
+    'O20': [(334.78, 338.94)],
+    'O21': [(340.46, 347.00)],
+    'O22': [(392.26, 404.52)],
+    'O23': [(405.50, 420.86)],
+    'O24': [(446.44, 455.10)],
+    'O25': [(490.06, 495.24)],
+    'O26': [(526.00, 536.66)],
+    'O27': [(567.82, 572.38)],
+    'O28': [(617.82, 627.16)],
+    'O29': [(628.38, 635.96)],
+    'O30': [(642.08, 651.46)],
+    'O31': [(655.45, 658.78, 'ab')],
+    'O32': [(690.10, 693.14)],
+    'O33': [(694.16, 699.90)],
+    'O34': [(750.86, 758.72)],
+    'O35': [(766.76, 775.84)],
+    'O36': [(790.54, 799.96)],
+    'O37': [(827.60, 837.78)],
+    'O38': [(838.52, 846.88)],
+    'O39': [(848.70, 856.48)],
+    'O40': [(869.40, 872.90, 'ab'), (873.60, 879.16, 'a')],
+    'O41': [(884.52, 890.00)],
+    'O42': [(892.94, 902.66)],
+    'O43': [(905.10, 916.84, 'a')],
+    'O44': [(918.72, 925.74)],
+    'O45': [(927.45, 933.14, 'a')],
+    'O46': [(943.32, 950.36)],
+    'O47': [(951.76, 956.28)],
+    'O47c': [(957.30, 958.58)],
+    'SON': [(959.90, 964.26)],
+}
+SURUM = {'v1': ('ses-v1-orijinal.m4a', SECIM_V1), 'v2': ('ses-v2-orijinal.m4a', SECIM_V2)}
 CIN = {'O13c', 'O16c', 'O47c'}
 KORO = ('asplit=3[a][b][c];[b]rubberband=pitch=0.5:formant=preserved,volume=0.45[b2];'
         '[c]rubberband=pitch=2.0:formant=preserved,volume=0.18[c2];'
@@ -83,8 +137,9 @@ def oku(f, extra=()):
 
 
 def main():
-    W = json.load(open(sys.argv[1]))
-    x = oku(HAM, ('-af', 'highpass=f=75'))
+    sv = sys.argv[1]; ham, SECIM = SURUM[sv]
+    W = json.load(open(sys.argv[2]))
+    x = oku(os.path.join(KOK, 'voice', ham), ('-af', 'highpass=f=75'))
     env = np.sqrt(np.convolve(x ** 2, np.ones(HOP * 4) / (HOP * 4), 'same')[::HOP] + 1e-12)
     edb = 20 * np.log10(env)
     konusma = np.percentile(edb, 90); taban = np.percentile(edb, 8)
@@ -180,11 +235,11 @@ def main():
         ekle(oda_sesi(int(BLOK_ARA * SR)))
 
     y = np.concatenate(dosya)
-    cik = os.path.join(KOK, 'voice', 'ses-v1-kurgu.wav')
+    cik = os.path.join(KOK, 'voice', f'ses-{sv}-kurgu.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-',
                     '-af', 'loudnorm=I=-16:TP=-2:LRA=9', '-ar', str(SR), '-c:a', 'pcm_s24le', cik],
                    input=y.tobytes(), check=True)
-    json.dump(bloklar, open(os.path.join(KOK, 'voice', 'kurgu_bloklar.json'), 'w'), indent=1)
+    json.dump(bloklar, open(os.path.join(KOK, 'voice', f'kurgu_bloklar_{sv}.json'), 'w'), indent=1)
     print('kurgu', cik, round(len(y) / SR, 1), 'sn; konuşma', round(sum(v['b'] - v['a'] for v in bloklar.values()), 1), 'sn')
 
 

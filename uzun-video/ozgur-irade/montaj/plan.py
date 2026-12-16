@@ -114,7 +114,7 @@ BOLUM = {'O09': ('I', 'Laplace’ın cini', S('orrery', .3, .45)),
          'O32': ('IV', 'Üç cevap', S('atina', .5, .42)),
          'O42': ('V', 'Sen', N('mahkeme', {}, base='O42'))}
 
-LIB = dict(dalga='O21:beyin', bilek='O19:oynatmalarını', isaret='O19:saate')
+LIB = dict(dalga='O21:beyin', bilek='O19:oynatmalarını', isaret='O19:saat')
 HUME = S('hume', .5, .3, 1.0, 1.14, ov=[plate('David Hume', 'İskoç filozof, 1711–1776')]) if var('hume') else \
        N('tek', {}, ov=[not_('David Hume, İskoç filozof, 1711–1776', .5, .12, .3, 48)])
 UC = TRI('spinoza', 'hume', 'descartes', labels=('Spinoza', 'Hume', 'Descartes')) if var('hume') else S('atina', .5, .42, 1.12, 1.0)
@@ -127,14 +127,14 @@ L = {
  'O05': [N('telefon', dict(say0='O04:anı', say1='O05:$'), base='O04')],
  'O06': [N('kafa', {})],
  'O07': [N('telefon', {}, ov=[baslik('Peki seçen kim?', 'peki', 120)])],
- 'O08': [S('orrery', .5, .5, 1.0, 1.12, ov=[baslik('Laplace’ın cini', 'laplas', 120)])],
+ 'O08': [S('orrery', .5, .5, 1.0, 1.12, ov=[baslik('Laplace’ın cini', 'lapla', 120)])],
  # I. Laplace'ın cini
  'O09': [S('laplace', .5, .35, 1.0, 1.12, ov=[plate('Pierre-Simon Laplace', 'Fransız matematikçi ve gökbilimci, 1749–1827')])],
  'O10': [D('gezegen_a')],
  'O11': [D('bilardo_a')],
  'O12': [S('orrery', .62, .5, 1.5, 1.7, dark=.3, ov=[not_('Olasılıklar Üzerine Felsefi Deneme, 1814', .5, .12, '1814', 44)])],
  'O13': [D('evren_a', base='O13')],
- 'O13c': [D('evren_a', base='O13', ov=[cin('Benim için hiçbir şey belirsiz değil. Geleceği, aynı geçmişi gördüğüm gibi görüyorum.')])],
+ 'O13c': [D('evren_a', base='O13', ov=[cin('Benim için hiçbir şey belirsiz değil. Ben geleceği, aynı geçmişi gördüğüm gibi görüyorum.')])],
  'O14': [D('evren_a', base='O13')],
  'O15': [N('kafa', {})],
  'O16': [N('telefon', dict(yan='O16c:@'), base='O16')],
@@ -179,7 +179,7 @@ L = {
  # Kapanış
  'O46': [S('orrery', .5, .5, 1.12, 1.0, dark=.15)],
  'O47': [N('telefon', dict(kapan='O47c:@+0.6'), base='O47')],
- 'O47c': [N('telefon', dict(kapan='O47c:@+0.6'), base='O47', ov=[cin('Ya da öyle sanacaksın.')])],
+ 'O47c': [N('telefon', dict(kapan='O47c:@+0.6'), base='O47', ov=[cin('Ya da verdiğini sanacaksın.')])],
  'SON': [N('tek', {}, dark=.55, ov=[('end',)])],
 }
 
@@ -209,7 +209,7 @@ def chunks_of(txt):
 WC = {}
 def caps_voiced(txt, v, at):
     if v['words'] not in WC: WC[v['words']] = json.load(open(os.path.join(KOK, v['words'])))
-    ws = [w for w in WC[v['words']] if v['a'] - 0.05 <= w[0] <= v['b']]
+    ws = [w for w in WC[v['words']] if w[1] > v['a'] + 0.05 and w[0] < v['b']]
     ch = chunks_of(txt); tot = sum(len(c.split()) for c in ch); out = []; cum = 0
     for i, c in enumerate(ch):
         n = len(c.split())
@@ -262,6 +262,9 @@ def build():
         lead = FIRST_LEAD if first else LEAD
         if bid in SESSIZ:
             D_ = SESSIZ[bid]
+            if bid in VM:          # kapanış kartı üstünde kısa veda (ör. abone çağrısı)
+                v = VM[bid]; at = t + 1.0
+                voice.append(dict(sid=bid, file=v['file'], a=v['a'], b=v['b'], at=at)); caps += caps_voiced(txt, v, at)
         elif bid in VM:
             v = VM[bid]
             D_ = lead + (v['b'] - v['a']) + GAP + EK_ARA.get(bid, 0)
@@ -274,7 +277,7 @@ def build():
         first = False; D_ = snap(D_)
         BSTART[bid] = t; BEND[bid] = t + D_ - GAP - EK_ARA.get(bid, 0)
         if bid in VM and bid not in SESSIZ:
-            WORDS[bid] = [(t + lead + w[0] - v['a'], t + lead + w[1] - v['a'], nrm(w[2])) for w in WC[v['words']] if v['a'] - 0.05 <= w[0] <= v['b']]
+            WORDS[bid] = [(t + lead + w[0] - v['a'], t + lead + w[1] - v['a'], nrm(w[2])) for w in WC[v['words']] if w[1] > v['a'] + 0.05 and w[0] < v['b']]
         tl.append((bid, t, D_, [dict(s, sid=bid) for s in shots]))
         t = snap(t + D_)
     out = []

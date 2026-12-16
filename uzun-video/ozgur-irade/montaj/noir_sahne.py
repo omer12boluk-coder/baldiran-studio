@@ -209,10 +209,11 @@ def tek(t, sure, ev):
     """Karanlıkta tek ışık konisinin altında duran biri; yukarı bakar.
     duvar: iki yandan karanlık duvarlar belirir · sikis: duvarlar ışığın kenarına kadar yaklaşır."""
     k = Kare(t, zemin_cizgi=860)
-    lm, koni = lamba(960, 240, 0, 90)
-    k.isik(koni(860, 330), guc=0.65); k.lamba(960, 244, guc=1.0); k.havuz(960, 870, 330, 55, ALTIN, 0.5)
+    # lamba yukarıda, adam biraz küçük: kafası lambaya değmesin (16 Ara, Ömer)
+    lm, koni = lamba(960, 120, 0, 90)
+    k.isik(koni(860, 330), guc=0.65); k.lamba(960, 124, guc=1.0); k.havuz(960, 870, 330, 55, ALTIN, 0.5)
     k.silu(lm)
-    k.silu(adam_ayakta(930, 870, 0.95, bakis=0.5 * aralik(t, 0.5, 2.0)))
+    k.silu(adam_ayakta(930, 870, 0.86, bakis=0.5 * aralik(t, 0.5, 2.0)))
     if 'duvar' in ev:
         g = aralik(t, ev['duvar'], ev['duvar'] + 1.2); s_ = aralik(t, ev.get('sikis', 1e9), ev.get('sikis', 1e9) + 3.0)
         ic = 760 - 330 * s_

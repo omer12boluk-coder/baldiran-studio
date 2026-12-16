@@ -86,7 +86,7 @@ L = {
  'S18': [A('merdiven_acik', ov=[tag('YARISINDAN FAZLASI YÜRÜMEK İSTİYOR', .5, .07, 'yarısından', -1, 46)])],
  'S19': [A('merdiven_kapali', base='S19', ov=[tag('SOL ŞERİT KAPANDI', .5, .07, 'kapanıyor', -1, 50)])],
  'S20': [A('merdiven_kapali', base='S19', son='tabelayı', ov=[tag('* İSTİSNALAR VAR (ÖRNEĞİN LONDRA, HOLBORN İSTASYONU 2015)', .5, .07, 'istisnai', -1, 36)]),
-         S('korler', fit=True, z0=1.0, z1=1.06, ov=[tag('NEYİ KOLAYLAŞTIRDIĞINI BİLMİYOR', .5, .86, 'kolaylaştırdığını', -2, 52)])],
+         S('korler', fit=True, z0=1.0, z1=1.06, ov=[tag('NEYİ KOLAYLAŞTIRDIĞINI BİLMİYOR', .5, .12, 'kolaylaştırdığını', -2, 52)])],
  # IV. Hayalet sıkışıklık
  'S21': [S('turner', .5, .5, 1.0, 1.15, son='ama', ov=[tag('TABELA ANLATTI', .3, .16, 'tabela', -3, 56), tag('KURS ANLATTI', .7, .16, 'kurs', 2, 56)]),
          S('turner', .62, .55, 1.4, 1.6, dark=.35, ov=[stamp('TEK ARABA, BÜTÜN YOL', .5, .5, 'tek', -3, 84)])],

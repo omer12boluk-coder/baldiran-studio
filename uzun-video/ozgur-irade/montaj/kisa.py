@@ -124,8 +124,17 @@ def ses(miks, out):
     y = np.concatenate(parcalar + [son]); y[-int(0.6 * sr) - len(son):-len(son)] *= np.linspace(1, 0, int(0.6 * sr))[:, None]
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', '-', out], input=y.astype(np.float32).tobytes())
 
+KK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out_kisa', 'kare')
+def kyol(f): return os.path.join(KK, f'{f:05d}.jpg')
+
 if __name__ == '__main__':
     c = sys.argv[1]
+    if c == 'ciz':                                   # yeniden başlamaya dayanıklı: var olan kare atlanır
+        i, n = int(sys.argv[2]), int(sys.argv[3]); os.makedirs(KK, exist_ok=True); N = int(round(uzunluk() * FPS))
+        for f in range(i, N, n):
+            if not os.path.exists(kyol(f)): kare(f / FPS).save(kyol(f) + '.tmp.jpg', quality=94); os.replace(kyol(f) + '.tmp.jpg', kyol(f))
+    elif c == 'kalan':
+        N = int(round(uzunluk() * FPS)); print(sum(not os.path.exists(kyol(f)) for f in range(N)), '/', N)
     if c == 'kare': kare(float(sys.argv[2])).save(sys.argv[3])
     elif c == 'render': render(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
     elif c == 'ses': ses(sys.argv[2], sys.argv[3])

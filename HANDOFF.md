@@ -1,3 +1,16 @@
+## Özgür irade: Ömer'in onayı ve dersler (16 Aralık gecesi)
+- Ömer son hâli izledi: "ilk defa ben bile oturup izlerdim dediğim bir video". Tek eleştirisi: çok uzun sürdü.
+- Son dosyalar (gitignore, depoda yok): `uzun-video/ozgur-irade/montaj/out_ses/ozgur-irade-son.mp4` (6:57, 1080p),
+  `out_kisa/ozgur-irade-shorts.mp4` (57 sn). Yükleme: 17 Ara sabah gizli + zamanlı; saat Ömer'den teyit.
+- Başlık "Bu Videoyu Sen Açmadın", kapak Caravaggio "BEN Mİ?" (`kapak/v2/`). Açıklamaya Pexels künyeleri:
+  Just For Music And Film (para), Jari Lobo (para), Özgür Sürmeli (telefon) + tablo künyeleri (`img/meta.json`).
+- Ömer'in beğendiği dil: anlatılan EYLEM ekranda görünsün (deney adımları, ŞİMDİ!, doktor not alır, düğmeye basılır),
+  tablolar + az ve yerinde 3D (bilardo tarzı) + 1-2 sn stok ara görüntü. Sevmedikleri: kâğıt/neon kartlar, sürekli
+  kadraj kesmesi, her yerde aynı telefon adamı, sürekli müzik, koro cin sesi (seçilen: hafif yankı).
+- Hız dersleri: önce 10 sn'lik tarz denemesi göster, onay al; noir'ı yarı çözünürlükte çiz; yalnız değişen kareleri
+  çiz (`yama_kare.py`, `son_yap.sh` yeniden başlamaya dayanıklı); bulut makinesi sık yeniden başlıyor, uzun işleri
+  laptopta (RTX 4060) yap.
+
 # EN GÜNCEL (16 Aralık 2026 akşamı): Özgür irade + laptopa geçiş
 
 **Yeni oturum Ömer'in laptopunda açılırsa (Windows, RTX 4060):**

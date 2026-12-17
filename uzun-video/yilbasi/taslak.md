@@ -31,11 +31,11 @@ Ne istediğimizi gayet iyi biliyoruz, ama yapmıyoruz. Bunun bir sebebi olmalı.
 Bu soru 2400 yıl önce Atina'da soruldu. Cevabı hâlâ tartışılıyor.
 Bugün bu videonun konusu da bu.
 
-## 2. Dört bin yıllık bir alışkanlık
+## 2. Dört bin yıllık bir alışkanlık (Ömer'in kendi kaydından, 17 Aralık)
 
 Yeni yıla söz vererek girmek yeni bir şey değil. [B]
-Anlatılana göre Babilliler yeni yıl bayramında tanrılara söz verirdi: borçlarını ödeyecek, ödünç aldıklarını geri verecekler.
-Romalılar yılın ilk ayını Janus'a adadı. [B]
+Anlatılanlara göre Babilliler yeni yıl bayramında tanrılara söz verirdi: borçlarını ödeyecek, ödünç aldıklarını geri vereceklerdi.
+Romalılar ise yılın ilk ayını Janus'a adadı. [B]
 Janus'un iki yüzü vardı. Biri geçmişe bakıyordu, öteki geleceğe.
 Ocak ayının adı batı dillerinde hâlâ ondan geliyor: January.
 
@@ -43,9 +43,10 @@ Peki neden hep yılbaşı?
 2014'te Pennsylvania Üniversitesi'nde araştırmacılar bir üniversitenin spor salonundaki kart kayıtlarına baktılar. [B]
 Salona gidenler her yeni başlangıçta artıyordu: yeni yılda, yeni ayda, yeni haftada, hatta doğum gününden sonra.
 Buna "taze başlangıç etkisi" dediler.
+İngilizcede de "fresh start" tabiri çok kullanılır, illa ki duymuşsunuzdur.
 Takvimin yaprağı değişince insan kendine şöyle der: o eski bendim. Bu yeni ben.
 
-Yeni ben de genelde şubata kadar yaşıyor.
+Ama yeni ben genelde yalnızca şubata kadar yaşayabiliyor.
 
 [ABONE ÇAĞRISI: tek cümle, burada; ilk ilginç bilgiden sonra, videonun yaklaşık üçte birinde. Örnek: "Bu kanalda her hafta böyle bir soru soruyorum. Kaçırmak istemiyorsan abone ol, devam edelim." Başa koyma: başta abone isteyen kanallar izleyici kaybediyor.]
 

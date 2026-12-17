@@ -27,10 +27,25 @@ def transcribe(path, wj):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
     segs, _ = m.transcribe(np.frombuffer(raw, np.float32), language='tr', word_timestamps=True, condition_on_previous_text=False)
     json.dump([[round(w.start, 2), round(w.end, 2), w.word.strip(), round(w.probability, 2)] for s in segs for w in s.words], open(wj, 'w'), ensure_ascii=False)
+def rakamlari_ac(wj):
+    """'1961'de' gibi rakamlı kelimeleri metindeki gibi yazıya çevirir (bin dokuz yüz altmış birde), süreyi kelimelere böler.
+    Böylece plan.py'deki çapalar ('bin', 'yüzde' ...) kayıtta da bulunur."""
+    ws = json.load(open(wj)); out = []; deg = False
+    for s, e, w, p in ws:
+        m = re.match(r"^(\d+)(?:'(\w+))?([.,?!]*)$", w) or re.match(r"^%(\d+)(?:'(\w+))?([.,?!]*)$", w)
+        if not m: out.append([s, e, w, p]); continue
+        sayi = int(m.group(1)); ek = m.group(2) or ''
+        if sayi >= 1000 and sayi < 2100: parca = ['bin'] + ([] if sayi % 1000 < 100 else (([] if sayi % 1000 // 100 == 1 else [ones[sayi % 1000 // 100]]) + ['yüz'])) + [x for x in (tens[sayi % 100 // 10], ones[sayi % 10]) if x]
+        else: parca = n2t(sayi) and [n2t(sayi)]
+        if w.startswith('%'): parca = ['yüzde'] + parca
+        if ek: parca[-1] = parca[-1] + ek
+        parca[-1] += m.group(3); d = (e - s) / len(parca); deg = True
+        out += [[round(s + i * d, 2), round(s + (i + 1) * d, 2), x, p] for i, x in enumerate(parca)]
+    if deg: json.dump(out, open(wj, 'w'), ensure_ascii=False)
 W = []
 for k, path in enumerate(args):
     path = os.path.abspath(path); ad = os.path.basename(path).split('-')[0].rsplit('.', 1)[0].replace('omer', '')
-    wj = os.path.join(os.path.dirname(path), 'w' + ad + '.json'); transcribe(path, wj)
+    wj = os.path.join(os.path.dirname(path), 'w' + ad + '.json'); transcribe(path, wj); rakamlari_ac(wj)
     for s, e, w, p in json.load(open(wj)):
         n = norm(w)
         if n: W.append(dict(file=path, words=wj, s=s, e=e, w=w, n=n, T=s + k * 100000))

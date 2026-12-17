@@ -1,5 +1,6 @@
 # ROL (17 Aralık 2026 akşamı, Ömer'in kendi sözleriyle)
 Kanalın yaratıcı sahibi Claude; Ömer seslendirmen ("seni cast olarak seçtim"). Konu, yapı, başlık, kapak ve metnin ana hatları Claude'un kararı; hedef tıklanma ve izlenme süresi. Metin Ömer'in ağzına uydurulur ama ana hatlar Ömer'in zevkine göre seçilmez. Görsellerde Claude serbest, ama Ömer'e "AI slop duruyor mu?" diye danışır. Ömer'in zevkini, kendisi söylemeden kural/beceri olarak yazma. Kredi harcamak ve yayına basmak yine Ömer'e sorulur.
+**1. hedef: kapak ve başlık** (Ömer, 17 Ara). Her videoda işe kapak ve başlıkla başlanır; metin ve görseller bunlara hizmet eder. Kapak akış boyutunda (küçük) test edilmeden metne geçilmez.
 
 # EN GÜNCEL (17 Aralık 2026 öğlen)
 - **Yayında:** "Bu Videoyu Aslında Sen Açmadın" Fddk_9aDkU8 (Ömer 17 Ara 12:38'de elle açtı; eski _396zd0X234 ve Md0f0DLNGAE silindi). Kapak A/B testi (A ben-mi / B bilardo / C tablo) Ömer Studio'dan kurdu.

@@ -7,3 +7,4 @@ __pycache__/
 .claude/settings.local.json
 uzun-video/ozgur-irade/test-kapak/
 uzun-video/yilbasi/img/*.jpg
+uzun-video/yilbasi/kapak-out/

@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import plan
 
 W, H, FPS = 1080, 1920, 24
-PARCA = [(148.95, 194.97), (202.68, 211.9)]   # uzun videonun zaman çizgisinden
+PARCA = [(148.55, 194.65), (202.68, 211.9)]   # uzun videonun zaman çizgisinden
 SON = 2.2                                      # kapanış kartı
 SORU = [('BEYNİN SENDEN', (242, 233, 214)), ('ÖNCE Mİ KARAR', (242, 233, 214)), ('VERİYOR?', (232, 186, 96))]
 def F(ad, boy): return plan.r2.F(ad, boy)
@@ -116,7 +116,7 @@ def render(i, n, out):
 def ses(miks, out):
     sr = 48000
     x = subprocess.run(['ffmpeg', '-v', 'error', '-i', miks, '-ac', '2', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True).stdout
-    x = np.frombuffer(x, np.float32).reshape(-1, 2); xf = int(0.03 * sr); parcalar = []
+    x = np.frombuffer(x, np.float32).reshape(-1, 2); xf = int(0.12 * sr); parcalar = []
     for a, b in PARCA:
         p = x[int(a * sr):int(b * sr)].copy(); r = np.linspace(0, 1, xf)[:, None]
         p[:xf] *= r; p[-xf:] *= r[::-1]; parcalar.append(p)

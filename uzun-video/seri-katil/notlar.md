@@ -15,4 +15,5 @@ Kural: kurban ya da kurban yakını gösteren görüntü kullanılmaz.
 
 ## Telif testi
 - `kesitler.txt` içindeki 12 parça (84 sn), `uzun-video/milgram/kes.sh` ile aynı yöntem.
-- 17 Ara gece YouTube'a Gizli yüklendi: "TEST - Bundy Dahmer telif kontrolu (gizli)". Sonuç: bekleniyor.
+- 17 Ara gece YouTube'a Gizli yüklendi: "TEST - Bundy Dahmer telif kontrolu (gizli)". Video m_GzlbPvG6E. Sonuç (17 Ara 23:45, Studio > Claims): "No claims were found", ihtar yok.
+- Zayıf test: parçalar 4-6 sn (gerçek kullanım 20-30 sn), çoğu logolu (Inside Edition, MSNBC, Netflix), 12. parça fragmandaki oyuncu kartlarına denk geldi. İkinci test gerekirse: 5-6 parça × 20-30 sn, transkriptten seçilmiş anlar, logosuz kaynaklar, Netflix fragmanı yok.

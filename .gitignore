@@ -4,3 +4,4 @@ out/
 *.mp3
 *.wav
 __pycache__/
+.claude/settings.local.json

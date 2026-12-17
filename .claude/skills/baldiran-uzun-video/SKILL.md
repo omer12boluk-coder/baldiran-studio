@@ -38,7 +38,7 @@ python3 voice/qa.py voice/omer447.m4a                     # ses kontrolü: tepe,
 - Farklı ortamda yapılan kayıt boğuk çıkarsa (Theseus'ta 450 kaydı 1-3 kHz'de ~5 dB düşüktü) `eqmatch.py` kullan (±8 dB sınırlı).
 
 ### 4. Görseller: kamu malı tablolar
-- Kaynak: çoğunlukla Wikimedia Commons (kamu malı / CC0). Kamu malı zorunlu değil (17 Ara 2026): telifli malzeme de kullanılabilir, önce Gizli yüklemede YouTube Studio "Kontroller" ile telif talebi testi yapılır. `gorsel/q.py` arama, `gorsel/queries.json` örnek aramalar.
+- Kaynak: çoğunlukla Wikimedia Commons (kamu malı / CC0). Kamu malı şart değil (17 Ara 2026): kullanılacak her şey önce Gizli yüklemede YouTube Studio "Kontroller" ile test edilir; telif gelmiyorsa kullanılır, gelirse çıkarılır. `gorsel/q.py` arama, `gorsel/queries.json` örnek aramalar.
 - Her görsel `img/meta.json` içine: ad, Commons adresi (`u`), genişlik, lisans. Ekranda sağ üstte künye satırı çıkar: `plan2.py` içindeki `CRED` sözlüğü (ressam · eser · yıl · müze).
 - Bir videoda ~25-30 tablo yeter; aynı tablo farklı kadrajlarla tekrar kullanılır.
 - Kurgu sahneleri (ör. Turing deneyi, Çin Odası) için seçeneklerden biri noir silüet motoru (bkz. aşağıda "Animasyonlu sahneler" ve `baldiran-noir` becerisi).

@@ -30,7 +30,7 @@ Superpowers becerileri projenin içinde: `.claude/skills/` (sürüm notu `.claud
 - Yayından önce sesi faster-whisper (`small`, `language="tr"`) ile yazıya dök, yanlış okumaları yakala.
 - **Yayındaki bir videoyu düzeltmek için aynı videoyu tekrar yükleme.** Diyojen'in 2. yüklemesi akışa hiç girmedi; ilk sürümü gizliden açmak işe yaradı.
 - Yorum içeren iddialar yorum olarak söylenir ("birçok yoruma göre"). Açıklamada kaynak.
-- **Görseller kamu malı olmak zorunda değil** (17 Ara 2026). Telifli malzeme (film sahnesi vb.) kullanılabilir; önce Gizli yüklemede YouTube Studio "Kontroller" ile telif talebi var mı test edilir.
+- **Malzemenin kamu malı olması şart değil** (17 Ara 2026). Kullanılacak her şey önce Gizli yüklemede YouTube Studio "Kontroller" ile test edilir; telif gelmiyorsa kullanılır, gelirse çıkarılır.
 
 ## Şimdiye kadarki yöntemler (araç, zorunlu değil)
 - **Kod çizimi Shorts:** parçalar `src/kit.tsx`: Person, Column, Fire, Ud, Letter, Bubble, Label, Notes, Stage, Captions, Hook, BigQuote, Chrome, Scenes. Kanal renkleri lacivert #0e1220, altın #deb25c, krem #efe6d4; fontlar Anton / Cardo / Fira Sans.

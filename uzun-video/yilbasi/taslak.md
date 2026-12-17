@@ -7,19 +7,29 @@ Bu bir TASLAK. Ömer kendi diliyle baştan yazacak.
 
 ---
 
-## 1. Açılış
+## 1. Açılış (Ömer'in kendi kaydından, 17 Aralık)
 
-[KİMLİK: her videoda aynı kısa giriş. Örnek: "Ben Ömer, burası Baldıran." İstediğin gibi değiştir, ama her videoda aynısını söyle.]
+Merhaba, ben Ömer, burası Baldıran.
 
-Birkaç gün sonra milyonlarca insan aynı sözü verecek.
+Birkaç gün sonra milyonlarca insan heyecanla yılbaşını kutlayacak.
+Ve bu heyecanla kendine bazı sözler verecek.
+
+Bilirsiniz, son yıllarda bu artık yılbaşının rutini gibi bir şey oldu.
 Spora başlayacağım. Sigarayı bırakacağım. Telefonu daha az elime alacağım.
-Şubatın ortasında çoğu, verdiği o sözü hatırlamayacak bile.
+Ama sizi temin ederim, çoğu şubatın ortasında verdiği o sözü hatırlamayacak bile.
 
-[SEN: geçen yıl verdiğin ve bozduğun bir karar. Ne kadar dayandın?]
+Geçtiğimiz yıl ben de kendime bir söz vermiştim.
+Lisedeyken elimden düşüremediğim enstrümanıma uzun yıllardır dokunmuyordum bile.
+Onu tekrar elime alacaktım. Profesyonel müziğe adımımı atacaktım.
 
-Neden?
-Ne istediğimizi gayet iyi biliyoruz. Neden yapmıyoruz?
-Bu soru 2400 yıl önce Atina'da da soruldu. Cevabı hâlâ tartışılıyor.
+Atacaktım tabii.
+
+Tahmin edeceğiniz üzere, daha ikinci aya gelmeden enstrüman işini unutmuştum bile.
+
+Peki neden?
+Ne istediğimizi gayet iyi biliyoruz, ama yapmıyoruz. Bunun bir sebebi olmalı.
+Bu soru 2400 yıl önce Atina'da soruldu. Cevabı hâlâ tartışılıyor.
+Bugün bu videonun konusu da bu.
 
 ## 2. Dört bin yıllık bir alışkanlık
 

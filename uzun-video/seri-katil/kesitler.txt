@@ -1,0 +1,12 @@
+bundy_court.mp4|00:05:20|6|off|1 · Bundy mahkeme 1979 (ABC) · SES KAPALI
+bundy_court.mp4|00:10:56|6|off|2 · Bundy mahkeme 1979 (ABC) · SES KAPALI
+bundy_court.mp4|00:05:52|12|on|3 · Bundy mahkeme 1979 (ABC) · ORIJINAL SES
+bundy_stand.mp4|00:01:13|5|off|4 · Bundy mahkeme salonu · SES KAPALI
+dahmer_ie.mp4|00:00:04|4|off|5 · Dahmer (Inside Edition) · SES KAPALI
+dahmer_ie.mp4|00:00:32|6|off|6 · Dahmer (Inside Edition) · SES KAPALI
+dahmer_ie.mp4|00:01:52|12|on|7 · Dahmer (Inside Edition) · ORIJINAL SES
+dahmer_nbc.mp4|00:12:57|6|off|8 · Dahmer roportaj (NBC 1994) · SES KAPALI
+dahmer_nbc.mp4|00:16:39|10|on|9 · Dahmer roportaj (NBC 1994) · ORIJINAL SES
+dahmer_netflix.mp4|00:00:24|5|off|10 · Netflix Dahmer fragmani · SES KAPALI
+dahmer_netflix.mp4|00:01:24|4|off|11 · Netflix Dahmer fragmani · SES KAPALI
+dahmer_netflix.mp4|00:02:10|8|on|12 · Netflix Dahmer fragmani · ORIJINAL SES

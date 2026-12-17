@@ -20,14 +20,16 @@ KISALAR = {   # KISA ortam değişkeniyle seçilir; parçalar uzun videonun zama
                     son_baslik=['Bu Videoyu Sen Açmadın'], dizin='kare'),
     'laplace': dict(parca=[(85.9, 142.75)],
                     soru=[('GELECEĞİN', KR), ('ÇOKTAN', KR), ('YAZILDI MI?', AL)],
-                    son_baslik=['Bu Videoyu Aslında', 'Sen Açmadın'], dizin='kare_laplace'),
+                    son_baslik=['Bu Videoyu Aslında', 'Sen Açmadın'], dizin='kare_laplace',
+                    seri='ÖZGÜR İRADE · 2/3', soru_son='Sence geleceğin yazılı mı?', son=3.6),
     'zar':     dict(parca=[(215.0, 265.7)],
                     soru=[('BEYNİNDE', KR), ('BİR ZAR', KR), ('OLSAYDI?', AL)],
-                    son_baslik=['Bu Videoyu Aslında', 'Sen Açmadın'], dizin='kare_zar'),
+                    son_baslik=['Bu Videoyu Aslında', 'Sen Açmadın'], dizin='kare_zar',
+                    seri='ÖZGÜR İRADE · 3/3', soru_son='Sen hangi duvardasın?', son=3.6),
 }
 KS = KISALAR[os.environ.get('KISA', 'libet')]
 PARCA = KS['parca']
-SON = 2.2                                      # kapanış kartı
+SON = KS.get('son', 2.2)                       # kapanış kartı
 SORU = KS['soru']
 def F(ad, boy): return plan.r2.F(ad, boy)
 MERKEZ = {'libet': 0.505}                       # 4:3 kesitin yatay merkezi (sahneye göre)
@@ -103,12 +105,16 @@ def kare(t):
     x0 = int(min(max(cx - kw / 2, 0), 1920 - kw))
     ana = fr.crop((x0, 0, x0 + kw, 1080)).resize((W, ANA_H), Image.LANCZOS)
     zem.paste(ana, (0, ANA_Y), MASKE)
-    im = zem.convert('RGBA'); im.alpha_composite(soru_img(), (0, 20))
+    im = zem.convert('RGBA'); im.alpha_composite(soru_img(), (0, 50 if KS.get('seri') else 20))
+    if KS.get('seri'):
+        dd = ImageDraw.Draw(im); fs = F('FiraSans-Bold.ttf', 34); m = KS['seri']
+        dd.text(((W - dd.textlength(m, font=fs)) / 2, 22), m, font=fs, fill=(232, 186, 96, 230))
     c = altyazi(T)
     if c: im.alpha_composite(cap_img(c), (0, ANA_Y + ANA_H + 70))
     return im.convert('RGB')
 
 def kapanis(u):
+    if KS.get('soru_son'): return kapanis_cta(u)
     im = Image.new('RGB', (W, H), (12, 9, 6)); d = ImageDraw.Draw(im)
     a = min(1.0, u / 0.35)
     k = os.environ.get('KAPAK')
@@ -118,6 +124,23 @@ def kapanis(u):
     satirlar = [('Tamamı kanalda:', f1, 440, (200, 190, 170))] + [(m, f2, 1220 + 110 * i, (242, 233, 214)) for i, m in enumerate(KS['son_baslik'])]
     for metin, f, y, renk in satirlar:
         d.text(((W - d.textlength(metin, font=f)) / 2, y), metin, font=f, fill=renk)
+    return Image.blend(Image.new('RGB', (W, H), (12, 9, 6)), im, a)
+
+def kapanis_cta(u):
+    # Yorum sorusu + kapak + uzun videonun adı + abone sebebi (17 Ara: abone taktikleri)
+    im = Image.new('RGB', (W, H), (12, 9, 6)); d = ImageDraw.Draw(im)
+    a = min(1.0, u / 0.35)
+    fA = F('Anton-Regular.ttf', 84); fC = F('Cardo-Regular.ttf', 54); fB = F('Anton-Regular.ttf', 76); fS = F('FiraSans-Bold.ttf', 50)
+    def orta(metin, f, y, renk): d.text(((W - d.textlength(metin, font=f)) / 2, y), metin, font=f, fill=renk)
+    orta(KS['soru_son'], fA, 200, (232, 186, 96))
+    orta('Yorumlara yaz.', fC, 310, (200, 190, 170))
+    k = os.environ.get('KAPAK')
+    if k and os.path.exists(k):
+        kp = Image.open(k).convert('RGB').resize((900, 506), Image.LANCZOS); im.paste(kp, (90, 470))
+    orta('Tamamı kanalda:', fC, 1000, (200, 190, 170))
+    for i, m in enumerate(KS['son_baslik']): orta(m, fB, 1075 + 92 * i, (242, 233, 214))
+    d.rounded_rectangle((150, 1310, W - 150, 1440), radius=70, outline=(232, 186, 96), width=4)
+    orta('Her hafta bir soru · Abone ol', fS, 1345, (242, 233, 214))
     return Image.blend(Image.new('RGB', (W, H), (12, 9, 6)), im, a)
 
 def render(i, n, out):

@@ -8,7 +8,7 @@ from PIL import Image
 import plan
 
 W, H, FPS = plan.W, plan.H, plan.FPS
-K = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out_ses', 'yama_kare')
+K = os.environ.get('YAMA_DIR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out_ses', 'yama_kare')
 def kareler(ar):
     N = int(round(plan.TOTAL * FPS))
     return [f for f in range(N) if any(a - 0.5 / FPS <= f / FPS < b + 0.5 / FPS for a, b in ar)]

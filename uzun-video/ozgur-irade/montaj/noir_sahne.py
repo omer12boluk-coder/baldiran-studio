@@ -84,7 +84,7 @@ def telefon(t, sure, ev):
         for dx, dy, a in ((-26, -8, .16), (24, 6, .12), (-52, 10, .08)):
             M = np.float32([[1, 0, dx * (0.3 + s)], [0, 1, dy * (0.3 + s)]])
             img = img * (1 - a * min(1, 0.4 + s)) + cv2.warpAffine(img, M, (W, H)) * a * min(1, 0.4 + s)
-        img = kamera(np.clip(img, 0, 255).astype(np.uint8), 1.04 + 0.05 * ease(s), 960, 500)
+        img = kamera(np.clip(img, 0, 255).astype(np.uint8), (1.0 + yak * ease(t / sure)) * (1 + 0.05 * ease(s)), 980, 470)
         n = 1 if s <= 0 else int(min(1000, round(1000 ** s)))
         pim = Image.fromarray(img); dr = ImageDraw.Draw(pim)
         dr.text((1560, 150), f'{n}', font=ImageFont.truetype(CARDO, 120), fill=(232, 220, 196), anchor='mm')
@@ -94,10 +94,11 @@ def telefon(t, sure, ev):
         a, b = ev['sar0'], ev['sar1']; g = 1 - abs((t - a) / (b - a) * 2 - 1)
         dt = ev.get('dokun', a - 0.6)
         tt = dt + 0.5 - (t - a) / (b - a) * 0.9; d = aralik(tt, dt, dt + 0.5)
-        img = kamera(_telefon_kare(t, 1.0, d).bitir(), 1.1 - 0.06 * ease((t - a) / (b - a)), 980, 470)
+        img = kamera(_telefon_kare(t, 1.0, d).bitir(), (1.0 + yak * ease(t / sure)) * (1 + 0.08 * g), 980, 470)
         return _geri_sar(img, 0.4 + 0.6 * g, t)
     d = 0.0
     if 'dokun' in ev and t >= ev['dokun']: d = aralik(t, ev['dokun'], ev['dokun'] + 0.5)
+    if 'dokun2' in ev and t >= ev['dokun2']: d = aralik(t, ev['dokun2'], ev['dokun2'] + 0.5)   # ikinci dokunuş
     img = _telefon_kare(t, 1.0 + 0.5 * d * (1 - d), d).bitir()
     return kamera(img, 1.0 + yak * ease(t / sure), 980, 470)
 

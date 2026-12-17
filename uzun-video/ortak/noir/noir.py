@@ -150,8 +150,10 @@ def tasi(m, dx=0, dy=0, olcek=1.0, aci=0, merkez=None):
     return cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR)
 def kamera(img, olcek=1.0, cx=W / 2, cy=H / 2):
     """Kamera yakınlaşması: (cx,cy) merkezli olcek kat büyütür."""
-    if abs(olcek - 1) < 1e-3: return img
-    M = np.float32([[olcek, 0, W / 2 - cx * olcek], [0, olcek, H / 2 - cy * olcek]])
+    # (cx,cy) sabit kalır: ölçek 1'e yaklaşınca görüntü kaymaz (eski hâli (cx,cy)'yi merkeze taşıyordu;
+    # ölçek eşiği geçince kare bir anda ~70 px zıplıyordu — Ömer 17 Ara).
+    if abs(olcek - 1) < 1e-4: return img
+    M = np.float32([[olcek, 0, (1 - olcek) * cx], [0, olcek, (1 - olcek) * cy]])
     return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 def cember_ciz(cx, cy, rx, ry, ilerleme, th=6, bas=-100):
     """Elle çizilen çember: ilerleme 0..1 (C24 gibi)."""

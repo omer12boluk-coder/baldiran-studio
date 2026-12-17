@@ -123,7 +123,7 @@ L = {
  # Açılış: telefon ışığındaki kişi
  # Ömer: 6. saniyede sahne baştan başlıyordu -> O01-O05 tek sahne (aynı zaman tabanı, kamera kesintisiz)
  'O01': [N('telefon', dict(dokun='O01:açmaya'), base='O01', ov=[baslik('Bu videoyu sen mi açtın?', 'sen', 110)])],
- 'O02': [N('telefon', dict(dokun='O02:dokundun'), base='O01')],
+ 'O02': [N('telefon', dict(dokun='O01:açmaya', dokun2='O02:dokundun'), base='O01')],   # O01'den kesintisiz
  'O03': [N('telefon', dict(dokun='O02:dokundun', sar0='O03:geri', sar1='O03:geri+2.2'), base='O01')],
  'O04': [N('telefon', dict(say0='O04:anı', say1='O05:$'), base='O01')],
  'O05': [N('telefon', dict(say0='O04:anı', say1='O05:$'), base='O01')],
@@ -380,7 +380,15 @@ def _belir(fr, im, cx, cy, t, t0, d=0.6, yuksel=14):
 def _karart(fr, a, guc=120):
     dim = Image.new('RGBA', (W, H), (18, 11, 6, int(guc * a))); fr.paste(dim, (0, 0), dim)
 
+SONDUR = 0.45   # başlık/söz/not/cin yazıları çekim bitmeden yavaşça söner (Ömer 17 Ara: kesmede bir anda kayboluyordu)
 def draw_overlays(fr, sh, t):
+    fo = ease(min(1.0, max(0.0, (sh['dur'] - t) / SONDUR)))
+    yumusak = [o for o in sh['ov'] if o[0] not in ('chapter', 'end')]
+    if fo < 1 and yumusak:
+        alt = fr.copy(); _draw_overlays(fr, sh, t)
+        fr.paste(Image.blend(alt.convert('RGB'), fr.convert('RGB'), fo)); return fr
+    return _draw_overlays(fr, sh, t)
+def _draw_overlays(fr, sh, t):
     for o in sh['ov']:
         k = o[0]
         if k == 'not':

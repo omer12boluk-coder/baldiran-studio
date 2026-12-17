@@ -1,12 +1,12 @@
-# Yılbaşı kararların neden hep bozuluyor? (taslak v1, 17 Aralık 2026)
+# Bu Sene de Yapmayacaksın | Yılbaşı Kararları Neden Tutmuyor? (metin v2, 17 Aralık 2026)
 
-Bu bir TASLAK. Ömer kendi diliyle baştan yazacak.
-- **[B]** ile işaretli yerler bilgi içeriyor. İstediğin gibi söyleyebilirsin, yeter ki öz değişmesin.
-- Hedef süre yaklaşık 7 dakika (rahat okumayla ~850 kelime). Yayın için önerilen tarih 26–28 Aralık.
+Yapı: bir yılbaşı kararının ömrü, takvim takvim. Her bölüm ekranda bir takvim yaprağıyla açılır.
+Filozoflar ve araştırmalar ayrı bloklar değil; kararın başına gelen şeyi açıkladıkları yerde girer.
+[B] = bilgi; söylenişi serbest, özü değişmesin. Hedef ~7 dakika.
 
 ---
 
-## 1. Açılış (Ömer'in kendi kaydından, 17 Aralık)
+## Açılış
 
 Merhaba, ben Ömer, burası Baldıran.
 
@@ -25,54 +25,36 @@ Atacaktım tabii.
 
 Tahmin edeceğiniz üzere, daha ikinci aya gelmeden enstrüman işini unutmuştum bile.
 
-Peki neden?
 Ne istediğimizi gayet iyi biliyoruz, ama yapmıyoruz. Bunun bir sebebi olmalı.
-Bu soru 2400 yıl önce Atina'da soruldu. Cevabı hâlâ tartışılıyor.
-Bugün bu videonun konusu da bu.
+O yüzden bugün bir yılbaşı kararının ömrünü baştan sona izleyeceğiz.
+Doğduğu geceden, öldüğü güne kadar.
 
-## 2. Dört bin yıllık bir alışkanlık (Ömer'in kendi kaydından, 17 Aralık)
+## 31 Aralık, 23.59
 
-Yeni yıla söz vererek girmek yeni bir şey değil. [B]
-Anlatılanlara göre Babilliler yeni yıl bayramında tanrılara söz verirdi: borçlarını ödeyecek, ödünç aldıklarını geri vereceklerdi.
+Her şey burada başlıyor. Ve bu saat hiç değişmiyor.
+Anlatılanlara göre Babilliler de yeni yıl bayramında tanrılara söz verirdi: borçlarını ödeyecek, ödünç aldıklarını geri vereceklerdi. [B]
 Romalılar ise yılın ilk ayını Janus'a adadı. [B]
-Janus, Romalıların başlangıçlar ve kapılar tanrısıydı. Bir yerden çıkıp bir yere girdiğin her anın tanrısı.
-Bu yüzden iki yüzlü çizilirdi. Bir yüzü geçmişe bakıyordu, öteki geleceğe.
+Janus, başlangıçların ve kapıların tanrısıydı. Bu yüzden iki yüzlü çizilirdi.
+Bir yüzü geçmişe bakıyordu, öteki geleceğe.
 Ocak ayının adı batı dillerinde hâlâ ondan geliyor: January.
 
-Peki neden hep yılbaşı?
-2014'te Pennsylvania Üniversitesi'nde araştırmacılar bir üniversitenin spor salonundaki kart kayıtlarına baktılar. [B]
+Yani dört bin yıldır aynı gece, aynı sözü veriyoruz.
+
+## 1 Ocak
+
+Ertesi sabah insan kendini gerçekten yeni hissediyor.
+Bunun bir adı bile var.
+2014'te Pennsylvania Üniversitesi'nden araştırmacılar bir üniversitenin spor salonundaki kart kayıtlarına baktılar. [B]
 Salona gidenler her yeni başlangıçta artıyordu: yeni yılda, yeni ayda, yeni haftada, hatta doğum gününden sonra.
 Buna "taze başlangıç etkisi" dediler. Biz de buna "yeni bir sayfa açmak" deriz.
+
 Takvimin yaprağı değişince insan kendine şöyle der: o eski bendim. Bu yeni ben.
 
-Ama yeni ben genelde yalnızca şubata kadar yaşayabiliyor.
+Bu kanalda her hafta böyle bir soru soruyorum. Kaçırmak istemiyorsanız abone olun, devam edelim.
 
-Bu kanalda her hafta böyle bir soru soruyorum. Kaçırmak istemiyorsan abone ol, devam edelim.
+## 5 Ocak
 
-## 3. Aristoteles: biliyorsun ama yapmıyorsun
-
-Peki neden şubata kadar?
-Başta sorduğumuz soruya dönelim: ne istediğimizi biliyoruz, ama yapmıyoruz.
-Atina'da bu soruya kafa yoran kişilerden biri Aristoteles'ti. [B]
-Bu duruma bir ad verdi: **akrasia**. Kabaca "iradesizlik" diye çevrilebilir.
-Ona göre akratik insan doğruyu bilir.
-Ama o an bildiği uyuyor gibidir. Sarhoş birinin bildiği gibi.
-Bilgi oradadır, yalnızca o an işe yaramaz.
-
-Sabah biliyorsun: bu akşam erken yatacaksın.
-Gece 2'de de biliyorsun.
-Ama o bilgi o anda bir şey yapmıyor.
-
-Bin yıl sonra Augustinus bunu en dürüst şekilde söyledi. [B]
-Gençken şöyle dua ettiğini yazdı: "Tanrım, bana iffet ver. Ama şimdi değil."
-
-Yılbaşı kararlarının hepsi biraz böyle.
-"Değişeceğim. Ama 1 Ocak'ta."
-
-## 4. Spor salonuna gitmemek için para ödemek
-
-Bu "sonra"nın bir de faturası var.
-Ocakta spor salonları dolar, yıllık üyelikler satılır.
+Spor salonları tıklım tıklım. Yıllık üyelikler satılıyor.
 2006'da iki ekonomist, Stefano DellaVigna ve Ulrike Malmendier, Amerika'daki üç spor salonunun binlerce üyesinin kayıtlarını inceledi. [B]
 Aylık üyeliğe ayda 70 doların üstünde ödeyenler, salona ayda ortalama 4 kez gidiyordu.
 Yani her gidişleri 17 dolara geliyordu.
@@ -80,13 +62,41 @@ Tek tek giriş alsalar, gidiş başına 10 dolar ödeyeceklerdi.
 Makalelerine şu adı verdiler: "Spor salonuna gitmemek için para ödemek."
 
 Üyeliği alan aslında biz değiliz.
-Gelecekteki, daha disiplinli olduğunu sandığımız biz.
+Gelecekteki, daha disiplinli olduğumuzu sandığımız biz.
 Ama o kişi hiç gelmiyor.
 
-## 5. Aristoteles'in asıl cevabı: alışkanlık
+## Ocağın ikinci haftası
 
-Peki o disiplinli "yeni ben" nereden gelecek?
-Bunun için Aristoteles'e geri dönelim.
+Ve geliyoruz kararın öldüğü güne.
+Spor uygulaması Strava, milyonlarca kullanıcısının kayıtlarına baktı. [B]
+İnsanların en çok bıraktığı gün her yıl aynı yere düşüyordu: ocağın ikinci haftası.
+Bu güne bir ad bile verdiler: "Bırakanlar Günü".
+
+Yeni ben, iki hafta yaşadı.
+
+## Gece 02.00
+
+Peki onu ne öldürdü?
+Cinayet büyük bir anda olmadı. Sıradan bir gecede oldu.
+
+Saat gece 2. Yarın erken kalkacaksın, biliyorsun. Telefonu bırakman gerektiğini biliyorsun.
+Yine de bırakmıyorsun.
+
+Bu soruya 2400 yıl önce Atina'da Aristoteles kafa yordu. [B]
+Bu duruma bir ad verdi: akrasia. Kabaca "iradesizlik" diye çevrilebilir.
+Ona göre böyle bir insan doğruyu bilir.
+Ama o an bildiği uyuyor gibidir. Sarhoş birinin bildiği gibi.
+Bilgi oradadır, yalnızca o an işe yaramaz.
+
+Bin yıl sonra Augustinus bunu en dürüst şekilde söyledi. [B]
+Gençken şöyle dua ettiğini yazdı: "Tanrım, bana iffet ver. Ama şimdi değil."
+
+Yılbaşı kararlarının hepsi biraz böyle.
+"Değişeceğim. Ama şimdi değil."
+
+## Şubat
+
+Benim enstrümanım da tam burada, bir köşede kaldı.
 
 İnternette Aristoteles'e ait diye çok paylaşılan bir söz var:
 "Biz tekrar tekrar yaptığımız şeyiz."
@@ -96,64 +106,56 @@ Ama özeti doğru.
 
 Aristoteles'e göre kimse cesur doğmaz. [B]
 Cesur davrana davrana cesur olur.
-Adil davrana davrana adil olur.
 Karakter bir karar değil, bir alışkanlık.
 
-Yani "bu yıl başka biri olacağım" demek pek işe yaramaz.
-Başka biri bir günde olunmuyor. Her gün biraz oluyor.
+Yani "bu yıl başka biri olacağım" demek işe yaramıyor.
+Çünkü başka biri bir gecede olunmuyor. Her gün biraz oluyor.
 
-## 6. O zaman hiç söz vermeyelim mi?
+## Haziran
 
-Bu kadar şeyden sonra "o zaman hiç söz vermeyelim" diyebilirsiniz.
-Ama burada şaşırtıcı bir sonuç var.
+Buraya kadar her şey kötü görünüyor. Ama hikâyenin bir de öbür yüzü var.
 2002'de psikolog John Norcross, yılbaşında karar alan insanları altı ay boyunca takip etti. [B]
 Bir de aynı şeyi değiştirmek isteyip karar almayanları.
-Altı ay sonra karar alanların yaklaşık yarısı, %46'sı, hâlâ devam ediyordu.
-Karar almayanların ise yalnızca %4'ü.
+Haziran geldiğinde karar alanların yaklaşık yarısı, yüzde 46'sı, hâlâ devam ediyordu.
+Karar almayanların ise yalnızca yüzde 4'ü.
 
-Yani söz vermenin zararı yok. Hatta işe yarıyor.
+Yani kararların hepsi ölmüyor.
+Söz vermenin zararı yok. Hatta işe yarıyor.
 Sadece tek başına yetmiyor.
-Yıllık üyelik değil, her gün küçük bir adım lazım.
 
-## 7. Kapanış
+## 31 Aralık, bir yıl sonra
 
 Seneca bir mektubunda şöyle yazar: [B]
 "Biz ertelerken hayat geçip gider."
-
-Yılbaşı güzel bir bahane.
-Ama on dakikalık bir iş için 1 Ocak'ı beklemeye gerek yok.
 
 Geçen yıl enstrümanım için büyük bir söz vermiştim.
 Bu yıl küçük bir söz veriyorum: günde on dakika.
 Bir de işimi kolaylaştırdım: onu kutusundan çıkardım ve her gün gözümün önünde duracağı bir yere koydum.
 
-Senin sözün ne? Yorumlara tek cümleyle yaz.
+Sizin sözünüz ne? Yorumlara tek cümleyle yazın.
 Seneye bu zamanlar bu videoya geri döneceğim. Kimin sözü tuttu, benimki tuttu mu, birlikte bakacağız.
 
 Bu videonun adı "Bu Sene de Yapmayacaksın."
-Seneye beni yanılt.
+Seneye beni yanıltın.
 
 ---
 
-## Görsel notları (Claude için)
+## Görsel notları
 
-- Noir yok (Ömer beğenmedi).
-- Tablolar (kamu malı):
-  - Janus büstü ya da Roma sikkesi
-  - Raffaello, *Atina Okulu* (Aristoteles)
-  - Augustinus portreleri (Botticelli 1480, Champaigne)
-  - Bruegel'den bir kış ya da şenlik sahnesi (yılbaşı havası)
-- Kodla çizilecekler: takvim yaprağının değişmesi, spor salonu kart sayacının ocakta fırlayıp şubatta düşmesi, %46 / %4 karşılaştırması.
-- Kapak: Ömer'in el yazısı listesi + kara kedi (Ömer çekecek).
-- Spor salonu bölümü: kodla çizilecek fatura/kart (70 $ ÷ 4 gidiş = 17 $, tek giriş 10 $).
+- Her bölüm takvim yaprağıyla açılır (31 Aralık 23.59 → 1 Ocak → 5 Ocak → ocağın 2. haftası → gece 02.00 → Şubat → Haziran → bir yıl sonra). Yaprak koparılır, alttaki tarih görünür.
+- Tablolar (kamu malı): Janus büstü/sikkesi, Raffaello *Atina Okulu* (Aristoteles), Botticelli *Aziz Augustinus*, Bruegel kış/şenlik sahnesi.
+- Kodla çizilecekler: spor salonu faturası (70 $ ÷ 4 gidiş = 17 $, tek giriş 10 $), Strava eğrisi (ocakta tepe, 2. haftada düşüş), %46 / %4.
+- Ömer'in kendi çekimi: enstrüman (köşede tozlu hâli; kapanışta görünür yerde).
+- Görsel tarzı her adımda Ömer'e gösterilir ("AI slop duruyor mu?").
 
 ## Kaynaklar
 
 - Aristoteles, *Nikomakhos'a Etik* VII.3 (akrasia; sarhoş, uyuyan benzetmesi) ve II.1 (erdem alışkanlıkla kazanılır).
 - Augustinus, *İtiraflar* VIII.7.17 ("bana iffet ver, ama şimdi değil").
-- DellaVigna ve Malmendier, "Paying Not to Go to the Gym", *American Economic Review* 96(3), 2006: aylık üyelikte ayda 70 $'ın üstü ücret, ayda ortalama 4,3 gidiş, gidiş başına 17 $'ın üstü; 10'luk kartla gidiş başına 10 $.
-- Will Durant, *The Story of Philosophy* (1926), II. bölüm: "We are what we repeatedly do" Durant'ın özetidir.
+- Will Durant, *The Story of Philosophy* (1926): "We are what we repeatedly do" Durant'ın özetidir.
 - Dai, Milkman ve Riis, "The Fresh Start Effect", *Management Science* 60(10), 2014.
+- DellaVigna ve Malmendier, "Paying Not to Go to the Gym", *American Economic Review* 96(3), 2006: aylık üyelikte ayda 70 $'ın üstü ücret, ayda ortalama 4,3 gidiş, gidiş başına 17 $'ın üstü; 10'luk kartla gidiş başına 10 $.
+- Strava "Quitter's Day": Strava'nın kullanıcı verisine dayanan açıklamaları; tarih yıldan yıla değişiyor (2019 ABD verisi 17 Ocak, 2020 küresel veri 19 Ocak; son yıllarda ocağın ikinci salısı). Videoda "ocağın ikinci haftası" diye geçiyor. Haberler: bikeradar.com, road.cc, techradar.com.
 - Norcross, Mrykalo ve Blagys, "Auld lang syne", *Journal of Clinical Psychology* 58(4), 2002: 6. ayda karar alanların %46'sı, almayanların %4'ü başarılı.
 - Seneca, *Lucilius'a Mektuplar* 1.2: "Dum differtur, vita transcurrit."
-- Babil ve Janus gelenekleri: yaygın anlatı; videoda "anlatılana göre" diye geçiyor.
+- Babil ve Janus gelenekleri: yaygın anlatı; videoda "anlatılanlara göre" diye geçiyor.

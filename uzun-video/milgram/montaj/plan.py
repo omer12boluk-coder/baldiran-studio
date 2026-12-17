@@ -99,7 +99,7 @@ L = {
          S('eichmann', .55, .4, 1.2, 1.35, dark=.45, ov=[quote('En büyük kötülükler, düşünmeyi bırakmış sıradan insanlardan çıkabilir.', 'Hannah Arendt’in fikri, özetle', .5, .5, .2, 1100)])],
  'M21': [K('oran', ust='YALE · 1961', alt='%65', toplam=0, son='emir'), V('ob', '43:20', son='sonuç'), V('ob', '42:01', son='ama'), K('soru', metin='AMA DİKKATLİ BAKALIM')],
  'M22': [K('cumleler', w=1.4, zamanlar=(0, 0, 0, 0), kirmizi='düpedüz', son='iki'),
-         V('ex', '22:01', ov=[plate('JERRY BURGER', 'Santa Clara Üniversitesi · 2009', .2)], son='sonuç'),
+         V('ob', '39:31', ov=[tag('TEKRAR · 2009 · JERRY BURGER, SANTA CLARA', .5, .18, .2)], son='sonuç'),   # Experimenter karesi Burger sanılmasın
          K('oran', ust='BURGER · 2009 · 150 VOLTU GEÇMEYE HAZIR', alt='%70', toplam=0, son='ama'),
          K('cumleler', w=1.6, zamanlar=(0, 0, 0, 0), kirmizi=0, sonuc=('hiçbiri', 'HİÇBİRİ DEVAM ETMEDİ'))],
  'M23': [V('ob', '9:31'), V('ob', '10:31')],

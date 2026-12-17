@@ -13,9 +13,22 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import plan
 
 W, H, FPS = 1080, 1920, 24
-PARCA = [(148.55, 194.65), (202.68, 211.9)]   # uzun videonun zaman çizgisinden
+KR, AL = (242, 233, 214), (232, 186, 96)
+KISALAR = {   # KISA ortam değişkeniyle seçilir; parçalar uzun videonun zaman çizgisinden
+    'libet':   dict(parca=[(148.55, 194.65), (202.68, 211.9)],
+                    soru=[('BEYNİN SENDEN', KR), ('ÖNCE Mİ KARAR', KR), ('VERİYOR?', AL)],
+                    son_baslik=['Bu Videoyu Sen Açmadın'], dizin='kare'),
+    'laplace': dict(parca=[(85.9, 142.75)],
+                    soru=[('GELECEĞİN', KR), ('ÇOKTAN', KR), ('YAZILDI MI?', AL)],
+                    son_baslik=['Bu Videoyu Aslında', 'Sen Açmadın'], dizin='kare_laplace'),
+    'zar':     dict(parca=[(215.0, 265.7)],
+                    soru=[('BEYNİNDE', KR), ('BİR ZAR', KR), ('OLSAYDI?', AL)],
+                    son_baslik=['Bu Videoyu Aslında', 'Sen Açmadın'], dizin='kare_zar'),
+}
+KS = KISALAR[os.environ.get('KISA', 'libet')]
+PARCA = KS['parca']
 SON = 2.2                                      # kapanış kartı
-SORU = [('BEYNİN SENDEN', (242, 233, 214)), ('ÖNCE Mİ KARAR', (242, 233, 214)), ('VERİYOR?', (232, 186, 96))]
+SORU = KS['soru']
 def F(ad, boy): return plan.r2.F(ad, boy)
 MERKEZ = {'libet': 0.505}                       # 4:3 kesitin yatay merkezi (sahneye göre)
 UST, ANA_Y, ANA_H = 0, 450, 729
@@ -102,7 +115,8 @@ def kapanis(u):
     if k and os.path.exists(k):
         kp = Image.open(k).convert('RGB').resize((900, 506), Image.LANCZOS); im.paste(kp, (90, 640))
     f1 = F('Cardo-Regular.ttf', 58); f2 = F('Anton-Regular.ttf', 92)
-    for metin, f, y, renk in (('Tamamı kanalda:', f1, 440, (200, 190, 170)), ('Bu Videoyu Sen Açmadın', f2, 1220, (242, 233, 214))):
+    satirlar = [('Tamamı kanalda:', f1, 440, (200, 190, 170))] + [(m, f2, 1220 + 110 * i, (242, 233, 214)) for i, m in enumerate(KS['son_baslik'])]
+    for metin, f, y, renk in satirlar:
         d.text(((W - d.textlength(metin, font=f)) / 2, y), metin, font=f, fill=renk)
     return Image.blend(Image.new('RGB', (W, H), (12, 9, 6)), im, a)
 
@@ -124,7 +138,7 @@ def ses(miks, out):
     y = np.concatenate(parcalar + [son]); y[-int(0.6 * sr) - len(son):-len(son)] *= np.linspace(1, 0, int(0.6 * sr))[:, None]
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', '-', out], input=y.astype(np.float32).tobytes())
 
-KK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out_kisa', 'kare')
+KK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out_kisa', KS['dizin'])
 def kyol(f): return os.path.join(KK, f'{f:05d}.jpg')
 
 if __name__ == '__main__':

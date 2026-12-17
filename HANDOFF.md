@@ -1,3 +1,12 @@
+# EN GÜNCEL (17 Aralık 2026 öğlen)
+- **Yayında:** "Bu Videoyu Aslında Sen Açmadın" Fddk_9aDkU8 (Ömer 17 Ara 12:38'de elle açtı; eski _396zd0X234 ve Md0f0DLNGAE silindi). Kapak A/B testi (A ben-mi / B bilardo / C tablo) Ömer Studio'dan kurdu.
+- **Planlı:** Shorts "Beynin Senden Önce mi Karar Veriyor?" 6NXDQDxZ4k0, 18 Ara 10:00.
+- **Ders:** noir sıçramalarının sebebi `ortak/noir/noir.py` kamera() eşik zıplamasıydı (düzeltildi). Ömer noir'ı sevmiyor; sonraki videolarda noir YOK.
+- **Ders:** vidIQ publishAt ile gece planlama "must be in the future" hatası verdi; sabah kontrol edilmedi, video 10:00'da çıkmadı. Planlamadan sonra mutlaka social_post_status ile doğrula.
+- **Sıradaki video:** Yılbaşı, başlık "Bu Sene de Yapmayacaksın" (ya da "Yapmayacaksın"), taslak `uzun-video/yilbasi/taslak.md`. Kapak: Ömer'in el yazısı liste + kara kedisi (fotoğraf bekleniyor). Hedef yayın 26–28 Ara. Ömer metni kendi diliyle yeniden yazıyor; biz yalnızca bilgi kontrolü yapıyoruz.
+- **Yedekte:** "Kendi sesinden neden nefret ediyorsun?" taslağı (`uzun-video/kendi-sesin/`), Buffett/"ne zaman doyar" fikri, Dune Shorts fikri.
+- Kredi: 3 (4 Ocak'ta yenilenir). Cumartesi 19 Ara 20:00 kontrol hatırlatıcısı kuruldu.
+
 ## Özgür irade: Ömer'in onayı ve dersler (16 Aralık gecesi)
 - Ömer son hâli izledi: "ilk defa ben bile oturup izlerdim dediğim bir video". Tek eleştirisi: çok uzun sürdü.
 - Son dosyalar (gitignore, depoda yok): `uzun-video/ozgur-irade/montaj/out_ses/ozgur-irade-son.mp4` (6:57, 1080p),

@@ -14,7 +14,7 @@ Merhaba, ben Ömer, burası Baldıran.
 Birkaç gün sonra milyonlarca insan heyecanla yılbaşını kutlayacak.
 Ve bu heyecanla kendine bazı sözler verecek.
 
-Bilirsiniz, son yıllarda bu artık yılbaşının rutini gibi bir şey oldu.
+Bilirsiniz, bu yılbaşının değişmeyen rutinidir.
 Spora başlayacağım. Sigarayı bırakacağım. Telefonu daha az elime alacağım.
 Ama sizi temin ederim, çoğu şubatın ortasında verdiği o sözü hatırlamayacak bile.
 
@@ -36,7 +36,8 @@ Bugün bu videonun konusu da bu.
 Yeni yıla söz vererek girmek yeni bir şey değil. [B]
 Anlatılanlara göre Babilliler yeni yıl bayramında tanrılara söz verirdi: borçlarını ödeyecek, ödünç aldıklarını geri vereceklerdi.
 Romalılar ise yılın ilk ayını Janus'a adadı. [B]
-Janus'un iki yüzü vardı. Biri geçmişe bakıyordu, öteki geleceğe.
+Janus, Romalıların başlangıçlar ve kapılar tanrısıydı. Bir yerden çıkıp bir yere girdiğin her anın tanrısı.
+Bu yüzden iki yüzlü çizilirdi. Bir yüzü geçmişe bakıyordu, öteki geleceğe.
 Ocak ayının adı batı dillerinde hâlâ ondan geliyor: January.
 
 Peki neden hep yılbaşı?

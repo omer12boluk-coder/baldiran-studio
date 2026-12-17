@@ -1,161 +1,133 @@
-# Bu Sene de Yapmayacaksın | Yılbaşı Kararları Neden Tutmuyor? (metin v2, 17 Aralık 2026)
+# 12 Ocak'ta Bırakacaksın | Yılbaşı Kararları Neden Tutmuyor? (metin v3, 17 Aralık 2026)
 
-Yapı: bir yılbaşı kararının ömrü, takvim takvim. Her bölüm ekranda bir takvim yaprağıyla açılır.
-Filozoflar ve araştırmalar ayrı bloklar değil; kararın başına gelen şeyi açıkladıkları yerde girer.
-[B] = bilgi; söylenişi serbest, özü değişmesin. Hedef ~7 dakika.
+Sıfırdan yazıldı. Fikir: videonun kendisi bir tahmin. İzleyiciye kararını hangi gün bırakacağını söylüyoruz,
+sonra o güne kadar gün gün neler olduğunu gösteriyoruz, sonunda o günü atlatanların farkını veriyoruz.
+Başlıktaki tarih: Strava'ya göre son yıllarda "Bırakanlar Günü" ocağın ikinci salısı; 2027'de bu 12 Ocak.
+[B] = bilgi; söylenişi serbest, özü değişmesin. Hedef ~6 dakika.
 
 ---
 
-## Açılış
+## Tahmin
 
-Merhaba, ben Ömer, burası Baldıran.
+Bu yıl kendinize bir söz vereceksiniz.
+Spor, diyet, kitap, sigara. Hangisi olduğu fark etmez.
+Ve büyük ihtimalle 12 Ocak'ta bırakacaksınız.
 
-Birkaç gün sonra milyonlarca insan heyecanla yılbaşını kutlayacak.
-Ve bu heyecanla kendine bazı sözler verecek.
+Bunu ben söylemiyorum.
+Spor uygulaması Strava, kullanıcılarının yüz milyonlarca egzersiz kaydına baktı. [B]
+Her yıl aynı şeyi gördü: ocak coşkuyla başlıyor, sonra bir gün kayıtlar birden düşüyor.
+Son yıllarda o gün hep ocağın ikinci salısına denk geliyor.
+2027'de ocağın ikinci salısı: 12 Ocak.
+Adını bile koymuşlar: Bırakanlar Günü.
 
-Bilirsiniz, bu yılbaşının değişmeyen rutinidir.
-Spora başlayacağım. Sigarayı bırakacağım. Telefonu daha az elime alacağım.
-Ama sizi temin ederim, çoğu şubatın ortasında verdiği o sözü hatırlamayacak bile.
+Ama bu videonun sonunda, o günü atlatanların neyi farklı yaptığını da göreceksiniz.
+Ve bu, sandığınızdan çok daha basit bir şey.
 
-Geçtiğimiz yıl ben de kendime bir söz vermiştim.
-Lisedeyken elimden düşüremediğim enstrümanıma uzun yıllardır dokunmuyordum bile.
-Onu tekrar elime alacaktım. Profesyonel müziğe adımımı atacaktım.
-
-Atacaktım tabii.
-
-Tahmin edeceğiniz üzere, daha ikinci aya gelmeden enstrüman işini unutmuştum bile.
-
-Ne istediğimizi gayet iyi biliyoruz, ama yapmıyoruz. Bunun bir sebebi olmalı.
-O yüzden bugün bir yılbaşı kararının ömrünü baştan sona izleyeceğiz.
-Doğduğu geceden, öldüğü güne kadar.
-
-## 31 Aralık, 23.59
-
-Her şey burada başlıyor. Ve bu saat hiç değişmiyor.
-Anlatılanlara göre Babilliler de yeni yıl bayramında tanrılara söz verirdi: borçlarını ödeyecek, ödünç aldıklarını geri vereceklerdi. [B]
-Romalılar ise yılın ilk ayını Janus'a adadı. [B]
-Janus, başlangıçların ve kapıların tanrısıydı. Bu yüzden iki yüzlü çizilirdi.
-Bir yüzü geçmişe bakıyordu, öteki geleceğe.
-Ocak ayının adı batı dillerinde hâlâ ondan geliyor: January.
-
-Yani dört bin yıldır aynı gece, aynı sözü veriyoruz.
+Burası Baldıran. Başlayalım.
 
 ## 1 Ocak
 
-Ertesi sabah insan kendini gerçekten yeni hissediyor.
-Bunun bir adı bile var.
-2014'te Pennsylvania Üniversitesi'nden araştırmacılar bir üniversitenin spor salonundaki kart kayıtlarına baktılar. [B]
-Salona gidenler her yeni başlangıçta artıyordu: yeni yılda, yeni ayda, yeni haftada, hatta doğum gününden sonra.
-Buna "taze başlangıç etkisi" dediler. Biz de buna "yeni bir sayfa açmak" deriz.
+Önce şunu soralım: neden hep 1 Ocak?
+Romalılar yılın ilk ayını Janus'a adamıştı. [B]
+Janus, kapıların ve başlangıçların tanrısıydı. İki yüzlü çizilirdi: biri geçmişe bakar, öteki geleceğe.
+Ocak ayının adı batı dillerinde hâlâ ondan geliyor: January.
 
-Takvimin yaprağı değişince insan kendine şöyle der: o eski bendim. Bu yeni ben.
+Bugün buna bilim de bir ad verdi.
+2014'te araştırmacılar bir üniversitenin spor salonu kayıtlarına baktı. [B]
+Salona gidenler her yeni başlangıçta artıyordu: yeni yılda, yeni ayda, hatta pazartesileri.
+Buna "taze başlangıç etkisi" dediler.
+
+Takvim değişince insan kendine şöyle der: o eski bendim. Bu yeni ben.
+Sorun şu ki, 12 Ocak'ta bırakan da bu yeni ben.
 
 Bu kanalda her hafta böyle bir soru soruyorum. Kaçırmak istemiyorsanız abone olun, devam edelim.
 
 ## 5 Ocak
 
 Spor salonları tıklım tıklım. Yıllık üyelikler satılıyor.
-2006'da iki ekonomist, Stefano DellaVigna ve Ulrike Malmendier, Amerika'daki üç spor salonunun binlerce üyesinin kayıtlarını inceledi. [B]
+2006'da iki ekonomist, Amerika'daki üç spor salonunun binlerce üyesini inceledi. [B]
 Aylık üyeliğe ayda 70 doların üstünde ödeyenler, salona ayda ortalama 4 kez gidiyordu.
 Yani her gidişleri 17 dolara geliyordu.
 Tek tek giriş alsalar, gidiş başına 10 dolar ödeyeceklerdi.
-Makalelerine şu adı verdiler: "Spor salonuna gitmemek için para ödemek."
+Makalenin adı her şeyi anlatıyor: "Spor salonuna gitmemek için para ödemek."
 
-Üyeliği alan aslında biz değiliz.
-Gelecekteki, daha disiplinli olduğumuzu sandığımız biz.
-Ama o kişi hiç gelmiyor.
+Peki bu insanlar aptal mı? Hayır.
+Üyeliği bugünkü halleri için almıyorlar.
+Gelecekteki, daha disiplinli olacaklarını sandıkları kendileri için alıyorlar.
+Ve o kişi hiç gelmiyor.
 
-## Ocağın ikinci haftası
+## 11 Ocak, gece
 
-Ve geliyoruz kararın öldüğü güne.
-Spor uygulaması Strava, milyonlarca kullanıcısının kayıtlarına baktı. [B]
-İnsanların en çok bıraktığı gün her yıl aynı yere düşüyordu: ocağın ikinci haftası.
-Bu güne bir ad bile verdiler: "Bırakanlar Günü".
+Gece yarısı. Yarın sabah spor var. Biliyorsunuz.
+Telefonu bırakmanız gerektiğini de biliyorsunuz.
+Bırakmıyorsunuz.
 
-Yeni ben, iki hafta yaşadı.
+Bu, felsefenin en eski sorularından biri: insan doğruyu bildiği hâlde neden yapmaz?
+Aristoteles buna bir ad verdi: akrasia. Kabaca "iradesizlik". [B]
+Ona göre böyle biri doğruyu bilir, ama o an bildiği uyuyor gibidir. Sarhoş birinin bildiği gibi.
 
-## Gece 02.00
+İki bin yıl sonra İskoç filozof David Hume daha da ileri gitti. [B]
+"Akıl, tutkuların kölesidir" dedi.
+Yani akıl ne istediğinize karar vermez. Sadece istediğinize nasıl ulaşacağınızı hesaplar.
+O gece akıl sizi yataktan kaldırmayacak. Çünkü o gece istediğiniz şey yatak.
 
-Peki onu ne öldürdü?
-Cinayet büyük bir anda olmadı. Sıradan bir gecede oldu.
+## 12 Ocak
 
-Saat gece 2. Yarın erken kalkacaksın, biliyorsun. Telefonu bırakman gerektiğini biliyorsun.
-Yine de bırakmıyorsun.
+Ve bugün o gün.
+Büyük bir bırakış yok. Kimse "bıraktım" demiyor.
+Sadece bir gün gidilmiyor. Ertesi gün de.
+Karar ölmüyor aslında. Sessizce unutuluyor.
 
-Bu soruya 2400 yıl önce Atina'da Aristoteles kafa yordu. [B]
-Bu duruma bir ad verdi: akrasia. Kabaca "iradesizlik" diye çevrilebilir.
-Ona göre böyle bir insan doğruyu bilir.
-Ama o an bildiği uyuyor gibidir. Sarhoş birinin bildiği gibi.
-Bilgi oradadır, yalnızca o an işe yaramaz.
+## Atlatanlar
 
-Bin yıl sonra Augustinus bunu en dürüst şekilde söyledi. [B]
-Gençken şöyle dua ettiğini yazdı: "Tanrım, bana iffet ver. Ama şimdi değil."
+Peki herkes mi bırakıyor? Hayır. İşte asıl ilginç kısım burası.
+2002'de psikolog John Norcross, yılbaşında karar alan insanları altı ay takip etti. [B]
+Bir de aynı şeyi değiştirmek isteyip karar almayanları.
+Altı ay sonra karar alanların yüzde 46'sı hâlâ devam ediyordu.
+Karar almayanların ise yalnızca yüzde 4'ü.
+Yani söz vermek işe yarıyor. Sadece nasıl verdiğiniz önemli.
 
-Yılbaşı kararlarının hepsi biraz böyle.
-"Değişeceğim. Ama şimdi değil."
+2020'de İsveç'te bin kişiyle bir deney yapıldı. [B]
+Kararlarını ikiye ayırdılar.
+Bir şeyi bırakmaya çalışanlar: "Daha az tatlı yiyeceğim."
+Ve bir şeye başlayanlar: "Kahvaltıda meyve yiyeceğim."
+Bir yıl sonra başlayanların yüzde 59'u başarmıştı. Bırakmaya çalışanların yüzde 47'si.
 
-## Şubat
+Fark küçük görünüyor ama sebebi büyük.
+"Yapmayacağım" diyen insan bütün yıl kendisiyle savaşır.
+"Yapacağım" diyen insanın ise her gün yapacak bir işi vardır.
 
-Benim enstrümanım da tam burada, bir köşede kaldı.
-
-İnternette Aristoteles'e ait diye çok paylaşılan bir söz var:
-"Biz tekrar tekrar yaptığımız şeyiz."
-Küçük bir sır: bu cümle Aristoteles'in değil. [B]
-1926'da Will Durant adında bir yazar, Aristoteles'i özetlerken bu cümleyi kurdu.
-Ama özeti doğru.
-
-Aristoteles'e göre kimse cesur doğmaz. [B]
-Cesur davrana davrana cesur olur.
+Aristoteles de bunu söylüyordu. [B]
+Kimse cesur doğmaz. Cesur davrana davrana cesur olur.
 Karakter bir karar değil, bir alışkanlık.
 
-Yani "bu yıl başka biri olacağım" demek işe yaramıyor.
-Çünkü başka biri bir gecede olunmuyor. Her gün biraz oluyor.
+## Kapanış
 
-## Haziran
+Yani bu yıl "bırakacağım" demeyin. "Başlayacağım" deyin.
+Ve kararınızı yorumlara bu şekilde yazın: "Başlayacağım…" diye başlasın.
 
-Buraya kadar her şey kötü görünüyor. Ama hikâyenin bir de öbür yüzü var.
-2002'de psikolog John Norcross, yılbaşında karar alan insanları altı ay boyunca takip etti. [B]
-Bir de aynı şeyi değiştirmek isteyip karar almayanları.
-Haziran geldiğinde karar alanların yaklaşık yarısı, yüzde 46'sı, hâlâ devam ediyordu.
-Karar almayanların ise yalnızca yüzde 4'ü.
-
-Yani kararların hepsi ölmüyor.
-Söz vermenin zararı yok. Hatta işe yarıyor.
-Sadece tek başına yetmiyor.
-
-## 31 Aralık, bir yıl sonra
-
-Seneca bir mektubunda şöyle yazar: [B]
-"Biz ertelerken hayat geçip gider."
-
-Geçen yıl enstrümanım için büyük bir söz vermiştim.
-Bu yıl küçük bir söz veriyorum: günde on dakika.
-Bir de işimi kolaylaştırdım: onu kutusundan çıkardım ve her gün gözümün önünde duracağı bir yere koydum.
-
-Sizin sözünüz ne? Yorumlara tek cümleyle yazın.
-Seneye bu zamanlar bu videoya geri döneceğim. Kimin sözü tuttu, benimki tuttu mu, birlikte bakacağız.
-
-Bu videonun adı "Bu Sene de Yapmayacaksın."
-Seneye beni yanıltın.
+12 Ocak'ta bu kanalda kısa bir video olacak.
+O gün hâlâ devam edenler, orada görüşelim.
 
 ---
 
 ## Görsel notları
 
-- Her bölüm takvim yaprağıyla açılır (31 Aralık 23.59 → 1 Ocak → 5 Ocak → ocağın 2. haftası → gece 02.00 → Şubat → Haziran → bir yıl sonra). Yaprak koparılır, alttaki tarih görünür.
-- Tablolar (kamu malı): Janus büstü/sikkesi, Raffaello *Atina Okulu* (Aristoteles), Botticelli *Aziz Augustinus*, Bruegel kış/şenlik sahnesi.
-- Kodla çizilecekler: spor salonu faturası (70 $ ÷ 4 gidiş = 17 $, tek giriş 10 $), Strava eğrisi (ocakta tepe, 2. haftada düşüş), %46 / %4.
-- Ömer'in kendi çekimi: enstrüman (köşede tozlu hâli; kapanışta görünür yerde).
+- Her bölüm bir takvim yaprağıyla açılır (1 Ocak → 5 Ocak → 11 Ocak gece → 12 Ocak → sonrası). 12 Ocak yaprağı en başta tahminle birlikte görünür, videonun sonunda geri gelir.
+- Strava eğrisi: ocakta tepe, 12 Ocak'ta kırılma (kodla çizilir).
+- Tablolar (kamu malı): Janus büstü/sikkesi, Raffaello *Atina Okulu* (Aristoteles), David Hume portresi (Allan Ramsay, 1766), Bruegel kış sahnesi.
+- Kodla: spor salonu faturası (70 $ ÷ 4 = 17 $, tek giriş 10 $), %46 / %4, %59 / %47.
 - Görsel tarzı her adımda Ömer'e gösterilir ("AI slop duruyor mu?").
+- Kapak fikri: koparılmış bir takvim yaprağı, üstünde büyük "12 OCAK", kırmızı halka. Başlıkla aynı tarihi tekrarlar, merakı sabitler.
+- Yayın: 26–28 Aralık. 12 Ocak'ta söz verilen Shorts çıkar (kapanıştaki sözü tutmak için takvime yazıldı).
 
 ## Kaynaklar
 
-- Aristoteles, *Nikomakhos'a Etik* VII.3 (akrasia; sarhoş, uyuyan benzetmesi) ve II.1 (erdem alışkanlıkla kazanılır).
-- Augustinus, *İtiraflar* VIII.7.17 ("bana iffet ver, ama şimdi değil").
-- Will Durant, *The Story of Philosophy* (1926): "We are what we repeatedly do" Durant'ın özetidir.
+- Strava "Quitter's Day": tarih yıldan yıla değişiyor (2019 ABD verisi 17 Ocak, 2020 küresel veri 19 Ocak, 800 milyonu aşkın aktivite); son yıllarda ocağın ikinci salısı. 2027'de ikinci salı 12 Ocak (takvimden hesap). Haberler: bikeradar.com, road.cc, techradar.com, inc.com.
 - Dai, Milkman ve Riis, "The Fresh Start Effect", *Management Science* 60(10), 2014.
-- DellaVigna ve Malmendier, "Paying Not to Go to the Gym", *American Economic Review* 96(3), 2006: aylık üyelikte ayda 70 $'ın üstü ücret, ayda ortalama 4,3 gidiş, gidiş başına 17 $'ın üstü; 10'luk kartla gidiş başına 10 $.
-- Strava "Quitter's Day": Strava'nın kullanıcı verisine dayanan açıklamaları; tarih yıldan yıla değişiyor (2019 ABD verisi 17 Ocak, 2020 küresel veri 19 Ocak; son yıllarda ocağın ikinci salısı). Videoda "ocağın ikinci haftası" diye geçiyor. Haberler: bikeradar.com, road.cc, techradar.com.
-- Norcross, Mrykalo ve Blagys, "Auld lang syne", *Journal of Clinical Psychology* 58(4), 2002: 6. ayda karar alanların %46'sı, almayanların %4'ü başarılı.
-- Seneca, *Lucilius'a Mektuplar* 1.2: "Dum differtur, vita transcurrit."
-- Babil ve Janus gelenekleri: yaygın anlatı; videoda "anlatılanlara göre" diye geçiyor.
+- DellaVigna ve Malmendier, "Paying Not to Go to the Gym", *American Economic Review* 96(3), 2006.
+- Aristoteles, *Nikomakhos'a Etik* VII.3 (akrasia) ve II.1 (erdem alışkanlıkla kazanılır).
+- Hume, *İnsan Doğası Üzerine Bir İnceleme* (1739–40), 2.3.3: "Reason is, and ought only to be the slave of the passions."
+- Norcross, Mrykalo ve Blagys, "Auld lang syne", *Journal of Clinical Psychology* 58(4), 2002: 6. ayda %46'ya %4.
+- Oscarsson, Carlbring, Andersson ve Rozental, "A large-scale experiment on New Year's resolutions: Approach-oriented goals are more successful than avoidance-oriented goals", *PLOS ONE*, 2020: 1066 katılımcı; bir yıl sonra yaklaşma hedeflerinde %58,9, kaçınma hedeflerinde %47,1 başarı.
+- Janus ve Ocak (January) adı: Roma geleneği.

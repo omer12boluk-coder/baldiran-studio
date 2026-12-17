@@ -50,18 +50,11 @@ Ama yeni ben genelde yalnızca şubata kadar yaşayabiliyor.
 
 [ABONE ÇAĞRISI: tek cümle, burada; ilk ilginç bilgiden sonra, videonun yaklaşık üçte birinde. Örnek: "Bu kanalda her hafta böyle bir soru soruyorum. Kaçırmak istemiyorsan abone ol, devam edelim." Başa koyma: başta abone isteyen kanallar izleyici kaybediyor.]
 
-## 3. Sokrates: kimse bile bile yanlış yapmaz
+## 3. Aristoteles: biliyorsun ama yapmıyorsun
 
-Sokrates bu sorunun var olmadığını düşünüyordu. [B]
-Ona göre kimse bilerek kötü olanı seçmez.
-Sigarayı bırakamıyorsan, aslında sigaranın kötü olduğunu gerçekten bilmiyorsun demektir.
-Bilseydin bırakırdın.
-
-[SEN: bu sana mantıklı geliyor mu? Bence pek gelmiyor; herkes bilir ama yine yakar.]
-
-## 4. Aristoteles: biliyorsun ama yapmıyorsun
-
-Öğrencisinin öğrencisi Aristoteles buna katılmadı. [B]
+Peki neden şubata kadar?
+Başta sorduğumuz soruya dönelim: ne istediğimizi biliyoruz, ama yapmıyoruz.
+Atina'da bu soruya kafa yoran kişilerden biri Aristoteles'ti. [B]
 Bu duruma bir ad verdi: **akrasia**. Kabaca "iradesizlik" diye çevrilebilir.
 Ona göre akratik insan doğruyu bilir.
 Ama o an bildiği uyuyor gibidir. Sarhoş birinin bildiği gibi.
@@ -77,7 +70,7 @@ Gençken şöyle dua ettiğini yazdı: "Tanrım, bana iffet ver. Ama şimdi değ
 Yılbaşı kararlarının hepsi biraz böyle.
 "Değişeceğim. Ama 1 Ocak'ta."
 
-## 5. Odysseus'un çözümü
+## 4. Odysseus'un çözümü
 
 Peki irade yetmiyorsa ne yapacağız?
 En eski cevaplardan biri Homeros'ta. [B]
@@ -95,7 +88,7 @@ Gelecekteki zayıf anına karşı şimdiden önlem aldı.
 Bugün buna "ön taahhüt" deniyor.
 Fikri basit: kendini değiştirmeye çalışma. Kendinin karşısına çıkacak ortamı değiştir.
 
-## 6. Aristoteles'in asıl cevabı: alışkanlık
+## 5. Aristoteles'in asıl cevabı: alışkanlık
 
 İnternette Aristoteles'e ait diye çok paylaşılan bir söz var:
 "Biz tekrar tekrar yaptığımız şeyiz."
@@ -112,7 +105,7 @@ Yani "bu yıl başka biri olacağım" demek pek işe yaramaz.
 Başka biri bir günde olunmuyor.
 Ama bir alışkanlık, her gün biraz.
 
-## 7. Peki karar almak boşuna mı?
+## 6. Peki karar almak boşuna mı?
 
 Hayır. Burada şaşırtıcı bir sonuç var.
 2002'de psikolog John Norcross, yılbaşında karar alan insanları altı ay boyunca takip etti. [B]
@@ -123,7 +116,7 @@ Karar almayanların ise yalnızca %4'ü.
 Yani karar almak işe yarıyor.
 Sadece tek başına yetmiyor.
 
-## 8. Kapanış
+## 7. Kapanış
 
 Seneca bir mektubunda şöyle yazar: [B]
 "Biz ertelerken hayat geçip gider."
@@ -145,7 +138,7 @@ Direğe bağlanmak için en iyi zaman, Sirenlerin sesi duyulmadan önce.
   - Herbert James Draper, *Odysseus ve Sirenler* (1909)
   - John William Waterhouse, *Odysseus ve Sirenler* (1891)
   - Janus büstü ya da Roma sikkesi
-  - Raffaello, *Atina Okulu* (Sokrates, Aristoteles)
+  - Raffaello, *Atina Okulu* (Aristoteles)
   - Augustinus portreleri (Botticelli 1480, Champaigne)
   - Bruegel'den bir kış ya da şenlik sahnesi (yılbaşı havası)
 - Kodla çizilecekler: takvim yaprağının değişmesi, spor salonu kart sayacının ocakta fırlayıp şubatta düşmesi, %46 / %4 karşılaştırması.
@@ -153,7 +146,6 @@ Direğe bağlanmak için en iyi zaman, Sirenlerin sesi duyulmadan önce.
 
 ## Kaynaklar
 
-- Platon, *Protagoras* 352–358 (Sokrates: kimse bile bile kötüyü seçmez).
 - Aristoteles, *Nikomakhos'a Etik* VII.3 (akrasia; sarhoş, uyuyan benzetmesi) ve II.1 (erdem alışkanlıkla kazanılır).
 - Augustinus, *İtiraflar* VIII.7.17 ("bana iffet ver, ama şimdi değil").
 - Homeros, *Odysseia* XII (Sirenler).

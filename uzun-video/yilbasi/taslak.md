@@ -43,8 +43,7 @@ Ocak ayının adı batı dillerinde hâlâ ondan geliyor: January.
 Peki neden hep yılbaşı?
 2014'te Pennsylvania Üniversitesi'nde araştırmacılar bir üniversitenin spor salonundaki kart kayıtlarına baktılar. [B]
 Salona gidenler her yeni başlangıçta artıyordu: yeni yılda, yeni ayda, yeni haftada, hatta doğum gününden sonra.
-Buna "taze başlangıç etkisi" dediler.
-İngilizcede de "fresh start" tabiri çok kullanılır, illa ki duymuşsunuzdur.
+Buna "taze başlangıç etkisi" dediler. Biz de buna "yeni bir sayfa açmak" deriz.
 Takvimin yaprağı değişince insan kendine şöyle der: o eski bendim. Bu yeni ben.
 
 Ama yeni ben genelde yalnızca şubata kadar yaşayabiliyor.

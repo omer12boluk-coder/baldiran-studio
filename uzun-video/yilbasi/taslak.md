@@ -70,28 +70,25 @@ Gençken şöyle dua ettiğini yazdı: "Tanrım, bana iffet ver. Ama şimdi değ
 Yılbaşı kararlarının hepsi biraz böyle.
 "Değişeceğim. Ama 1 Ocak'ta."
 
-## 4. Odysseus'un çözümü
+## 4. Spor salonuna gitmemek için para ödemek
 
-Peki irade yetmiyorsa ne yapacağız?
-En eski cevaplardan biri Homeros'ta. [B]
-Odysseus, Sirenlerin adasının yanından geçecek.
-Sirenlerin şarkısını duyan denizci kendini denize atıp ölüyor.
-Odysseus şarkıyı duymak istiyor ama kendine güvenmiyor.
-Tayfalarının kulaklarını balmumuyla tıkıyor ve kendini direğe bağlatıyor.
-"Ben çözün diye bağırırsam beni daha sıkı bağlayın" diyor.
+Bu "sonra"nın bir de faturası var.
+Ocakta spor salonları dolar, yıllık üyelikler satılır.
+2006'da iki ekonomist, Stefano DellaVigna ve Ulrike Malmendier, Amerika'daki üç spor salonunun binlerce üyesinin kayıtlarını inceledi. [B]
+Aylık üyeliğe ayda 70 doların üstünde ödeyenler, salona ayda ortalama 4 kez gidiyordu.
+Yani her gidişleri 17 dolara geliyordu.
+Tek tek giriş alsalar, gidiş başına 10 dolar ödeyeceklerdi.
+Makalelerine şu adı verdiler: "Spor salonuna gitmemek için para ödemek."
 
-Odysseus iradesine güvenmedi.
-Gelecekteki zayıf anına karşı şimdiden önlem aldı.
+Üyeliği alan aslında biz değiliz.
+Gelecekteki, daha disiplinli olduğunu sandığımız biz.
+Ama o kişi hiç gelmiyor.
 
-[SEN: senin direğin ne olurdu? Telefonu başka odada bırakmak, spor ayakkabıyı yatağın yanına koymak gibi]
-
-Bugün buna "ön taahhüt" deniyor.
-Fikri basit: kendini değiştirmeye çalışma. Kendinin karşısına çıkacak ortamı değiştir.
+[SEN: senin de parasını verip kullanmadığın bir şey var mı? Bir üyelik, bir kurs, bir uygulama…]
 
 ## 5. Aristoteles'in asıl cevabı: alışkanlık
 
-Direğe bağlanmak o geceyi kurtarır.
-Ama yılbaşı kararı bir gecelik değil, bir yıllık.
+Peki o disiplinli "yeni ben" nereden gelecek?
 Bunun için Aristoteles'e geri dönelim.
 
 İnternette Aristoteles'e ait diye çok paylaşılan bir söz var:
@@ -119,7 +116,7 @@ Karar almayanların ise yalnızca %4'ü.
 
 Yani söz vermenin zararı yok. Hatta işe yarıyor.
 Sadece tek başına yetmiyor.
-Bir direk lazım. Bir de her gün küçük bir adım.
+Yıllık üyelik değil, her gün küçük bir adım lazım.
 
 ## 7. Kapanış
 
@@ -127,12 +124,12 @@ Seneca bir mektubunda şöyle yazar: [B]
 "Biz ertelerken hayat geçip gider."
 
 Yılbaşı güzel bir bahane.
-Ama Odysseus 1 Ocak'ı beklemedi.
+Ama on dakikalık bir iş için 1 Ocak'ı beklemeye gerek yok.
 
 [SEN — önerim, yalnızca gerçekten yaparsan; görüntüsü de senin çekeceğin enstrüman olur:]
 Geçen yıl enstrümanım için büyük bir söz vermiştim.
 Bu yıl küçük bir söz veriyorum: günde on dakika.
-Direğim de şu: onu kutusundan çıkardım ve her gün gözümün önünde duracağı bir yere koydum.
+Bir de işimi kolaylaştırdım: onu kutusundan çıkardım ve her gün gözümün önünde duracağı bir yere koydum.
 
 Senin sözün ne? Yorumlara tek cümleyle yaz.
 Seneye bu zamanlar bu videoya geri döneceğim. Kimin sözü tuttu, benimki tuttu mu, birlikte bakacağız.
@@ -146,20 +143,19 @@ Seneye beni yanılt.
 
 - Noir yok (Ömer beğenmedi).
 - Tablolar (kamu malı):
-  - Herbert James Draper, *Odysseus ve Sirenler* (1909)
-  - John William Waterhouse, *Odysseus ve Sirenler* (1891)
   - Janus büstü ya da Roma sikkesi
   - Raffaello, *Atina Okulu* (Aristoteles)
   - Augustinus portreleri (Botticelli 1480, Champaigne)
   - Bruegel'den bir kış ya da şenlik sahnesi (yılbaşı havası)
 - Kodla çizilecekler: takvim yaprağının değişmesi, spor salonu kart sayacının ocakta fırlayıp şubatta düşmesi, %46 / %4 karşılaştırması.
-- Kapak fikri: Draper'ın tablosu (direğe bağlı Odysseus) + "1 OCAK" ya da "BU SENE DE Mİ?".
+- Kapak: Ömer'in el yazısı listesi + kara kedi (Ömer çekecek).
+- Spor salonu bölümü: kodla çizilecek fatura/kart (70 $ ÷ 4 gidiş = 17 $, tek giriş 10 $).
 
 ## Kaynaklar
 
 - Aristoteles, *Nikomakhos'a Etik* VII.3 (akrasia; sarhoş, uyuyan benzetmesi) ve II.1 (erdem alışkanlıkla kazanılır).
 - Augustinus, *İtiraflar* VIII.7.17 ("bana iffet ver, ama şimdi değil").
-- Homeros, *Odysseia* XII (Sirenler).
+- DellaVigna ve Malmendier, "Paying Not to Go to the Gym", *American Economic Review* 96(3), 2006: aylık üyelikte ayda 70 $'ın üstü ücret, ayda ortalama 4,3 gidiş, gidiş başına 17 $'ın üstü; 10'luk kartla gidiş başına 10 $.
 - Will Durant, *The Story of Philosophy* (1926), II. bölüm: "We are what we repeatedly do" Durant'ın özetidir.
 - Dai, Milkman ve Riis, "The Fresh Start Effect", *Management Science* 60(10), 2014.
 - Norcross, Mrykalo ve Blagys, "Auld lang syne", *Journal of Clinical Psychology* 58(4), 2002: 6. ayda karar alanların %46'sı, almayanların %4'ü başarılı.

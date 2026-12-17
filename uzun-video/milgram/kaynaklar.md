@@ -32,3 +32,10 @@ Her iddia: kaynak · durum. "Yorum" olanlar senaryoda yorum diliyle söylenir.
 Çıkarılanlar: deneyci ve öğrencinin gerçek adları (Perry'den; doğrulanamadı), Murata analizinin yönü (doğrulanamadı).
 
 Orijinal ses anları (Obedience, FgO3ZHcuMQ0): 19:51.9 "You have no other choice, teacher." · 12:44.5-12:52 kalp / "Let me out" · 10:50-11:05 ilk reddeden öğretmen · 18:24-18:36 "Let me out of here" · 25:05-25:13 "Who's going to take the responsibility…?" / "I'm responsible…".
+
+## Müzik (açıklamaya yazılacak)
+- Agnus Dei Ethereal — Patrick Jordan Patrikios (YouTube Ses Kitaplığı). Lisans türünü Ses Kitaplığı'ndan teyit et; atıf istiyorsa açıklamaya yaz.
+- Porgi Amor — half.cool (YouTube Ses Kitaplığı). Aynı teyit.
+- Chopin, Prelüd op. 28 no. 4 — piyano: eldüendesüarez (Ömer'in indirdiği kayıt; kaynak ve lisans teyit edilecek).
+- Erik Satie, Gnossienne no. 1 — La Pianista, Wikimedia Commons, kamu malı.
+- Uğultu ve efektler: kodla üretildi (montaj/miks.py).

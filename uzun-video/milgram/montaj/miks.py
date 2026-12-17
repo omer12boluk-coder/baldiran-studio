@@ -139,9 +139,26 @@ def miks(out, araliklar=None):
 
     muz = np.zeros((n, 2), np.float32)
     ug, I = ugultu(T, t_kudus + 1.5, ev, bas)
-    muz += yanki(ug, .25) * db(-8)
-    ok_c = doseme(muz, yukle('chopin4'), t_kudus + 1.0, t_vii + 1.0, fade=2.5)
-    ok_s = doseme(muz, yukle('gnoss1'), t_vii + 1.0, T, fade=2.5)
+    muz += yanki(ug, .25) * db(-12)                        # uğultu artık yalnız doku
+    # Ömer'in seçtiği parçalar (muzik/): 17 Ara
+    #   agnus  : Agnus Dei Ethereal (Patrick Jordan Patrikios, YouTube Ses Kitaplığı) - deneyin gerildiği III-IV. bölüm.
+    #            "Tanrı'nın kuzusu": kurban. 450 V'ta uğultuyla birlikte kesilir.
+    #   chopin4: Prelüd op. 28 no. 4 - Kudüs (Eichmann, Arendt)
+    #   porgi  : Porgi Amor (half.cool, YouTube Ses Kitaplığı) - "Ama dikkatli bakalım"
+    #   gnoss1 : Satie, Gnossienne no. 1 (Commons, kamu malı) - Sokrates ve kapanış
+    t_ii = bas.get('cII', 227.0); t_v = bas.get('cV', 497.0)
+    kes = [te + 2.6 + .35 for (te, v) in ev if v >= 450]
+    t_kes = kes[0] if kes else t_kudus
+    tmp = np.zeros((n, 2), np.float32)
+    ok_a = doseme(tmp, yukle('agnus'), t_ii + 0.5, t_kes, fade=4.0)
+    tmp[int(t_kes * SR):int((t_kes + .08) * SR)] *= np.linspace(1, 0, int(.08 * SR) or 1)[:, None][:len(tmp[int(t_kes * SR):int((t_kes + .08) * SR)])]
+    muz += tmp * db(-3)
+    ok_c = doseme(muz, yukle('chopin4'), t_kudus + 0.5, t_v + 2.0, fade=2.5)
+    porgi = yukle('porgi'); t_pb = min(t_v + 0.5 + (len(porgi) / SR if porgi is not None else 0) - 1, t_vii + 1.5)
+    ok_p = doseme(muz, porgi, t_v + 0.5, t_pb, fade=3.0)
+    if t_vii + 1.5 - t_pb > 6: doseme(muz, yukle('chopin4'), t_pb - 2.5, t_vii + 1.5, fade=3.0, bas_ofs=40)   # Porgi bitince Chopin'e dön
+    ok_s = doseme(muz, yukle('gnoss1'), t_vii + 0.5, T, fade=2.5)
+    ok_c = ok_c and ok_p and ok_a
 
     # orijinal anlardan önce müzik çekilir (0,5 sn içinde), anın sonunda 1,5 sn'de geri gelir
     t = np.arange(n) / SR; g = np.ones(n, np.float32)

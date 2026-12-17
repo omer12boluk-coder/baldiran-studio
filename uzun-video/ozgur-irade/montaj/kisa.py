@@ -20,11 +20,11 @@ KISALAR = {   # KISA ortam değişkeniyle seçilir; parçalar uzun videonun zama
                     son_baslik=['Bu Videoyu Sen Açmadın'], dizin='kare'),
     'laplace': dict(parca=[(85.9, 142.75)],
                     soru=[('GELECEĞİN', KR), ('ÇOKTAN', KR), ('YAZILDI MI?', AL)],
-                    son_baslik=['Bu Videoyu Aslında', 'Sen Açmadın'], dizin='kare_laplace',
+                    son_baslik=['Her Şey Önceden', 'Belli mi?'], dizin='kare_laplace',
                     seri='ÖZGÜR İRADE · 2/3', soru_son='Sence geleceğin yazılı mı?', son=3.6),
     'zar':     dict(parca=[(215.0, 265.7)],
                     soru=[('BEYNİNDE', KR), ('BİR ZAR', KR), ('OLSAYDI?', AL)],
-                    son_baslik=['Bu Videoyu Aslında', 'Sen Açmadın'], dizin='kare_zar',
+                    son_baslik=['Her Şey Önceden', 'Belli mi?'], dizin='kare_zar',
                     seri='ÖZGÜR İRADE · 3/3', soru_son='Sen hangi duvardasın?', son=3.6),
 }
 KS = KISALAR[os.environ.get('KISA', 'libet')]

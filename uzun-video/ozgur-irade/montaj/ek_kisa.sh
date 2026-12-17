@@ -1,7 +1,7 @@
 #!/bin/bash
 # Ek Shorts'lar (laplace, zar): yeniden başlamaya dayanıklı. Kullanım: ./ek_kisa.sh
 cd "$(dirname "$0")"; export VOICEMAP=voice/voice_map_v2.json
-export KAPAK=$(pwd)/../test-kapak/A-ben-mi-simdiki.jpg; K=out_kisa; L=$K/ek.log
+export KAPAK=$(pwd)/../test-kapak/B-bilardo-secen-kim.jpg; K=out_kisa; L=$K/ek.log
 for k in laplace zar; do
   export KISA=$k
   [ -f $K/ozgur-irade-shorts-$k.mp4 ] && continue

@@ -135,7 +135,7 @@ def olaylar():
         c = lambda tt: t0 + tt * K / hiz                 # 3D klip içi zaman -> video zamanı
         if anim == 'telefon':
             if 'dokun' in ev and ev['dokun'] >= 0: E.append((t0 + ev['dokun'], 'dokun', -20))
-            if 'sar0' in ev: E.append((t0 + ev['sar0'], ('sar', ev['sar1'] - ev['sar0']), -24))
+            # geri sarma sesi kaldırıldı (Ömer 17 Ara); görsel efekt duruyor
             if 'say0' in ev:                              # sayaç bine çıkarken hızlanan tıkırtı
                 a, b = t0 + ev['say0'], t0 + ev['say1']; t = a; aralik = 0.42
                 while t < b: E.append((t, 'say', -33 + 6 * (t - a) / (b - a))); t += aralik; aralik = max(0.045, aralik * 0.93)

@@ -363,6 +363,8 @@ def cin_img(text):
     return out
 
 def end_card(fr, t):
+    # 17 Ara: boş daire/çerçeve kaldırıldı (bitiş ekranı öğeleri eklenmeden boş görünüyordu); sahne sade kalır.
+    return
     d = ImageDraw.Draw(fr); f = F(CAR, 52)
     d.rounded_rectangle((1010, 330, 1750, 746), 6, outline=SOLUK_ALTIN, width=2)
     d.ellipse((260, 360, 620, 720), outline=SOLUK_ALTIN, width=2)

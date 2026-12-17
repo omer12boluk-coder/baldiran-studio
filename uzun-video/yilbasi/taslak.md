@@ -9,6 +9,8 @@ Bu bir TASLAK. Ömer kendi diliyle baştan yazacak.
 
 ## 1. Açılış
 
+[KİMLİK: her videoda aynı kısa giriş. Örnek: "Ben Ömer, burası Baldıran." İstediğin gibi değiştir, ama her videoda aynısını söyle.]
+
 Birkaç gün sonra milyonlarca insan aynı sözü verecek.
 Spora başlayacağım. Sigarayı bırakacağım. Telefonu daha az elime alacağım.
 Şubatın ortasında çoğu, verdiği o sözü hatırlamayacak bile.
@@ -34,6 +36,8 @@ Buna "taze başlangıç etkisi" dediler.
 Takvimin yaprağı değişince insan kendine şöyle der: o eski bendim. Bu yeni ben.
 
 Yeni ben de genelde şubata kadar yaşıyor.
+
+[ABONE ÇAĞRISI: tek cümle, burada; ilk ilginç bilgiden sonra, videonun yaklaşık üçte birinde. Örnek: "Bu kanalda her hafta böyle bir soru soruyorum. Kaçırmak istemiyorsan abone ol, devam edelim." Başa koyma: başta abone isteyen kanallar izleyici kaybediyor.]
 
 ## 3. Sokrates: kimse bile bile yanlış yapmaz
 
@@ -118,6 +122,8 @@ Ama Odysseus 1 Ocak'ı beklemedi.
 Direğe bağlanmak için en iyi zaman, Sirenlerin sesi duyulmadan önce.
 
 [SEN: kapanış cümlen. Mesela: "Bu yıl benim kararım şu… Seninki ne? Yorumlara yaz, seneye bakarız tuttu mu."]
+
+[YORUM ÇAĞRISI: kapanıştaki soru cevaplaması kolay olsun, tek kelimeyle bile yazılabilsin. Seneye "tuttu mu?" diye geri dönmek, izleyiciyi kanala bağlar.]
 
 ---
 

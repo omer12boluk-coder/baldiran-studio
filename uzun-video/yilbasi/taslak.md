@@ -1,0 +1,147 @@
+# Yılbaşı kararların neden hep bozuluyor? (taslak v1, 17 Aralık 2026)
+
+Bu bir TASLAK. Ömer kendi diliyle baştan yazacak.
+- **[B]** ile işaretli yerler bilgi içeriyor. İstediğin gibi söyleyebilirsin, yeter ki öz değişmesin.
+- **[SEN]** yazan yerler senin kendi hikâyen ya da yorumun için bırakıldı.
+- Hedef süre yaklaşık 7 dakika (rahat okumayla ~850 kelime). Yayın için önerilen tarih 26–28 Aralık.
+
+---
+
+## 1. Açılış
+
+Birkaç gün sonra milyonlarca insan aynı sözü verecek.
+Spora başlayacağım. Sigarayı bırakacağım. Telefonu daha az elime alacağım.
+Şubatın ortasında çoğu, verdiği o sözü hatırlamayacak bile.
+
+[SEN: geçen yıl verdiğin ve bozduğun bir karar. Ne kadar dayandın?]
+
+Neden?
+Ne istediğimizi gayet iyi biliyoruz. Neden yapmıyoruz?
+Bu soru 2400 yıl önce Atina'da da soruldu. Cevabı hâlâ tartışılıyor.
+
+## 2. Dört bin yıllık bir alışkanlık
+
+Yeni yıla söz vererek girmek yeni bir şey değil. [B]
+Anlatılana göre Babilliler yeni yıl bayramında tanrılara söz verirdi: borçlarını ödeyecek, ödünç aldıklarını geri verecekler.
+Romalılar yılın ilk ayını Janus'a adadı. [B]
+Janus'un iki yüzü vardı. Biri geçmişe bakıyordu, öteki geleceğe.
+Ocak ayının adı batı dillerinde hâlâ ondan geliyor: January.
+
+Peki neden hep yılbaşı?
+2014'te Pennsylvania Üniversitesi'nde araştırmacılar bir üniversitenin spor salonundaki kart kayıtlarına baktılar. [B]
+Salona gidenler her yeni başlangıçta artıyordu: yeni yılda, yeni ayda, yeni haftada, hatta doğum gününden sonra.
+Buna "taze başlangıç etkisi" dediler.
+Takvimin yaprağı değişince insan kendine şöyle der: o eski bendim. Bu yeni ben.
+
+Yeni ben de genelde şubata kadar yaşıyor.
+
+## 3. Sokrates: kimse bile bile yanlış yapmaz
+
+Sokrates bu sorunun var olmadığını düşünüyordu. [B]
+Ona göre kimse bilerek kötü olanı seçmez.
+Sigarayı bırakamıyorsan, aslında sigaranın kötü olduğunu gerçekten bilmiyorsun demektir.
+Bilseydin bırakırdın.
+
+[SEN: bu sana mantıklı geliyor mu? Bence pek gelmiyor; herkes bilir ama yine yakar.]
+
+## 4. Aristoteles: biliyorsun ama yapmıyorsun
+
+Öğrencisinin öğrencisi Aristoteles buna katılmadı. [B]
+Bu duruma bir ad verdi: **akrasia**. Kabaca "iradesizlik" diye çevrilebilir.
+Ona göre akratik insan doğruyu bilir.
+Ama o an bildiği uyuyor gibidir. Sarhoş birinin bildiği gibi.
+Bilgi oradadır, yalnızca o an işe yaramaz.
+
+Sabah biliyorsun: bu akşam erken yatacaksın.
+Gece 2'de de biliyorsun.
+Ama o bilgi o anda bir şey yapmıyor.
+
+Bin yıl sonra Augustinus bunu en dürüst şekilde söyledi. [B]
+Gençken şöyle dua ettiğini yazdı: "Tanrım, bana iffet ver. Ama şimdi değil."
+
+Yılbaşı kararlarının hepsi biraz böyle.
+"Değişeceğim. Ama 1 Ocak'ta."
+
+## 5. Odysseus'un çözümü
+
+Peki irade yetmiyorsa ne yapacağız?
+En eski cevaplardan biri Homeros'ta. [B]
+Odysseus, Sirenlerin adasının yanından geçecek.
+Sirenlerin şarkısını duyan denizci kendini denize atıp ölüyor.
+Odysseus şarkıyı duymak istiyor ama kendine güvenmiyor.
+Tayfalarının kulaklarını balmumuyla tıkıyor ve kendini direğe bağlatıyor.
+"Ben çözün diye bağırırsam beni daha sıkı bağlayın" diyor.
+
+Odysseus iradesine güvenmedi.
+Gelecekteki zayıf anına karşı şimdiden önlem aldı.
+
+[SEN: senin direğin ne olurdu? Telefonu başka odada bırakmak, spor ayakkabıyı yatağın yanına koymak gibi]
+
+Bugün buna "ön taahhüt" deniyor.
+Fikri basit: kendini değiştirmeye çalışma. Kendinin karşısına çıkacak ortamı değiştir.
+
+## 6. Aristoteles'in asıl cevabı: alışkanlık
+
+İnternette Aristoteles'e ait diye çok paylaşılan bir söz var:
+"Biz tekrar tekrar yaptığımız şeyiz."
+Küçük bir sır: bu cümle Aristoteles'in değil. [B]
+1926'da Will Durant adında bir yazar, Aristoteles'i özetlerken bu cümleyi kurdu.
+Ama özeti doğru.
+
+Aristoteles'e göre kimse cesur doğmaz. [B]
+Cesur davrana davrana cesur olur.
+Adil davrana davrana adil olur.
+Karakter bir karar değil, bir alışkanlık.
+
+Yani "bu yıl başka biri olacağım" demek pek işe yaramaz.
+Başka biri bir günde olunmuyor.
+Ama bir alışkanlık, her gün biraz.
+
+## 7. Peki karar almak boşuna mı?
+
+Hayır. Burada şaşırtıcı bir sonuç var.
+2002'de psikolog John Norcross, yılbaşında karar alan insanları altı ay boyunca takip etti. [B]
+Bir de aynı şeyi değiştirmek isteyip karar almayanları.
+Altı ay sonra karar alanların yaklaşık yarısı, %46'sı, hâlâ devam ediyordu.
+Karar almayanların ise yalnızca %4'ü.
+
+Yani karar almak işe yarıyor.
+Sadece tek başına yetmiyor.
+
+## 8. Kapanış
+
+Seneca bir mektubunda şöyle yazar: [B]
+"Biz ertelerken hayat geçip gider."
+
+Yılbaşı güzel bir bahane.
+Ama Odysseus 1 Ocak'ı beklemedi.
+Direğe bağlanmak için en iyi zaman, Sirenlerin sesi duyulmadan önce.
+
+[SEN: kapanış cümlen. Mesela: "Bu yıl benim kararım şu… Seninki ne? Yorumlara yaz, seneye bakarız tuttu mu."]
+
+---
+
+## Görsel notları (Claude için)
+
+- Noir yok (Ömer beğenmedi).
+- Tablolar (kamu malı):
+  - Herbert James Draper, *Odysseus ve Sirenler* (1909)
+  - John William Waterhouse, *Odysseus ve Sirenler* (1891)
+  - Janus büstü ya da Roma sikkesi
+  - Raffaello, *Atina Okulu* (Sokrates, Aristoteles)
+  - Augustinus portreleri (Botticelli 1480, Champaigne)
+  - Bruegel'den bir kış ya da şenlik sahnesi (yılbaşı havası)
+- Kodla çizilecekler: takvim yaprağının değişmesi, spor salonu kart sayacının ocakta fırlayıp şubatta düşmesi, %46 / %4 karşılaştırması.
+- Kapak fikri: Draper'ın tablosu (direğe bağlı Odysseus) + "1 OCAK" ya da "BU SENE DE Mİ?".
+
+## Kaynaklar
+
+- Platon, *Protagoras* 352–358 (Sokrates: kimse bile bile kötüyü seçmez).
+- Aristoteles, *Nikomakhos'a Etik* VII.3 (akrasia; sarhoş, uyuyan benzetmesi) ve II.1 (erdem alışkanlıkla kazanılır).
+- Augustinus, *İtiraflar* VIII.7.17 ("bana iffet ver, ama şimdi değil").
+- Homeros, *Odysseia* XII (Sirenler).
+- Will Durant, *The Story of Philosophy* (1926), II. bölüm: "We are what we repeatedly do" Durant'ın özetidir.
+- Dai, Milkman ve Riis, "The Fresh Start Effect", *Management Science* 60(10), 2014.
+- Norcross, Mrykalo ve Blagys, "Auld lang syne", *Journal of Clinical Psychology* 58(4), 2002: 6. ayda karar alanların %46'sı, almayanların %4'ü başarılı.
+- Seneca, *Lucilius'a Mektuplar* 1.2: "Dum differtur, vita transcurrit."
+- Babil ve Janus gelenekleri: yaygın anlatı; videoda "anlatılana göre" diye geçiyor.

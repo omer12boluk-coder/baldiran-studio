@@ -2,7 +2,6 @@
 
 Bu bir TASLAK. Ömer kendi diliyle baştan yazacak.
 - **[B]** ile işaretli yerler bilgi içeriyor. İstediğin gibi söyleyebilirsin, yeter ki öz değişmesin.
-- **[SEN]** yazan yerler senin kendi hikâyen ya da yorumun için bırakıldı.
 - Hedef süre yaklaşık 7 dakika (rahat okumayla ~850 kelime). Yayın için önerilen tarih 26–28 Aralık.
 
 ---
@@ -48,7 +47,7 @@ Takvimin yaprağı değişince insan kendine şöyle der: o eski bendim. Bu yeni
 
 Ama yeni ben genelde yalnızca şubata kadar yaşayabiliyor.
 
-[ABONE ÇAĞRISI: tek cümle, burada; ilk ilginç bilgiden sonra, videonun yaklaşık üçte birinde. Örnek: "Bu kanalda her hafta böyle bir soru soruyorum. Kaçırmak istemiyorsan abone ol, devam edelim." Başa koyma: başta abone isteyen kanallar izleyici kaybediyor.]
+Bu kanalda her hafta böyle bir soru soruyorum. Kaçırmak istemiyorsan abone ol, devam edelim.
 
 ## 3. Aristoteles: biliyorsun ama yapmıyorsun
 
@@ -83,8 +82,6 @@ Makalelerine şu adı verdiler: "Spor salonuna gitmemek için para ödemek."
 Üyeliği alan aslında biz değiliz.
 Gelecekteki, daha disiplinli olduğunu sandığımız biz.
 Ama o kişi hiç gelmiyor.
-
-[SEN: senin de parasını verip kullanmadığın bir şey var mı? Bir üyelik, bir kurs, bir uygulama…]
 
 ## 5. Aristoteles'in asıl cevabı: alışkanlık
 
@@ -126,7 +123,6 @@ Seneca bir mektubunda şöyle yazar: [B]
 Yılbaşı güzel bir bahane.
 Ama on dakikalık bir iş için 1 Ocak'ı beklemeye gerek yok.
 
-[SEN — önerim, yalnızca gerçekten yaparsan; görüntüsü de senin çekeceğin enstrüman olur:]
 Geçen yıl enstrümanım için büyük bir söz vermiştim.
 Bu yıl küçük bir söz veriyorum: günde on dakika.
 Bir de işimi kolaylaştırdım: onu kutusundan çıkardım ve her gün gözümün önünde duracağı bir yere koydum.

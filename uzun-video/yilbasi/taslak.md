@@ -90,6 +90,10 @@ Fikri basit: kendini değiştirmeye çalışma. Kendinin karşısına çıkacak 
 
 ## 5. Aristoteles'in asıl cevabı: alışkanlık
 
+Direğe bağlanmak o geceyi kurtarır.
+Ama yılbaşı kararı bir gecelik değil, bir yıllık.
+Bunun için Aristoteles'e geri dönelim.
+
 İnternette Aristoteles'e ait diye çok paylaşılan bir söz var:
 "Biz tekrar tekrar yaptığımız şeyiz."
 Küçük bir sır: bu cümle Aristoteles'in değil. [B]
@@ -102,19 +106,20 @@ Adil davrana davrana adil olur.
 Karakter bir karar değil, bir alışkanlık.
 
 Yani "bu yıl başka biri olacağım" demek pek işe yaramaz.
-Başka biri bir günde olunmuyor.
-Ama bir alışkanlık, her gün biraz.
+Başka biri bir günde olunmuyor. Her gün biraz oluyor.
 
-## 6. Peki karar almak boşuna mı?
+## 6. O zaman hiç söz vermeyelim mi?
 
-Hayır. Burada şaşırtıcı bir sonuç var.
+Bu kadar şeyden sonra "o zaman hiç söz vermeyelim" diyebilirsiniz.
+Ama burada şaşırtıcı bir sonuç var.
 2002'de psikolog John Norcross, yılbaşında karar alan insanları altı ay boyunca takip etti. [B]
 Bir de aynı şeyi değiştirmek isteyip karar almayanları.
 Altı ay sonra karar alanların yaklaşık yarısı, %46'sı, hâlâ devam ediyordu.
 Karar almayanların ise yalnızca %4'ü.
 
-Yani karar almak işe yarıyor.
+Yani söz vermenin zararı yok. Hatta işe yarıyor.
 Sadece tek başına yetmiyor.
+Bir direk lazım. Bir de her gün küçük bir adım.
 
 ## 7. Kapanış
 
@@ -123,11 +128,17 @@ Seneca bir mektubunda şöyle yazar: [B]
 
 Yılbaşı güzel bir bahane.
 Ama Odysseus 1 Ocak'ı beklemedi.
-Direğe bağlanmak için en iyi zaman, Sirenlerin sesi duyulmadan önce.
 
-[SEN: kapanış cümlen. Mesela: "Bu yıl benim kararım şu… Seninki ne? Yorumlara yaz, seneye bakarız tuttu mu."]
+[SEN — önerim, yalnızca gerçekten yaparsan; görüntüsü de senin çekeceğin enstrüman olur:]
+Geçen yıl enstrümanım için büyük bir söz vermiştim.
+Bu yıl küçük bir söz veriyorum: günde on dakika.
+Direğim de şu: onu kutusundan çıkardım ve her gün gözümün önünde duracağı bir yere koydum.
 
-[YORUM ÇAĞRISI: kapanıştaki soru cevaplaması kolay olsun, tek kelimeyle bile yazılabilsin. Seneye "tuttu mu?" diye geri dönmek, izleyiciyi kanala bağlar.]
+Senin sözün ne? Yorumlara tek cümleyle yaz.
+Seneye bu zamanlar bu videoya geri döneceğim. Kimin sözü tuttu, benimki tuttu mu, birlikte bakacağız.
+
+Bu videonun adı "Bu Sene de Yapmayacaksın."
+Seneye beni yanılt.
 
 ---
 

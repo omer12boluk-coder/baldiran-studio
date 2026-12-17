@@ -26,7 +26,8 @@ Bu dosya, Baldıran işinin bugünkü durumunu ve çalışma notlarını tek yer
 - Kesim tekniği (v4'te işe yaradı): hiçbir yer dijital sessizliğe düşmez; boşluklar Ömer'in oda sesiyle dolar, ekler 40 ms çapraz geçişle bağlanır. Kesim noktası whisper'a değil enerjiye/2.5-11 kHz bandına göre bulunur (whisper kelime başlarında geç kalıyor), önde ~120 ms arkada ~180 ms pay. Yarım kalmış ilk okuma atılır, kelime ortasından bölünmez. Bitmiş ses yeniden yazıya dökülüp prompter'la karşılaştırılır. Kodda: `ses_kurgu5.py`, `ses_temizle3.py`, `miks.py`.
 
 **Lisans**
-- Tablo/fotoğraf kullanılırsa kamu malı ya da CC0 (Wikimedia Commons), künyesi açıklamada.
+- Kamu malı zorunlu değil (Ömer, 17 Ara 2026). Film sahnesi, haber görüntüsü gibi telifli malzeme de kullanılabilir. Kullanmadan önce test edilir: video önce **Gizli** yüklenir, YouTube Studio'nun "Kontroller" adımında telif (Content ID) talebi ya da engel çıkıyor mu bakılır; sorunlu parça kısaltılır, değiştirilir ya da çıkarılır. Bu test yalnız otomatik telif taramasını yakalar; YouTube'un içerik kuralları (şiddet vb.) ayrıca düşünülür.
+- Kullanılan malzemenin kaynağı açıklamada yazılır.
 - Epidemic Sound efektleri her video için yeniden indirilir (lisans video başına). Kevin MacLeod kullanılırsa CC BY 3.0 atfı.
 
 **Yükleme**

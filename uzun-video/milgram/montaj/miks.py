@@ -43,7 +43,7 @@ def panel_olaylari():
     return sorted(ev)
 
 def bolum_baslari():
-    return {s['sid']: s['start'] for s in plan.TL if s.get('chapter')}
+    return {'c' + plan.ROMA[b]: t for b, t in plan.BOLBAS.items()}   # bölüm geçişindeki esin başı
 
 def soru_kartlari():
     return [s['start'] for s in plan.TL if s.get('kart') == 'soru']
@@ -163,7 +163,7 @@ def miks(out, araliklar=None):
             tt = te + 1.3 * k
             yerlestir(sfx, yanki(tik(), .2), tt - .03, db(-14))
             yerlestir(sfx, yanki(carpma(v), .3), tt + .02, db(-11 + 7 * v / 450))
-    for k, ts in bas.items(): yerlestir(sfx, yanki(vurus(), .4), ts - .05, db(-12))
+    for k, ts in bas.items(): yerlestir(sfx, yanki(vurus(42, 3.2, .15), .5), ts + .1, db(-20))   # esin içinde yumuşak, derin bir nefes
     for ts in soru_kartlari(): yerlestir(sfx, yanki(vurus(70, 1.6, .2), .4), ts, db(-17))
 
     # orijinal ses anları

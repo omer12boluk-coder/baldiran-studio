@@ -77,7 +77,7 @@ L = {
          K('odalar', vurgu='ogretmen', son=None)],
  'M10': [V('ob', '9:16'), V('ob', '10:01', son='yetmiş'), K('panel', w=2, olaylar=[('yetmiş', 75), ('yüz', 120), ('yüz#2', 150)]), K('odalar', ses=True)],
  'O2': [V('ob', '12:44.5', z0=1.05, z1=1.15)],
- 'M11': [V('ob', '13:00', son='deneycinin'), V('ob', '13:16'), K('cumleler', w=3, zamanlar=('lütfen', 'deney', 'devam#3', 'başka'), son='bu'),
+ 'M11': [V('ob', '13:00', son='deneycinin'), V('ob', '13:16'), K('cumleler', w=3, zamanlar=('lütfen', 'deney#2', 'devam#3', 'başka'), son='bu'),
          V('ob', '20:00')],
  'M12': [V('ob', '23:46'), V('ob', '24:31'), V('ob', '24:46', z0=1.05, z1=1.15)],
  'O3': [V('ob', '25:05.2')],
@@ -148,7 +148,11 @@ BOL = {b['id']: b['bolum'] for b in BLOKLAR}
 TXT = {b['id']: ' '.join(s.strip() for s in b['metin'].strip().splitlines() if s.strip()) for b in BLOKLAR}
 OR = {o['id']: o for o in ORIJINAL}
 
-WPS = 100 / 60; LEAD = 0.15; GAP = 0.6; CHAPTER = 2.6
+WPS = 100 / 60; LEAD = 0.15; GAP = 0.6
+# Bölüm kartı yok (Ömer, 17 Ara): bölüm geçişlerinde yalnız farklı uzunlukta bir es. Görüntü bir önceki çekimle sürer,
+# müzik o arada nefes alır. Bölüm adları yalnız YouTube açıklamasındaki zaman damgalarında kullanılır.
+ES = {2: 1.2, 3: 1.8, 4: 1.0, 5: 2.2, 6: 1.4, 7: 2.0, 8: 2.6}
+BOLBAS = {}
 EK_ARA = {'M02': 1.2, 'M03': 0.8, 'M09': 1.0, 'M14': 1.5, 'M16': 1.5, 'M17': 1.0, 'M21': 1.0, 'M22': 1.2, 'M27': 1.8, 'M30': 1.5, 'M33': 2.0}
 SESSIZ = {'SON': 12.0}
 VMP = os.environ.get('VOICEMAP', os.path.join(KOK, 'voice_map.json'))
@@ -206,10 +210,9 @@ def build():
     tl = []; caps = []; voice = []; orig = []; t = 0.0; bol = 1
     for bid in ORD:
         if bid in BOL and BOL[bid] != bol:
-            bol = BOL[bid]; k = BOLUMKARE[bol]
-            s = V(k[0], k[1], z0=1.05, z1=1.12) if len(k) == 2 else S(k[0], z0=1.05, z1=1.12)
-            s['ov'] = [title(ROMA[bol], BOLUMLER[bol], 220)]; s.update(start=t, dur=CHAPTER, sid='c' + ROMA[bol], chapter=True, dark=.68)
-            tl.append(s); t = snap(t + CHAPTER)
+            bol = BOL[bid]; es = ES.get(bol, 1.4); BOLBAS[bol] = t
+            if tl: tl[-1]['dur'] += es                     # önceki çekim es boyunca sürer
+            t = snap(t + es)
         shots = L[bid]
         if bid in OR:
             o = OR[bid]; d0 = sn(o['bas']); d1 = sn(o['son']); D = snap(0.25 + (d1 - d0) + 0.6)

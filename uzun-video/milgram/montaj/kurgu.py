@@ -123,7 +123,10 @@ for k, (bid, c) in enumerate(S):
         if x[1] - gruplar[-1][-1][1] <= max(2, L // 2): gruplar[-1].append(x)
         else: gruplar.append([x])
     r, i, j = max(gruplar[-1], key=lambda x: (round(x[0], 2), -(x[2] - x[1])))
-    a = max(sessizlik_once(W[i]['s']), W[i - 1]['e'] if i else 0); b = min(sessizlik_sonra(W[j - 1]['e'] - .05), W[j]['s'] if j < len(W) else 1e9)
+    # whisper'ın komşu kelime sınırı şişkin olabilir: arada gerçek sessizlik varsa sessizliğe göre kes, yoksa kelime sınırına
+    so, ss = sessizlik_once(W[i]['s']), sessizlik_sonra(W[j - 1]['e'] - .05)
+    a = so if (i == 0 or so > W[i - 1]['s'] + .05) else max(so, W[i - 1]['e'])
+    b = ss if (j >= len(W) or ss < W[j]['e'] - .05) else min(ss, W[j]['s'])
     a, b, not_ = son_okuma(a, b, c)
     if not_: rapor.append(f'SON OKUMA {bid}: {not_}')
     if secim and secim[-1]['j'] == i and secim[-1]['b'] > a:      # bitişik cümleler: üst üste binmesin
@@ -172,12 +175,12 @@ def parcala(a, b, i, j):
             parca = [[x, y] for x, y in parca if y <= kes[0] or x >= kes[1]] + [[x, kes[0]] for x, y in parca if x < kes[0] < y] + [[kes[1], y] for x, y in parca if x < kes[1] < y]
     return sorted(genislet(x, y) for x, y in parca if y - x > .05)
 def genislet(x, y):
-    """Kelimenin başını/kuyruğunu kesmemek için kenarı sönen sese kadar uzat: enerji -62 dB'nin üstünde ve
-    düşmeye devam ettiği sürece (başta en çok 0,15, sonda en çok 0,35 sn); yeniden yükselen ses (nefes) dışarıda kalır."""
-    k = int(x * 100); n = 0
-    while k > 0 and n < 15 and DB[k - 1] > -62 and DB[k - 1] <= DB[k] + 2: k -= 1; n += 1
-    j = min(_nf - 1, int(y * 100)); n = 0
-    while j < _nf - 1 and n < 35 and DB[j + 1] > -62 and DB[j + 1] <= DB[j] + 2: j += 1; n += 1
+    """Kelimenin başını/kuyruğunu kesmemek için kenarı gerçek sessizliğe (art arda 4 çerçeve -50 dB altı) kadar uzat:
+    başta en çok 0,15, sonda en çok 0,35 sn. Kenardaki seviyeden yüksek yeni bir ses (nefes, sonraki kelime) gelirse dur."""
+    k = int(x * 100); ust = DB[k:k + 6].max() + 2; n = 0
+    while k > 4 and n < 15 and not (DB[k - 4:k] < -50).all() and DB[k - 1] <= ust: k -= 1; n += 1
+    j = min(_nf - 5, int(y * 100)); ust = DB[max(0, j - 5):j + 1].max() + 2; n = 0
+    while j < _nf - 5 and n < 35 and not (DB[j + 1:j + 5] < -50).all() and DB[j + 1] <= ust: j += 1; n += 1
     return [min(x, k / 100 - .02), max(y, j / 100 + .05)]
 BIRLESEN = []
 # Aynı okumada art arda (arada gerçek durak olmadan) söylenmiş cümleleri bölme: araya sessizlik koymak tekleme yaratır.

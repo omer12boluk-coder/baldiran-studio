@@ -41,7 +41,7 @@ Herkes uyurken o, şehrin boş sokaklarında sabaha kadar yürüdü.
 Cioran sonradan bu yılları hayatının en önemli deneyimi olarak anlattı.
 Bir gece annesi, kanepede kıvranan oğluna baktı ve şunu söyledi: Böyle olacağını bilseydim, seni doğurmazdım.
 Cioran'ın anlattığına göre bu söz onu yıkmadı. Tersine, rahatlattı.
-Demek ki ben bir kazaydım, diye düşündü. O zaman her şeyi bu kadar ciddiye almaya ne gerek var?
+Varlığının bir rastlantı olduğunu, kimsenin onu özellikle istemediğini anladı. Ve bu, ona garip bir hafiflik verdi.
 
 ## C09 · Uykusuzluk
 Uyku, ona göre, insanın her gün dünyayı unutmasıydı.

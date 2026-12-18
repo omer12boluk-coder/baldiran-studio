@@ -170,7 +170,15 @@ def parcala(a, b, i, j):
         if e0 - s0 > .7 and s0 > a + .1 and e0 < b - .1:          # uzun durağı 0,45 sn'ye indir
             orta = (s0 + e0) / 2; kes = (orta - (e0 - s0) / 2 + .22, orta + (e0 - s0) / 2 - .22)
             parca = [[x, y] for x, y in parca if y <= kes[0] or x >= kes[1]] + [[x, kes[0]] for x, y in parca if x < kes[0] < y] + [[kes[1], y] for x, y in parca if x < kes[1] < y]
-    return sorted([x, y] for x, y in parca if y - x > .05)
+    return sorted(genislet(x, y) for x, y in parca if y - x > .05)
+def genislet(x, y):
+    """Kelimenin başını/kuyruğunu kesmemek için kenarı sönen sese kadar uzat: enerji -62 dB'nin üstünde ve
+    düşmeye devam ettiği sürece (başta en çok 0,15, sonda en çok 0,35 sn); yeniden yükselen ses (nefes) dışarıda kalır."""
+    k = int(x * 100); n = 0
+    while k > 0 and n < 15 and DB[k - 1] > -62 and DB[k - 1] <= DB[k] + 2: k -= 1; n += 1
+    j = min(_nf - 1, int(y * 100)); n = 0
+    while j < _nf - 1 and n < 35 and DB[j + 1] > -62 and DB[j + 1] <= DB[j] + 2: j += 1; n += 1
+    return [min(x, k / 100 - .02), max(y, j / 100 + .05)]
 BIRLESEN = []
 # Aynı okumada art arda (arada gerçek durak olmadan) söylenmiş cümleleri bölme: araya sessizlik koymak tekleme yaratır.
 _bir = []
@@ -181,16 +189,23 @@ for s_ in secim:
     else: _bir.append(dict(s_))
 secim = _bir
 out = []; yeni = []; t = 0.0; onceki_blok = None; bloklar = {}
+_uz = [(s0, e0) for s0, e0 in SIL if e0 - s0 > 1.0]
+_od = min(_uz, key=lambda z: np.sqrt(np.mean(A[int((z[0] + .2) * SR):int((z[1] - .2) * SR)] ** 2))) if _uz else (0, .5)
+ODA = A[int((_od[0] + .2) * SR):int((_od[1] - .2) * SR)].copy() if _uz else np.zeros(SR // 2, np.float32)
+_oq = [0]
+def oda(n):
+    r = np.resize(np.roll(ODA, -_oq[0]), n); _oq[0] = (_oq[0] + n) % len(ODA); return r
 def ekle(x):
     global t
     out.append(x); t += len(x) / SR
 for s in secim:
     if onceki_blok is not None:
-        ekle(np.zeros(int((1.4 if s['bid'] != onceki_blok else .38) * SR), np.float32))
+        ekle(oda(int((1.4 if s['bid'] != onceki_blok else .38) * SR)))
     bloklar.setdefault(s['bid'], [t, None])
     for x, y in parcala(s['a'], s['b'], s['i'], s['j']):
-        seg = A[int(x * SR):int(y * SR)].copy(); f = min(int(.015 * SR), len(seg) // 2)
-        if f: seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+        seg = A[int(x * SR):int(y * SR)].copy(); f = min(int(.02 * SR), len(seg) // 3); g = min(int(.06 * SR), len(seg) // 3)
+        if f: r = np.linspace(0, 1, f); seg[:f] = seg[:f] * r + oda(f) * (1 - r)
+        if g: r = np.linspace(1, 0, g); seg[-g:] = seg[-g:] * r + oda(g) * (1 - r)
         for q in range(s['i'], s['j']):
             if W[q]['e'] > x + .02 and W[q]['s'] < y and not any(z[2] is W[q]['w'] and z[4] == q for z in yeni):
                 yeni.append([round(t + max(W[q]['s'], x) - x, 2), round(t + min(W[q]['e'], y) - x, 2), W[q]['w'], 1.0, q])

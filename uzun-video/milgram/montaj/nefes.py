@@ -23,7 +23,15 @@ while k < nf:
 for b in bolge: print(*b)
 print(len(bolge), 'bölge')
 if '--sil' in sys.argv:
+    # sıfır yerine oda sesi: dosyadaki en sessiz (dijital sıfır olmayan) 1 sn'lik bölge
+    A = A.copy(); kw = SR // 2; rm = [np.sqrt(np.mean(A[q:q + kw] ** 2)) for q in range(0, len(A) - kw, kw)]
+    rm = [(r, q) for q, r in zip(range(0, len(A) - kw, kw), rm) if r > 10 ** (-75 / 20)]
+    oda = A[min(rm)[1]:min(rm)[1] + kw].copy() if rm else np.zeros(kw, np.float32)
+    def odadan(n): return np.resize(oda, n)
     for a, b, *_ in bolge:
-        i, j = int(a * SR), int(b * SR); f2 = int(.01 * SR)
-        A[i:j] = 0; A[max(0, i - f2):i] *= np.linspace(1, 0, min(f2, i)); A[j:j + f2] *= np.linspace(0, 1, len(A[j:j + f2]))
+        i, j = int(a * SR), int(b * SR); f2 = int(.03 * SR)
+        i0, j1 = max(0, i - f2), min(len(A), j + f2); r = odadan(j1 - i0); seg = A[i0:j1].copy()
+        m = np.zeros(j1 - i0, np.float32); m[i - i0:j - i0] = 1
+        m[:i - i0] = np.linspace(0, 1, i - i0); m[j - i0:] = np.linspace(1, 0, j1 - j)
+        A[i0:j1] = seg * (1 - m) + r * m
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_s16le', sys.argv[2]], input=A.tobytes())

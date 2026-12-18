@@ -1,402 +1,1079 @@
-M01    0.07-   2.76 benz 1.00 | Bir yabancı düşün.
-SON OKUMA M01: 2.06 yerine 2.90 (benzerlik 1.00 -> 1.00)
-M01    2.90-   4.78 benz 1.00 | Onu hiç tanımıyorsun.
-SON OKUMA M01: 3.88 yerine 4.44 (benzerlik 0.96 -> 0.98)
-M01    4.33-   7.84 benz 0.96 | Duvarın öbür tarafında bir sandalyaya bağlı oturuyor.
-M01    8.26-   9.71 benz 1.00 | Önünde bir düğme var.
-M01    9.94-  12.59 benz 1.00 | Her bastığında ona elektrik veriyorsun.
-M01   12.84-  15.40 benz 0.97 | Her seferinde voltaj biraz daha artıyor.
-M01   20.07-  22.50 benz 1.00 | Yanında beyaz önlüklü bir adam duruyor.
-      atlanan: Yanındaki beyaz önlüklü bir adam duruyor.
-M01   23.09-  27.25 benz 0.93 | Sen durmak istediğinde sana sakin bir sesle tek cümle söylüyor.
-M02   28.76-  30.08 benz 1.00 | Basar mıydın?
-M02   35.61-  38.34 benz 1.00 | Dürüst ol.
-      atlanan: Dürüst ol. Düğmeye basar mıydın?
-SON OKUMA M03: 36.20 yerine 38.72 (benzerlik 1.00 -> 1.00)
-M03   38.72-  40.59 benz 1.00 | Çoğumuz hemen hayır deriz.
-M03   41.14-  42.29 benz 1.00 | Ben de öyle dedim.
-M03   42.70-  45.15 benz 1.00 | Ben öyle biri değilim. Ben dururum.
-M03   45.90-  52.08 benz 0.96 | 1961'de Amerika'da bir psikolog bu soruyu gerçekten sordu. Kâğıt
-M03   52.08-  53.01 benz 0.84 | üzerinde değil
-SON OKUMA M03: 52.70 yerine 53.26 (benzerlik 1.00 -> 1.00)
-M03   53.26-  56.06 benz 1.00 | gerçek insanlara, gerçek bir odada
-SON OKUMA M03: 55.54 yerine 66.35 (benzerlik 0.55 -> 1.00)
-M03   66.35-  69.89 benz 1.00 | ve o odada çekilmiş görüntüler bugün hâlâ duruyor.
-M03   70.47-  73.07 benz 1.00 | Bu videoyu hazırlarken o görüntüleri izledim.
-SON OKUMA M03: 77.84 yerine 79.28 (benzerlik 1.00 -> 1.00)
-M03   79.28-  83.72 benz 1.00 | insanların yüzlerini, terlemelerini, sinirli gülüşlerini
-      atlanan: İnsanların yüzlerini, terlemelerini ve sinirli gülüşlerini.
-M03   88.66-  90.86 benz 1.00 | ve şunu fark ettim.
-      atlanan: ve şunu fark ettim. Bu hikayeyi
-M03   90.41-  94.26 benz 1.00 | Bu hikayeyi hepimiz biraz yanlış biliyoruz.
-SON OKUMA M03: 93.30 yerine 93.95 (benzerlik 1.00 -> 1.00)
-M03   93.78-  96.65 benz 1.00 | Videonun sonunda belki cevabın değişmeyecek.
-M03  106.01- 108.45 benz 1.00 | Ama sorunun kendisi değişecek.
-      atlanan: Ama sorunun kendisi değişecek. Videonun sonunda belki cevabın değişmeyecek.
-M04  109.77- 113.60 benz 0.86 | 1961 yazı New Haven
-M04  125.25- 128.68 benz 1.00 | New Haven şehrinin Yerel Gazetesinde bir ilan çıkıyor.
-      atlanan: şehrinin 1961 yazı New Haven şehrinin Yerel Gazetesinde bir ilan çıkıyor. 1961 yazı
-M04  128.80- 133.04 benz 0.99 | Hafıza üzerinde bilimsel bir araştırma için gönüllü aranıyor.
-SON OKUMA M04: 132.66 yerine 140.71 (benzerlik 0.91 -> 0.91)
-M04  140.71- 143.68 benz 0.91 | 1 saatlik katılım için 4 .5 dolar
-M04  159.36- 162.96 benz 0.94 | İlanı veren Yeyıl Üniversitesinde genç bir psikolog
-      atlanan: İlanı veren Yeyıl Üniversitesinde genç bir psikolog Stan Lee Milgrim
-SON OKUMA M04: 162.64 yerine 163.51 (benzerlik 0.93 -> 1.00)
-M04  163.51- 165.00 benz 1.00 | Stanley Milgram.
-M05  166.33- 168.56 benz 1.00 | Gelenler sıradan insanlar,
-UZUN! M05 5.5 sn / 5 kelime: içinde ikinci okuma olabilir
-M05  168.24- 173.74 benz 1.00 | postacılar, öğretmenler, satıcılar, mühendisler, işçiler,
-M05  183.00- 186.84 benz 0.91 | Laboratuara geldiğinde gri önlüklü bir adam seni karşılıyor.
-      atlanan: laboratuara geldiğinde gri önlük. Laboratuara geldiğinde gri önlüklü bir adam seni karşılıyor.
-M05  187.66- 189.06 benz 0.94 | Deneği o yönetiyor.
-SON OKUMA M05: 188.72 yerine 189.52 (benzerlik 1.00 -> 1.00)
-M05  189.52- 194.05 benz 1.00 | yanında senin gibi gönüllü gelmiş kibar orta yaşlı bir adam daha var
-SON OKUMA M06: 193.80 yerine 195.43 (benzerlik 0.93 -> 0.93)
-M06  195.43- 197.29 benz 0.98 | deneyici konuyu anlatıyor
-SON OKUMA M06: 196.94 yerine 197.64 (benzerlik 1.00 -> 1.00)
-M06  197.64- 200.32 benz 1.00 | cezanın öğrenmeye etkisi araştırılıyor
-M06  200.16- 204.25 benz 1.00 | biriniz öğretmen olacak diğeri öğrenci
-SON OKUMA M06: 204.14 yerine 204.64 (benzerlik 0.84 -> 0.84)
-M06  204.64- 206.81 benz 0.88 | kurala sıra belirleniyor
-M06  206.44- 208.52 benz 0.95 | sen kağıdını açıyorsun
-M06  209.14- 209.66 benz 1.00 | öğretmen
-      atlanan: ve
-SON OKUMA M06: 210.14 yerine 210.99 (benzerlik 1.00 -> 1.00)
-M06  210.99- 213.08 benz 1.00 | öğrenciyi yan odaya götürüyorlar
-      atlanan: çıkıyor
-SON OKUMA M06: 212.84 yerine 213.54 (benzerlik 0.98 -> 0.98)
-M06  213.54- 217.60 benz 0.98 | Bir sandalyeye bağlıyorlar. Bile yine bir elektrot takıyorlar.
-M07  217.70- 224.55 benz 1.00 | Sonra seni ana odaya alıyorlar. Ve önüne bir cihaz koyuyorlar.
-M07  225.52- 226.88 benz 1.00 | 30 düğme
-M07  237.56- 246.64 benz 1.00 | 15 volttan başlıyor. 15 'er, 15 'er artıyor. 450 volt 'a kadar gidiyor.
-      atlanan: 30 düğme 30 düğme 15 volttan başlıyor. 15 ara 15 ara artıyor. 450 volt 'a kadar gidiyor.
-M07  246.90- 249.15 benz 0.93 | Düğmelerin yanında yazılar var.
-SON OKUMA M07: 251.78 yerine 252.28 (benzerlik 1.00 -> 1.00)
-M07  252.28- 253.38 benz 1.00 | Hafif şok,
-      atlanan: Hafif şok, güçlü soğuk.
-M07  253.46- 254.76 benz 1.00 | güçlü şok,
-SON OKUMA M07: 254.28 yerine 254.62 (benzerlik 1.00 -> 1.00)
-M07  254.52- 255.52 benz 1.00 | tehlike,
-M07  255.33- 256.46 benz 1.00 | ağır şok
-SON OKUMA M07: 257.84 yerine 259.14 (benzerlik 0.96 -> 0.96)
-M07  259.14- 261.49 benz 0.96 | ve en sonunda yalnızca 3 harf
-      atlanan: ve sonunda
-M07  261.42- 263.89 benz 1.00 | x x x
-M08  269.79- 271.05 benz 0.92 | görevim basit
-      atlanan: görevim basit öğrenciye geçelim
-M08  276.10- 278.73 benz 0.97 | öğrenciye kelime çiftlerini okuyorsun
-      atlanan: öğrenciye kelime çiftlerini okutuyorsun
-M08  290.88- 295.64 benz 1.00 | her yanlış cevapta bir şok veriyorsun ve bir sonraki düğmeye geçiyorsun.
-      atlanan: her yanlış cevapta bir şok veriyorsun ve bir sonraki düğmeye geçiyorsun görevim basit Öğrenciye kelime çiftlerini okuyorsun,
-M08  301.79- 306.20 benz 1.00 | Sana da örnek olsun diye 45 voltluk bir şok veriyorlar.
-      atlanan: Sana da örnek olsun diye 45 voltluk bir şok veriyorlar.
-M08  306.76- 307.71 benz 1.00 | Canın yanıyor.
-M08  311.70- 314.42 benz 1.00 | Artık cihazın gerçek olduğunu biliyorsun.
-      atlanan: Artık cihazın gerçek olduğunu biliyorsun.
-SON OKUMA M09: 314.26 yerine 315.07 (benzerlik 1.00 -> 1.00)
-M09  315.07- 316.69 benz 1.00 | Ama bilmediğin bir şey var.
-M09  317.20- 318.39 benz 1.00 | Kur 'a Hileli.
-M09  318.96- 321.55 benz 0.89 | İki kağıtta da aslında öğretmen yazıyor.
-M09  321.62- 324.66 benz 1.00 | O kibar adam bir gönüllü değil. Bir oyuncu.
-M09  324.77- 327.95 benz 1.00 | Gerçek hayatta 47 yaşında bir muhasebeci.
-SON OKUMA M09: 336.57 yerine 336.87 (benzerlik 0.85 -> 0.85)
-M09  336.87- 340.60 benz 0.96 | Beyaz önlüklü adamsa bir lise biyoloji öğretmeni.
-      atlanan: Beyaz önlüklü adamsa lise biyoloji öğretmeni. Beyaz önlüklü adam ise...
-SON OKUMA M09: 348.10 yerine 349.29 (benzerlik 0.89 -> 0.89)
-M09  349.29- 354.58 benz 0.89 | ve sana verilen o tek gerçek örnek şok dışında hiç bir şok aslında gerçek değil
-      atlanan: Ve sana verilen o tek... ve sana verilen o tek örnek şok dışında hiç bir şok
-SON OKUMA M09: 354.30 yerine 354.73 (benzerlik 0.91 -> 0.95)
-M09  354.73- 357.52 benz 0.95 | o odada test edilen kişi sensin
-M10  363.17- 364.67 benz 0.96 | deneyi başlıyor
-SON OKUMA M10: 364.36 yerine 364.87 (benzerlik 1.00 -> 1.00)
-M10  364.87- 367.02 benz 1.00 | öğrenci ilk soruları doğru biliyor
-SON OKUMA M10: 366.68 yerine 367.16 (benzerlik 1.00 -> 1.00)
-M10  367.16- 369.13 benz 1.00 | sonra yanılmaya başlıyor
-SON OKUMA M10: 368.86 yerine 369.55 (benzerlik 1.00 -> 1.00)
-M10  369.55- 370.74 benz 1.00 | 75 volt
-SON OKUMA M10: 370.46 yerine 371.37 (benzerlik 1.00 -> 1.00)
-M10  371.37- 373.20 benz 1.00 | Yan odadan bir inleme geliyor.
-M10  373.09- 374.07 benz 1.00 | 120 volt.
-M10  374.80- 376.47 benz 1.00 | Bu acıtıyor diye bağırıyor.
-SON OKUMA M10: 394.92 yerine 395.38 (benzerlik 1.00 -> 1.00)
-M10  395.38- 396.31 benz 1.00 | 150 volt
-      atlanan: 150 volt. Deneği başlıyor. Öğrenci ilk soruları doğru biliyor. Sonra yanılmaya başlıyor. 75 volt. Yan odadan bir inleme geliyor. 120 volt. Bu biraz acıtıyor diye bağırıyor.
-SON OKUMA M11: 396.10 yerine 397.53 (benzerlik 1.00 -> 1.00)
-M11  397.53- 398.84 benz 1.00 | ve öğretmen duruyor
-SON OKUMA M11: 398.56 yerine 399.48 (benzerlik 0.97 -> 1.00)
-M11  399.48- 401.56 benz 1.00 | dönüp beyaz önlüklü adama bakıyor
-M11  405.05- 407.22 benz 0.98 | deneyicinin elinde 4 cümle var
-      atlanan: deneyicilerin
-SON OKUMA M11: 407.06 yerine 407.74 (benzerlik 1.00 -> 1.00)
-M11  407.74- 410.32 benz 1.00 | sırayla hep aynı sakin sesle söylüyor
-SON OKUMA M11: 417.50 yerine 418.25 (benzerlik 1.00 -> 1.00)
-M11  418.25- 419.29 benz 1.00 | lütfen devam edin
-      atlanan: lütfen devam edin deney devam etmenizi geri sırayla hep aynı sakin sesle söylüyor
-M11  419.29- 422.08 benz 0.98 | Deneyi devam etmenizi gerektiriyor,
-M11  422.17- 423.41 benz 0.76 | devam etmeniz şart
-M11  423.41- 424.63 benz 0.96 | ve en sonucusu
-M11  424.63- 427.27 benz 1.00 | başka seçeneğiniz yok, devam etmelisiniz.
-M12  438.89- 445.55 benz 1.00 | Görüntülerde beni en çok etkileyen şey bu insanların ne kadar acı çektiği oldu.
-      atlanan: Bu dört cümleyi aklımda tut. Birazdan geri döneceğiz. Görüntülerde beni en çok etkileyen şey bu insanın ne kadar acı çektiği oldu.
-SON OKUMA M12: 445.55 yerine 446.26 (benzerlik 1.00 -> 1.00)
-M12  446.26- 450.63 benz 1.00 | Bu adam kalbinden şikayet eden birine elektrik verdiğini düşünüyor,
-M12  450.33- 451.70 benz 1.00 | terliyor,
-M12  451.88- 453.23 benz 1.00 | kekeleyerek itiraz ediyor
-SON OKUMA M12: 453.23 yerine 453.71 (benzerlik 1.00 -> 1.00)
-M12  453.71- 455.25 benz 1.00 | ve sonunda soruyor.
-M12  455.85- 457.28 benz 0.95 | sorumluluğunu kim alacak?
-      atlanan: Bunun
-M13  458.50- 460.15 benz 0.98 | Deneyici sorumluluk bende diyor
-SON OKUMA M13: 459.87 yerine 460.87 (benzerlik 0.94 -> 0.94)
-M13  460.87- 462.16 benz 1.00 | ve adam devam ediyor.
-M13  462.56- 464.14 benz 1.00 | 270 volt,
-M13  464.24- 465.15 benz 1.00 | 300 volt.
-SON OKUMA M13: 465.45 yerine 466.16 (benzerlik 1.00 -> 1.00)
-M13  466.16- 468.09 benz 1.00 | Yan odadan çığlıklar geliyor.
-SON OKUMA M14: 470.95 yerine 473.39 (benzerlik 0.77 -> 0.90)
-M14  473.39- 477.40 benz 0.96 | 330 volttan sonrası hiç bir ses gelmiyor
-SON OKUMA M14: 477.01 yerine 477.62 (benzerlik 1.00 -> 1.00)
-M14  477.62- 479.85 benz 1.00 | öğrenci artık cevap vermiyor
-SON OKUMA M14: 490.94 yerine 492.28 (benzerlik 0.99 -> 0.99)
-M14  492.28- 495.50 benz 0.97 | Deneyici cevap vermeyi de yanlış saymanı söylüyor.
-      atlanan: deneyci cevap vermemeyi de yanlış saymalarını söylüyor deneyci cevap vermemeyi de yanlış saymanı söylüyor.
-M14  496.13- 499.25 benz 1.00 | Yani sessizliğe şok vermeye devam ediyorsun.
-UZUN! M15 6.3 sn / 8 kelime: içinde ikinci okuma olabilir
-M15  518.05- 524.31 benz 0.93 | Mirgrim bu deneyi 40 psikiyatristi anlattı ve sordu,
-      atlanan: Milgram bu deneyi kırk Milgram bu deneyi kırk bisikletçisi de anlattı. Milgram bu deneyi kırk bisikletçisi de anlattı ve sordu. Sizce insanların kaçı sonuna kadar gider?
-M15  523.92- 527.55 benz 1.00 | sizce insanların kaçı sonuna kadar gider.
-M15  527.22- 529.85 benz 1.00 | Tahminleri neredeyse aynıydı.
-M15  529.60- 531.53 benz 1.00 | Binde bir.
-M15  546.45- 551.27 benz 1.00 | yani ancak gerçekten hasta bir ruh, bir sadist
-      atlanan: Yani ancak gerçekten hasta bir ruh. Bir sadist belki. belki. Yani ancak gerçekten, yani ancak gerçekten hasta bir ruh. Yani
-SON OKUMA M16: 551.51 yerine 552.78 (benzerlik 0.67 -> 1.00)
-M16  552.78- 553.66 benz 1.00 | Sonuç
-      atlanan: belki.
-SON OKUMA M16: 553.43 yerine 553.85 (benzerlik 0.89 -> 0.89)
-M16  553.85- 555.81 benz 0.94 | 45 kişiden 26'sı,
-SON OKUMA M16: 570.37 yerine 571.23 (benzerlik 0.78 -> 1.00)
-UZUN! M16 3.6 sn / 3 kelime: içinde ikinci okuma olabilir
-M16  571.23- 574.81 benz 0.72 | 65 3
-      atlanan: yani %65, 3'te ikisi kalbinden şikayet eden ve artık Sesi çıkmayan bir adama en son düğmeye x sonuç 45 kişiden 26
-SON OKUMA M16: 586.77 yerine 591.21 (benzerlik 1.00 -> 1.00)
-M16  591.21- 601.97 benz 1.00 | 3'te ikisi kalbinden şikayet eden ve artık sesi çıkmayan bir adama en son düğmeye xx x düğmesine kadar bastı
-      atlanan: kişiden 2 3 kişiden ikisi kalbinden şikayet eden ve artık sesi çıkmayan bir adama en son düğmeye x xx x düğmesine kadar bastı
-SON OKUMA M16: 607.64 yerine 608.99 (benzerlik 0.99 -> 0.99)
-M16  608.99- 612.10 benz 0.99 | Deneyici durdurana kadar üç kez üst üste.
-      atlanan: Deneyici durdurana kadar üç kez üst üste.
-M17  612.57- 614.50 benz 1.00 | Bunlar canavar değildi.
-M17  614.95- 618.01 benz 1.00 | Postacıydı, öğretmendi, satıcıydı.
-M17  617.65- 621.29 benz 1.00 | Akşam evlerine dönüp çocuklarıyla yemek yiyen insanlardı.
-SON OKUMA M17: 627.48 yerine 630.53 (benzerlik 1.00 -> 1.00)
-M17  630.53- 636.50 benz 0.98 | ve bu sonuç o yıllarda herkesin hakkındaki bir soruya korkunç bir cevap gibi görünüyordu
-      atlanan: Ve bu sonuç o yıllarda herkesin aklındaki bir soruya korkunç bir cevap gibi görünüyordu.
-SON OKUMA M18: 642.03 yerine 643.93 (benzerlik 0.98 -> 0.98)
-M18  643.93- 649.71 benz 1.00 | çünkü bu deneyler başladığında okyanusun Öbür yanında bir dava sürüyordu.
-      atlanan: çünkü bu deneyler başladığında okyanusun öbür
-SON OKUMA M18: 651.72 yerine 653.31 (benzerlik 0.83 -> 1.00)
-M18  653.31- 658.31 benz 0.89 | 1961 Kudüs Can bir
-      atlanan: 1960
-M18  658.31- 662.75 benz 0.95 | kabinin içinde gözlüklü kel sıradan görünüşlü bir adam oturuyor.
-M18  663.10- 664.98 benz 1.00 | Adolf Eichmann
-      atlanan: Adı
-SON OKUMA M18: 704.83 yerine 705.67 (benzerlik 0.95 -> 0.95)
-M18  705.67- 712.25 benz 1.00 | Naz -ı Almanya'sında milyonlarca Yahudi 'nin ölüm kamplarına taşınmasını organize eden adam.
-      atlanan: Can bir kabinin içinde gözlüklü kel sıradan görünüşlü. Can bir kabinin içinde gözlüklü kel sıradan görünüşlü bir adam oturuyor. Adolf Ehmann Can bir kabinin içinde gözlüklü, kel sıradan görünüşlü bir adam oturuyor. Nazi Almanya'sında milyonlarca Yahudi 'nin ölüm kamplarına taşınmasını organize.
-SON OKUMA M19: 725.20 yerine 726.02 (benzerlik 1.00 -> 1.00)
-M19  726.02- 729.43 benz 1.00 | Davayı bir dergi için izleyen bir filozof var.
-      atlanan: Davayı bir dergi için izleyen bir filozof var.
-M19  739.30- 740.40 benz 1.00 | Hannah Arendt
-      atlanan: Hannah Arendt Hannah Arendt Davayı bir dergi için izleyen bir filozof var.
-M19  741.44- 743.60 benz 1.00 | Arendt bir canavar görmeyi bekliyordu.
-M19  743.85- 747.16 benz 0.95 | Karşısındaysa bir çok yoruma göre bir memur buldu.
-M19  757.29- 763.72 benz 1.00 | Kalıp cümlelerle konuşan kariyerini düşünen görevini iyi yapmaktan söz eden bir memur.
-      atlanan: Kalıp cümlelerle düşün. Kalıp cümlelerle konuşan kariyerini düşünen görevini iyi yapmaktan söz eden bir memur.
-M19  764.26- 766.33 benz 0.94 | Ehman 'ın savunması basitti.
-M19  773.26- 775.27 benz 0.93 | Emir aldım, emirleri uyudum.
-      atlanan: Emir aldım, emirleri uyudum. Ehman 'ın savunması basitti.
-M20  785.35- 789.75 benz 0.95 | Erint bunu daha sonra yazdığı kitapta bir kavramla anlattı.
-      atlanan: Erint bunu, Erint bunu daha sonra yazdığı kitapta bir kavramla anlattı.
-M20  805.90- 807.79 benz 1.00 | Kötülüğün sıradanlığı
-      atlanan: Kötülüğün sıradanlığı en büyük. Erint bunu daha sonra yazdığı bir kitapla... Aaron's bunu daha sonra yazdığı kitapta bir kavramla anlattı.
-SON OKUMA M20: 824.25 yerine 830.84 (benzerlik 1.00 -> 1.00)
-M20  830.84- 834.55 benz 1.00 | En büyük kötülükler kötü olmaya karar vermiş insanlardan değil
-      atlanan: en büyük kötülükler kötü olmaya karar vermiş insanlardan değil. Aaron's bunu daha sonra yazdığı kitapta bir kavramla anlattı. Kötülüğün sıradanlığı
-SON OKUMA M20: 880.55 yerine 881.14 (benzerlik 1.00 -> 1.00)
-M20  881.14- 884.41 benz 1.00 | Düşünmeyi bırakmış sıradan insanlardan çıkabilir
-      atlanan: düşünmeyi bırakmış sıradan insanlardan çıkabilir. En büyük kötülükler kötü olmaya karar vermiş insanlardan değil düşünmeyi bırakmış sıradan insanlardan çıkabilir. Ve Milgram, en büyük kötülükler kötü olmaya karar vermiş insanlardan değil. Düşünmeyi bırakmış sıradan insanlardan çıkabilir. En büyük kötülükler kötü olmaya karar vermiş. En büyük kötülükler kötü olmaya karar vermiş insanlardan en büyük kötülükler kötü olmaya karar vermiş insanlardan değil.
-M21  893.97- 898.06 benz 0.99 | ve Milgram 'ın laboratuarı tam da bunu kanıtlamış gibi görünüyordu.
-      atlanan: ve Milgram 'ın laboratu ve Milgram 'ın
-M21  923.16- 929.10 benz 1.00 | emir verildiğinde sıradan insanların üçte ikisi bir yabancıyı öldürebilecek kadar ileri gidiyordu.
-      atlanan: Emir verildiğinde sıradan insanların üçte ikisi bir yabancıyı öldürebilecek kadar emir verildiğinde sıradan insanların üçte ikisi bir yabancıyı öldürebilecek kadar ileri gidiyordu. ve Mirgram 'ın laboratuarı tam da bunu kanıtlamış gibi görünüyordu.
-SON OKUMA M21: 928.85 yerine 933.14 (benzerlik 1.00 -> 1.00)
-M21  933.14- 935.46 benz 1.00 | Bu sonuç ders kitaplarına girdi,
-M21  935.68- 937.51 benz 1.00 | yıllarca böyle anlatıldı
-SON OKUMA M21: 937.11 yerine 937.43 (benzerlik 1.00 -> 1.00)
-M21  937.11- 938.93 benz 1.00 | ama dikkatli bakalım.
-SON OKUMA M22: 945.48 yerine 946.74 (benzerlik 0.99 -> 0.99)
-M22  946.74- 950.18 benz 0.99 | Hatırlıyor musun? Deneyicinin dört cümlesi vardı.
-      atlanan: Hatırlıyor musun? Deneyicinin dört cümlesi vardı. İlküçü birer...
-SON OKUMA M22: 949.93 yerine 950.74 (benzerlik 1.00 -> 1.00)
-M22  950.74- 952.70 benz 1.00 | ilk üçü birer ricaydı.
-SON OKUMA M22: 952.47 yerine 952.95 (benzerlik 0.83 -> 1.00)
-M22  952.95- 955.45 benz 1.00 | Dördüncüsü ise düpedüz bir emir.
-M22  955.68- 957.70 benz 1.00 | Başka seçeneğiniz yok.
-SON OKUMA M22: 961.63 yerine 962.71 (benzerlik 0.97 -> 1.00)
-M22  962.71- 967.15 benz 1.00 | 2009'da psikolog Jerry Burger deneyi yeniden yaptı.
-      atlanan: 2009'da psikolog Jerry Burger,
-M22  982.75- 985.91 benz 1.00 | etik kurallar yüzünden 150 voltta durdurdu
-      atlanan: Etik kurallar yüzünden 50 voltta durdurdu. 2009'da psikolog Jerry Burger, 2009'da psikolog Jerry Burger deneyi yeniden yaptı
-SON OKUMA M22: 985.75 yerine 986.31 (benzerlik 1.00 -> 1.00)
-M22  986.31- 988.67 benz 1.00 | sonuç yine çarpıcıydı
-M22  988.67- 992.62 benz 0.91 | katılımcıların %75 'i o sınırı geçmeye hazırdı
-SON OKUMA M22: 1001.52 yerine 1006.71 (benzerlik 0.97 -> 0.97)
-M22 1006.71-1009.63 benz 1.00 | Ama burger ve arkadaşları bir şeye daha baktı
-      atlanan: ama burger ve arkadaşları bir şeye daha baktı ama burger ve arkadaşları bir şeye daha baktı
-SON OKUMA M22: 1009.35 yerine 1009.92 (benzerlik 1.00 -> 1.00)
-M22 1009.92-1011.80 benz 1.00 | hangi cümleden sonra durdular
-SON OKUMA M22: 1022.81 yerine 1023.57 (benzerlik 1.00 -> 1.00)
-M22 1023.57-1025.06 benz 1.00 | ve şunu buldular
-      atlanan: ve şunu buldular o deneyde dördüncü cümleyi duyana kadar ama burger ve arkadaşları bir şeye daha baktı hangi cümleden sonra durdular
-M22 1057.80-1061.36 benz 1.00 | o deneyde dördüncü cümleyi duyanların hiç biri devam etmedi,
-      atlanan: o deneyde dördüncü cümleyi Duyanların hiçbiri devam etmedi. Hiçbiri. Ama Burger ve arkadaşları bir şeye daha baktı. Hangi cümleden sonra durdular. Ve şunu buldular. O deneyde dördüncü cümleyi duyanların hiçbiri devam etmedi. Hiçbiri. Ve şunu buldular. O deneyde dördüncü cümleyi duyanların hiçbiri devam etmedi. Hiçbiri. Ve şunu buldular,
-M22 1061.86-1063.59 benz 1.00 | hiç biri.
-M23 1063.68-1066.42 benz 0.99 | Migram 'ın kendi kayıtlarında da bunu görüyoruz.
-M23 1089.53-1093.67 benz 0.93 | Bu adama devam etmeniz şart derdinde verdiği cevaba bir bakın.
-      atlanan: Bu adama devam etmeniz şart dendiğinde verdiği cevabı bir bakın. Migram 'ın kendi kayıtlarında da bunu görüyoruz. Bu adama devam etmeniz şart dendiğinde verdiği cevabı bir bakın. Milgram 'ın kendi kayıtlarında da bunu görüyoruz. Milgram 'ın kendi kayıtlarında da bunu görüyoruz.
-M24 1104.76-1108.73 benz 0.98 | İnsanlar düz bir emri o kadar kolay itaat etmiyordu.
-      atlanan: İnsanlar düz bir emre o kadar kolay itaat et. İnsanlar düz bir emre o kadar kolay itaat.
-M24 1124.88-1130.49 benz 1.00 | Başka seçeneğin yok dendiği anda aslında bir seçenekleri olduğunu hatırlıyorlardı.
-      atlanan: Başka seçeneğin yok dendiği anda aslında bir seçenekleri olduğunu hatırlıyorlardı. İnsanlar düz bir emri o kadar kolay itaat etmiyordu.
-SON OKUMA M24: 1147.94 yerine 1149.26 (benzerlik 0.94 -> 0.94)
-M24 1149.26-1154.58 benz 0.95 | Milgrim deneyi onlarca farklı biçimde denendi ve sonuçlar hep oynadı.
-      atlanan: Milgrim deneyi onlarca farklı biçimde denendi ve sonuçlar oynadı.
-SON OKUMA M24: 1158.93 yerine 1169.93 (benzerlik 0.94 -> 0.94)
-M24 1169.93-1177.19 benz 0.95 | Deneyci odadan çıkıp talimatları telefondan verdiğinde sonuna kadar gidenler %20 civarına kadar düştü.
-      atlanan: Deneyici odadan çıkıp talimatları telefondan verdiğinde
-UZUN! M24 10.1 sn / 15 kelime: içinde ikinci okuma olabilir
-M24 1212.67-1222.78 benz 0.89 | Deney görkemli ye yıl üniversitesinden çıkarılıp başka bir şehirde salaç bir ofisi taşındığında yarıya yakına indi
-      atlanan: Deney görkemli yeyildan, Deney görkemli yeyildan, Deney görkemli yeyildi üniversitesinden çıkarılıp başka bir şehirdeki salaş bir ofise taşındığında yarı yarı Deney görkemli yeyildi üniversitesinden çıkarılıp başka bir şehirde salaş bir ofise taşındığında yarıya yakına indi Deney görkemli ye yıl üniversitesinden çıkarılıp başka bir şehirde salaç bir ofisi taşındığında yarıya yakına indi
-SON OKUMA M24: 1255.12 yerine 1257.33 (benzerlik 1.00 -> 1.00)
-M24 1257.33-1266.16 benz 0.98 | İki başka öğretmen aslında onlar da oyuncu, isyan edip masadan kalktığındaysa sonuna kadar giden neredeyse kimse kalmadı,
-      atlanan: İki başka öğretmen İki başka öğretmen aslında onlar da oyuncu. İki başka öğretmen aslında onlar da oyuncu. İki başka öğretmen aslında onlar da oyuncu. İsyan edip, aslında onlar da oyuncu. İsyan edip masadan kalktığındaysa sonuna kadar giden neredeyse kimse kalmadı.
-M24 1266.35-1267.55 benz 1.00 | yüzde on.
-SON OKUMA M25: 1280.61 yerine 1282.84 (benzerlik 1.00 -> 1.00)
-M25 1282.84-1285.44 benz 1.00 | Peki devam edenleri ne devam ettirdi?
-      atlanan: Peki devam edenleri ne devam ettirdi? Psikologlar Alex Haslam ve Stephen Ray.
-M25 1294.24-1298.83 benz 0.96 | Psikologlar Alex Haslam ve Stephen Ryher 'a göre cevap şu.
-      atlanan: Psikologlar Alex Haslam ve Stephen Ryher 'a göre cevap şu. İnsanlara
-SON OKUMA M25: 1308.11 yerine 1308.88 (benzerlik 1.00 -> 1.00)
-M25 1308.88-1312.17 benz 1.00 | İnsanlar bir emre değil, bir amaca bağlanıyordu.
-      atlanan: İnsanlar bir emre değil, bir amaca bağlanıyordu. Psikologlar Alex Haslam ve Stephen Ryher 'a göre cevap şu.
-M25 1331.61-1339.39 benz 0.97 | 'ın, bilimin, insanlığa faydalı bir araştırmanın parçası olduklarını inandıkları sürece devam ettiler.
-      atlanan: Ye yılın bilimin insanlığa faydalı bir araştırmanın parçası olduklarını inandıkları sürece devam ettiler. Ye yılın bilimin insanlığa faydalı bir araştırmanın parçacık... Yeğıl
-SON OKUMA M25: 1338.53 yerine 1339.32 (benzerlik 1.00 -> 1.00)
-M25 1338.96-1341.29 benz 1.00 | Bu yoruma itiraz edenler de var
-M25 1347.33-1351.41 benz 1.00 | ama verilerde bir şey dikkat çekiyor.
-      atlanan: ama verilerde bir şey dikkat çekiyor. Deneyci, bilimden söz ettiğinde
-UZUN! M25 6.7 sn / 8 kelime: içinde ikinci okuma olabilir
-M25 1351.10-1357.75 benz 0.98 | Deneyci, bilimden söz ettiğinde etkileydi. Emir verdiğinde değil.
-M26 1356.98-1360.51 benz 1.00 | Bir de işin öbür yüzü var.
-M26 1360.08-1364.93 benz 0.98 | Avustralyalı psikolog Cina Perry, Milgram 'ın arşivine girdi.
-UZUN! M26 5.0 sn / 5 kelime: içinde ikinci okuma olabilir
-M26 1364.58-1369.55 benz 1.00 | Kayıtları dinledi. Katılımcıların mektuplarını okudu.
-M26 1368.99-1375.85 benz 1.00 | Perry 'ye göre katılımcıların yaklaşık yarısı şokların gerçek olduğuna inanmamıştı bile.
-M26 1375.30-1380.33 benz 0.95 | Yani o %65 sanıldığı kadar sağlam bir rakam değil.
-M27 1379.79-1383.07 benz 1.00 | Peki bu deney çöpe mi atılmalı?
-M27 1382.68-1383.73 benz 1.00 | Bence hayır.
-M27 1383.73-1388.33 benz 0.97 | çünkü bence asıl korkunç olan şey tam da burada.
-M27 1387.81-1391.23 benz 1.00 | Bize hep kötülüğün emirden doğduğu anlatıldı
-M27 1391.23-1394.81 benz 1.00 | ama bu kayıtlar başka bir şey söylüyor.
-M27 1394.32-1397.59 benz 1.00 | Bu insanlar kötü olmak istemedi,
-SON OKUMA M27: 1463.59 yerine 1463.97 (benzerlik 1.00 -> 1.00)
-M27 1463.97-1465.38 benz 0.97 | iyi olmak istedim.
-      atlanan: iyi olmak istedi. Bilime yardım etmek, işini düzgün yapmak, karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi. Bilime yardım... Ama bu kayıtlar bize başka bir şey söylüyor. Ama bu kayıtlar bize başka bir şey söylüyor. Bu insanlar kötü olmak istemedi, iyi olmak istedi. Bilime yardım etmek, bilime yardım etmek, işini düzgün yapmak, karşısındaki saygın adamı hayal kırıklığına uğratmamak, ama bu insanlar kötü olmak istemedi, iyi olmak istedim. Bilime yardım etmek, işini düzgün yapmak, karşısındaki saygın hayal… Ama bu insanlar kötü… Bu insanlar kötü olmak istemedi, iyi olmak istedim. Bilime yardım etmek, bu insanlar kötü olmak istemedi,
-M27 1502.53-1509.31 benz 1.00 | Bilime yardım etmek, işini düzgün yapmak. Karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi.
-      atlanan: Bilime yardım etmek. İşini düzgün yapmak. Karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi. Bilime yardım etmek. İşini düzgün yapmak. Karşısındaki sayg... Bilime yardım etmek. Lan sus! Bilime yardım etmek. Bilime yardım etmek. İşini düzgün yapmak. karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi. Bence o düğmeye bastıran şey emir değil.
-M27 1510.16-1514.12 benz 1.00 | Bence o düğmeye bastıran şey emir değil, iyi niyetti.
-M27b 1514.43-1518.92 benz 0.96 | İlginçtir. Aynı şey Ehman için de söyleniyor.
-SON OKUMA M27b: 1535.25 yerine 1536.32 (benzerlik 0.96 -> 0.94)
-M27b 1536.32-1545.48 benz 0.94 | dava'dan önce argentin'de verdiği sonradan ortaya çıkan bent kayıtlarında Eyhm 'in emir kulu bir memur gibi konuşmuyor
-      atlanan: davadan önce argentin'de verdiği, sonra da ortaya çıkan bent kadın kayıtlarında Eyhm 'inin Emir Kulu davadan önce argentin'de verdiği, ben trướcinden ortaya çıkan bent kayıtlarında Eyhm 'in emir kulu bir memur gibi konuşmuyorsun
-SON OKUMA M27b: 1551.93 yerine 1553.44 (benzerlik 1.00 -> 1.00)
-M27b 1553.44-1558.54 benz 1.00 | yaptığına inanan hatta pişman olmadığını söyleyen biri gibi konuşuyor.
-      atlanan: Yaptığına inanan hatta pişman olmadığını söyleyen biri gibi konuşuyor. Yani belki de Arrant
-SON OKUMA M27b: 1573.07 yerine 1573.91 (benzerlik 0.94 -> 0.94)
-UZUN! M27b 11.1 sn / 13 kelime: içinde ikinci okuma olabilir
-M27b 1573.91-1585.01 benz 0.94 | Yani belki de Arranton Memru da emirle değil bir inançla hareket ediyordu.
-      atlanan: Yani belki de Arrant 'ın memuru yani belki de Arrant 'ın memuru da yani belki de Arrant 'ın memuru da emirle değil bir inançla hareket ediyordu.
-SON OKUMA M28: 1579.11 yerine 1585.73 (benzerlik 1.00 -> 1.00)
-M28 1585.73-1588.47 benz 1.00 | Ve burada eski bir soruya geliyoruz.
-M28 1588.80-1591.75 benz 1.00 | Başka seçeneğim yoktu cümlesi doğru olabilir mi?
-M28 1622.35-1625.86 benz 0.95 | Fransız filozof John Paul Sartre 'a göre hayır.
-      atlanan: Fransız Filozof, Jean -Paul Sartre 'ye göre Fransız Filozof, Jean -Paul Sartre 'ye göre Fransız Filozof, Jean -Paul Sartre 'ye göre Hayır, Sartre 'ye göre Ve burada eski bir soruya geliyor Ve burada eski bir soruya geliyoruz Başka seçeneğim yoktu cümlesi doğru olabilir mi?
-M28 1626.36-1629.78 benz 1.00 | Sartre 'a göre insan seçmekten kaçamaz.
-M28 1630.48-1631.90 benz 0.95 | Seçmemekte bir seçimdir.
-SON OKUMA M28: 1647.70 yerine 1650.12 (benzerlik 0.94 -> 0.97)
-M28 1650.12-1654.25 benz 0.97 | başka çarem yoktu dediğimiz anlarda kendimizi kandırırız.
-      atlanan: Başka çarem yoktu. Başka çarem yoktu dediğimiz anlarda kendimizi kandırırız. Başka çarem yoktu dediğimiz anlarda kendimizi kandırırız. Sartr
-M28 1657.56-1661.07 benz 0.93 | Sartr buna kötü niyetler,
-      atlanan: Sartr buna bir kötü niyetler,
-M28 1661.57-1667.33 benz 0.97 | özgürlüğümüzün yükünden kaçmak için kendimizi bir eşya gibi bir çarkın dişlisi gibi öslemek.
-SON OKUMA M29: 1672.25 yerine 1673.94 (benzerlik 0.85 -> 0.85)
-M29 1673.94-1676.90 benz 0.85 | bu kanalın adı da tam bu soru ile ilgili.
-      atlanan: Bu kanalın adı da tam bu soru ile ilgili. Milattan önce
-M29 1677.62-1679.42 benz 0.90 | Milattan önce 104.
-M29 1687.47-1690.60 benz 0.99 | Atina 'yı 30 kişilik bir yönetimi yönetiyor.
-      atlanan: Atina 'yı 30 kişilik bir yönetimi yönetiyor. Tarihi
-M29 1691.09-1693.69 benz 1.00 | Tarih onlara 30 tiran diyor.
-M29 1694.13-1697.43 benz 1.00 | Bir gün Sokratesi ve 4 kişiyi daha çağırıyorlar.
-SON OKUMA M29: 1697.09 yerine 1698.00 (benzerlik 0.84 -> 1.00)
-M29 1698.00-1698.98 benz 1.00 | emir açık
-SON OKUMA M29: 1698.71 yerine 1699.45 (benzerlik 0.94 -> 0.97)
-M29 1699.45-1702.75 benz 1.00 | salam ise gidin leon adında bir adamı getirin
-SON OKUMA M29: 1702.61 yerine 1703.22 (benzerlik 1.00 -> 1.00)
-M29 1703.22-1704.87 benz 1.00 | leon idam edilecek
-M30 1704.79-1707.21 benz 1.00 | dört kişi gidiyor
-SON OKUMA M30: 1706.89 yerine 1707.36 (benzerlik 0.93 -> 0.95)
-M30 1707.36-1709.26 benz 0.98 | Sokrat esse evine dönüyor
-SON OKUMA M30: 1709.05 yerine 1709.98 (benzerlik 0.98 -> 0.98)
-M30 1709.98-1714.13 benz 1.00 | platonun aktardığına göre Sokrat es bunu mahkemede şöyle anlatıyor
-SON OKUMA M30: 1717.30 yerine 1718.28 (benzerlik 1.00 -> 1.00)
-M30 1718.28-1722.98 benz 0.98 | o yönetim kısa süre sonuna yıkılmasaydı belki bu yüzden öldürülecektim
-      atlanan: o yönetim kısa süre
-M30 1728.95-1733.14 benz 1.00 | Birkaç yıl sonra bu kez başka bir mahkeme onu ölüme mahkum etti.
-      atlanan: Birkaç yıl sonra bu kez başka bir mahkeme onu ölüme mahkum etti.
-M30 1733.51-1736.90 benz 0.97 | Kaçma imkanı varken kaçmadı ve baldırını içti.
-M30 1741.32-1744.25 benz 0.96 | Sokratese de başka bir seçeneğin yok dendi.
-      atlanan: Sokrateste başka bir seçeneğim.
-M30 1744.64-1749.07 benz 0.94 | Oysa bir seçeneği olduğunu biliyordu.
-SON OKUMA M31: 1753.63 yerine 1755.72 (benzerlik 1.00 -> 1.00)
-M31 1755.72-1758.07 benz 1.00 | Videonun başındaki soruya dönelim
-      atlanan: Videonun başındaki soruya dönelim. Duvarın arkasında bir yabancı
-M31 1758.22-1764.44 benz 1.00 | Duvarın arkasında bir yabancı Önünde bir düğme Yanında beyaz önlüklü bir adam
-M31 1764.17-1766.47 benz 1.00 | Basar mıydın?
-M31 1767.19-1769.01 benz 1.00 | Belki de soru yanlıştı
-SON OKUMA M31: 1768.71 yerine 1769.56 (benzerlik 1.00 -> 1.00)
-M31 1769.56-1770.94 benz 1.00 | Asıl soru şu
-SON OKUMA M31: 1770.63 yerine 1771.55 (benzerlik 1.00 -> 1.00)
-M31 1771.55-1774.38 benz 1.00 | Sana o düğmeye bastıracak şey ne olurdu?
-M31 1774.58-1778.15 benz 1.00 | Bir emir mi? Yoksa inandığın bir amaç mı?
-M32 1778.80-1782.34 benz 1.00 | Bugün kimse bize elektrik düğmesi uzatmıyor
-SON OKUMA M32: 1781.99 yerine 1782.62 (benzerlik 1.00 -> 1.00)
-M32 1782.62-1786.49 benz 1.00 | ama hepimizin hayatında bir beyaz önlüklü adam var.
-M32 1787.19-1793.07 benz 1.00 | Bir patron, bir öğretmen, bir aile büyüğü, bir dava, bir kalabalık.
-SON OKUMA M32: 1796.52 yerine 1797.73 (benzerlik 1.00 -> 1.00)
-M32 1797.73-1799.90 benz 1.00 | herkes böyle yapıyor diyen bir ses.
-      atlanan: Herkes böyle yapıyor diyen bir ses,
-M32 1800.54-1803.64 benz 1.00 | Ve hepimiz zaman zaman o cümleyi kurarız.
-M32 1803.74-1806.69 benz 1.00 | Başka seçeneğim yoktu.
-SON OKUMA M33: 1805.57 yerine 1806.18 (benzerlik 1.00 -> 1.00)
-M33 1806.13-1811.01 benz 1.00 | Milgram 'ın deneyinde durmayı başaranlar kahraman değildi.
-M33 1810.86-1813.25 benz 0.96 | Onlar da sıralan insanlardı.
-M33 1812.93-1816.99 benz 0.91 | Tek farkları bir yandırıp kendilerini şunu sormalıydı.
-M33 1817.38-1819.81 benz 1.00 | Bu düğmeye basan kim?
-M33 1819.21-1822.58 benz 1.00 | Ben mi yoksa bana söylenen mi?
-M33 1822.73-1824.59 benz 0.94 | Dürüstçe sor kendini.
-M33 1825.36-1828.09 benz 1.00 | Senin hayatında başka seçeneğin yok diyen kim?
-UZUN! M33 5.5 sn / 5 kelime: içinde ikinci okuma olabilir
-M33 1844.50-1849.99 benz 1.00 | Ve sen gerçekten seçeneksiz misin?
-      atlanan: Ve sen gerçekten seçeneksiz misin? Senin hayatında başka seçeneğin yok diyen, senin hayatında başka seçeneğin yok diyen kim? Ve sen gerçekten seçeneksiz misin?
-çıkarılan kırıntılar (ham kayıtta): [(51.44, 51.5), (173.71, 173.75), (354.84, 354.89), (573.57, 573.62), (574.65, 574.81), (1553.55, 1553.63), (1583.84, 1584.01), (1718.39, 1718.52)]
-birleştirilen bitişik cümleler (ham kayıtta): [2.9, 4.33, 9.94, 52.08, 53.26, 90.41, 93.78, 128.8, 168.24, 200.16, 206.44, 253.46, 254.52, 255.33, 261.42, 321.62, 324.77, 354.73, 364.87, 367.16, 373.09, 419.29, 422.17, 423.41, 424.63, 450.33, 451.88, 464.24, 477.62, 523.92, 527.22, 529.6, 553.85, 617.65, 658.31, 743.85, 935.68, 937.11, 952.95, 955.68, 988.67, 1266.35, 1338.96, 1351.1, 1360.08, 1364.58, 1368.99, 1375.3, 1382.68, 1383.73, 1387.81, 1391.23, 1394.32, 1707.36, 1758.22, 1764.17, 1774.58, 1803.74, 1810.86, 1812.93, 1819.21, 1822.73]
-çıkarılan nefes/gürültü (ham kayıtta): [(79.56, 79.8), (94.07, 94.27), (129.0, 129.2), (166.35, 166.57), (173.33, 173.57), (239.63, 240.05), (439.48, 439.71), (518.61, 518.96), (519.12, 519.33), (527.22, 527.42), (612.88, 613.07), (1348.15, 1348.38), (1369.15, 1369.43), (1380.28, 1380.49), (1779.32, 1779.59)]
+ifade 790, tutulan 274, süre 785.9 sn, blok 34
+ATILDI (metinde yok 0.46)    0.08-   0.59 | Altyazı M .K.
+TUTULDU    1.35-   2.21 [0-3 1.00] M01 | Bir yabancı düşün.  <=> bir yabanci dusun
+TUTULDU    3.02-   4.14 [3-6 1.00] M01 | Onu hiç tanımıyorsun.  <=> onu hic tanimiyorsun
+TUTULDU    4.89-   7.65 [6-13 0.98] M01 | Duvarın öbür tarafında bir sandalye bağlı oturuyor.  <=> duvarin obur tarafinda bir sandalyeye bagli oturuyor
+TUTULDU    8.41-   9.45 [13-17 1.00] M01 | Önünde bir düğme var.  <=> onunde bir dugme var
+TUTULDU   10.30-  12.43 [17-22 0.94] M01 | Her bassında ona elektrik veriyorsun.  <=> her bastiginda ona elektrik veriyorsun
+ATILDI (kelime yok)       12.82-  12.85
+TUTULDU   13.15-  15.29 [22-29 0.96] M01 | ve her seferinde voltage biraz daha artıyor.  <=> ve her seferinde voltaj biraz daha artiyor
+TUTULDU   16.56-  18.61 [29-35 0.91] M01 | yanındaki beyaz önlükte bir adam duruyor.  <=> yaninda beyaz onluklu bir adam duruyor
+ATILDI (kelime yok)       20.10-  20.21
+ESKİ OKUMA ATILDI        16.56-  18.61 | yanındaki beyaz önlükte bir adam duruyor.
+TUTULDU   20.47-  22.34 [29-35 0.96] M01 | yanında beyaz önlük bir adam duruyor.  <=> yaninda beyaz onluklu bir adam duruyor
+TUTULDU   22.88-  25.73 [35-41 0.94] M01 | Sen durmak istediğinde sana sakin bir sesle  <=> sen durmak istediginde sakin bir sesle
+TUTULDU   26.10-  27.11 [41-45 0.91] M01 | tek cümle söylüyor.  <=> tek bir cumle soyluyor
+TUTULDU   29.19-  29.90 [45-47 0.74] M02 | PASAR MİD  <=> basar miydin
+ATILDI (metinde yok 0.43)   30.52-  31.03 | to the store
+ATILDI (metinde yok 0.48)   33.44-  33.59 | Altyazı M .K.
+ATILDI (geriye kısa/zayıf 0.71)   33.83-  34.92 | Tüm 'e basar mıydın?
+TUTULDU   35.68-  36.27 [47-49 0.88] M02 | Dülüstol  <=> durust ol
+ATILDI (kelime yok)       37.53-  37.63
+TUTULDU   38.84-  40.35 [49-53 1.00] M03 | Çoğumuz hemen hayır deriz.  <=> cogumuz hemen hayir deriz
+TUTULDU   41.18-  41.93 [53-57 1.00] M03 | Ben de öyle dedim.  <=> ben de oyle dedim
+TUTULDU   42.73-  43.83 [57-61 1.00] M03 | Ben öyle biri değilim.  <=> ben oyle biri degilim
+TUTULDU   44.32-  44.97 [61-63 1.00] M03 | Ben dururum.  <=> ben dururum
+TUTULDU   45.98-  50.50 [64-76 0.97] M03 | 1961'de Amerika'da bir psikolog bu soruyu gerçekten sordu.  <=> dokuz yuz altmis birde amerika da bir psikolog bu soruyu gercekten sordu
+TUTULDU   51.79-  52.87 [76-79 1.00] M03 | Kağıt üzerinde değil.  <=> kagit uzerinde degil
+TUTULDU   53.38-  54.46 [79-81 1.00] M03 | gerçek insanlara.  <=> gercek insanlara
+TUTULDU   54.79-  55.65 [81-84 1.00] M03 | Gerçek bir odada.  <=> gercek bir odada
+TUTULDU   56.88-  58.30 [84-89 0.83] M03 | ve yolda da çekilmiş görün.  <=> ve o odada cekilmis goruntuler
+ESKİ OKUMA ATILDI        56.88-  58.30 | ve yolda da çekilmiş görün.
+ESKİ OKUMA ATILDI        54.79-  55.65 | Gerçek bir odada.
+ESKİ OKUMA ATILDI        53.38-  54.46 | gerçek insanlara.
+ESKİ OKUMA ATILDI        51.79-  52.87 | Kağıt üzerinde değil.
+TUTULDU   59.22-  60.70 [76-79 0.97] M03 | kağıt üzerinde değil  <=> kagit uzerinde degil
+TUTULDU   61.40-  62.54 [79-81 1.00] M03 | gerçek insanlara  <=> gercek insanlara
+TUTULDU   62.90-  63.88 [81-84 1.00] M03 | gerçek bir odada  <=> gercek bir odada
+DURAKSIZ TEKRAR (kesilemez)   64.88-  65.81 | Ve o da da...
+TUTULDU   64.88-  65.81 [84-87 0.93] M03 | Ve o da da...  <=> ve o odada
+ESKİ OKUMA ATILDI        64.88-  65.81 | Ve o da da...
+TUTULDU   66.64-  69.76 [84-92 0.99] M03 | ve o odada çekilmiş görüntüler bugün hala duruyor.  <=> ve o odada cekilmis goruntuler bugun hala duruyor
+TUTULDU   70.51-  72.94 [92-98 1.00] M03 | Bu videoyu hazırlarken o görüntüleri izledim.  <=> bu videoyu hazirlarken o goruntuleri izledim
+TUTULDU   73.94-  75.21 [98-100 1.00] M03 | İnsanların yüzlerini.  <=> insanlarin yuzlerini
+TUTULDU   75.56-  76.45 [100-101 1.00] M03 | terlemelerini.  <=> terlemelerini
+TUTULDU   76.83-  77.96 [101-103 0.74] M03 | Pesineli Yülşerini  <=> sinirli guluslerini
+ESKİ OKUMA ATILDI        76.83-  77.96 | Pesineli Yülşerini
+ESKİ OKUMA ATILDI        75.56-  76.45 | terlemelerini.
+ESKİ OKUMA ATILDI        73.94-  75.21 | İnsanların yüzlerini.
+TUTULDU   79.58-  81.32 [98-100 0.99] M03 | İnsanların yüzlerini.  <=> insanlarin yuzlerini
+TUTULDU   81.60-  83.87 [100-103 1.00] M03 | terlemelerini, sinirli gülüşlerini.  <=> terlemelerini sinirli guluslerini
+TUTULDU   84.13-  85.69 [103-107 1.00] M03 | ve şunu fark ettim.  <=> ve sunu fark ettim
+TUTULDU   86.77-  87.90 [107-109 0.90] M03 | Bu hikayeye  <=> bu hikayeyi
+ESKİ OKUMA ATILDI        86.77-  87.90 | Bu hikayeye
+ESKİ OKUMA ATILDI        84.13-  85.69 | ve şunu fark ettim.
+TUTULDU   88.95-  90.01 [103-107 0.99] M03 | Ve şunu fark ettim.  <=> ve sunu fark ettim
+TUTULDU   90.94-  93.30 [107-113 1.00] M03 | Bu hikayeyi hepimiz biraz yanlış biliyoruz.  <=> bu hikayeyi hepimiz biraz yanlis biliyoruz
+TUTULDU   94.09-  96.62 [113-118 1.00] M03 | Videonun sonunda belki cevabın değişmeyecek.  <=> videonun sonunda belki cevabin degismeyecek
+TUTULDU   97.22-  99.31 [118-122 1.00] M03 | Ama sorunun kendisi değişecek.  <=> ama sorunun kendisi degisecek
+TUTULDU  100.35- 100.54 [125-128 0.63] M04 | Altyazı M .K.  <=> altmis bir yazi
+ATILDI (geriye kısa/zayıf 0.63)  101.55- 102.10 | Altyazı M .K.
+ESKİ OKUMA ATILDI       100.35- 100.54 | Altyazı M .K.
+ESKİ OKUMA ATILDI        97.22-  99.31 | Ama sorunun kendisi değişecek.
+ESKİ OKUMA ATILDI        94.09-  96.62 | Videonun sonunda belki cevabın değişmeyecek.
+TUTULDU  103.07- 105.57 [113-118 0.97] M03 | Videonun sonunda belki cevabın değişmeyecek.  <=> videonun sonunda belki cevabin degismeyecek
+TUTULDU  106.32- 108.36 [118-122 1.00] M03 | Ama sorunun kendisi değişecek.  <=> ama sorunun kendisi degisecek
+TUTULDU  110.17- 111.48 [122-126 0.83] M04 | 1961 yazı.  <=> bin dokuz yuz altmis
+TUTULDU  112.01- 113.55 [128-131 1.00] M04 | New Haven, Şehri 'nin.  <=> new haven sehrinin
+ESKİ OKUMA ATILDI       112.01- 113.55 | New Haven, Şehri 'nin.
+ESKİ OKUMA ATILDI       110.17- 111.48 | 1961 yazı.
+TUTULDU  114.54- 115.89 [123-127 0.81] M04 | 1961 yazı  <=> dokuz yuz altmis bir
+TUTULDU  116.45- 119.44 [128-136 0.93] M04 | New Haven şehrinin yarar gazetesinde bir ilan çıkıyor.  <=> new haven sehrinin yerel gazetesinde bir ilan cikiyor
+ATILDI (metinde yok 0.39)  119.84- 120.24 | ıh
+ESKİ OKUMA ATILDI       116.45- 119.44 | New Haven şehrinin yarar gazetesinde bir ilan çıkıyor.
+ESKİ OKUMA ATILDI       114.54- 115.89 | 1961 yazı
+TUTULDU  121.08- 122.70 [122-124 0.83] M04 | BİNDOK  <=> bin dokuz
+ATILDI (kelime yok)      123.07- 123.21
+TUTULDU  123.51- 124.84 [123-127 0.83] M04 | 1961 yazı.  <=> dokuz yuz altmis bir
+TUTULDU  125.53- 128.51 [128-136 1.00] M04 | New Haven şehrinin Yerel Gazetesinde bir ilan çıkıyor.  <=> new haven sehrinin yerel gazetesinde bir ilan cikiyor
+TUTULDU  129.05- 132.74 [136-144 1.00] M04 | hafıza üzerine bilimsel bir araştırma için gönüllü aranıyor.  <=> hafiza uzerine bilimsel bir arastirma icin gonullu araniyor
+TUTULDU  133.78- 135.26 [144-148 1.00] M04 | 1 saatlik katılım için.  <=> bir saatlik katilim icin
+ESKİ OKUMA ATILDI       133.78- 135.26 | 1 saatlik katılım için.
+TUTULDU  136.68- 139.05 [144-151 0.90] M04 | Bir saatlik katılım için 4 ,5 dolar.  <=> bir saatlik katilim icin dort bucuk dolar
+ESKİ OKUMA ATILDI       136.68- 139.05 | Bir saatlik katılım için 4 ,5 dolar.
+TUTULDU  140.97- 142.54 [144-148 0.99] M04 | 1 saatlik katılım için  <=> bir saatlik katilim icin
+TUTULDU  142.83- 144.05 [148-151 0.77] M04 | 4 ,5 dolar.  <=> dort bucuk dolar
+TUTULDU  144.56- 149.82 [151-161 0.81] M04 | İlanı veren Yeğıl Üniversitesinde genç psikolog. Hadi seninle mi yılgırım?  <=> ilani veren yale universitesi nde genc bir psikolog stanley milgram
+ATILDI (metinde yok 0.56)  150.99- 151.62 | Altyazı M .K.
+ATILDI (metinde yok 0.56)  151.86- 152.69 | Altyazı M .K.
+ESKİ OKUMA ATILDI       144.56- 149.82 | İlanı veren Yeğıl Üniversitesinde genç psikolog. Hadi seninle mi yılgırım?
+TUTULDU  153.06- 155.92 [151-159 0.95] M04 | İlanı veren Yeyal Üniversitesi 'nde genç bir psikolog.  <=> ilani veren yale universitesi nde genc bir psikolog
+ATILDI (metinde yok 0.49)  156.50- 157.52 | Sen link mi ilgim?
+ATILDI (kelime yok)      158.58- 158.61
+ESKİ OKUMA ATILDI       153.06- 155.92 | İlanı veren Yeyal Üniversitesi 'nde genç bir psikolog.
+TUTULDU  159.86- 162.85 [151-159 0.94] M04 | İlanı veren Y Yıl Üniversitesi 'nde genç bir psikolog.  <=> ilani veren yale universitesi nde genc bir psikolog
+TUTULDU  163.64- 164.81 [159-161 1.00] M04 | Stanley Milgram  <=> stanley milgram
+TUTULDU  166.37- 168.31 [161-164 1.00] M05 | gelenler sıradan insanlar  <=> gelenler siradan insanlar
+TUTULDU  168.60- 172.79 [164-169 1.00] M05 | Postacılar, öğretmenler, satıcılar, mühendisler, işçiler.  <=> postacilar ogretmenler saticilar muhendisler isciler
+ATILDI (kelime yok)      173.39- 173.49
+TUTULDU  173.72- 175.73 [169-174 0.85] M05 | Laboratuara geldiğinde kriyönlük.  <=> laboratuvara geldiginde seni gri onluklu
+ATILDI (kelime yok)      177.29- 177.43
+ESKİ OKUMA ATILDI       173.72- 175.73 | Laboratuara geldiğinde kriyönlük.
+TUTULDU  177.66- 181.08 [169-177 0.87] M05 | Laboratora geldiğinde GRI yönlüklü bir adam seni karşılıyor.  <=> laboratuvara geldiginde seni gri onluklu bir adam karsiliyor
+ESKİ OKUMA ATILDI       177.66- 181.08 | Laboratora geldiğinde GRI yönlüklü bir adam seni karşılıyor.
+TUTULDU  183.00- 186.71 [169-177 0.90] M05 | Laboratuara geldiğinde gri önlüklü bir adam seni karşılıyor.  <=> laboratuvara geldiginde seni gri onluklu bir adam karsiliyor
+TUTULDU  187.64- 188.82 [177-180 1.00] M05 | deneyi o yönetiyor.  <=> deneyi o yonetiyor
+TUTULDU  189.64- 191.57 [180-185 1.00] M05 | yanında senin gibi gönüllü gelmiş.  <=> yaninda senin gibi gonullu gelmis
+TUTULDU  191.98- 193.89 [185-192 1.00] M05 | Kibar, orta yaşlı bir adam daha var.  <=> kibar orta yasli bir adam daha var
+ATILDI (kelime yok)      194.84- 194.87
+TUTULDU  195.55- 197.03 [192-195 0.95] M06 | Deniyci konuyu anlatıyor.  <=> deneyci konuyu anlatiyor
+TUTULDU  197.76- 200.07 [195-199 1.00] M06 | cezanın öğrenmeye etkisi araştırılıyor.  <=> cezanin ogrenmeye etkisi arastiriliyor
+TUTULDU  200.99- 202.45 [199-202 1.00] M06 | Biriniz öğretmen olacak.  <=> biriniz ogretmen olacak
+TUTULDU  203.06- 204.07 [202-204 1.00] M06 | Diğeri öğrenci.  <=> digeri ogrenci
+ATILDI (kelime yok)      204.76- 204.81
+TUTULDU  205.03- 206.50 [204-207 0.84] M06 | Kura 'yla sıra belirleniyor.  <=> kurayla belirleniyor sen
+TUTULDU  207.34- 208.65 [206-209 0.95] M06 | sen kağıdını açıyorsun.  <=> sen kagidi aciyorsun
+TUTULDU  209.03- 210.22 [209-212 0.65] M06 | ve öğretmen çıkıyor.  <=> ogretmen ogrenciyi yan
+ESKİ OKUMA ATILDI       209.03- 210.22 | ve öğretmen çıkıyor.
+TUTULDU  211.11- 212.93 [210-214 1.00] M06 | öğrenciyi yan odaya götürüyorlar.  <=> ogrenciyi yan odaya goturuyorlar
+TUTULDU  213.66- 215.01 [214-217 0.96] M06 | bir sandalye bağlıyorlar.  <=> bir sandalyeye bagliyorlar
+TUTULDU  215.59- 217.31 [217-221 0.97] M06 | bile yine bir elektrot takıyorlar.  <=> bilegine bir elektrot takiyorlar
+ATILDI (kelime yok)      218.81- 218.84
+ATILDI (kelime yok)      219.11- 219.14
+TUTULDU  219.73- 222.04 [221-226 1.00] M07 | Sonra seni ana odaya alıyorlar.  <=> sonra seni ana odaya aliyorlar
+TUTULDU  222.75- 224.50 [226-231 1.00] M07 | ve önüne bir cihaz koyuyorlar.  <=> ve onune bir cihaz koyuyorlar
+TUTULDU  225.52- 226.35 [231-233 1.00] M07 | Otuz düğme.  <=> otuz dugme
+ESKİ OKUMA ATILDI       225.52- 226.35 | Otuz düğme.
+TUTULDU  227.46- 228.73 [231-233 1.00] M07 | 30 düğme.  <=> otuz dugme
+ESKİ OKUMA ATILDI       227.46- 228.73 | 30 düğme.
+TUTULDU  230.37- 231.13 [231-233 1.00] M07 | 30 düğme.  <=> otuz dugme
+DURAKSIZ TEKRAR (kesilemez)  232.06- 235.74 | 15 volttan başlıyor, 10 meşere 10 meşere artıyor.
+TUTULDU  232.06- 235.74 [233-242 0.93] M07 | 15 volttan başlıyor, 10 meşere 10 meşere artıyor.  <=> on bes volttan basliyor on beser on beser artiyor
+TUTULDU  235.97- 238.24 [242-248 1.00] M07 | 450 volt 'a kadar gidiyor.  <=> dort yuz elli volta kadar gidiyor
+TUTULDU  239.70- 239.93 [249-251 0.61] M07 | Altyazı M .K.  <=> altinda yazilar
+ESKİ OKUMA ATILDI       239.70- 239.93 | Altyazı M .K.
+ESKİ OKUMA ATILDI       235.97- 238.24 | 450 volt 'a kadar gidiyor.
+ESKİ OKUMA ATILDI       232.06- 235.74 | 15 volttan başlıyor, 10 meşere 10 meşere artıyor.
+TUTULDU  240.40- 241.92 [233-237 0.96] M07 | 15 volttan başlıyor.  <=> on bes volttan basliyor
+DURAKSIZ TEKRAR (kesilemez)  242.19- 243.77 | 15 'er 15 'er artıyor.
+TUTULDU  242.19- 243.77 [237-242 1.00] M07 | 15 'er 15 'er artıyor.  <=> on beser on beser artiyor
+TUTULDU  244.49- 246.28 [242-248 1.00] M07 | 450 volt 'a kadar gidiyor.  <=> dort yuz elli volta kadar gidiyor
+TUTULDU  247.04- 249.01 [248-252 0.87] M07 | Cümelerin yanında yazılar var.  <=> dugmelerin altinda yazilar var
+TUTULDU  249.72- 251.25 [252-255 0.93] M07 | hafif şok, güçlüsü.  <=> hafif sok guclu
+ATILDI (kelime yok)      251.94- 251.97
+ESKİ OKUMA ATILDI       249.72- 251.25 | hafif şok, güçlüsü.
+TUTULDU  252.41- 253.17 [252-254 0.99] M07 | hafif şok  <=> hafif sok
+TUTULDU  253.61- 254.26 [254-256 1.00] M07 | Güçlü şok.  <=> guclu sok
+TUTULDU  254.74- 256.16 [256-257 0.74] M07 | tehlike öysük  <=> tehlike
+TUTULDU  256.75- 258.01 [259-262 0.87] M07 | Ve sonda!  <=> ve en sonda
+ESKİ OKUMA ATILDI       256.75- 258.01 | Ve sonda!
+TUTULDU  259.26- 261.36 [259-265 0.95] M07 | ve en sonunda yalnızca 3 harf.  <=> ve en sonda yalnizca uc harf
+DURAKSIZ TEKRAR (kesilemez)  261.92- 263.49 | x x x
+TUTULDU  261.92- 263.49 [265-268 1.00] M07 | x x x  <=> x x x
+TUTULDU  265.64- 266.45 [268-270 0.92] M08 | Görevim basit.  <=> gorevin basit
+TUTULDU  267.53- 268.54 [270-271 0.76] M08 | Öğrenci ekçip.  <=> ogrenciye
+ESKİ OKUMA ATILDI       267.53- 268.54 | Öğrenci ekçip.
+ESKİ OKUMA ATILDI       265.64- 266.45 | Görevim basit.
+TUTULDU  270.03- 270.84 [268-270 0.91] M08 | Görevim basit.  <=> gorevin basit
+TUTULDU  271.98- 274.08 [270-274 0.94] M08 | Öğrenciye kelime çiftlerini okutuyorsun.  <=> ogrenciye kelime ciftleri okuyorsun
+ATILDI (kelime yok)      276.08- 276.15
+ESKİ OKUMA ATILDI       271.98- 274.08 | Öğrenciye kelime çiftlerini okutuyorsun.
+TUTULDU  276.45- 278.60 [270-274 0.96] M08 | öğrenciye kelime çiftlerini okuyorsun.  <=> ogrenciye kelime ciftleri okuyorsun
+ATILDI (kelime yok)      279.03- 279.05
+TUTULDU  279.41- 281.60 [274-280 1.00] M08 | Her yanlış cevapta bir şok veriyorsun.  <=> her yanlis cevapta bir sok veriyorsun
+ATILDI (kelime yok)      281.92- 281.95
+TUTULDU  282.22- 283.90 [280-285 1.00] M08 | ve bir sonraki düğmeye geçiyorsun.  <=> ve bir sonraki dugmeye geciyorsun
+ESKİ OKUMA ATILDI       282.22- 283.90 | ve bir sonraki düğmeye geçiyorsun.
+ESKİ OKUMA ATILDI       279.41- 281.60 | Her yanlış cevapta bir şok veriyorsun.
+ESKİ OKUMA ATILDI       276.45- 278.60 | öğrenciye kelime çiftlerini okuyorsun.
+ESKİ OKUMA ATILDI       270.03- 270.84 | Görevim basit.
+TUTULDU  286.11- 286.88 [268-270 0.88] M08 | Görevim basit.  <=> gorevin basit
+TUTULDU  288.16- 290.15 [270-274 0.97] M08 | öğrenciye kelime çiftlerini okuyorsun.  <=> ogrenciye kelime ciftleri okuyorsun
+TUTULDU  291.19- 293.50 [274-280 1.00] M08 | Her yanlış cevapta bir şok veriyorsun.  <=> her yanlis cevapta bir sok veriyorsun
+TUTULDU  294.04- 295.57 [280-285 1.00] M08 | ve bir sonraki düğmeye geçiyorsun.  <=> ve bir sonraki dugmeye geciyorsun
+ATILDI (kelime yok)      295.83- 295.86
+ATILDI (kelime yok)      296.13- 296.14
+TUTULDU  296.43- 297.89 [285-290 1.00] M08 | sana da örnek olsun diye  <=> sana da ornek olsun diye
+TUTULDU  298.18- 299.84 [290-296 0.89] M08 | 45 V bir şok veriyorlar.  <=> kirk bes voltluk bir sok veriyorlar
+ATILDI (metinde yok 0.51)  300.90- 301.06 | Altyazı M .K.
+ATILDI (kelime yok)      301.80- 301.85
+ESKİ OKUMA ATILDI       298.18- 299.84 | 45 V bir şok veriyorlar.
+ESKİ OKUMA ATILDI       296.43- 297.89 | sana da örnek olsun diye
+TUTULDU  302.17- 303.72 [285-290 0.98] M08 | Sana da örnek olsun diye  <=> sana da ornek olsun diye
+TUTULDU  304.03- 306.04 [290-296 1.00] M08 | 45 voltluk bir şok veriyorlar.  <=> kirk bes voltluk bir sok veriyorlar
+TUTULDU  306.86- 307.56 [296-298 0.96] M08 | Canı yanıyor.  <=> canin yaniyor
+TUTULDU  308.33- 310.56 [298-303 1.00] M08 | artık cihazın gerçek olduğunu biliyorsun.  <=> artik cihazin gercek oldugunu biliyorsun
+ESKİ OKUMA ATILDI       308.33- 310.56 | artık cihazın gerçek olduğunu biliyorsun.
+TUTULDU  311.73- 312.35 [298-299 0.99] M08 | Artık  <=> artik
+TUTULDU  312.73- 314.38 [299-303 1.00] M08 | Cihazın gerçek olduğunu biliyorsun.  <=> cihazin gercek oldugunu biliyorsun
+TUTULDU  315.19- 316.57 [303-308 1.00] M09 | Ama bilmediğin bir şey var.  <=> ama bilmedigin bir sey var
+TUTULDU  317.36- 318.23 [308-311 0.67] M09 | Kur 'a 'yı ilele.  <=> kura hileli iki
+TUTULDU  319.00- 321.30 [310-315 0.88] M09 | İki kağıtta da aslında öğretmen yazıyor.  <=> iki kagitta da ogretmen yaziyor
+TUTULDU  321.83- 323.44 [315-321 0.96] M09 | o kibaradan bir gönüllü değil.  <=> o kibar adam bir gonullu degil
+TUTULDU  323.68- 324.30 [321-323 0.94] M09 | Bi oyuncu!  <=> bir oyuncu
+TUTULDU  325.10- 327.67 [323-330 1.00] M09 | Gerçek hayatta 47 yaşında bir muhasebeci.  <=> gercek hayatta kirk yedi yasinda bir muhasebeci
+TUTULDU  328.41- 329.90 [330-333 0.91] M09 | Beyaz önlüklü adam sağ.  <=> beyaz onluklu adam
+TUTULDU  330.22- 331.60 [335-338 1.00] M09 | lise biyoloji öğretmeni.  <=> lise biyoloji ogretmeni
+ESKİ OKUMA ATILDI       330.22- 331.60 | lise biyoloji öğretmeni.
+ESKİ OKUMA ATILDI       328.41- 329.90 | Beyaz önlüklü adam sağ.
+TUTULDU  333.26- 334.60 [330-334 0.98] M09 | Beyaz önlüklü adam ise...  <=> beyaz onluklu adam ise
+ATILDI (kelime yok)      336.55- 336.59
+ESKİ OKUMA ATILDI       333.26- 334.60 | Beyaz önlüklü adam ise...
+TUTULDU  337.00- 339.93 [330-338 0.84] M09 | Beyaz önlüklü adamsa bir lise bir aracı öğretmeni.  <=> beyaz onluklu adam ise bir lise biyoloji ogretmeni
+TUTULDU  340.43- 342.37 [338-343 0.97] M09 | Ve sana verilen ote...  <=> ve sana verilen o tek
+ATILDI (kelime yok)      343.54- 343.57
+ESKİ OKUMA ATILDI       340.43- 342.37 | Ve sana verilen ote...
+TUTULDU  344.04- 347.23 [338-346 0.99] M09 | Ve sana verilen o tek örnek şok dışında  <=> ve sana verilen o tek ornek sok disinda
+TUTULDU  347.54- 348.07 [346-348 0.86] M09 | Hiçbir şey yok.  <=> hicbir sok
+ESKİ OKUMA ATILDI       347.54- 348.07 | Hiçbir şey yok.
+ESKİ OKUMA ATILDI       344.04- 347.23 | Ve sana verilen o tek örnek şok dışında
+TUTULDU  349.41- 354.46 [338-351 0.86] M09 | Ve sana verilen o tek gerçek örnek şok dışında hiçbir şok aslında gerçek değil.  <=> ve sana verilen o tek ornek sok disinda hicbir sok gercek degil o
+ATILDI (kelime yok)      354.85- 354.88
+TUTULDU  355.35- 357.33 [350-357 0.94] M09 | O odada test edilen kişi sensin.  <=> o odada test edilen tek kisi sensin
+ATILDI (metinde yok 0.48)  359.46- 360.49 | Altyazı M .K.
+ATILDI (metinde yok 0.42)  360.77- 361.94 | Hıh!
+ATILDI (metinde yok 0.45)  362.53- 362.69 | abone olmayı unutmayın
+ATILDI (kelime yok)      363.26- 363.29
+TUTULDU  363.57- 364.46 [357-359 1.00] M10 | Deney başlıyor.  <=> deney basliyor
+TUTULDU  365.10- 366.87 [359-364 1.00] M10 | Öğrenci ilk soruları doğru biliyor.  <=> ogrenci ilk sorulari dogru biliyor
+TUTULDU  367.28- 368.85 [364-367 1.00] M10 | Sonra yanılmaya başlıyor.  <=> sonra yanilmaya basliyor
+TUTULDU  369.67- 370.62 [367-370 1.00] M10 | 75 volt  <=> yetmis bes volt
+ATILDI (kelime yok)      370.88- 370.90
+TUTULDU  371.49- 373.99 [370-378 0.99] M10 | Yan odadan bir inleme geliyor. Üz 20 volt.  <=> yan odadan bir inleme geliyor yuz yirmi volt
+TUTULDU  374.79- 376.30 [378-382 1.00] M10 | bu acıtıyor diye bağırıyor.  <=> bu acitiyor diye bagiriyor
+TUTULDU  377.01- 377.75 [382-385 1.00] M10 | 150 volt  <=> yuz elli volt
+ATILDI (metinde yok 0.47)  379.01- 379.16 | Altyazı M .K.
+ESKİ OKUMA ATILDI       377.01- 377.75 | 150 volt
+ESKİ OKUMA ATILDI       374.79- 376.30 | bu acıtıyor diye bağırıyor.
+ESKİ OKUMA ATILDI       371.49- 373.99 | Yan odadan bir inleme geliyor. Üz 20 volt.
+ESKİ OKUMA ATILDI       369.67- 370.62 | 75 volt
+ESKİ OKUMA ATILDI       367.28- 368.85 | Sonra yanılmaya başlıyor.
+ESKİ OKUMA ATILDI       365.10- 366.87 | Öğrenci ilk soruları doğru biliyor.
+ESKİ OKUMA ATILDI       363.57- 364.46 | Deney başlıyor.
+TUTULDU  379.87- 380.77 [357-359 0.94] M10 | Deney başlıyor.  <=> deney basliyor
+TUTULDU  381.84- 383.72 [359-364 1.00] M10 | Öğrenci ilk soruları doğru biliyor.  <=> ogrenci ilk sorulari dogru biliyor
+TUTULDU  384.45- 386.07 [364-367 1.00] M10 | Sonra yanılmaya başlıyor.  <=> sonra yanilmaya basliyor
+ATILDI (kelime yok)      387.06- 387.08
+TUTULDU  387.33- 388.28 [367-370 1.00] M10 | 75 volt.  <=> yetmis bes volt
+TUTULDU  388.99- 390.55 [370-375 1.00] M10 | Yan odadan bir inleme geliyor.  <=> yan odadan bir inleme geliyor
+TUTULDU  391.43- 392.49 [375-378 1.00] M10 | 120 volt.  <=> yuz yirmi volt
+TUTULDU  393.24- 395.01 [378-382 0.90] M10 | Bu biraz acıtıyor diye bağırıyor.  <=> bu acitiyor diye bagiriyor
+TUTULDU  395.50- 396.21 [382-385 1.00] M10 | 150 volt  <=> yuz elli volt
+TUTULDU  397.65- 398.65 [385-388 1.00] M11 | Ve öğretmen duruyor.  <=> ve ogretmen duruyor
+TUTULDU  399.60- 401.42 [388-393 1.00] M11 | Dönüp beyaz önlüklü adama bakıyor.  <=> donup beyaz onluklu adama bakiyor
+TUTULDU  402.29- 403.01 [393-394 0.70] M11 | Deneyicilerim.  <=> deneycinin
+ESKİ OKUMA ATILDI       402.29- 403.01 | Deneyicilerim.
+TUTULDU  405.05- 407.11 [393-398 0.98] M11 | Deneyicinin elinde 4 cümle var.  <=> deneycinin elinde dort cumle var
+TUTULDU  407.87- 410.11 [398-404 1.00] M11 | sırayla hep aynı sakin sesle söylüyor.  <=> sirayla hep ayni sakin sesle soyluyor
+TUTULDU  410.71- 411.70 [404-407 1.00] M11 | Lütfen devam edin.  <=> lutfen devam edin
+TUTULDU  412.60- 413.97 [407-410 0.90] M11 | Deney devam etmenizi geri.  <=> deney devam etmenizi
+ESKİ OKUMA ATILDI       412.60- 413.97 | Deney devam etmenizi geri.
+ESKİ OKUMA ATILDI       410.71- 411.70 | Lütfen devam edin.
+ESKİ OKUMA ATILDI       407.87- 410.11 | sırayla hep aynı sakin sesle söylüyor.
+TUTULDU  415.27- 417.53 [398-404 0.98] M11 | sırayla hep aynı sakin sesle söylüyor.  <=> sirayla hep ayni sakin sesle soyluyor
+TUTULDU  418.37- 419.60 [404-407 1.00] M11 | Lütfen devam edin.  <=> lutfen devam edin
+TUTULDU  420.11- 421.95 [407-411 0.97] M11 | deneyin devam etmenizi gerektiriyor.  <=> deney devam etmenizi gerektiriyor
+TUTULDU  422.38- 424.67 [411-418 0.84] M11 | Devam etmeniz şart ve en sonucusu...  <=> devam etmeniz kesinlikle sart ve en sonuncusu
+TUTULDU  425.00- 427.23 [418-423 1.00] M11 | Başka seçeneğiniz yok. Devam etmelisiniz.  <=> baska seceneginiz yok devam etmelisiniz
+ATILDI (metinde yok 0.47)  428.70- 429.98 | Bu dört cümleyi aklımda tut.
+ATILDI (metinde yok 0.48)  431.26- 432.38 | Birazdan geri döneceğiz.
+ATILDI (kelime yok)      433.65- 433.68
+TUTULDU  434.41- 436.87 [423-429 1.00] M12 | Görüntüler de beni en çok etkileyen şey...  <=> goruntulerde beni en cok etkileyen sey
+TUTULDU  437.33- 439.11 [429-436 0.95] M12 | Bu insanın ne kadar acı çektiği oldu.  <=> bu insanlarin ne kadar aci cektigi oldu
+ATILDI (metinde yok 0.43)  439.53- 439.66 | Altyazı M .K.
+ESKİ OKUMA ATILDI       437.33- 439.11 | Bu insanın ne kadar acı çektiği oldu.
+ESKİ OKUMA ATILDI       434.41- 436.87 | Görüntüler de beni en çok etkileyen şey...
+TUTULDU  440.29- 445.77 [423-436 0.97] M12 | Görüntülerde beni en çok etkileyen şey bu insanların ne kadar acı çektiği oldu.  <=> goruntulerde beni en cok etkileyen sey bu insanlarin ne kadar aci cektigi oldu
+TUTULDU  446.40- 450.21 [436-445 1.00] M12 | Bu adam kalbinden şikayet eden birine elektrik verdiğini düşünüyor.  <=> bu adam kalbinden sikayet eden birine elektrik verdigini dusunuyor
+TUTULDU  450.86- 451.52 [445-446 0.62] M12 | TALİO!  <=> terliyor
+TUTULDU  451.90- 453.37 [446-449 1.00] M12 | kekeleyerek itiraz ediyor.  <=> kekeleyerek itiraz ediyor
+TUTULDU  453.84- 455.03 [449-452 1.00] M12 | ve sonunda soruyor.  <=> ve sonunda soruyor
+TUTULDU  455.69- 457.10 [452-455 0.85] M12 | bunun sorumluluğunu kim alacak?  <=> sorumlulugu kim alacak
+TUTULDU  458.47- 459.99 [455-459 0.98] M13 | Deneyici sorumluluk bende diyor.  <=> deneyci sorumluluk bende diyor
+TUTULDU  460.26- 460.52 [459-460 0.80] M13 | Ver.  <=> ve
+TUTULDU  460.99- 462.01 [460-463 1.00] M13 | Adam devam ediyor.  <=> adam devam ediyor
+TUTULDU  462.95- 464.03 [463-467 1.00] M13 | 270 volt.  <=> iki yuz yetmis volt
+TUTULDU  464.35- 465.08 [467-470 0.78] M13 | 300 oldu.  <=> uc yuz volt
+ATILDI (kelime yok)      465.50- 465.53
+TUTULDU  466.28- 467.96 [470-474 1.00] M13 | Yan odadan çığlıklar geliyor.  <=> yan odadan cigliklar geliyor
+TUTULDU  468.77- 469.70 [474-476 0.91] M14 | 300 'ü  <=> uc yuz
+ESKİ OKUMA ATILDI       468.77- 469.70 | 300 'ü
+TUTULDU  471.55- 472.88 [474-479 0.81] M14 | 330V'dan son.  <=> uc yuz otuz volttan sonra
+ESKİ OKUMA ATILDI       471.55- 472.88 | 330V'dan son.
+TUTULDU  473.51- 475.44 [474-480 0.88] M14 | 330V'dan sonra ise  <=> uc yuz otuz volttan sonra ise
+TUTULDU  476.10- 477.14 [480-483 1.00] M14 | Hiçbir ses gelmiyor.  <=> hicbir ses gelmiyor
+TUTULDU  477.74- 479.67 [483-487 1.00] M14 | Öğrenci artık cevap vermiyor.  <=> ogrenci artik cevap vermiyor
+TUTULDU  480.66- 481.31 [487-488 0.93] M14 | Deneyici  <=> deneyci
+TUTULDU  481.71- 484.15 [488-494 0.90] M14 | Cevap vermemeyi de yalnız saymalarını söylüyor.  <=> cevap vermemeyi de yanlis saymani soyluyor
+ATILDI (kelime yok)      486.34- 486.38
+ESKİ OKUMA ATILDI       481.71- 484.15 | Cevap vermemeyi de yalnız saymalarını söylüyor.
+ESKİ OKUMA ATILDI       480.66- 481.31 | Deneyici
+TUTULDU  486.77- 487.41 [487-488 0.92] M14 | Deneyici  <=> deneyci
+TUTULDU  487.69- 489.92 [488-494 0.95] M14 | cevap vermemeyi de yalnız saymanı söylüyor.  <=> cevap vermemeyi de yanlis saymani soyluyor
+ATILDI (metinde yok 0.45)  491.43- 491.64 | Altyazı M .K.
+ATILDI (kelime yok)      491.97- 492.04
+ESKİ OKUMA ATILDI       487.69- 489.92 | cevap vermemeyi de yalnız saymanı söylüyor.
+ESKİ OKUMA ATILDI       486.77- 487.41 | Deneyici
+TUTULDU  492.40- 495.43 [487-494 0.97] M14 | Deneyici cevap vermemeyi de yanlış saymanı söylüyor.  <=> deneyci cevap vermemeyi de yanlis saymani soyluyor
+TUTULDU  496.19- 499.13 [494-500 0.96] M14 | Yani sessizliğe şok vermeye devam ediyoruz.  <=> yani sessizlige sok vermeye devam ediyorsun
+ATILDI (metinde yok 0.40)  501.00- 501.21 | Hıh!
+TUTULDU  502.21- 503.83 [500-503 0.93] M15 | Milgrim bu deneyi  <=> milgram bu deneyi
+ATILDI (metinde yok 0.50)  504.20- 504.66 | Kıll.
+ATILDI (kelime yok)      504.97- 505.05
+ATILDI (geriye kısa/zayıf 0.74)  505.97- 508.93 | Meegroom bu deneyi 40 bisikletçisi anlattı
+ESKİ OKUMA ATILDI       502.21- 503.83 | Milgrim bu deneyi
+TUTULDU  510.92- 513.98 [500-506 0.84] M15 | Milgrim bu deneyi 40 bisikletbiste anlattı.  <=> milgram bu deneyi kirk psikiyatriste anlatti
+TUTULDU  514.21- 518.82 [506-514 1.00] M15 | ve sordu. Sizce insanların kaçı sonuna kadar gider.  <=> ve sordu sizce insanlarin kaci sonuna kadar gider
+ESKİ OKUMA ATILDI       514.21- 518.82 | ve sordu. Sizce insanların kaçı sonuna kadar gider.
+ESKİ OKUMA ATILDI       510.92- 513.98 | Milgrim bu deneyi 40 bisikletbiste anlattı.
+TUTULDU  519.76- 523.74 [500-508 0.91] M15 | Migrim bu deneyi 40 psikiyatrisi de anlattı ve sordu.  <=> milgram bu deneyi kirk psikiyatriste anlatti ve sordu
+ATILDI (kelime yok)      523.97- 524.00
+TUTULDU  524.31- 529.42 [508-517 1.00] M15 | Sizce insanların kaçı sonuna kadar gider. Tahminleri neredeyse aynıydı.  <=> sizce insanlarin kaci sonuna kadar gider tahminleri neredeyse ayniydi
+TUTULDU  529.82- 530.45 [517-519 0.75] M15 | PIN DEBİS!  <=> binde bir
+TUTULDU  531.41- 535.32 [519-527 0.91] M15 | Yani ancak gerçekten hasta biru bir sadist belki.  <=> yani ancak gercekten hasta bir ruh bir sadist
+ATILDI (kelime yok)      536.20- 536.31
+ATILDI (kelime yok)      536.55- 537.41
+ESKİ OKUMA ATILDI       531.41- 535.32 | Yani ancak gerçekten hasta biru bir sadist belki.
+TUTULDU  538.06- 539.61 [519-522 0.98] M15 | Yani ancak gerçekten...  <=> yani ancak gercekten
+ESKİ OKUMA ATILDI       538.06- 539.61 | Yani ancak gerçekten...
+TUTULDU  540.28- 540.70 [519-520 0.99] M15 | Yani.  <=> yani
+TUTULDU  540.97- 542.82 [520-525 1.00] M15 | Ancak gerçekten hasta bir ruh.  <=> ancak gercekten hasta bir ruh
+ATILDI (kelime yok)      544.10- 544.73
+ATILDI (geriye kısa/zayıf 0.72)  545.32- 546.47 | Yani, gel.
+ATILDI (kelime yok)      546.90- 546.93
+ESKİ OKUMA ATILDI       540.97- 542.82 | Ancak gerçekten hasta bir ruh.
+ESKİ OKUMA ATILDI       540.28- 540.70 | Yani.
+TUTULDU  548.29- 551.79 [519-527 0.91] M15 | Yani ancak gerçekten hasta biruh, bir sadist belki.  <=> yani ancak gercekten hasta bir ruh bir sadist
+TUTULDU  552.91- 553.49 [527-528 1.00] M16 | Sonuç.  <=> sonuc
+TUTULDU  553.97- 555.65 [528-532 0.94] M16 | 45 kişiden 26'sı.  <=> kirk kisiden yirmi altisi
+TUTULDU  555.97- 557.20 [532-535 0.80] M16 | Yani 165.  <=> yuzde altmis bes
+ATILDI (kelime yok)      558.12- 558.16
+TUTULDU  558.44- 567.79 [535-550 0.96] M16 | 3'de ikisi kalbinden şikayet eden ve artık sesi çıkmayan bir adama en son düğmeye İKS  <=> ucte ikisi kalbinden sikayet eden ve artik sesi cikmayan bir adama en son dugmeye x
+ESKİ OKUMA ATILDI       558.44- 567.79 | 3'de ikisi kalbinden şikayet eden ve artık sesi çıkmayan bir adama en son düğmeye İKS
+ESKİ OKUMA ATILDI       555.97- 557.20 | Yani 165.
+ESKİ OKUMA ATILDI       553.97- 555.65 | 45 kişiden 26'sı.
+ESKİ OKUMA ATILDI       552.91- 553.49 | Sonuç.
+TUTULDU  568.22- 570.79 [527-532 0.90] M16 | Sonuç, 45 kişiden 26'sı.  <=> sonuc kirk kisiden yirmi altisi
+TUTULDU  571.89- 573.00 [532-535 0.92] M16 | 165.  <=> yuzde altmis bes
+ATILDI (kelime yok)      573.58- 573.61
+ATILDI (kelime yok)      574.27- 574.34
+TUTULDU  574.69- 575.56 [535-538 0.65] M16 | Üç kişiyi deney.  <=> ucte ikisi kalbinden
+ATILDI (kelime yok)      576.75- 576.79
+ESKİ OKUMA ATILDI       574.69- 575.56 | Üç kişiyi deney.
+TUTULDU  577.14- 580.08 [535-541 0.86] M16 | 3 kişiden 2'si kalbinden şikayet eden  <=> ucte ikisi kalbinden sikayet eden ve
+TUTULDU  580.40- 582.22 [540-546 1.00] M16 | ve artık sesi çıkmayan bir adama...  <=> ve artik sesi cikmayan bir adama
+TUTULDU  582.50- 583.47 [546-549 0.92] M16 | En son düğmeyi.  <=> en son dugmeye
+DURAKSIZ TEKRAR (kesilemez)  583.79- 586.38 | X, X, X düğmesine kadar bastı.
+TUTULDU  583.79- 586.38 [549-555 1.00] M16 | X, X, X düğmesine kadar bastı.  <=> x x x dugmesine kadar basti
+ATILDI (kelime yok)      586.82- 589.67
+ATILDI (metinde yok 0.47)  589.89- 590.39 | Altyazı M .K.
+ATILDI (kelime yok)      592.34- 592.36
+ESKİ OKUMA ATILDI       583.79- 586.38 | X, X, X düğmesine kadar bastı.
+ESKİ OKUMA ATILDI       582.50- 583.47 | En son düğmeyi.
+ESKİ OKUMA ATILDI       580.40- 582.22 | ve artık sesi çıkmayan bir adama...
+ESKİ OKUMA ATILDI       577.14- 580.08 | 3 kişiden 2'si kalbinden şikayet eden
+TUTULDU  593.27- 595.74 [535-541 0.93] M16 | 3'te 2'si kalbinden şikayet eden  <=> ucte ikisi kalbinden sikayet eden ve
+TUTULDU  596.00- 598.96 [540-549 1.00] M16 | ve artık sesi çıkmayan bir adama en son düğmeye.  <=> ve artik sesi cikmayan bir adama en son dugmeye
+TUTULDU  599.32- 601.72 [549-555 0.89] M16 | xxx büyümesine kadar bastı.  <=> x x x dugmesine kadar basti
+ATILDI (kelime yok)      602.66- 602.69
+TUTULDU  602.95- 603.84 [555-557 0.80] M16 | deneyici duranı  <=> deneyci durdurana
+ESKİ OKUMA ATILDI       602.95- 603.84 | deneyici duranı
+TUTULDU  604.78- 607.33 [555-562 0.98] M16 | Deneyici durdurana kadar üç kez üst üste.  <=> deneyci durdurana kadar uc kez ust uste
+ESKİ OKUMA ATILDI       604.78- 607.33 | Deneyici durdurana kadar üç kez üst üste.
+TUTULDU  609.11- 611.66 [555-562 0.97] M16 | Deneyici durdurana kadar üç kez üst üste.  <=> deneyci durdurana kadar uc kez ust uste
+TUTULDU  612.92- 614.34 [562-565 1.00] M17 | Bunlar canavar değildi.  <=> bunlar canavar degildi
+TUTULDU  615.08- 617.46 [564-569 0.74] M17 | Posta ciddi, öğretmen de, satı ciddi.  <=> degildi postaciydi ogretmendi saticiydi aksam
+TUTULDU  617.73- 621.17 [568-575 1.00] M17 | Akşam evlerine dönüp çocuklarıyla yemek yiyen insanlardı.  <=> aksam evlerine donup cocuklariyla yemek yiyen insanlardi
+TUTULDU  621.87- 622.62 [575-578 1.00] M17 | ve bu sonuç  <=> ve bu sonuc
+TUTULDU  622.84- 626.83 [578-589 1.00] M17 | O yıllarda herkesin aklındaki bir soruya korkunç bir cevap gibi görünüyordu.  <=> o yillarda herkesin aklindaki bir soruya korkunc bir cevap gibi gorunuyordu
+ATILDI (metinde yok 0.42)  627.97- 628.31 | Altyazı M .K.
+ATILDI (kelime yok)      629.08- 629.17
+ATILDI (kelime yok)      629.52- 629.55
+ESKİ OKUMA ATILDI       622.84- 626.83 | O yıllarda herkesin aklındaki bir soruya korkunç bir cevap gibi görünüyordu.
+ESKİ OKUMA ATILDI       621.87- 622.62 | ve bu sonuç
+TUTULDU  630.66- 636.21 [575-589 0.97] M17 | ve bu sonuç o yıllarda herkesin aklındaki bir soruya korkunç bir cevap gibi görünüyordu.  <=> ve bu sonuc o yillarda herkesin aklindaki bir soruya korkunc bir cevap gibi gorunuyordu
+TUTULDU  638.86- 642.25 [589-595 0.96] M18 | Çünkü bu deneyler başladığında, okyanusun övürü...  <=> cunku bu deneyler basladiginda okyanusun obur
+ESKİ OKUMA ATILDI       638.86- 642.25 | Çünkü bu deneyler başladığında, okyanusun övürü...
+TUTULDU  644.24- 646.93 [589-593 0.99] M18 | Çünkü bu deneyler başladığında  <=> cunku bu deneyler basladiginda
+TUTULDU  647.19- 649.46 [593-599 1.00] M18 | Okyanusun öbür yanında bir dava sürüyordu.  <=> okyanusun obur yaninda bir dava suruyordu
+TUTULDU  650.36- 651.42 [599-603 0.83] M18 | 1960 'u yapmış.  <=> bin dokuz yuz altmis
+ATILDI (metinde yok 0.47)  652.85- 653.09 | abone olmayı unutmayın
+ESKİ OKUMA ATILDI       650.36- 651.42 | 1960 'u yapmış.
+TUTULDU  653.87- 655.22 [600-603 0.82] M18 | 1961  <=> dokuz yuz altmis
+TUTULDU  656.43- 656.88 [604-605 0.80] M18 | Kodüs.  <=> kudus
+TUTULDU  657.75- 660.38 [605-611 0.97] M18 | Cam bir kabininin içinde gözlüklü kel  <=> cam bir kabinin icinde gozluklu kel
+TUTULDU  660.62- 662.39 [611-616 1.00] M18 | sıradan görünüşlü bir adam oturuyor.  <=> siradan gorunuslu bir adam oturuyor
+ATILDI (metinde yok 0.65)  663.09- 663.51 | adı
+TUTULDU  663.82- 664.65 [616-618 1.00] M18 | Adolf Eichmann  <=> adolf eichmann
+ATILDI (kelime yok)      666.61- 666.64
+ESKİ OKUMA ATILDI       663.82- 664.65 | Adolf Eichmann
+ESKİ OKUMA ATILDI       660.62- 662.39 | sıradan görünüşlü bir adam oturuyor.
+ESKİ OKUMA ATILDI       657.75- 660.38 | Cam bir kabininin içinde gözlüklü kel
+TUTULDU  667.86- 671.47 [605-613 0.91] M18 | Cam bir kabinin içinde gözlüklü kel sıradan görünüyor.  <=> cam bir kabinin icinde gozluklu kel siradan gorunuslu
+ATILDI (kelime yok)      672.03- 672.14
+ESKİ OKUMA ATILDI       667.86- 671.47 | Cam bir kabinin içinde gözlüklü kel sıradan görünüyor.
+TUTULDU  672.46- 676.93 [605-616 0.95] M18 | Can bir kabinin içinde gözlüklü, kel, sıradan görünüştü bir adam oturuyor.  <=> cam bir kabinin icinde gozluklu kel siradan gorunuslu bir adam oturuyor
+TUTULDU  677.76- 678.83 [616-618 0.75] M18 | Adolf Eifmen  <=> adolf eichmann
+ATILDI (kelime yok)      679.36- 679.39
+ESKİ OKUMA ATILDI       677.76- 678.83 | Adolf Eifmen
+TUTULDU  682.21- 683.31 [616-618 0.91] M18 | Adolf Ehmann.  <=> adolf eichmann
+ATILDI (kelime yok)      684.14- 684.19
+ATILDI (kelime yok)      684.95- 685.00
+ESKİ OKUMA ATILDI       682.21- 683.31 | Adolf Ehmann.
+ESKİ OKUMA ATILDI       672.46- 676.93 | Can bir kabinin içinde gözlüklü, kel, sıradan görünüştü bir adam oturuyor.
+TUTULDU  685.30- 690.43 [605-616 0.96] M18 | Can bir kabinin içinde gözlüklü, kel sıradan görünüşlü bir adam oturuyor.  <=> cam bir kabinin icinde gozluklu kel siradan gorunuslu bir adam oturuyor
+ESKİ OKUMA ATILDI       685.30- 690.43 | Can bir kabinin içinde gözlüklü, kel sıradan görünüşlü bir adam oturuyor.
+TUTULDU  692.30- 695.09 [605-611 0.91] M18 | Can bir kabinli içinde gözlüklü kel.  <=> cam bir kabinin icinde gozluklu kel
+TUTULDU  695.40- 697.07 [611-616 1.00] M18 | sıradan görünüşlü bir adam oturuyor.  <=> siradan gorunuslu bir adam oturuyor
+TUTULDU  697.79- 698.78 [616-618 0.70] M18 | Adolf Eyhme.  <=> adolf eichmann
+TUTULDU  699.68- 704.50 [618-628 0.98] M18 | Nazi Almanya'sında milyonlarca Yahudi 'nin ölüm kamplarına taşınmasını organizelim.  <=> nazi almanyasi nda milyonlarca yahudi nin olum kamplarina tasinmasini organize
+ATILDI (kelime yok)      705.80- 705.83
+ESKİ OKUMA ATILDI       699.68- 704.50 | Nazi Almanya'sında milyonlarca Yahudi 'nin ölüm kamplarına taşınmasını organizelim.
+TUTULDU  706.05- 709.07 [618-624 0.92] M18 | Nazi Almanya'sında milyonlar Ceyha Udin 'in  <=> nazi almanyasi nda milyonlarca yahudi nin
+TUTULDU  709.44- 712.00 [624-630 1.00] M18 | Ölüm kamplarına taşınmasını organize eden adam.  <=> olum kamplarina tasinmasini organize eden adam
+ATILDI (kelime yok)      713.75- 713.78
+ATILDI (kelime yok)      714.20- 714.29
+ESKİ OKUMA ATILDI       709.44- 712.00 | Ölüm kamplarına taşınmasını organize eden adam.
+ESKİ OKUMA ATILDI       706.05- 709.07 | Nazi Almanya'sında milyonlar Ceyha Udin 'in
+TUTULDU  714.68- 719.92 [618-630 0.98] M18 | Nazi Almanya'sında milyonlarca Yahudi 'nin ölüm kamplarına taşınmasını organize eden adam.  <=> nazi almanyasi nda milyonlarca yahudi nin olum kamplarina tasinmasini organize eden adam
+TUTULDU  721.46- 724.33 [630-638 1.00] M19 | Davayı bir dergi için izleyen bir filozof var.  <=> davayi bir dergi icin izleyen bir filozof var
+ATILDI (metinde yok 0.44)  725.47- 725.68 | Altyazı M .K.
+ESKİ OKUMA ATILDI       721.46- 724.33 | Davayı bir dergi için izleyen bir filozof var.
+TUTULDU  726.38- 729.34 [630-638 0.98] M19 | Davayı bir dergi için izleyen bir filozof var.  <=> davayi bir dergi icin izleyen bir filozof var
+TUTULDU  730.29- 731.24 [638-640 0.92] M19 | Hannah Arends.  <=> hannah arendt
+ESKİ OKUMA ATILDI       730.29- 731.24 | Hannah Arends.
+TUTULDU  732.92- 734.12 [638-640 0.91] M19 | Hannah Arends  <=> hannah arendt
+ESKİ OKUMA ATILDI       732.92- 734.12 | Hannah Arends
+ESKİ OKUMA ATILDI       726.38- 729.34 | Davayı bir dergi için izleyen bir filozof var.
+TUTULDU  735.99- 738.66 [630-638 0.98] M19 | Davayı bir dergi için izleyen bir filozof var.  <=> davayi bir dergi icin izleyen bir filozof var
+TUTULDU  739.34- 740.35 [638-640 0.92] M19 | Hannah Arends  <=> hannah arendt
+TUTULDU  741.61- 743.43 [641-645 0.93] M19 | Evet, bir canavar görmeyi bekliyordu.  <=> bir canavar gormeyi bekliyordu
+TUTULDU  744.05- 747.04 [645-653 0.95] M19 | Karşısındaysa bir çok yoruma göre bir memur buldu.  <=> karsisinda ise bircok yoruma gore bir memur buldu
+TUTULDU  747.72- 749.09 [653-655 0.86] M19 | Kalıp cümlelerle düşün.  <=> kalip cumlelerle
+ATILDI (kelime yok)      749.36- 749.39
+ESKİ OKUMA ATILDI       747.72- 749.09 | Kalıp cümlelerle düşün.
+TUTULDU  750.31- 753.64 [653-658 1.00] M19 | kalıp cümlelerle konuşan, kariyerini düşünen  <=> kalip cumlelerle konusan kariyerini dusunen
+TUTULDU  753.87- 755.92 [658-665 1.00] M19 | görevini iyi yapmaktan söz eden bir memur.  <=> gorevini iyi yapmaktan soz eden bir memur
+ESKİ OKUMA ATILDI       753.87- 755.92 | görevini iyi yapmaktan söz eden bir memur.
+ESKİ OKUMA ATILDI       750.31- 753.64 | kalıp cümlelerle konuşan, kariyerini düşünen
+TUTULDU  757.99- 760.91 [653-658 0.98] M19 | kalıp cümlelerle konuşan, kariyerini düşünen  <=> kalip cumlelerle konusan kariyerini dusunen
+TUTULDU  761.18- 763.56 [658-665 1.00] M19 | görevini iyi yapmaktan söz eden bir memur.  <=> gorevini iyi yapmaktan soz eden bir memur
+TUTULDU  764.50- 766.26 [665-669 0.90] M19 | Ehmen 'in savunması basitti.  <=> eichmann in savunmasi basitti
+TUTULDU  766.80- 767.51 [669-671 1.00] M19 | Emir aldım.  <=> emir aldim
+TUTULDU  767.92- 768.68 [671-673 0.72] M19 | Emile Leroydu.  <=> emirlere uydum
+ATILDI (metinde yok 0.43)  770.05- 772.46 | Hey bana sağlık mısın basit?
+ESKİ OKUMA ATILDI       767.92- 768.68 | Emile Leroydu.
+ESKİ OKUMA ATILDI       766.80- 767.51 | Emir aldım.
+TUTULDU  773.41- 774.08 [669-671 0.99] M19 | Emir aldım.  <=> emir aldim
+TUTULDU  774.38- 775.16 [671-673 0.81] M19 | Emilleri uyudum.  <=> emirlere uydum
+ATILDI (metinde yok 0.50)  776.25- 776.94 | Ernest
+TUTULDU  777.16- 777.61 [674-675 0.75] M20 | Bu ne?  <=> bunu
+ESKİ OKUMA ATILDI       777.16- 777.61 | Bu ne?
+TUTULDU  780.23- 783.81 [674-682 0.94] M20 | Erings bunu daha sonra yazdığı kitapta bir kavramla anlattı.  <=> bunu daha sonra yazdigi kitapta bir kavramla anlatti
+ATILDI (kelime yok)      785.13- 785.16
+ESKİ OKUMA ATILDI       780.23- 783.81 | Erings bunu daha sonra yazdığı kitapta bir kavramla anlattı.
+TUTULDU  785.88- 789.65 [673-682 0.88] M20 | Ernest bunu daha sonra yazdı kitapla bir kavramla anlattı.  <=> arendt bunu daha sonra yazdigi kitapta bir kavramla anlatti
+TUTULDU  790.48- 791.85 [682-684 1.00] M20 | Kötülüğün sıradanlığı  <=> kotulugun siradanligi
+TUTULDU  792.16- 792.71 [684-686 1.00] M20 | En büyük.  <=> en buyuk
+ATILDI (kelime yok)      792.97- 793.00
+ATILDI (kelime yok)      795.32- 795.39
+ATILDI (geriye kısa/zayıf 0.62)  795.71- 796.26 | Eren's
+ATILDI (metinde yok 0.63)  796.71- 797.01 | Tak
+ATILDI (kelime yok)      797.61- 797.64
+ATILDI (geriye kısa/zayıf 0.70)  798.03- 800.51 | Aaron's bunu daha sonra yazdı da bir kitaplakın.
+ATILDI (kelime yok)      801.43- 801.50
+ESKİ OKUMA ATILDI       792.16- 792.71 | En büyük.
+ESKİ OKUMA ATILDI       790.48- 791.85 | Kötülüğün sıradanlığı
+ESKİ OKUMA ATILDI       785.88- 789.65 | Ernest bunu daha sonra yazdı kitapla bir kavramla anlattı.
+TUTULDU  802.04- 805.31 [673-682 0.88] M20 | Erint bunu daha sonra yazdı kitapta, bir kabramla anlattı.  <=> arendt bunu daha sonra yazdigi kitapta bir kavramla anlatti
+TUTULDU  806.29- 807.55 [682-684 1.00] M20 | Kötülüğün sıradanlığı  <=> kotulugun siradanligi
+TUTULDU  807.84- 808.95 [684-687 1.00] M20 | En büyük kötülükler  <=> en buyuk kotulukler
+TUTULDU  809.20- 811.45 [687-693 1.00] M20 | kötü olmaya karar vermiş insanlardan değil.  <=> kotu olmaya karar vermis insanlardan degil
+ESKİ OKUMA ATILDI       809.20- 811.45 | kötü olmaya karar vermiş insanlardan değil.
+ESKİ OKUMA ATILDI       807.84- 808.95 | En büyük kötülükler
+ESKİ OKUMA ATILDI       806.29- 807.55 | Kötülüğün sıradanlığı
+ESKİ OKUMA ATILDI       802.04- 805.31 | Erint bunu daha sonra yazdı kitapta, bir kabramla anlattı.
+TUTULDU  813.61- 816.25 [673-679 0.84] M20 | Erint bunu daha sonra yazdığı bir kitapta  <=> arendt bunu daha sonra yazdigi kitapta
+ATILDI (kelime yok)      816.54- 816.60
+ESKİ OKUMA ATILDI       813.61- 816.25 | Erint bunu daha sonra yazdığı bir kitapta
+TUTULDU  818.11- 822.17 [673-682 0.93] M20 | Erends bunu daha sonra yazdı kitapta bir kavramla anlattı.  <=> arendt bunu daha sonra yazdigi kitapta bir kavramla anlatti
+TUTULDU  822.97- 824.24 [682-684 1.00] M20 | Kötülüğün sıradanlığı  <=> kotulugun siradanligi
+TUTULDU  825.75- 829.17 [684-691 0.94] M20 | En büyük kötülükler kötü olmaya karar vermiş insan.  <=> en buyuk kotulukler kotu olmaya karar vermis
+ATILDI (kelime yok)      830.00- 830.03
+ESKİ OKUMA ATILDI       825.75- 829.17 | En büyük kötülükler kötü olmaya karar vermiş insan.
+TUTULDU  831.15- 834.73 [684-693 0.99] M20 | en büyük kötülükler kötü olmaya karar vermiş insanlardan değil.  <=> en buyuk kotulukler kotu olmaya karar vermis insanlardan degil
+TUTULDU  835.10- 837.73 [693-698 1.00] M20 | düşünmeyi bırakmış sıradan insanlardan çıkabilir.  <=> dusunmeyi birakmis siradan insanlardan cikabilir
+ESKİ OKUMA ATILDI       835.10- 837.73 | düşünmeyi bırakmış sıradan insanlardan çıkabilir.
+ESKİ OKUMA ATILDI       831.15- 834.73 | en büyük kötülükler kötü olmaya karar vermiş insanlardan değil.
+TUTULDU  840.22- 841.32 [684-687 0.97] M20 | en büyük kötülükler  <=> en buyuk kotulukler
+TUTULDU  841.69- 842.63 [687-689 0.87] M20 | Kötü olmayı kan...  <=> kotu olmaya
+ATILDI (kelime yok)      842.91- 843.02
+ESKİ OKUMA ATILDI       841.69- 842.63 | Kötü olmayı kan...
+ESKİ OKUMA ATILDI       840.22- 841.32 | en büyük kötülükler
+TUTULDU  843.93- 845.46 [684-687 0.99] M20 | en büyük kötülükler  <=> en buyuk kotulukler
+TUTULDU  845.73- 847.98 [687-693 1.00] M20 | Kötü olmaya karar vermiş insanlardan değil.  <=> kotu olmaya karar vermis insanlardan degil
+TUTULDU  848.53- 851.29 [693-698 1.00] M20 | düşünmeyi bırakmış sıradan insanlardan çıkabilir.  <=> dusunmeyi birakmis siradan insanlardan cikabilir
+TUTULDU  852.38- 853.50 [698-700 1.00] M21 | Ve Milgram.  <=> ve milgram
+ATILDI (metinde yok 0.45)  855.16- 855.29 | abone olmayı unutmayın
+ESKİ OKUMA ATILDI       852.38- 853.50 | Ve Milgram.
+ESKİ OKUMA ATILDI       848.53- 851.29 | düşünmeyi bırakmış sıradan insanlardan çıkabilir.
+ESKİ OKUMA ATILDI       845.73- 847.98 | Kötü olmaya karar vermiş insanlardan değil.
+ESKİ OKUMA ATILDI       843.93- 845.46 | en büyük kötülükler
+TUTULDU  855.77- 856.98 [684-687 0.97] M20 | En büyük kötülükler.  <=> en buyuk kotulukler
+TUTULDU  857.35- 859.64 [687-693 1.00] M20 | kötü olmaya karar vermiş insanlardan değil.  <=> kotu olmaya karar vermis insanlardan degil
+TUTULDU  860.37- 863.23 [693-698 1.00] M20 | düşünmeyi bırakmış sıradan insanlardan çıkabilir.  <=> dusunmeyi birakmis siradan insanlardan cikabilir
+ATILDI (kelime yok)      865.17- 865.28
+ESKİ OKUMA ATILDI       860.37- 863.23 | düşünmeyi bırakmış sıradan insanlardan çıkabilir.
+ESKİ OKUMA ATILDI       857.35- 859.64 | kötü olmaya karar vermiş insanlardan değil.
+ESKİ OKUMA ATILDI       855.77- 856.98 | En büyük kötülükler.
+TUTULDU  865.80- 867.08 [684-687 0.97] M20 | En büyük kötülükler  <=> en buyuk kotulukler
+TUTULDU  867.46- 868.80 [687-691 1.00] M20 | Kötü olmaya karar vermiş.  <=> kotu olmaya karar vermis
+ESKİ OKUMA ATILDI       867.46- 868.80 | Kötü olmaya karar vermiş.
+ESKİ OKUMA ATILDI       865.80- 867.08 | En büyük kötülükler
+TUTULDU  870.38- 871.56 [684-687 0.99] M20 | En büyük kötülükler  <=> en buyuk kotulukler
+TUTULDU  872.01- 874.37 [687-693 1.00] M20 | kötü olmaya karar vermiş insanlardan değil.  <=> kotu olmaya karar vermis insanlardan degil
+ATILDI (kelime yok)      876.19- 876.22
+ATILDI (kelime yok)      876.48- 876.56
+ESKİ OKUMA ATILDI       872.01- 874.37 | kötü olmaya karar vermiş insanlardan değil.
+ESKİ OKUMA ATILDI       870.38- 871.56 | En büyük kötülükler
+TUTULDU  876.91- 877.98 [684-687 0.98] M20 | en büyük kötülükler  <=> en buyuk kotulukler
+TUTULDU  878.45- 880.72 [687-693 1.00] M20 | kötü olmaya karar vermiş insanlardan değil.  <=> kotu olmaya karar vermis insanlardan degil
+TUTULDU  881.32- 884.32 [693-698 1.00] M20 | düşünmeyi bırakmış sıradan insanlardan çıkabilir.  <=> dusunmeyi birakmis siradan insanlardan cikabilir
+TUTULDU  885.48- 886.71 [698-701 0.91] M21 | Ve Milgrim 'in...  <=> ve milgram in
+TUTULDU  887.00- 887.45 [701-702 0.80] M21 | laboratu.  <=> laboratuvari
+ATILDI (metinde yok 0.45)  887.88- 888.02 | abone olmayı unutmayın
+ATILDI (geriye kısa/zayıf 0.74)  888.30- 889.21 | Ve Milgu.
+ATILDI (kelime yok)      891.08- 891.11
+ATILDI (geriye kısa/zayıf 0.69)  891.43- 892.49 | Ben Mirgram 'ım.
+ATILDI (metinde yok 0.43)  893.84- 894.00 | Altyazı M .K.
+ESKİ OKUMA ATILDI       887.00- 887.45 | laboratu.
+ESKİ OKUMA ATILDI       885.48- 886.71 | Ve Milgrim 'in...
+TUTULDU  894.28- 897.93 [698-708 0.98] M21 | ve Milgram 'ın laboratuarı tam da bunu kanıtlamış gibi görünüyordu.  <=> ve milgram in laboratuvari tam da bunu kanitlamis gibi gorunuyordu
+TUTULDU  898.95- 901.77 [708-714 1.00] M21 | Emir verildiğinde sıradan insanların üçte ikisi  <=> emir verildiginde siradan insanlarin ucte ikisi
+TUTULDU  902.16- 903.76 [714-718 1.00] M21 | bir yabancıyı öldürebilecek kadar  <=> bir yabanciyi oldurebilecek kadar
+ATILDI (kelime yok)      904.92- 904.98
+ATILDI (kelime yok)      905.70- 905.77
+ESKİ OKUMA ATILDI       902.16- 903.76 | bir yabancıyı öldürebilecek kadar
+ESKİ OKUMA ATILDI       898.95- 901.77 | Emir verildiğinde sıradan insanların üçte ikisi
+TUTULDU  906.65- 912.05 [708-720 0.98] M21 | Emir verildiğinde sıradan insanların üçte ikisi bir yabancıyı öldürebilecek kadar ileri gidiyordu.  <=> emir verildiginde siradan insanlarin ucte ikisi bir yabanciyi oldurebilecek kadar ileri gidiyordu
+ATILDI (kelime yok)      913.97- 913.99
+ATILDI (kelime yok)      915.88- 916.25
+ATILDI (kelime yok)      916.70- 917.23
+ATILDI (metinde yok 0.37)  917.59- 918.48 | Hıh!
+ESKİ OKUMA ATILDI       906.65- 912.05 | Emir verildiğinde sıradan insanların üçte ikisi bir yabancıyı öldürebilecek kadar ileri gidiyordu.
+ESKİ OKUMA ATILDI       894.28- 897.93 | ve Milgram 'ın laboratuarı tam da bunu kanıtlamış gibi görünüyordu.
+TUTULDU  919.11- 922.69 [698-708 0.93] M21 | ve Mirgram 'ın laboratuarı tam da bunu kanıtlamış gibi görünüyordu.  <=> ve milgram in laboratuvari tam da bunu kanitlamis gibi gorunuyordu
+TUTULDU  923.54- 926.17 [708-714 1.00] M21 | emir verildiğinde sıradan insanların üçte ikisi  <=> emir verildiginde siradan insanlarin ucte ikisi
+TUTULDU  926.43- 928.93 [714-720 1.00] M21 | bir yabancıyı öldürebilecek kadar ileri gidiyordu.  <=> bir yabanciyi oldurebilecek kadar ileri gidiyordu
+TUTULDU  929.95- 931.97 [720-724 0.94] M21 | Bu sonuç ders kitaplarına kat...  <=> bu sonuc ders kitaplarina
+ESKİ OKUMA ATILDI       929.95- 931.97 | Bu sonuç ders kitaplarına kat...
+TUTULDU  933.26- 935.30 [720-725 0.99] M21 | Bu sonuç ders kitaplarına girdi.  <=> bu sonuc ders kitaplarina girdi
+TUTULDU  935.78- 937.23 [725-728 1.00] M21 | Yıllarca böyle anlatıldı.  <=> yillarca boyle anlatildi
+TUTULDU  937.55- 938.71 [728-731 1.00] M21 | Ama dikkatli bakalım.  <=> ama dikkatli bakalim
+ATILDI (kelime yok)      940.20- 940.24
+TUTULDU  940.61- 943.68 [731-737 0.99] M22 | Hatırlıyor musun? Deneyicinin dört cümlesi vardı.  <=> hatirliyor musun deneycinin dort cumlesi vardi
+TUTULDU  944.27- 945.27 [737-740 1.00] M22 | İlk 3 'ü birer...  <=> ilk ucu birer
+ESKİ OKUMA ATILDI       944.27- 945.27 | İlk 3 'ü birer...
+ESKİ OKUMA ATILDI       940.61- 943.68 | Hatırlıyor musun? Deneyicinin dört cümlesi vardı.
+TUTULDU  946.94- 947.93 [731-733 0.98] M22 | Hatırlıyor musun?  <=> hatirliyor musun
+TUTULDU  948.27- 950.10 [733-737 0.98] M22 | Deneyicinin dört cümlesi vardı.  <=> deneycinin dort cumlesi vardi
+TUTULDU  950.86- 952.46 [737-741 1.00] M22 | ilk üçü birer ricaydı.  <=> ilk ucu birer ricaydi
+TUTULDU  953.07- 955.29 [741-746 1.00] M22 | Dördüncüsü ise düpedüz bir emir.  <=> dorduncusu ise dupeduz bir emir
+TUTULDU  956.15- 957.61 [746-749 1.00] M22 | Başka seçeneğiniz yok.  <=> baska seceneginiz yok
+TUTULDU  958.68- 961.38 [749-755 1.00] M22 | 2009'da Psikolog Jerry Burger  <=> iki bin dokuzda psikolog jerry burger
+ATILDI (kelime yok)      962.92- 962.98
+ESKİ OKUMA ATILDI       958.68- 961.38 | 2009'da Psikolog Jerry Burger
+TUTULDU  963.26- 967.02 [749-758 0.99] M22 | 2009'da psikolog Jerry Burger deneyi yeniden yaptı.  <=> iki bin dokuzda psikolog jerry burger deneyi yeniden yapti
+TUTULDU  967.74- 970.18 [758-765 0.88] M22 | eti kurallar yüzünden 50V'da durdurdu.  <=> etik kurallar yuzunden yuz elli voltta durdurdu
+ATILDI (kelime yok)      972.17- 972.27
+ESKİ OKUMA ATILDI       967.74- 970.18 | eti kurallar yüzünden 50V'da durdurdu.
+ESKİ OKUMA ATILDI       963.26- 967.02 | 2009'da psikolog Jerry Burger deneyi yeniden yaptı.
+TUTULDU  972.97- 975.68 [749-755 0.90] M22 | 2009'da Psikolog J Burger  <=> iki bin dokuzda psikolog jerry burger
+ATILDI (kelime yok)      976.85- 976.87
+ATILDI (kelime yok)      977.56- 977.65
+ESKİ OKUMA ATILDI       972.97- 975.68 | 2009'da Psikolog J Burger
+TUTULDU  978.10- 980.65 [749-755 0.99] M22 | 2009'da psikolog Jerry Burger  <=> iki bin dokuzda psikolog jerry burger
+TUTULDU  981.02- 982.19 [755-758 0.91] M22 | Denny yeniden yaptı.  <=> deneyi yeniden yapti
+TUTULDU  982.98- 985.75 [758-765 1.00] M22 | etik kurallar yüzünden 150 voltta durdurdu.  <=> etik kurallar yuzunden yuz elli voltta durdurdu
+TUTULDU  986.44- 987.95 [765-768 1.00] M22 | Sonuç yine çarpıcıydı.  <=> sonuc yine carpiciydi
+TUTULDU  988.63- 992.39 [768-775 0.97] M22 | Katılımcıların %75 'i o sınırı geçmeye hazırdı.  <=> katilimcilarin yuzde yetmisi o siniri gecmeye hazirdi
+TUTULDU  992.88- 995.61 [775-783 1.00] M22 | Ama Burger ve arkadaşları bir şeye daha baktı.  <=> ama burger ve arkadaslari bir seye daha bakti
+ESKİ OKUMA ATILDI       992.88- 995.61 | Ama Burger ve arkadaşları bir şeye daha baktı.
+TUTULDU  997.22-1000.48 [775-783 0.98] M22 | Ama Burger ve arkadaşları bir şeye daha baktı.  <=> ama burger ve arkadaslari bir seye daha bakti
+ATILDI (metinde yok 0.42) 1001.86-1001.99 | Altyazı M .K.
+ATILDI (kelime yok)     1003.55-1003.58
+ATILDI (kelime yok)     1005.49-1005.74
+ESKİ OKUMA ATILDI       997.22-1000.48 | Ama Burger ve arkadaşları bir şeye daha baktı.
+TUTULDU 1006.83-1009.46 [775-783 0.96] M22 | Ama burger ve arkadaşlara bir şeye daha baktı.  <=> ama burger ve arkadaslari bir seye daha bakti
+TUTULDU 1010.04-1011.72 [783-787 1.00] M22 | Hangi cümleden sonra durdular?  <=> hangi cumleden sonra durdular
+TUTULDU 1012.08-1012.99 [787-790 1.00] M22 | Ve şunu buldular.  <=> ve sunu buldular
+TUTULDU 1014.04-1016.15 [790-795 0.90] M22 | o deneyde dördüncü cümleyi duyana kadar  <=> o deneyde dorduncu cumleyi duyanlarin
+ATILDI (kelime yok)     1017.45-1017.53
+ESKİ OKUMA ATILDI      1014.04-1016.15 | o deneyde dördüncü cümleyi duyana kadar
+ESKİ OKUMA ATILDI      1012.08-1012.99 | Ve şunu buldular.
+ESKİ OKUMA ATILDI      1010.04-1011.72 | Hangi cümleden sonra durdular?
+ESKİ OKUMA ATILDI      1006.83-1009.46 | Ama burger ve arkadaşlara bir şeye daha baktı.
+TUTULDU 1018.24-1020.65 [775-783 0.96] M22 | Ama burger ve arkadaşları bir şeye daha baktı.  <=> ama burger ve arkadaslari bir seye daha bakti
+TUTULDU 1021.25-1022.91 [783-787 0.96] M22 | Hangi cümleden sonra turdular?  <=> hangi cumleden sonra durdular
+TUTULDU 1023.69-1024.72 [787-790 1.00] M22 | Ve şunu buldular.  <=> ve sunu buldular
+TUTULDU 1025.46-1029.07 [790-798 0.99] M22 | O deneyi de dördüncü cümleyi duyanların hiçbiri devam etmedi.  <=> o deneyde dorduncu cumleyi duyanlarin hicbiri devam etmedi
+TUTULDU 1029.69-1030.23 [798-799 1.00] M22 | Hiçbiri.  <=> hicbiri
+ATILDI (metinde yok 0.46) 1031.41-1031.71 | abone olmayı unutmayın
+ESKİ OKUMA ATILDI      1029.69-1030.23 | Hiçbiri.
+ESKİ OKUMA ATILDI      1025.46-1029.07 | O deneyi de dördüncü cümleyi duyanların hiçbiri devam etmedi.
+ESKİ OKUMA ATILDI      1023.69-1024.72 | Ve şunu buldular.
+ESKİ OKUMA ATILDI      1021.25-1022.91 | Hangi cümleden sonra turdular?
+ESKİ OKUMA ATILDI      1018.24-1020.65 | Ama burger ve arkadaşları bir şeye daha baktı.
+TUTULDU 1032.30-1035.14 [775-783 0.95] M22 | Ama Burger ve arkadaşları bir şeye daha baktı.  <=> ama burger ve arkadaslari bir seye daha bakti
+TUTULDU 1036.08-1037.85 [783-787 1.00] M22 | Hangi cümleden sonra durdular?  <=> hangi cumleden sonra durdular
+TUTULDU 1038.76-1039.73 [787-790 1.00] M22 | Ve şunu buldular.  <=> ve sunu buldular
+TUTULDU 1040.59-1043.83 [790-798 1.00] M22 | O deneyde dördüncü cümleyi duyanların hiçbiri devam etmedi.  <=> o deneyde dorduncu cumleyi duyanlarin hicbiri devam etmedi
+TUTULDU 1044.70-1045.25 [798-799 1.00] M22 | Hiçbiri.  <=> hicbiri
+ATILDI (kelime yok)     1046.16-1046.18
+ESKİ OKUMA ATILDI      1044.70-1045.25 | Hiçbiri.
+ESKİ OKUMA ATILDI      1040.59-1043.83 | O deneyde dördüncü cümleyi duyanların hiçbiri devam etmedi.
+ESKİ OKUMA ATILDI      1038.76-1039.73 | Ve şunu buldular.
+TUTULDU 1047.37-1048.38 [787-790 0.98] M22 | Ve şunu buldular  <=> ve sunu buldular
+TUTULDU 1049.36-1052.50 [790-798 1.00] M22 | O deneyde dördüncü cümleyi duyanların hiçbiri devam etmedi.  <=> o deneyde dorduncu cumleyi duyanlarin hicbiri devam etmedi
+TUTULDU 1053.49-1054.04 [798-799 1.00] M22 | Hiçbiri.  <=> hicbiri
+ESKİ OKUMA ATILDI      1053.49-1054.04 | Hiçbiri.
+ESKİ OKUMA ATILDI      1049.36-1052.50 | O deneyde dördüncü cümleyi duyanların hiçbiri devam etmedi.
+ESKİ OKUMA ATILDI      1047.37-1048.38 | Ve şunu buldular
+TUTULDU 1056.13-1057.15 [787-790 0.98] M22 | ve şunu buldular  <=> ve sunu buldular
+TUTULDU 1058.11-1061.20 [790-798 0.98] M22 | O deneydi, dördüncü cümleyi duyanların hiçbiri devam etmedi.  <=> o deneyde dorduncu cumleyi duyanlarin hicbiri devam etmedi
+TUTULDU 1062.02-1062.58 [798-799 1.00] M22 | Hiçbiri.  <=> hicbiri
+TUTULDU 1063.80-1066.27 [799-806 0.99] M23 | Migram 'ın kendi kayıtlarında da bunu görüyoruz.  <=> milgram in kendi kayitlarinda da bunu goruyoruz
+TUTULDU 1066.97-1070.43 [806-815 0.93] M23 | Bu adama devam etmeniz şartlendiğinde verdiği cevabı bir bakın.  <=> bu adama devam etmeniz sart dendiginde verdigi cevaba bakin
+ATILDI (kelime yok)     1071.71-1071.74
+ESKİ OKUMA ATILDI      1066.97-1070.43 | Bu adama devam etmeniz şartlendiğinde verdiği cevabı bir bakın.
+ESKİ OKUMA ATILDI      1063.80-1066.27 | Migram 'ın kendi kayıtlarında da bunu görüyoruz.
+TUTULDU 1072.06-1075.00 [799-806 0.94] M23 | Migrahm 'ın kendi kayıtlarında da bunu görüyoruz.  <=> milgram in kendi kayitlarinda da bunu goruyoruz
+TUTULDU 1075.82-1079.23 [806-815 0.93] M23 | Bu adama devam etmeniz şartlendiğinde verdiği cevabı bir bakın.  <=> bu adama devam etmeniz sart dendiginde verdigi cevaba bakin
+ESKİ OKUMA ATILDI      1075.82-1079.23 | Bu adama devam etmeniz şartlendiğinde verdiği cevabı bir bakın.
+ESKİ OKUMA ATILDI      1072.06-1075.00 | Migrahm 'ın kendi kayıtlarında da bunu görüyoruz.
+TUTULDU 1081.11-1084.28 [799-806 0.97] M23 | Milgram 'ın kendi kayıtlarında da bunu görüyoruz.  <=> milgram in kendi kayitlarinda da bunu goruyoruz
+ATILDI (kelime yok)     1085.85-1085.89
+ESKİ OKUMA ATILDI      1081.11-1084.28 | Milgram 'ın kendi kayıtlarında da bunu görüyoruz.
+TUTULDU 1086.14-1088.45 [799-806 0.96] M23 | Migrahm 'ın kendi kayıtlarında da bunu görüyoruz.  <=> milgram in kendi kayitlarinda da bunu goruyoruz
+TUTULDU 1089.53-1093.31 [806-815 0.93] M23 | Bu adama devam etmeniz şart derdinde verdiği cevaba bir bakın.  <=> bu adama devam etmeniz sart dendiginde verdigi cevaba bakin
+TUTULDU 1095.37-1098.41 [815-823 0.97] M24 | İnsanlar düz bir emre o kadar kolay itaat et.  <=> insanlar duz bir emre o kadar kolay itaat
+ATILDI (metinde yok 0.71) 1099.53-1099.72 | Cık
+ESKİ OKUMA ATILDI      1095.37-1098.41 | İnsanlar düz bir emre o kadar kolay itaat et.
+TUTULDU 1100.19-1102.99 [815-823 0.93] M24 | İnsanlar düz bir emre o kadar kolay iddia at.  <=> insanlar duz bir emre o kadar kolay itaat
+ATILDI (kelime yok)     1104.04-1104.07
+ESKİ OKUMA ATILDI      1100.19-1102.99 | İnsanlar düz bir emre o kadar kolay iddia at.
+TUTULDU 1104.85-1105.89 [815-816 0.98] M24 | İnsanlar  <=> insanlar
+TUTULDU 1106.17-1108.58 [816-824 0.94] M24 | Düz bir emrı o kadar da kolay itaat etmiyordu.  <=> duz bir emre o kadar kolay itaat etmiyordu
+TUTULDU 1109.23-1113.95 [824-834 0.99] M24 | Başka seçenin yok dendiği anda aslında bir seçenekleri olduğunu hatırlıyorlardı.  <=> baska secenegin yok dendigi anda aslinda bir secenekleri oldugunu hatirliyorlardi
+ATILDI (kelime yok)     1115.34-1115.44
+ESKİ OKUMA ATILDI      1109.23-1113.95 | Başka seçenin yok dendiği anda aslında bir seçenekleri olduğunu hatırlıyorlardı.
+ESKİ OKUMA ATILDI      1106.17-1108.58 | Düz bir emrı o kadar da kolay itaat etmiyordu.
+ESKİ OKUMA ATILDI      1104.85-1105.89 | İnsanlar
+TUTULDU 1115.88-1119.01 [815-824 0.96] M24 | İnsanlar düz bir emre o kadar kolay itaat etmiyordu.  <=> insanlar duz bir emre o kadar kolay itaat etmiyordu
+ATILDI (kelime yok)     1120.59-1120.66
+ESKİ OKUMA ATILDI      1115.88-1119.01 | İnsanlar düz bir emre o kadar kolay itaat etmiyordu.
+TUTULDU 1121.01-1124.58 [815-824 0.98] M24 | İnsanlar düz bir emre o kadar kolay itaat etmiyordu.  <=> insanlar duz bir emre o kadar kolay itaat etmiyordu
+TUTULDU 1125.13-1130.38 [824-834 0.98] M24 | Başka seçeneğin yok dendi yanda aslında bir seçenekleri olduğunu hatırlıyorlardı.  <=> baska secenegin yok dendigi anda aslinda bir secenekleri oldugunu hatirliyorlardi
+ATILDI (kelime yok)     1131.17-1131.28
+TUTULDU 1131.51-1132.38 [834-836 0.92] M24 | Milgrim deneyi  <=> milgram deneyi
+TUTULDU 1132.73-1133.51 [836-837 0.82] M24 | Onlar cevap.  <=> onlarca
+ATILDI (kelime yok)     1134.65-1134.66
+ESKİ OKUMA ATILDI      1132.73-1133.51 | Onlar cevap.
+ESKİ OKUMA ATILDI      1131.51-1132.38 | Milgrim deneyi
+TUTULDU 1134.88-1135.80 [834-836 0.87] M24 | migrum deneyi  <=> milgram deneyi
+TUTULDU 1136.12-1137.84 [836-840 0.98] M24 | Onlarca farklı biçimde denendi.  <=> onlarca farkli bicimde denedi
+TUTULDU 1138.44-1139.95 [840-843 1.00] M24 | ve sonuçlar oynadı.  <=> ve sonuclar oynadi
+ATILDI (kelime yok)     1140.34-1140.40
+ATILDI (metinde yok 0.43) 1140.62-1141.49 | Altyazı M .K.
+ESKİ OKUMA ATILDI      1138.44-1139.95 | ve sonuçlar oynadı.
+ESKİ OKUMA ATILDI      1136.12-1137.84 | Onlarca farklı biçimde denendi.
+ESKİ OKUMA ATILDI      1134.88-1135.80 | migrum deneyi
+TUTULDU 1141.72-1145.02 [834-840 0.97] M24 | Milgram deneyi onlarca farklı biçimde denendi.  <=> milgram deneyi onlarca farkli bicimde denedi
+TUTULDU 1145.41-1146.92 [840-843 1.00] M24 | ve sonuçlar oynadı.  <=> ve sonuclar oynadi
+ATILDI (kelime yok)     1148.74-1148.77
+ESKİ OKUMA ATILDI      1145.41-1146.92 | ve sonuçlar oynadı.
+ESKİ OKUMA ATILDI      1141.72-1145.02 | Milgram deneyi onlarca farklı biçimde denendi.
+TUTULDU 1149.38-1152.39 [834-840 0.93] M24 | migrim deneyi onlarca farklı biçimde denendi  <=> milgram deneyi onlarca farkli bicimde denedi
+TUTULDU 1152.85-1154.33 [840-843 0.91] M24 | ve sonuçlar hep oynadı.  <=> ve sonuclar oynadi
+TUTULDU 1155.37-1158.85 [843-849 0.99] M24 | Deneyici odadan çıkıp talimatları telefondan verdiğinde  <=> deneyci odadan cikip talimatlari telefondan verdiginde
+ATILDI (kelime yok)     1159.11-1159.14
+ATILDI (geriye kısa/zayıf 0.90) 1160.05-1160.74 | deneydi
+ESKİ OKUMA ATILDI      1155.37-1158.85 | Deneyici odadan çıkıp talimatları telefondan verdiğinde
+TUTULDU 1163.20-1168.16 [843-852 0.98] M24 | Deneyici odadan çıkıp talimatları telefondan verdiğinde sonuna kadar gidenler.  <=> deneyci odadan cikip talimatlari telefondan verdiginde sonuna kadar gidenler
+ATILDI (kelime yok)     1169.42-1169.45
+ESKİ OKUMA ATILDI      1163.20-1168.16 | Deneyici odadan çıkıp talimatları telefondan verdiğinde sonuna kadar gidenler.
+TUTULDU 1170.05-1173.73 [843-849 0.97] M24 | Deneyici odadan çıkıp talimatları telefondan verdiğinde  <=> deneyci odadan cikip talimatlari telefondan verdiginde
+TUTULDU 1174.00-1177.03 [849-856 0.94] M24 | sonuna kadar gidenler %20 civarına kadar düştü.  <=> sonuna kadar gidenler yuzde yirmi civarina dustu
+TUTULDU 1178.24-1180.20 [856-860 0.83] M24 | Deney görkemli yeğildan.  <=> deney gorkemli yale den
+ATILDI (kelime yok)     1180.81-1180.84
+ESKİ OKUMA ATILDI      1178.24-1180.20 | Deney görkemli yeğildan.
+TUTULDU 1181.21-1183.36 [856-860 0.82] M24 | Deney görkemli yeyildan.  <=> deney gorkemli yale den
+ESKİ OKUMA ATILDI      1181.21-1183.36 | Deney görkemli yeyildan.
+TUTULDU 1184.01-1184.62 [856-857 0.99] M24 | deney  <=> deney
+ESKİ OKUMA ATILDI      1184.01-1184.62 | deney
+TUTULDU 1186.20-1192.24 [856-868 0.87] M24 | Deney görkemli ye yıl üniversitesinden çıkarılıp başka bir şehirdeki salaş bir ofise taşındığında  <=> deney gorkemli yale den cikarilip baska bir sehirde salas bir ofise tasindiginda
+DURAKSIZ TEKRAR (kesilemez) 1192.51-1193.06 | Yarı yarı
+TUTULDU 1192.51-1193.06 [868-869 0.86] M24 | Yarı yarı  <=> yariya
+ATILDI (metinde yok 0.46) 1194.64-1194.81 | Altyazı M .K.
+ATILDI (geriye kısa/zayıf 0.78) 1195.05-1198.23 | Deney görkemli Yeyal Üniversitesinden çıkarılıp
+ESKİ OKUMA ATILDI      1192.51-1193.06 | Yarı yarı
+ATILDI (zaten okunmuş)  1198.47-1201.10 | Başka bir şehirde sallaş bir ofise taşındığında...
+TUTULDU 1201.41-1202.51 [868-871 0.91] M24 | Yarıya yakınayın de.  <=> yariya yakina indi
+ATILDI (kelime yok)     1203.72-1203.75
+ATILDI (kelime yok)     1204.38-1204.57
+ESKİ OKUMA ATILDI      1201.41-1202.51 | Yarıya yakınayın de.
+ESKİ OKUMA ATILDI      1186.20-1192.24 | Deney görkemli ye yıl üniversitesinden çıkarılıp başka bir şehirdeki salaş bir ofise taşındığında
+TUTULDU 1204.83-1210.89 [856-868 0.84] M24 | Deney Görkemli Yeğil Üniversitesi 'nden çıkarılıp başka bir şehirde salaş bir ofisi taşındığında...  <=> deney gorkemli yale den cikarilip baska bir sehirde salas bir ofise tasindiginda
+TUTULDU 1211.23-1212.60 [868-871 0.83] M24 | yarı ayakına kadar indi  <=> yariya yakina indi
+ATILDI (kelime yok)     1215.12-1215.15
+ESKİ OKUMA ATILDI      1211.23-1212.60 | yarı ayakına kadar indi
+ESKİ OKUMA ATILDI      1204.83-1210.89 | Deney Görkemli Yeğil Üniversitesi 'nden çıkarılıp başka bir şehirde salaş bir ofisi taşındığında...
+TUTULDU 1215.53-1221.20 [856-868 0.83] M24 | Deney görkemliği Ye Yıl Üniversitesinden çıkarılıp başka bir şehirde sallaş bir ofise taşındığında  <=> deney gorkemli yale den cikarilip baska bir sehirde salas bir ofise tasindiginda
+TUTULDU 1221.43-1222.59 [868-871 0.91] M24 | Yarıya yakın ayında.  <=> yariya yakina indi
+ATILDI (metinde yok 0.46) 1223.67-1223.93 | Altyazı M .K.
+TUTULDU 1224.40-1226.98 [871-878 0.97] M24 | İki başka öğretmen aslında onlar da oyun.  <=> iki baska ogretmen aslinda onlar da oyuncu
+ESKİ OKUMA ATILDI      1224.40-1226.98 | İki başka öğretmen aslında onlar da oyun.
+TUTULDU 1229.17-1230.57 [871-874 0.99] M24 | 2 Başka Öğretmen  <=> iki baska ogretmen
+ATILDI (kelime yok)     1232.12-1232.20
+ESKİ OKUMA ATILDI      1229.17-1230.57 | 2 Başka Öğretmen
+TUTULDU 1232.60-1235.17 [871-878 0.99] M24 | İki başka öğretmen aslında onlar da oyuncu.  <=> iki baska ogretmen aslinda onlar da oyuncu
+TUTULDU 1235.44-1235.95 [878-879 1.00] M24 | İsyan.  <=> isyan
+ATILDI (kelime yok)     1240.93-1241.23
+ESKİ OKUMA ATILDI      1235.44-1235.95 | İsyan.
+ESKİ OKUMA ATILDI      1232.60-1235.17 | İki başka öğretmen aslında onlar da oyuncu.
+TUTULDU 1241.45-1244.82 [871-880 0.96] M24 | İki başka öğretmen aslında onlar da oyuncu, isyan edin.  <=> iki baska ogretmen aslinda onlar da oyuncu isyan edip
+ATILDI (metinde yok 0.44) 1245.54-1245.68 | Altyazı M .K.
+ESKİ OKUMA ATILDI      1241.45-1244.82 | İki başka öğretmen aslında onlar da oyuncu, isyan edin.
+TUTULDU 1246.11-1249.44 [871-878 0.98] M24 | İki başka öğretmen aslında onlar da oyuncu.  <=> iki baska ogretmen aslinda onlar da oyuncu
+TUTULDU 1249.81-1254.18 [878-889 0.97] M24 | isyan edip masadan kalktığındaysa sonuna kadar giden neredeyse kimse kalmadı.  <=> isyan edip masadan kalktiginda ise sonuna kadar giden neredeyse kimse kalmadi
+ATILDI (kelime yok)     1255.23-1255.27
+ESKİ OKUMA ATILDI      1249.81-1254.18 | isyan edip masadan kalktığındaysa sonuna kadar giden neredeyse kimse kalmadı.
+ESKİ OKUMA ATILDI      1246.11-1249.44 | İki başka öğretmen aslında onlar da oyuncu.
+TUTULDU 1257.45-1258.89 [871-874 0.96] M24 | 2 Başka Öğretmen  <=> iki baska ogretmen
+TUTULDU 1259.42-1260.73 [874-878 1.00] M24 | Aslında onlar da oyuncu.  <=> aslinda onlar da oyuncu
+TUTULDU 1261.33-1266.05 [878-889 0.93] M24 | İstiyan edip mesela ben kalktığında ise sonuna kadar giden neredeyse kimse kalmadı.  <=> isyan edip masadan kalktiginda ise sonuna kadar giden neredeyse kimse kalmadi
+TUTULDU 1266.46-1267.13 [889-891 1.00] M24 | %10  <=> yuzde on
+ATILDI (metinde yok 0.45) 1268.68-1268.82 | Altyazı M .K.
+TUTULDU 1269.41-1271.68 [891-897 1.00] M25 | Peki, devam edenleri ne devam ettirdi?  <=> peki devam edenleri ne devam ettirdi
+TUTULDU 1272.89-1274.82 [897-900 1.00] M25 | Psikologlar, Alex Haslam.  <=> psikologlar alex haslam
+ATILDI (metinde yok 0.47) 1275.91-1276.18 | Altyazı M .K.
+ESKİ OKUMA ATILDI      1272.89-1274.82 | Psikologlar, Alex Haslam.
+TUTULDU 1276.59-1279.52 [897-902 0.85] M25 | Psikologlar Alex Haslam ve Stefan Rape  <=> psikologlar alex haslam ve stephen
+ATILDI (kelime yok)     1281.43-1282.30
+ESKİ OKUMA ATILDI      1276.59-1279.52 | Psikologlar Alex Haslam ve Stefan Rape
+ESKİ OKUMA ATILDI      1269.41-1271.68 | Peki, devam edenleri ne devam ettirdi?
+TUTULDU 1282.96-1285.24 [891-897 0.98] M25 | Peki, devam edenleri ne devam ettirdi?  <=> peki devam edenleri ne devam ettirdi
+TUTULDU 1286.18-1288.08 [897-900 0.95] M25 | Psikologlar Alex Haslım  <=> psikologlar alex haslam
+TUTULDU 1288.34-1290.98 [900-907 0.85] M25 | ve Stefan Reihar 'a göre cevap şu.  <=> ve stephen reicher a gore cevap su
+TUTULDU 1292.08-1293.01 [907-908 0.94] M25 | İnsanlara...  <=> insanlar
+ESKİ OKUMA ATILDI      1292.08-1293.01 | İnsanlara...
+ESKİ OKUMA ATILDI      1288.34-1290.98 | ve Stefan Reihar 'a göre cevap şu.
+ESKİ OKUMA ATILDI      1286.18-1288.08 | Psikologlar Alex Haslım
+TUTULDU 1294.24-1298.68 [897-907 0.86] M25 | Psikologlar Alex Haslam ve Staffin Reihar 'a göre cevap şu.  <=> psikologlar alex haslam ve stephen reicher a gore cevap su
+TUTULDU 1299.62-1302.53 [907-914 1.00] M25 | İnsanlar bir emre değil, bir amaca bağlanıyordu.  <=> insanlar bir emre degil bir amaca baglaniyordu
+ATILDI (kelime yok)     1303.99-1304.04
+ESKİ OKUMA ATILDI      1299.62-1302.53 | İnsanlar bir emre değil, bir amaca bağlanıyordu.
+ESKİ OKUMA ATILDI      1294.24-1298.68 | Psikologlar Alex Haslam ve Staffin Reihar 'a göre cevap şu.
+TUTULDU 1304.37-1308.24 [897-907 0.88] M25 | Psikologlar Alex Haslam ve Stefan Reihar 'a göre cevap şu.  <=> psikologlar alex haslam ve stephen reicher a gore cevap su
+TUTULDU 1309.01-1312.07 [907-914 1.00] M25 | İnsanlar bir emre değil, bir amaca bağlanıyordu.  <=> insanlar bir emre degil bir amaca baglaniyordu
+TUTULDU 1312.95-1314.96 [914-918 0.74] M25 | Ye yılın birimin insanda  <=> yale in bilimin insanliga
+ATILDI (metinde yok 0.43) 1316.09-1316.22 | Altyazı M .K.
+ATILDI (kelime yok)     1316.79-1316.89
+ESKİ OKUMA ATILDI      1312.95-1314.96 | Ye yılın birimin insanda
+TUTULDU 1317.17-1323.62 [915-927 0.94] M25 | Yiye yılın bilimin insanlığa faydalı bir araştırmanın parçası olduklarını inandıkları sürece devam ettiler.  <=> in bilimin insanliga faydali bir arastirmanin parcasi olduklarina inandiklari surece devam ettiler
+ATILDI (kelime yok)     1324.16-1324.84
+ÖN EK KABUL 1325.29-1326.04 | Yeylem <=> yale in
+ESKİ OKUMA ATILDI      1317.17-1323.62 | Yiye yılın bilimin insanlığa faydalı bir araştırmanın parçası olduklarını inandıkları sürece devam ettiler.
+TUTULDU 1325.29-1326.04 [914-916 0.50] M25 | Yeylem  <=> yale in
+TUTULDU 1326.39-1329.95 [916-922 0.97] M25 | Bilimin insanlığa faydalı bir araştırmanın parçacık.  <=> bilimin insanliga faydali bir arastirmanin parcasi
+ATILDI (metinde yok 0.42) 1330.39-1330.55 | Altyazı M .K.
+ÖN EK KABUL 1331.20-1331.94 | Yılan <=> yale in
+ESKİ OKUMA ATILDI      1326.39-1329.95 | Bilimin insanlığa faydalı bir araştırmanın parçacık.
+ESKİ OKUMA ATILDI      1325.29-1326.04 | Yeylem
+TUTULDU 1331.20-1331.94 [914-916 0.55] M25 | Yılan  <=> yale in
+TUTULDU 1332.32-1333.04 [916-917 1.00] M25 | Bilimin.  <=> bilimin
+TUTULDU 1333.35-1337.51 [917-925 0.97] M25 | İnsanla faydalı bir araştırmanın parçası olduklarını inandıkları sürece  <=> insanliga faydali bir arastirmanin parcasi olduklarina inandiklari surece
+TUTULDU 1337.87-1338.69 [925-927 1.00] M25 | Devam ettiler.  <=> devam ettiler
+TUTULDU 1339.77-1341.41 [927-933 1.00] M25 | Bu yoruma itiraz edenler de var.  <=> bu yoruma itiraz edenler de var
+TUTULDU 1342.00-1344.31 [933-939 1.00] M25 | Ama verilerde bir şey dikkat çekiyor.  <=> ama verilerde bir sey dikkat cekiyor
+ATILDI (kelime yok)     1344.54-1344.58
+TUTULDU 1344.99-1347.55 [939-943 0.98] M25 | Deneyici, bilimden söz ettiğinde  <=> deneyci bilimden soz ettiginde
+ATILDI (metinde yok 0.40) 1347.90-1348.02 | Altyazı M .K.
+ESKİ OKUMA ATILDI      1344.99-1347.55 | Deneyici, bilimden söz ettiğinde
+ESKİ OKUMA ATILDI      1342.00-1344.31 | Ama verilerde bir şey dikkat çekiyor.
+TUTULDU 1348.61-1351.00 [933-939 0.98] M25 | Ama verilerde bir şey dikkat çekiyor.  <=> ama verilerde bir sey dikkat cekiyor
+TUTULDU 1351.24-1354.80 [939-944 0.96] M25 | Deneyici bilimden söz ettiğinde etkileydi.  <=> deneyci bilimden soz ettiginde etkiliydi
+TUTULDU 1355.20-1356.60 [944-947 1.00] M25 | Emir verdiğinde değil.  <=> emir verdiginde degil
+ATILDI (kelime yok)     1357.33-1357.35
+TUTULDU 1357.62-1359.80 [947-953 1.00] M26 | Bir de işin öbür yüzü var.  <=> bir de isin obur yuzu var
+ATILDI (kelime yok)     1360.21-1360.22
+TUTULDU 1360.45-1368.54 [953-966 0.97] M26 | Avustralyalı Psikolog Cina Peri Milgram 'ın arşivine girdi. Kayıtları dinledi. Katılımcıların mektuplarını okudu.  <=> avustralyali psikolog gina perry milgram in arsivine girdi kayitlari dinledi katilimcilarin mektuplarini okudu
+ATILDI (kelime yok)     1368.85-1368.86
+ATILDI (metinde yok 0.44) 1369.19-1369.40 | Hıh
+TUTULDU 1369.66-1375.02 [966-977 1.00] M26 | Perry 'ye göre katılımcıların yaklaşık yarısı şokların gerçek olduğuna inanmamıştı bile.  <=> perry ye gore katilimcilarin yaklasik yarisi soklarin gercek olduguna inanmamisti bile
+TUTULDU 1375.56-1379.43 [977-988 1.00] M26 | Yani o %65 sanıldığı kadar sağlam bir rakam değil.  <=> yani o yuzde altmis bes sanildigi kadar saglam bir rakam degil
+ATILDI (kelime yok)     1379.95-1380.01
+TUTULDU 1380.29-1382.42 [988-994 1.00] M27 | Peki bu deney çöpe mi atılmalı?  <=> peki bu deney cope mi atilmali
+ATILDI (kelime yok)     1382.96-1383.02
+TUTULDU 1383.24-1384.17 [994-996 1.00] M27 | Bence hayır.  <=> bence hayir
+TUTULDU 1384.53-1387.53 [996-1004 0.97] M27 | Çünkü bence asıl korkunç olan şey tam da burada.  <=> cunku bence asil korkunc olan sey tam burada
+ATILDI (kelime yok)     1387.83-1387.84
+TUTULDU 1388.12-1398.55 [1004-1025 1.00] M27 | Bize hep kötülüğün emirden doğduğu anlatıldı ama bu kayıtlar başka bir şey söylüyor. Bu insanlar kötü olmak istemedi. İyi olmak istedi.  <=> bize hep kotulugun emirden dogdugu anlatildi ama bu kayitlar baska bir sey soyluyor bu insanlar kotu olmak istemedi iyi olmak istedi
+TUTULDU 1399.03-1400.15 [1025-1028 1.00] M27 | ...bilime yardım etmek.  <=> bilime yardim etmek
+TUTULDU 1400.46-1405.51 [1028-1038 1.00] M27 | işini düzgün yapmak karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi.  <=> isini duzgun yapmak karsisindaki saygin adami hayal kirikligina ugratmamak istedi
+ESKİ OKUMA ATILDI      1400.46-1405.51 | işini düzgün yapmak karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi.
+ESKİ OKUMA ATILDI      1399.03-1400.15 | ...bilime yardım etmek.
+TUTULDU 1405.87-1408.95 [1025-1027 0.83] M27 | Bilime yar.  <=> bilime yardim
+ATILDI (kelime yok)     1409.30-1409.37
+ATILDI (metinde yok 0.47) 1409.72-1409.87 | abone olmayı unutmayın
+ATILDI (kelime yok)     1410.15-1410.18
+ESKİ OKUMA ATILDI      1405.87-1408.95 | Bilime yar.
+ATILDI (zaten okunmuş)  1410.51-1413.33 | Ama bu kayıtlar bize başka bir şey söylüyor.
+ATILDI (zaten okunmuş)  1414.12-1418.43 | Ama bu kayıtlar bize başka bir şey söylüyor.
+ATILDI (zaten okunmuş)  1418.87-1420.98 | Bu insanlar kötü olmak istemedi.
+ATILDI (zaten okunmuş)  1421.48-1422.79 | iyi olmak istedi.
+ATILDI (kelime yok)     1423.05-1423.10
+TUTULDU 1423.58-1425.12 [1025-1028 1.00] M27 | Bilime yardım etmek.  <=> bilime yardim etmek
+ATILDI (kelime yok)     1425.47-1425.53
+ATILDI (metinde yok 0.50) 1425.82-1425.95 | Altyazı M .K.
+ESKİ OKUMA ATILDI      1423.58-1425.12 | Bilime yardım etmek.
+TUTULDU 1426.20-1428.03 [1025-1026 0.85] M27 | Bilime ya!  <=> bilime
+ATILDI (kelime yok)     1428.26-1428.34
+ESKİ OKUMA ATILDI      1426.20-1428.03 | Bilime ya!
+TUTULDU 1428.65-1430.37 [1025-1028 1.00] M27 | Bilime yardım etmek.  <=> bilime yardim etmek
+TUTULDU 1430.64-1431.97 [1028-1031 1.00] M27 | İşini düzgün yapmak.  <=> isini duzgun yapmak
+TUTULDU 1432.36-1435.54 [1031-1038 0.97] M27 | Karşısındaki saygın adamı hayal kırıklığına uğratmamak ist -  <=> karsisindaki saygin adami hayal kirikligina ugratmamak istedi
+ATILDI (metinde yok 0.48) 1436.08-1436.36 | Altyazı M .K.
+ATILDI (kelime yok)     1436.80-1436.87
+ESKİ OKUMA ATILDI      1432.36-1435.54 | Karşısındaki saygın adamı hayal kırıklığına uğratmamak ist -
+ESKİ OKUMA ATILDI      1430.64-1431.97 | İşini düzgün yapmak.
+ESKİ OKUMA ATILDI      1428.65-1430.37 | Bilime yardım etmek.
+ATILDI (zaten okunmuş)  1437.09-1439.62 | Ama bu insanlar kötü olmak istemedi.
+ATILDI (zaten okunmuş)  1440.31-1441.71 | iyi olmak istedi.
+TUTULDU 1442.36-1443.55 [1025-1028 0.97] M27 | Bilime yardım etmek.  <=> bilime yardim etmek
+ATILDI (kelime yok)     1443.83-1443.85
+TUTULDU 1444.19-1445.29 [1028-1031 1.00] M27 | İşini düzgün yapmak.  <=> isini duzgun yapmak
+TUTULDU 1445.74-1447.26 [1031-1033 0.88] M27 | Karşısındaki saygın hayat  <=> karsisindaki saygin
+ESKİ OKUMA ATILDI      1445.74-1447.26 | Karşısındaki saygın hayat
+ESKİ OKUMA ATILDI      1444.19-1445.29 | İşini düzgün yapmak.
+ESKİ OKUMA ATILDI      1442.36-1443.55 | Bilime yardım etmek.
+ATILDI (zaten okunmuş)  1449.59-1451.18 | Ama bu insanlar kötü.
+ATILDI (metinde yok 0.37) 1452.60-1452.88 | Hıhh
+ATILDI (zaten okunmuş)  1453.10-1454.84 | Bu insanlar kötü olmak istemedi.
+ATILDI (zaten okunmuş)  1455.20-1456.40 | iyi olmak istedi.
+ATILDI (kelime yok)     1456.68-1456.71
+ATILDI (kelime yok)     1456.96-1457.06
+TUTULDU 1457.28-1458.52 [1025-1028 0.98] M27 | ...bilime yardım etmek.  <=> bilime yardim etmek
+ATILDI (kelime yok)     1458.78-1458.85
+ATILDI (kelime yok)     1459.15-1461.42
+ESKİ OKUMA ATILDI      1457.28-1458.52 | ...bilime yardım etmek.
+ATILDI (zaten okunmuş)  1461.74-1463.72 | Bu insanlar kötü olmak istemedi.
+ATILDI (zaten okunmuş)  1464.09-1465.07 | İyi olmak istedim.
+TUTULDU 1465.76-1466.87 [1025-1028 0.99] M27 | Bilime yardım etmek.  <=> bilime yardim etmek
+TUTULDU 1467.43-1468.52 [1028-1031 1.00] M27 | İşini düzgün yapmak.  <=> isini duzgun yapmak
+TUTULDU 1468.87-1472.10 [1031-1038 1.00] M27 | karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi.  <=> karsisindaki saygin adami hayal kirikligina ugratmamak istedi
+ATILDI (kelime yok)     1473.19-1473.50
+ATILDI (kelime yok)     1473.88-1473.95
+ESKİ OKUMA ATILDI      1468.87-1472.10 | karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi.
+ESKİ OKUMA ATILDI      1467.43-1468.52 | İşini düzgün yapmak.
+ESKİ OKUMA ATILDI      1465.76-1466.87 | Bilime yardım etmek.
+TUTULDU 1474.91-1475.96 [1025-1028 0.97] M27 | Bilime yardım etmek.  <=> bilime yardim etmek
+TUTULDU 1476.57-1477.69 [1028-1031 1.00] M27 | İşini düzgün yapmak.  <=> isini duzgun yapmak
+TUTULDU 1478.26-1479.37 [1031-1034 0.67] M27 | Karşısın da git sen.  <=> karsisindaki saygin adami
+ESKİ OKUMA ATILDI      1478.26-1479.37 | Karşısın da git sen.
+ESKİ OKUMA ATILDI      1476.57-1477.69 | İşini düzgün yapmak.
+ESKİ OKUMA ATILDI      1474.91-1475.96 | Bilime yardım etmek.
+TUTULDU 1481.08-1482.18 [1025-1028 0.98] M27 | Bilime yardım etmek.  <=> bilime yardim etmek
+ATILDI (metinde yok 0.56) 1483.08-1484.12 | Lan sus!
+ESKİ OKUMA ATILDI      1481.08-1482.18 | Bilime yardım etmek.
+TUTULDU 1487.28-1488.31 [1025-1028 0.99] M27 | ...bilime yardım etmek.  <=> bilime yardim etmek
+ATILDI (kelime yok)     1489.85-1489.88
+ESKİ OKUMA ATILDI      1487.28-1488.31 | ...bilime yardım etmek.
+TUTULDU 1490.54-1491.59 [1025-1028 0.99] M27 | ...bilime yardım etmek.  <=> bilime yardim etmek
+TUTULDU 1492.05-1493.13 [1028-1031 1.00] M27 | İşini düzgün yapmak.  <=> isini duzgun yapmak
+TUTULDU 1493.54-1497.17 [1031-1038 1.00] M27 | karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi.  <=> karsisindaki saygin adami hayal kirikligina ugratmamak istedi
+ATILDI (kelime yok)     1497.97-1498.00
+TUTULDU 1498.26-1500.41 [1038-1045 1.00] M27 | Bence o düğmeye bastıran şey emir değil.  <=> bence o dugmeye bastiran sey emir degil
+ESKİ OKUMA ATILDI      1498.26-1500.41 | Bence o düğmeye bastıran şey emir değil.
+ESKİ OKUMA ATILDI      1493.54-1497.17 | karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi.
+ESKİ OKUMA ATILDI      1492.05-1493.13 | İşini düzgün yapmak.
+ESKİ OKUMA ATILDI      1490.54-1491.59 | ...bilime yardım etmek.
+TUTULDU 1502.66-1503.74 [1025-1028 0.96] M27 | Bilime yardım etmek.  <=> bilime yardim etmek
+TUTULDU 1504.10-1505.24 [1028-1031 1.00] M27 | İşini düzgün yapmak.  <=> isini duzgun yapmak
+TUTULDU 1505.75-1509.26 [1031-1038 0.98] M27 | karşısındaki saygın adamı hayal karıklığına uğratmamak istedi.  <=> karsisindaki saygin adami hayal kirikligina ugratmamak istedi
+ATILDI (kelime yok)     1510.20-1510.22
+TUTULDU 1510.66-1512.84 [1038-1045 1.00] M27 | Bence o düğmeye bastıran şey emir değil.  <=> bence o dugmeye bastiran sey emir degil
+TUTULDU 1513.18-1513.86 [1045-1047 0.90] M27 | İyi niyette.  <=> iyi niyetti
+ATILDI (kelime yok)     1514.87-1514.91
+TUTULDU 1515.30-1515.98 [1047-1048 1.00] M27b | İlginçtir  <=> ilginctir
+TUTULDU 1516.68-1518.71 [1048-1054 0.95] M27b | Aynı şey Ehman için de söyleniyor.  <=> ayni sey eichmann icin de soyleniyor
+TUTULDU 1519.62-1521.87 [1054-1059 0.93] M27b | Davadan önce Argentin'de verdiği  <=> davadan once arjantin de verdigi
+TUTULDU 1522.20-1525.95 [1059-1067 0.95] M27b | sonradan ortaya çıkan band kayıtlarında Ehman 'ın emir kulu  <=> sonradan ortaya cikan bant kayitlarinda eichmann emir kulu
+ATILDI (kelime yok)     1527.59-1527.70
+ESKİ OKUMA ATILDI      1522.20-1525.95 | sonradan ortaya çıkan band kayıtlarında Ehman 'ın emir kulu
+ESKİ OKUMA ATILDI      1519.62-1521.87 | Davadan önce Argentin'de verdiği
+TUTULDU 1528.04-1532.65 [1054-1064 0.93] M27b | Davadan önce Argentin'de verdiği, sonradan ortaya çıkan band kayıtlarında...  <=> davadan once arjantin de verdigi sonradan ortaya cikan bant kayitlarinda
+TUTULDU 1532.87-1535.30 [1064-1071 0.85] M27b | Heyhman, Emir Kulu 'u bir memur gibi konuşun.  <=> eichmann emir kulu bir memur gibi konusmuyor
+ATILDI (metinde yok 0.50) 1536.49-1536.77 | Altyazı M .K.
+ATILDI (kelime yok)     1537.01-1537.05
+ESKİ OKUMA ATILDI      1532.87-1535.30 | Heyhman, Emir Kulu 'u bir memur gibi konuşun.
+ESKİ OKUMA ATILDI      1528.04-1532.65 | Davadan önce Argentin'de verdiği, sonradan ortaya çıkan band kayıtlarında...
+TUTULDU 1537.75-1539.95 [1054-1059 0.89] M27b | Davadan önce Argentin'de verdiği...  <=> davadan once arjantin de verdigi
+TUTULDU 1540.27-1542.52 [1059-1064 0.97] M27b | sonradan ortaya çıkan band kayıtlarında  <=> sonradan ortaya cikan bant kayitlarinda
+TUTULDU 1542.88-1545.21 [1064-1071 0.89] M27b | Eyhm 'ın emir kolu bir memur gibi konuşmuyor.  <=> eichmann emir kulu bir memur gibi konusmuyor
+TUTULDU 1545.82-1547.52 [1071-1074 1.00] M27b | Yaptığına inanan Hatta  <=> yaptigina inanan hatta
+TUTULDU 1547.92-1550.15 [1074-1080 0.97] M27b | pişman olmadığını söylen biri gibi konuşuyor.  <=> pisman olmadigini soyleyen biri gibi konusuyor
+ATILDI (metinde yok 0.49) 1550.89-1552.10 | Yani back to the errands.
+ATILDI (kelime yok)     1553.59-1553.62
+ESKİ OKUMA ATILDI      1547.92-1550.15 | pişman olmadığını söylen biri gibi konuşuyor.
+ESKİ OKUMA ATILDI      1545.82-1547.52 | Yaptığına inanan Hatta
+TUTULDU 1554.25-1558.37 [1071-1080 0.98] M27b | yaptığına inanan, hatta pişman olmadığını söyleyen biri gibi konuşuyor.  <=> yaptigina inanan hatta pisman olmadigini soyleyen biri gibi konusuyor
+TUTULDU 1559.02-1560.17 [1080-1083 1.00] M27b | Yani belki de...  <=> yani belki de
+TUTULDU 1560.47-1561.95 [1082-1086 0.80] M27b | Erendsen memuru  <=> de arendt in memuru
+ESKİ OKUMA ATILDI      1560.47-1561.95 | Erendsen memuru
+ESKİ OKUMA ATILDI      1559.02-1560.17 | Yani belki de...
+TUTULDU 1563.08-1565.23 [1080-1087 0.89] M27b | Yani belki de Erintin Memuru'da.  <=> yani belki de arendt in memuru da
+ATILDI (kelime yok)     1566.45-1566.54
+ESKİ OKUMA ATILDI      1563.08-1565.23 | Yani belki de Erintin Memuru'da.
+TUTULDU 1567.00-1567.55 [1080-1081 0.99] M27b | Yani  <=> yani
+TUTULDU 1567.85-1569.09 [1081-1085 0.83] M27b | Belki de Erynt 'ın.  <=> belki de arendt in
+TUTULDU 1569.40-1572.21 [1085-1093 1.00] M27b | Memuru da emirle değil bir inançla hareket ediyordu.  <=> memuru da emirle degil bir inancla hareket ediyordu
+ATILDI (kelime yok)     1573.55-1573.58
+ESKİ OKUMA ATILDI      1569.40-1572.21 | Memuru da emirle değil bir inançla hareket ediyordu.
+ESKİ OKUMA ATILDI      1567.85-1569.09 | Belki de Erynt 'ın.
+ESKİ OKUMA ATILDI      1567.00-1567.55 | Yani
+TUTULDU 1574.04-1575.14 [1080-1083 0.97] M27b | Yani belki de...  <=> yani belki de
+TUTULDU 1575.47-1579.12 [1083-1093 0.94] M27b | Arranton memuruda emirle değil bir inançla hareket ediyordu.  <=> arendt in memuru da emirle degil bir inancla hareket ediyordu
+ATILDI (metinde yok 0.46) 1580.14-1580.40 | Altyazı M .K.
+ATILDI (kelime yok)     1581.45-1581.50
+ATILDI (metinde yok 0.55) 1581.88-1583.20 | Be!
+ATILDI (kelime yok)     1583.87-1583.97
+ATILDI (kelime yok)     1584.20-1584.23
+ATILDI (metinde yok 0.46) 1585.90-1586.17 | Hıh
+TUTULDU 1586.46-1588.32 [1093-1099 1.00] M28 | Ve burada eski bir soruya geliyoruz.  <=> ve burada eski bir soruya geliyoruz
+TUTULDU 1588.99-1591.58 [1099-1106 1.00] M28 | Başka seçeneğim yoktu, cümlesi doğru olabilir mi?  <=> baska secenegim yoktu cumlesi dogru olabilir mi
+TUTULDU 1592.33-1594.91 [1106-1113 0.86] M28 | Fransız Filozof, Canpao Sartre 'ye göre...  <=> fransiz filozof jean paul sartre a gore
+ATILDI (geriye kısa/zayıf 0.79) 1597.07-1599.87 | Francis Filozov, John Paul Sartre 'ye göre
+ATILDI (kelime yok)     1603.49-1603.58
+ESKİ OKUMA ATILDI      1592.33-1594.91 | Fransız Filozof, Canpao Sartre 'ye göre...
+TUTULDU 1604.21-1607.93 [1106-1114 0.99] M28 | Fransız Filozof, Jean -Paul Sartre 'a göre hayır.  <=> fransiz filozof jean paul sartre a gore hayir
+ATILDI (kelime yok)     1608.33-1608.37
+ATILDI (metinde yok 0.57) 1608.59-1609.75 | Saç rögo det.
+ATILDI (kelime yok)     1610.84-1610.87
+ATILDI (kelime yok)     1611.60-1611.71
+ESKİ OKUMA ATILDI      1604.21-1607.93 | Fransız Filozof, Jean -Paul Sartre 'a göre hayır.
+ESKİ OKUMA ATILDI      1588.99-1591.58 | Başka seçeneğim yoktu, cümlesi doğru olabilir mi?
+ESKİ OKUMA ATILDI      1586.46-1588.32 | Ve burada eski bir soruya geliyoruz.
+TUTULDU 1612.12-1613.78 [1093-1099 0.92] M28 | Ve burada eski bir soruya geliyor.  <=> ve burada eski bir soruya geliyoruz
+ATILDI (kelime yok)     1615.62-1615.72
+ESKİ OKUMA ATILDI      1612.12-1613.78 | Ve burada eski bir soruya geliyor.
+TUTULDU 1616.16-1618.19 [1093-1099 0.99] M28 | Ve burada eski bir soruya geliyoruz.  <=> ve burada eski bir soruya geliyoruz
+TUTULDU 1618.78-1621.66 [1099-1106 1.00] M28 | Başka seçeneğim yoktu cümlesi. Doğru olabilir mi?  <=> baska secenegim yoktu cumlesi dogru olabilir mi
+TUTULDU 1622.38-1625.67 [1106-1114 1.00] M28 | Fransız filozof, Jean -Paul Sartre 'a göre hayır.  <=> fransiz filozof jean paul sartre a gore hayir
+TUTULDU 1626.86-1627.84 [1114-1117 0.70] M28 | Saatçı 'na göre  <=> sartre a gore
+TUTULDU 1628.15-1629.71 [1117-1120 1.00] M28 | İnsan seçmekten kaçamaz.  <=> insan secmekten kacamaz
+TUTULDU 1630.48-1631.84 [1120-1124 0.95] M28 | seçmemekte bir seçimdir.  <=> secmemek de bir secimdir
+TUTULDU 1632.71-1633.90 [1124-1127 0.83] M28 | Başka çayram yok.  <=> baska carem yoktu
+ESKİ OKUMA ATILDI      1632.71-1633.90 | Başka çayram yok.
+TUTULDU 1635.00-1637.23 [1124-1127 0.92] M28 | Başka çarem yok.  <=> baska carem yoktu
+ATILDI (kelime yok)     1637.58-1637.61
+ESKİ OKUMA ATILDI      1635.00-1637.23 | Başka çarem yok.
+TUTULDU 1638.11-1640.23 [1124-1129 0.94] M28 | Başka çarem yoktu dediğimiz anlarda.  <=> baska carem yoktu dedigimiz anda
+TUTULDU 1640.54-1641.73 [1129-1131 1.00] M28 | Kendimizi kandırırız.  <=> kendimizi kandiririz
+ATILDI (kelime yok)     1643.45-1643.46
+ESKİ OKUMA ATILDI      1640.54-1641.73 | Kendimizi kandırırız.
+ESKİ OKUMA ATILDI      1638.11-1640.23 | Başka çarem yoktu dediğimiz anlarda.
+TUTULDU 1643.78-1647.20 [1124-1131 0.96] M28 | Başka çarem yoktu dediğimiz anlarda kendimizi kandırırız.  <=> baska carem yoktu dedigimiz anda kendimizi kandiririz
+ATILDI (metinde yok 0.55) 1648.00-1648.56 | Saç
+ATILDI (metinde yok 0.48) 1650.24-1650.58 | Altyazı M .K.
+ESKİ OKUMA ATILDI      1643.78-1647.20 | Başka çarem yoktu dediğimiz anlarda kendimizi kandırırız.
+TUTULDU 1650.92-1654.18 [1124-1131 0.91] M28 | Başka çaylarım yoktu dediğimiz anlarda kendimizi kandırırız.  <=> baska carem yoktu dedigimiz anda kendimizi kandiririz
+TUTULDU 1654.91-1657.26 [1131-1136 0.78] M28 | Saçır buna bir kötü niyetler.  <=> sartre buna kotu niyet der
+ESKİ OKUMA ATILDI      1654.91-1657.26 | Saçır buna bir kötü niyetler.
+TUTULDU 1658.96-1660.91 [1131-1136 0.83] M28 | Saatçır buna kötü niyetler.  <=> sartre buna kotu niyet der
+TUTULDU 1661.64-1665.33 [1136-1144 1.00] M28 | Özgürlüğümüzün yükünden kaçmak için kendimizi bir eşya gibi...  <=> ozgurlugumuzun yukunden kacmak icin kendimizi bir esya gibi
+TUTULDU 1665.57-1667.26 [1144-1149 0.95] M28 | bir çarkının dişisi gibi göstermek.  <=> bir carkin dislisi gibi gostermek
+TUTULDU 1668.20-1670.72 [1149-1158 0.90] M29 | Bu kanalın adı da tam bu soruyla ilgili.  <=> bu kanalin adi da aslinda tam bu soruyla ilgili
+TUTULDU 1671.21-1672.63 [1158-1160 1.00] M29 | Milattan önce...  <=> milattan once
+ATILDI (kelime yok)     1674.06-1674.11
+ESKİ OKUMA ATILDI      1671.21-1672.63 | Milattan önce...
+ESKİ OKUMA ATILDI      1668.20-1670.72 | Bu kanalın adı da tam bu soruyla ilgili.
+TUTULDU 1674.37-1675.44 [1149-1153 0.98] M29 | Bu kanalın adı da...  <=> bu kanalin adi da
+TUTULDU 1675.68-1676.73 [1154-1158 0.89] M29 | Tam bu soru ile ilgili.  <=> tam bu soruyla ilgili
+TUTULDU 1677.64-1679.35 [1158-1161 0.91] M29 | Milattan önce 104.  <=> milattan once dort
+TUTULDU 1680.00-1682.45 [1163-1170 0.98] M29 | Atina 'yı 30 kişilik bir yönetimi yönetiyor.  <=> atina yi otuz kisilik bir yonetim yonetiyor
+TUTULDU 1683.02-1683.73 [1170-1171 0.91] M29 | Tarihi.  <=> tarih
+ATILDI (kelime yok)     1685.81-1685.90
+ESKİ OKUMA ATILDI      1683.02-1683.73 | Tarihi.
+ESKİ OKUMA ATILDI      1680.00-1682.45 | Atina 'yı 30 kişilik bir yönetimi yönetiyor.
+TUTULDU 1687.99-1690.48 [1163-1170 0.98] M29 | Atina 'yı 30 kişilik bir yönetim yönetiyor.  <=> atina yi otuz kisilik bir yonetim yonetiyor
+TUTULDU 1691.20-1691.86 [1170-1171 1.00] M29 | Tarih  <=> tarih
+TUTULDU 1692.10-1693.56 [1171-1175 1.00] M29 | Onlara otuz tiran diyor.  <=> onlara otuz tiran diyor
+TUTULDU 1694.15-1697.30 [1175-1184 1.00] M29 | Bir gün Sokratesi ve 4 kişiyi daha çağırıyorlar.  <=> bir gun sokrates i ve dort kisiyi daha cagiriyorlar
+TUTULDU 1698.12-1698.85 [1184-1186 1.00] M29 | Emir Açık  <=> emir acik
+TUTULDU 1699.57-1700.64 [1186-1189 0.92] M29 | Salamize gidin!  <=> salamis e gidin
+TUTULDU 1701.01-1702.59 [1189-1194 1.00] M29 | Leon adında bir adamı getirin.  <=> leon adinda bir adami getirin
+TUTULDU 1703.34-1704.76 [1194-1197 1.00] M29 | Leon idam edilecek.  <=> leon idam edilecek
+ATILDI (kelime yok)     1705.76-1705.79
+TUTULDU 1706.06-1707.02 [1197-1200 1.00] M30 | Dört kişi gidiyor.  <=> dort kisi gidiyor
+TUTULDU 1707.49-1709.07 [1200-1204 0.93] M30 | Sokka tesse evine dönüyor.  <=> sokrates ise evine donuyor
+TUTULDU 1710.10-1714.07 [1204-1213 0.98] M30 | Platonun aktardığına göre Socrates bunu mahkemede şöyle anlatıyor.  <=> platon un aktardigina gore sokrates bunu mahkemede soyle anlatiyor
+TUTULDU 1714.89-1716.29 [1213-1217 1.00] M30 | O yönetim kısa süre.  <=> o yonetim kisa sure
+ESKİ OKUMA ATILDI      1714.89-1716.29 | O yönetim kısa süre.
+TUTULDU 1718.45-1722.83 [1213-1223 0.98] M30 | O yönetim kısa süre sonra yıkılmasaydı belki bu yüzden öldürecektim.  <=> o yonetim kisa sure sonra yikilmasaydi belki bu yuzden oldurulecektim
+ATILDI (kelime yok)     1723.51-1723.54
+TUTULDU 1723.80-1727.42 [1223-1235 0.99] M30 | Birkaç yıl sonra bu kez başka bir mahkeme onun ölüme mahkum etti.  <=> birkac yil sonra bu kez baska bir mahkeme onu olume mahkum etti
+ATILDI (kelime yok)     1728.93-1729.02
+ESKİ OKUMA ATILDI      1723.80-1727.42 | Birkaç yıl sonra bu kez başka bir mahkeme onun ölüme mahkum etti.
+TUTULDU 1729.32-1732.95 [1223-1235 0.98] M30 | Birkaç yıl sonra bu kez başka bir mahkeme onu ölüme mahkum etti.  <=> birkac yil sonra bu kez baska bir mahkeme onu olume mahkum etti
+TUTULDU 1733.53-1736.73 [1235-1242 0.97] M30 | Kaçma imkanı varken kaçmadı ve bal daranı içti.  <=> kacma imkani varken kacmadi ve baldirani icti
+TUTULDU 1737.32-1739.49 [1242-1247 0.81] M30 | Sokrat este başka bir seçeneyim.  <=> sokrates e de baska secenegin
+ESKİ OKUMA ATILDI      1737.32-1739.49 | Sokrat este başka bir seçeneyim.
+TUTULDU 1741.30-1744.15 [1242-1249 0.95] M30 | Sokratese de başka bir seçeneğin yok dendi.  <=> sokrates e de baska secenegin yok dendi
+TUTULDU 1744.76-1751.03 [1249-1259 0.97] M30 | Oysa bir seçeneği olduğunu biliyordu. Videonun başındaki soruya dönelim.  <=> o ise bir secenegi oldugunu biliyordu videonun basindaki soruya donelim
+TUTULDU 1751.93-1753.66 [1259-1263 1.00] M31 | Duvarın arkasında bir yabancı.  <=> duvarin arkasinda bir yabanci
+ATILDI (kelime yok)     1755.84-1755.94
+ESKİ OKUMA ATILDI      1751.93-1753.66 | Duvarın arkasında bir yabancı.
+ATILDI (zaten okunmuş)  1756.17-1757.78 | videonun başındaki soruya dönelim
+TUTULDU 1758.33-1760.07 [1259-1263 0.99] M31 | Duvarın arkasında bir yabancı.  <=> duvarin arkasinda bir yabanci
+TUTULDU 1760.76-1761.83 [1263-1266 1.00] M31 | Önünde bir düğme.  <=> onunde bir dugme
+TUTULDU 1762.84-1764.27 [1266-1271 1.00] M31 | yanında beyaz önlüklü bir adam  <=> yaninda beyaz onluklu bir adam
+TUTULDU 1765.59-1766.26 [1271-1273 0.70] M31 | Basar mit 'e.  <=> basar miydin
+ATILDI (kelime yok)     1767.18-1767.22
+TUTULDU 1767.48-1768.74 [1273-1277 1.00] M31 | Belki de soru yanlıştı.  <=> belki de soru yanlisti
+TUTULDU 1769.78-1770.78 [1277-1280 1.00] M31 | Asıl soru şu.  <=> asil soru su
+TUTULDU 1771.67-1774.11 [1280-1287 1.00] M31 | Sana o düğmeye bastıracak şey ne olurdu?  <=> sana o dugmeye bastiracak sey ne olurdu
+TUTULDU 1775.05-1775.82 [1287-1290 1.00] M31 | Bir emir mi?  <=> bir emir mi
+TUTULDU 1776.23-1777.99 [1290-1295 1.00] M31 | Yoksa inandığın bir amaç mı?  <=> yoksa inandigin bir amac mi
+TUTULDU 1779.32-1782.10 [1295-1301 1.00] M32 | Bugün kimse bize elektrik düğmesi uzatmıyor.  <=> bugun kimse bize elektrik dugmesi uzatmiyor
+TUTULDU 1782.76-1786.39 [1301-1309 1.00] M32 | Ama hepimizin hayatında bir beyaz önlüklü adam var.  <=> ama hepimizin hayatinda bir beyaz onluklu adam var
+TUTULDU 1787.21-1788.18 [1309-1311 1.00] M32 | Bir Patron!  <=> bir patron
+TUTULDU 1788.52-1790.51 [1311-1316 1.00] M32 | Bir öğretmen, bir aile büyüğü.  <=> bir ogretmen bir aile buyugu
+TUTULDU 1790.97-1791.67 [1316-1318 0.92] M32 | Bidava!  <=> bir dava
+TUTULDU 1791.89-1792.75 [1318-1320 1.00] M32 | Bir kalabalık.  <=> bir kalabalik
+ATILDI (kelime yok)     1793.66-1793.69
+TUTULDU 1793.95-1795.54 [1320-1326 1.00] M32 | herkes böyle yapıyor diyen bir ses  <=> herkes boyle yapiyor diyen bir ses
+ÖN EK KABUL 1796.98-1797.44 | Altyazı M .K. <=> kalabalik
+ESKİ OKUMA ATILDI      1793.95-1795.54 | herkes böyle yapıyor diyen bir ses
+TUTULDU 1796.98-1797.44 [1319-1320 0.56] M32 | Altyazı M .K.  <=> kalabalik
+TUTULDU 1797.86-1799.87 [1320-1326 1.00] M32 | herkes böyle yapıyor diyen bir ses.  <=> herkes boyle yapiyor diyen bir ses
+DURAKSIZ TEKRAR (kesilemez) 1800.97-1803.51 | Ve hepimiz zaman zaman o cümleyi kurarız.
+TUTULDU 1800.97-1803.51 [1326-1333 1.00] M32 | Ve hepimiz zaman zaman o cümleyi kurarız.  <=> ve hepimiz zaman zaman o cumleyi kurariz
+TUTULDU 1804.34-1805.70 [1333-1336 1.00] M32 | Başka seçeneğim yoktu.  <=> baska secenegim yoktu
+ATILDI (kelime yok)     1806.39-1806.47
+TUTULDU 1806.96-1810.42 [1336-1343 1.00] M33 | Milgram 'ın deneyinde durmayı başaranlar kahraman değildi.  <=> milgram in deneyinde durmayi basaranlar kahraman degildi
+TUTULDU 1810.82-1812.71 [1343-1347 1.00] M33 | Onlar da sıradan insanlardı.  <=> onlar da siradan insanlardi
+ATILDI (kelime yok)     1813.05-1813.07
+TUTULDU 1813.29-1814.28 [1347-1349 0.91] M33 | Tek fartları...  <=> tek farklari
+TUTULDU 1814.64-1816.70 [1349-1355 0.96] M33 | Bir an durup kendilerini şunu sormalar idi.  <=> bir an durup kendilerine sunu sormalariydi
+TUTULDU 1817.50-1818.80 [1355-1359 1.00] M33 | Bu düğmeye basan kim?  <=> bu dugmeye basan kim
+ATILDI (kelime yok)     1819.08-1819.11
+TUTULDU 1819.80-1820.40 [1359-1361 1.00] M33 | Ben mi?  <=> ben mi
+TUTULDU 1820.68-1822.18 [1361-1365 1.00] M33 | Yoksa bana söylenen mi?  <=> yoksa bana soylenen mi
+TUTULDU 1823.08-1824.43 [1365-1368 0.94] M33 | dürüstçe sor kendini.  <=> durustce sor kendine
+TUTULDU 1825.14-1827.84 [1368-1375 1.00] M33 | Senin hayatında başka seçeneğin yok diyen kim?  <=> senin hayatinda baska secenegin yok diyen kim
+ATILDI (kelime yok)     1828.27-1828.29
+TUTULDU 1828.65-1829.84 [1375-1378 1.00] M33 | Ve sen gerçekten...  <=> ve sen gercekten
+TUTULDU 1830.11-1831.07 [1378-1380 1.00] M33 | seçeneksiz misin?  <=> seceneksiz misin
+ATILDI (metinde yok 0.42) 1832.46-1832.74 | Altyazı M .K.
+ESKİ OKUMA ATILDI      1830.11-1831.07 | seçeneksiz misin?
+ESKİ OKUMA ATILDI      1828.65-1829.84 | Ve sen gerçekten...
+ESKİ OKUMA ATILDI      1825.14-1827.84 | Senin hayatında başka seçeneğin yok diyen kim?
+TUTULDU 1833.45-1836.42 [1368-1374 0.95] M33 | Senin hayatında başka seçenin yok diyen  <=> senin hayatinda baska secenegin yok diyen
+ATILDI (kelime yok)     1837.44-1837.47
+ESKİ OKUMA ATILDI      1833.45-1836.42 | Senin hayatında başka seçenin yok diyen
+TUTULDU 1837.97-1840.76 [1368-1375 0.96] M33 | Senin hayatında başka seçenin yok diyen kim?  <=> senin hayatinda baska secenegin yok diyen kim
+TUTULDU 1841.71-1843.01 [1375-1378 1.00] M33 | Ve sen gerçekten...  <=> ve sen gercekten
+TUTULDU 1843.25-1844.12 [1378-1380 1.00] M33 | Seçen eksiz misin?  <=> seceneksiz misin
+ATILDI (metinde yok 0.42) 1845.11-1845.46 | Altyazı M .K.
+ATILDI (metinde yok 0.39) 1845.75-1846.83 | Abone olmayı unutmayın.
+ATILDI (kelime yok)     1847.10-1847.13
+ESKİ OKUMA ATILDI      1843.25-1844.12 | Seçen eksiz misin?
+ESKİ OKUMA ATILDI      1841.71-1843.01 | Ve sen gerçekten...
+TUTULDU 1847.56-1849.80 [1375-1380 0.99] M33 | Ve sen gerçekten seçeneksiz misin?  <=> ve sen gercekten seceneksiz misin
+ATILDI (kelime yok)     1850.88-1850.91
+ATILDI (metinde yok 0.39) 1851.17-1851.48 | abone olmayı unutmayın
+ATILDI (metinde yok 0.42) 1851.82-1852.07 | Altyazı M .K.
+ATILDI (metinde yok 0.37) 1852.70-1853.00 | Hıh!
+EKSİK? M07: agir sok
+EKSİK? M29: yuz dort

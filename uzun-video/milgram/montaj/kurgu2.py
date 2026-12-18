@@ -87,15 +87,47 @@ for q, (x, y) in enumerate(ifade):
     if not ws: rapor.append(f'ATILDI (kelime yok)     {zaman}'); continue
     r, s, e = eslestir(ws, p)
     kisa = len(''.join(ws)) <= 3
+    onek = False
     if r < (.75 if kisa else .6):
-        rapor.append(f'ATILDI (metinde yok {r:.2f}) {zaman} | {o["t"]}'); continue
+        # istisna: hemen ardından (<=0.5 sn) gelen ifadenin metinde hemen önündeki 1-3 kelimeyse (ör. "Yılan" = "Yale'in") kalsın
+        if q + 1 < len(ifade) and ifade[q + 1][0] - y <= 50:
+            w2 = norm(onb[f'{ifade[q + 1][0]}-{ifade[q + 1][1]}']['t']).split()
+            if w2:
+                r2, s2, e2 = eslestir(w2, p)
+                h = ''.join(ws)
+                for k in (1, 2, 3):
+                    if r2 < .75 or s2 - k < 0: break
+                    m = ''.join(SW[s2 - k:s2])
+                    if not (.6 <= len(h) / max(1, len(m)) <= 1.6): continue
+                    rk = difflib.SequenceMatcher(None, h, m, autojunk=False).ratio()
+                    if rk >= .5: r, s, e, onek = rk, s2 - k, s2, True; break
+        if not onek:
+            rapor.append(f'ATILDI (metinde yok {r:.2f}) {zaman} | {o["t"]}'); continue
+        rapor.append(f'ÖN EK KABUL {zaman} | {o["t"]} <=> {" ".join(SW[s:e])}')
+    # geriye düşen kısa/zayıf parça (yanlış eşleşme, kırıntı): iyi okumaları silmesin
+    if not onek and s < p - 1 and (len(''.join(ws)) < 9 or r < .8 or s < p - 45):
+        # istisna: yeni bir okumanın ilk parçasıysa (sonraki ifade tam bunun bittiği yerden devam ediyor) kalsın
+        dev = False
+        if r >= .8 and s >= p - 45:
+            for q2 in range(q + 1, min(q + 4, len(ifade))):
+                w2 = norm(onb[f'{ifade[q2][0]}-{ifade[q2][1]}']['t']).split()
+                if not w2: continue
+                r2, s2, e2 = eslestir(w2, e)
+                dev = r2 >= .75 and abs(s2 - e) <= 1; break
+        if not dev:
+            rapor.append(f'ATILDI (geriye kısa/zayıf {r:.2f}) {zaman} | {o["t"]}'); continue
     # yeniden okuma: bu ifade, tutulanlardan birinin başladığı yerden (ya da daha önceden) başlıyorsa eskileri at
     while tut and tut[-1]['s'] >= s and tut[-1]['s'] >= p - 60:
         z = tut.pop(); rapor.append(f'ESKİ OKUMA ATILDI      {z["x"] / 100:7.2f}-{z["y"] / 100:7.2f} | {z["t"]}')
     if tut and s < tut[-1]['e'] - 1:
         z = tut[-1]
-        if s <= z['s'] + 1 or (e >= z['e'] and r >= .85):
+        if s <= z['s'] + 1 or (e >= z['e'] and r >= .85 and (e - s) >= .8 * (z['e'] - z['s'])):
             tut.pop(); rapor.append(f'ESKİ OKUMA ATILDI      {z["x"] / 100:7.2f}-{z["y"] / 100:7.2f} | {z["t"]}')
+        elif e > z['e'] + 1:
+            # kısmen örtüşüyor ama yeni kısım da var: sadece yeni kısma göre eşleştir
+            r2 = difflib.SequenceMatcher(None, ''.join(ws), ''.join(SW[s:e]), autojunk=False).ratio()
+            if r2 >= .6: s = z['e']
+            else: rapor.append(f'ATILDI (zaten okunmuş)  {zaman} | {o["t"]}'); continue
         else:
             rapor.append(f'ATILDI (zaten okunmuş)  {zaman} | {o["t"]}'); continue
     # ifade içinde ardışık tekrar (duraksız düzeltme): bildir
@@ -107,6 +139,7 @@ for q, (x, y) in enumerate(ifade):
         else: continue
         break
     tut.append(dict(q=q, x=x, y=y, s=s, e=e, r=r, t=o['t'], w=o['w'], blok=S[s][1])); p = e
+    rapor.append(f'TUTULDU {zaman} [{s}-{e} {r:.2f}] {S[s][1]} | {o["t"]}  <=> {" ".join(SW[s:e])}')
 
 # metinde hiç okunmamış kısımlar
 kapsanan = set()

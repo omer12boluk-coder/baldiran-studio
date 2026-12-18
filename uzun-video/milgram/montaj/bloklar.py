@@ -284,12 +284,13 @@ Ve sen gerçekten seçeneksiz misin?
 """),
 ]
 
-# Orijinal İngilizce ses anları (Obedience, FgO3ZHcuMQ0). 'sonra': hangi bloktan sonra çalar.
+# Orijinal İngilizce ses anları. 'sonra': hangi bloktan sonra çalar. kaynak: obedience (1962 arşivi) ya da
+# experimenter (2015 filmi). Ömer'in isteği (18 Ara): "sen" hikâyesi (M01, M05-M11) yalnız Experimenter'dan.
 ORIJINAL = [
-    dict(id="O1", kaynak="obedience", bas="19:51.9", son="19:54.2", sonra="M01",
-         altyazi="Başka seçeneğiniz yok, öğretmen."),
-    dict(id="O2", kaynak="obedience", bas="12:44.5", son="12:52.0", sonra="M10",
-         altyazi="Kalbim beni rahatsız etmeye başladı. Devam etmeyi reddediyorum. Beni çıkarın."),
+    dict(id="O1", kaynak="experimenter", bas="26:49.15", son="26:50.85", sonra="M01",
+         altyazi="Başka seçeneğiniz yok."),
+    dict(id="O2", kaynak="experimenter", bas="10:46.35", son="10:54.3", sonra="M10",
+         altyazi="Ah! Çıkarın beni buradan! Kalbim rahatsız demiştim size! / Artık bu deneyin parçası olmayacağım!"),
     dict(id="O3", kaynak="obedience", bas="25:05.2", son="25:13.0", sonra="M12",
          altyazi="O beyefendiye bir şey olursa sorumluluğu kim alacak? / Burada olan her şeyin sorumluluğu bende. Devam edin lütfen."),
     dict(id="O4", kaynak="obedience", bas="18:24.4", son="18:31.0", sonra="M13",

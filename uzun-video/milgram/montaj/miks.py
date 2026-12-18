@@ -186,7 +186,7 @@ def miks(out, araliklar=None):
     # orijinal ses anları
     orj = np.zeros((n, 2), np.float32)
     for o in plan.ORIG:
-        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f"{o['a']}", '-t', f"{o['b'] - o['a']}", '-i', plan.SRC['ob'], '-ac', '2',
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f"{o['a']}", '-t', f"{o['b'] - o['a']}", '-i', plan.SRC[o.get('src', 'ob')], '-ac', '2',
                               '-ar', str(SR), '-af', 'highpass=f=100,lowpass=f=9000,loudnorm=I=-18', '-f', 'f32le', '-'], capture_output=True).stdout
         yerlestir(orj, np.frombuffer(raw, np.float32).reshape(-1, 2), o['at'])
     # Ömer'in sesi (voice_map varsa)

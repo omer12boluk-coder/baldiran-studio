@@ -58,20 +58,20 @@ BOLUMKARE = {2: ('ob', '0:16'), 3: ('ob', '12:20'), 4: ('ob', '43:05'), 5: ('eic
 ORT = '— Obedience, 1962'
 
 L = {
- 'M01': [V('ob', '3:01', z0=1.0, z1=1.12, son='onu'),
-         V('ob', '3:31', ov=[tag('BİR YABANCI', .62, .2, 'tanımıyorsun', 2)], son='önünde'),
+ 'M01': [V('ex', '4:28', fx=.62, fy=.5, z0=1.12, z1=1.22, ov=[tag('BİR YABANCI', .4, .2, 'yabancı', 2)], son='duvarın'),   # öğrenci odada tek
+         V('ex', '4:07.5', son='önünde'),                   # deneyci bileğini sandalyeye bağlıyor
          V('ex', '7:47.6', son='var>'),                     # "bir düğme var": düğmeler, el yok
          V('ex', '7:34.75', son='ve'),                      # "her bastığında": basıyor, lamba yanıyor, yüzü
-         V('ob', '6:01', z0=1.0, z1=1.1, son='yanında'),
-         V('ob', '1:02', ov=[tag('BEYAZ ÖNLÜK', .3, .2, 'beyaz', -3)], son='sen'),
+         V('ex', '7:11.6', son='yanında'),                  # cihazın başında basmaya devam
+         V('ex', '22:51.5', z0=1.0, z1=1.06, ov=[tag('BEYAZ ÖNLÜK', .25, .2, 'beyaz', -3)], son='sen'),   # deneyci
          V('ex', '7:50.45')],                               # dönüp bakıyor -> deneyci masada
- 'O1': [V('ob', '19:51.9', z0=1.05, z1=1.12)],
+ 'O1': [V('ex', '11:20.5', z0=1.0, z1=1.05)],              # ses filmin 26:49'u; görüntü: adam, arkasında deneyci
  'M02': [K('soru', metin='BASAR MIYDIN?', alt='Dürüst ol.')],
  'M03': [V('ob', '43:01', son='bin'), V('ob', '0:16', ov=[tag('1961 · YALE ÜNİVERSİTESİ', .5, .82, 'bin', -2)], son='ve'),
          V('ob', '22:16', son='hazırlarken'), V('ob', '34:50'), V('ob', '36:46', son='fark'), V('ob', '28:31', son='videonun'),
          V('ob', '25:46', z0=1.0, z1=1.08, ov=[title('BAŞKA SEÇENEĞİN YOK', 'Milgram deneyi', 150)])],
  'M04': [V('ob', '0:20', son='hafıza'), K('ilan', son='ilanı'), S('milgram', .5, .3, 1.0, 1.06, fit=True, ov=[plate('STANLEY MILGRAM', 'Yale Üniversitesi · psikolog')])],
- 'M05': [V('ob', '0:31', son='laboratuvara'),
+ 'M05': [V('ex', '12:01'), V('ex', '14:01'), V('ex', '18:56.5'), V('ex', '65:52', son='laboratuvara'),   # filmdeki öbür katılımcılar
          V('ex', '0:58.5', ov=[tag('SEN', .7, .14, 'laboratuvara', 3)], son='deneyi'),       # deneyci karşılıyor
          V('ex', '1:46', ov=[tag('DENEYCİ', .2, .16, 'deneyi', -3)], son='yanında'),
          V('ex', '2:00', ov=[tag('ÖBÜR GÖNÜLLÜ', .66, .2, 'yanında', 3)])],
@@ -83,20 +83,21 @@ L = {
          V('ex', '2:19.6', son='bir'),                      # öğrenci yan odaya
          V('ex', '2:56', son='bileğine'),                   # sandalyeye bağlanıyor
          V('ex', '4:01')],                                  # elektrot
- 'M07': [V('ex', '4:54', son='otuz'), K('panel', son='düğmelerin', odak=False), V('ob', '7:01', son='hafif'), K('panel', w=3, gruplar=[('hafif', 'HAFİF ŞOK'), ('güçlü', 'GÜÇLÜ ŞOK'), ('tehlike', 'TEHLİKE: AĞIR ŞOK'), ('üç', 'XXX')], odak=False)],
+ 'M07': [V('ex', '4:54', son='otuz'), K('panel', son='düğmelerin', odak=False), V('ex', '7:48.3', fx=.5, fy=.86, z0=1.5, z1=1.55, son='hafif'), K('panel', w=3, gruplar=[('hafif', 'HAFİF ŞOK'), ('güçlü', 'GÜÇLÜ ŞOK'), ('tehlike', 'TEHLİKE: AĞIR ŞOK'), ('üç', 'XXX')], odak=False)],
  'M08': [V('ex', '5:57', son='öğrenciye'),                 # cihazın başında
          V('ex', '6:47.2', son='her'),                      # kelime çiftleri listesi
          V('ex', '8:08.85', son='sana'),                    # düğmeye basıyor, lamba yanıyor
          V('ex', '5:14.1', ov=[tag('ÖRNEK ŞOK', .62, .2, 'örnek', 3)], son='kırk'),   # bileğine elektrot
          K('panel', olaylar=[('kırk', 45)])],
  'M09': [K('kura', t_ac=0.2, t_ikinci='kağıtta>', son='kibar'),
-         V('ob', '38:46', ov=[stamp('OYUNCU', .66, .3, 'oyuncu', -6, 110), tag('47 YAŞINDA MUHASEBECİ', .5, .82, 'muhasebeci', -2)]),
-         V('ob', '1:31', ov=[tag('LİSE BİYOLOJİ ÖĞRETMENİ', .5, .82, 'biyoloji', -2)]),
+         V('ex', '23:11.6', ov=[stamp('OYUNCU', .22, .32, 'oyuncu', -6, 110)], son='gerçek'),
+         V('ex', '4:31', fx=.62, fy=.5, z0=1.15, z1=1.2, ov=[tag('47 YAŞINDA MUHASEBECİ', .5, .82, 'muhasebeci', -2)], son='beyaz'),   # öğrenci sandalyede   # öğrenci arka odada gülümsüyor
+         V('ex', '22:55.0', z0=1.0, z1=1.06, ov=[tag('LİSE BİYOLOJİ ÖĞRETMENİ', .5, .82, 'biyoloji', -2)], son='ve'),   # deneyci yakın
          K('odalar', vurgu='ogretmen', son='o#3'),
-         V('ex', '10:46.8')],                               # test edilen tek kişi: sen
+         V('ex', '6:20')],                                  # test edilen tek kişi: sen (listeyi okuyan yüzü)
  'M10': [V('ex', '7:24.5', son='öğrenci'), V('ex', '7:27.9', son='sonra'), V('ex', '7:42.1', son='yetmiş'), K('panel', w=2, olaylar=[('yetmiş', 75), ('yüz', 120), ('yüz#2', 150)]), K('odalar', ses=True)],
- 'O2': [V('ob', '12:44.5', z0=1.05, z1=1.15)],
- 'M11': [V('ex', '10:52', son='elinde-0.6'),           # duruyor, dönüp deneyciye bakıyor
+ 'O2': [V('ex', '10:46.8')],                               # öğrencinin sesi; ekranda öğretmen
+ 'M11': [V('ex', '10:54.6', son='elinde-0.6'),           # duruyor, dönüp deneyciye bakıyor
          V('ex', '11:16.3'),                                # kapaktaki yakın plan: arkada deneyci
          K('cumleler', w=3, zamanlar=('lütfen', 'deney', 'devam#3', 'başka')),
          V('ex', '11:10.6')],                               # dönüp devam ediyor
@@ -265,8 +266,11 @@ def build():
         shots = L[bid]
         if bid in OR:
             o = OR[bid]; d0 = sn(o['bas']); d1 = sn(o['son']); D = snap(0.25 + (d1 - d0) + 0.6)
-            orig.append(dict(sid=bid, at=t + 0.25, a=d0, b=d1)); caps.append((t + 0.25, t + 0.25 + d1 - d0 + 0.3, o['altyazi'], 'orij'))
-            s2 = dict(shots[0]); s2['at'] = d0 - 0.25; s2.update(start=t, dur=D, sid=bid, orij=True); tl.append(s2); t = snap(t + D); continue
+            ok = {'obedience': 'ob', 'experimenter': 'ex'}[o.get('kaynak', 'obedience')]
+            orig.append(dict(sid=bid, at=t + 0.25, a=d0, b=d1, src=ok)); caps.append((t + 0.25, t + 0.25 + d1 - d0 + 0.3, o['altyazi'], 'orij'))
+            s2 = dict(shots[0])
+            if s2['vid'] == ok and abs(s2['at'] - d0) < 0.05: s2['at'] = d0 - 0.25   # görüntü sesle aynı yerden; yoksa planın karesi
+            s2.update(start=t, dur=D, sid=bid, orij=True); tl.append(s2); t = snap(t + D); continue
         txt = TXT.get(bid, '')
         if bid in SESSIZ: D = SESSIZ[bid]
         elif bid in VM:
@@ -420,7 +424,7 @@ def frame_at(T):
         kr = SRCKUNYE.get(sh.get('vid')) or CRED(sh.get('img', ''))
         if kr:
             im = cached(('cr', kr), lambda: credit_img(kr)); fr.paste(im, (W - im.width - 24, 22), im)
-    if sh.get('orij'):
+    if sh.get('orij') and sh.get('vid') == 'ob':          # filmden gelen anlarda 1962 etiketi yok
         im = cached(('orj',), lambda: paper_tag('ORİJİNAL KAYIT · 1962', 34)); fr.paste(im, (60, 40), im)
     for a, b, c, tur in CAPS:
         if a <= T < b:
@@ -449,7 +453,7 @@ def ses_orij(out):
     """Kayıt yokken: yalnız orijinal ses anlarını zaman çizelgesine yerleştiren 48 kHz wav."""
     n = int(TOTAL * 48000) + 48000; buf = np.zeros((n, 2), np.float32)
     for o in ORIG:
-        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f"{o['a']}", '-t', f"{o['b'] - o['a']}", '-i', SRC['ob'], '-ac', '2', '-ar', '48000',
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f"{o['a']}", '-t', f"{o['b'] - o['a']}", '-i', SRC[o.get('src', 'ob')], '-ac', '2', '-ar', '48000',
                               '-af', 'highpass=f=100,lowpass=f=9000,loudnorm=I=-18', '-f', 'f32le', '-'], capture_output=True).stdout
         a = np.frombuffer(raw, np.float32).reshape(-1, 2); i = int(o['at'] * 48000); buf[i:i + len(a)] += a[:n - i]
     import wave

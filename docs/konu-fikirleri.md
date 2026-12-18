@@ -20,3 +20,8 @@ Her biri yapılmadan önce brainstorming. Örnek videonun sırası ve örnekleri
 ## Kanal notu: Voided Thoughts kalıbı
 - Kapak: tek klasik tablo + tek büyük kelime (EVIL, THINK). Başlık: herkesin kendine sorabileceği kişisel bir soru.
 - Süre 8-19 dk. Bizim TO sorunumuz için örnek alınacak yön bu (tablo kamu malı, telif derdi yok).
+
+## 4. "Kimse bakmazken kimsin?" (örnek: Voided Thoughts, *Who Are You When No One Is Watching?*, 1,2M, 9:50)
+- Herkesin kafasında senin ayrı bir sürümün var. Cooley'nin "ayna benlik" fikri ("ben, onların beni nasıl gördüğünü sandığım kişiyim"), Jung'un persona'sı, Herakleitos'un nehri, "tarihin sonu yanılsaması" (Quoidbach, Gilbert, Wilson 2013), ilk izlenim ve Pygmalion etkisi.
+- Felsefe ayağı güçlü: kimlik, maske, değişim. Kanala çok uyuyor, tek başına da Milgram'dan sonra iyi bir seri devamı olur ("başkalarının gözünde kimsin").
+- Dikkat: açılıştaki "I am who I think you think I am" sözü genelde Cooley'e mal edilir ama tam olarak onun değil; kaynak kontrolü yapılmalı.

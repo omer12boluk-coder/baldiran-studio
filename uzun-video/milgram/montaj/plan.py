@@ -65,49 +65,49 @@ L = {
          V('ob', '1:02', ov=[tag('BEYAZ ÖNLÜK', .3, .2, 'beyaz', -3)])],
  'O1': [V('ob', '19:51.9', z0=1.05, z1=1.12)],
  'M02': [K('soru', metin='BASAR MIYDIN?', alt='Dürüst ol.')],
- 'M03': [V('ob', '43:01', son='1961'), V('ob', '0:16', ov=[tag('1961 · YALE ÜNİVERSİTESİ', .5, .82, '1961', -2)], son='ve'),
+ 'M03': [V('ob', '43:01', son='bin'), V('ob', '0:16', ov=[tag('1961 · YALE ÜNİVERSİTESİ', .5, .82, 'bin', -2)], son='ve'),
          V('ob', '22:16', son='hazırlarken'), V('ob', '34:50'), V('ob', '36:46', son='fark'), V('ob', '28:31', son='videonun'),
          V('ob', '25:46', z0=1.0, z1=1.08, ov=[title('BAŞKA SEÇENEĞİN YOK', 'Milgram deneyi', 150)])],
  'M04': [V('ob', '0:20', son='hafıza'), K('ilan', son='ilanı'), S('milgram', .5, .3, 1.0, 1.06, fit=True, ov=[plate('STANLEY MILGRAM', 'Yale Üniversitesi · psikolog')])],
  'M05': [V('ob', '0:31'), V('ex', '2:02'), V('ob', '1:16', ov=[tag('DENEYCİ', .3, .2, 'gri', -3)]), V('ob', '0:46', ov=[tag('ÖBÜR GÖNÜLLÜ', .62, .22, 'yanında', 3)])],
  'M06': [V('ob', '2:16'), K('kura', t_ac='öğretmen#2', t_ikinci=999, son='yan'), V('ob', '3:16'), V('ob', '4:01'), V('ex', '2:42')],
- 'M07': [V('ob', '6:02', son='30'), K('panel', son='düğmelerin', odak=False), V('ob', '7:01', son='hafif'), K('panel', w=3, gruplar=[('hafif', 'HAFİF ŞOK'), ('güçlü', 'GÜÇLÜ ŞOK'), ('tehlike', 'TEHLİKE: AĞIR ŞOK'), ('3', 'XXX')], odak=False)],
- 'M08': [V('ob', '9:01'), V('ob', '6:16', ov=[tag('ÖRNEK ŞOK', .62, .2, 'örnek', 3)]), K('panel', olaylar=[('45', 45)])],
+ 'M07': [V('ob', '6:02', son='otuz'), K('panel', son='düğmelerin', odak=False), V('ob', '7:01', son='hafif'), K('panel', w=3, gruplar=[('hafif', 'HAFİF ŞOK'), ('güçlü', 'GÜÇLÜ ŞOK'), ('tehlike', 'TEHLİKE: AĞIR ŞOK'), ('üç', 'XXX')], odak=False)],
+ 'M08': [V('ob', '9:01'), V('ob', '6:16', ov=[tag('ÖRNEK ŞOK', .62, .2, 'örnek', 3)]), K('panel', olaylar=[('kırk', 45)])],
  'M09': [K('kura', t_ac=0.2, t_ikinci='kağıtta>', son='kibar'),
          V('ob', '38:46', ov=[stamp('OYUNCU', .66, .3, 'oyuncu', -6, 110), tag('47 YAŞINDA MUHASEBECİ', .5, .82, 'muhasebeci', -2)]),
          V('ob', '1:31', ov=[tag('LİSE BİYOLOJİ ÖĞRETMENİ', .5, .82, 'biyoloji', -2)]),
          K('odalar', vurgu='ogretmen', son=None)],
- 'M10': [V('ob', '9:16'), V('ob', '10:01', son='75'), K('panel', w=2, olaylar=[('75', 75), ('120', 120), ('150', 150)]), K('odalar', ses=True)],
+ 'M10': [V('ob', '9:16'), V('ob', '10:01', son='yetmiş'), K('panel', w=2, olaylar=[('yetmiş', 75), ('yüz', 120), ('yüz#2', 150)]), K('odalar', ses=True)],
  'O2': [V('ob', '12:44.5', z0=1.05, z1=1.15)],
  'M11': [V('ob', '13:00', son='elinde-0.6'), V('ob', '13:16'), K('cumleler', w=3, zamanlar=('lütfen', 'deney', 'devam#3', 'başka')),
          V('ob', '20:00')],
  'M12': [V('ob', '23:46'), V('ob', '24:31'), V('ob', '24:46', z0=1.05, z1=1.15)],
  'O3': [V('ob', '25:05.2')],
- 'M13': [V('ob', '26:01'), K('panel', w=2, olaylar=[('270', 270), ('300', 300)]), V('ex', '16:41')],
+ 'M13': [V('ob', '26:01'), K('panel', w=2, olaylar=[('iki', 270), ('üç', 300)]), V('ex', '16:41')],
  'O4': [V('ob', '18:24.4', z0=1.05, z1=1.12)],
- 'M14': [K('panel', olaylar=[('330', 330), ('sessizliğe', 345)], son='deneyici'), V('ob', '29:01'), V('ob', '31:01')],
+ 'M14': [K('panel', olaylar=[('üç', 330), ('sessizliğe', 345)], son='deneyci'), V('ob', '29:01'), V('ob', '31:01')],
  'M15': [V('ob', '41:02', son='tahminleri'), K('oran', ust='PSİKİYATRİSTLERİN TAHMİNİ', alt='1 / 1000', toplam=0)],
- 'M16': [K('oran', ust='KIRK KİŞİDEN', alt='26 / 40', dolu=26, t_dolu='45', buyuk='%65', t_buyuk='65', son='3te'),
+ 'M16': [K('oran', ust='KIRK KİŞİDEN', alt='26 / 40', dolu=26, t_dolu='kırk', buyuk='%65', t_buyuk='yüzde', son='üçte'),
          V('ob', '33:46', son='deneyci'),
          K('panel', olaylar=[(0, 450)])],
  'M17': [V('ob', '42:46'), V('ob', '43:01'), V('ob', '43:16'), V('ob', '35:16'), V('ob', '11:16')],
- 'M18': [S('eichmann', .5, .4, 1.0, 1.12, son='can'), S('eichmann', .62, .35, 1.4, 1.6, ov=[plate('ADOLF EICHMANN', 'Nazi subayı · Kudüs davası, 1961', 'adolf')]),
+ 'M18': [S('eichmann', .5, .4, 1.0, 1.12, son='cam'), S('eichmann', .62, .35, 1.4, 1.6, ov=[plate('ADOLF EICHMANN', 'Nazi subayı · Kudüs davası, 1961', 'adolf')]),
          S('eichmann_not', .5, .45, 1.0, 1.1, fit=True)],
  'M19': [K('kitap', baslik='HANNAH\nARENDT', yazar='The New Yorker için', yil='Kudüs · 1961', alt='Alman-Amerikalı\nfilozof', son='canavar',
            ov=[plate('HANNAH ARENDT', 'Alman-Amerikalı filozof · 1906–1975')]),
-         S('eichmann', .45, .45, 1.1, 1.25, dark=.2, son='ehman'),
+         S('eichmann', .45, .45, 1.1, 1.25, dark=.2, son='eichmann'),
          S('eichmann_not', .5, .45, 1.0, 1.08, fit=True, son='emir-0.3'),
          SOZ('Emir aldım, emirlere uydum.', bas='emir', kim='Eichmann’ın savunması, özetle')],
  'M20': [K('kitap', baslik='KUDÜS’TE\nEICHMANN', yazar='HANNAH ARENDT', yil=1963, alt='Kötülüğün sıradanlığı\nüzerine bir rapor', son='en'),
          SOZ('En büyük kötülükler, kötü olmaya karar vermiş insanlardan değil; düşünmeyi bırakmış sıradan insanlardan çıkabilir.', bas='en', kim='Hannah Arendt’in fikri, özetle')],
  'M21': [K('oran', ust='YALE · 1961', alt='%65', toplam=0, son='emir'), V('ob', '43:20', son='sonuç'), V('ob', '42:01', son='ama'), K('soru', metin='AMA DİKKATLİ BAKALIM')],
- 'M22': [K('cumleler', w=1.4, zamanlar=(0, 0, 0, 0), kirmizi='düpedüz', son='2009'),
+ 'M22': [K('cumleler', w=1.4, zamanlar=(0, 0, 0, 0), kirmizi='düpedüz', son='iki'),
          V('ob', '39:31', ov=[tag('TEKRAR · 2009 · JERRY BURGER, SANTA CLARA', .5, .18, .2)], son='sonuç'),   # Experimenter karesi Burger sanılmasın
          K('oran', ust='BURGER · 2009 · 150 VOLTU GEÇMEYE HAZIR', alt='%70', toplam=0, son='ama'),
          K('cumleler', w=1.6, zamanlar=(0, 0, 0, 0), kirmizi=0, sonuc=('hiçbiri', 'HİÇBİRİ DEVAM ETMEDİ'))],
  'M23': [V('ob', '9:31'), V('ob', '10:31')],
  'O5': [V('ob', '10:50.9')],
- 'M24': [V('ob', '11:31', son='milgram'), V('ob', '40:01', son='deneyici'), K('cubuklar', zamanlar=(0.2, 'telefondan', 'salaş', 99), son='iki'), V('ob', '39:46', son='10'), K('cubuklar', zamanlar=(0, 0, 0, '10'))],
+ 'M24': [V('ob', '11:31', son='milgram'), V('ob', '40:01', son='deneyci'), K('cubuklar', zamanlar=(0.2, 'telefondan', 'salaş', 99), son='iki'), V('ob', '39:46', son='yüzde'), K('cubuklar', zamanlar=(0, 0, 0, 'yüzde'))],
  'M25': [V('ex', '16:21', son='psikologlar'),
          K('soru', metin='EMİR DEĞİL, AMAÇ', alt='Haslam ve Reicher · 2014', son='bilimin-0.3',
            ov=[plate('ALEX HASLAM · STEPHEN REICHER', 'Sosyal psikologlar')]),
@@ -116,14 +116,14 @@ L = {
  'M26': [V('ob', '17:31', son='avustralyalı'),
          K('kitap', baslik='ŞOK MAKİNESİNİN\nARKASINDA', yazar='GINA PERRY', yil=2012, son='kayıtları',
            ov=[plate('GINA PERRY', 'Avustralyalı psikolog · yazar')]),
-         V('ob', '16:31', son='perry#2'),
+         V('ob', '16:31', son='perryye'),
          K('oran', ust='PERRY’YE GÖRE ŞOKLARA İNANANLAR', alt='~ YARISI', toplam=0)],
  'M27': [V('ob', '23:01', son='bize'), V('ob', '29:16', son='ama'), V('ob', '37:01', son='iyi'),
          V('ob', '22:31', ov=[tag('İYİ NİYET', .5, .66, 'iyi', -2, 80)], son='bilime'), V('ob', '30:31', son='bence#3'), V('ob', '38:01')],
  'M27b': [K('bant', son='yaptığına'), S('eichmann', .62, .35, 1.4, 1.55, dark=.35, ov=[quote('Pişman değilim.', 'Sassen bantlarından, özetle', .5, .6, .2, 700)])],
  'M28': [S('sartre', .5, .3, 1.0, 1.12, ov=[plate('JEAN-PAUL SARTRE', 'Fransız filozof · 1905–1980', 'jean')], son='seçmemek'),
          SOZ('Seçmemek de bir seçimdir.', bas='seçmemek', kim='Jean-Paul Sartre', son='başka#2'),
-         S('sartre', .5, .3, 1.15, 1.25, dark=.3, son='sartrır'),
+         S('sartre', .5, .3, 1.15, 1.25, dark=.3, son='sartre#3'),
          K('soru', metin='KÖTÜ NİYET', alt='kendimizi bir çarkın dişlisi gibi göstermek')],
  'M29': [S('atina', .5, .45, 1.0, 1.1, ov=[tag('MİLATTAN ÖNCE 404 · ATİNA', .5, .82, 'milattan', -2)], son='bir'),
          S('sokrates', .5, .4, 1.0, 1.12, fit=True, ov=[plate('SOKRATES', 'Atinalı filozof · Milattan önce 470–399', 'sokrates')], son='salamis'),
@@ -195,11 +195,37 @@ def caps_voiced(txt, v, at):
     for k in range(len(out) - 1): out[k] = (out[k][0], min(out[k][1], out[k + 1][0] - 0.02), out[k][2])
     return out
 
+_HZ = {}
+def hizala(bid, ws):
+    """Metin kelimesi -> (baş, son) döküm zamanı; eşleşmeyenler komşulardan doğrusal doldurulur."""
+    if bid in _HZ: return _HZ[bid]
+    import difflib
+    D = WORDS[bid]; dw = [x[2] for x in D]; z = [None] * len(ws)
+    sm = difflib.SequenceMatcher(None, ws, dw, autojunk=False)
+    for op, a0, a1, b0, b1 in sm.get_opcodes():
+        if op == 'equal':
+            for q in range(a1 - a0): z[a0 + q] = (D[b0 + q][0], D[b0 + q][1])
+        elif op == 'replace' and b1 > b0:
+            for q in range(a1 - a0):
+                k = b0 + min(b1 - b0 - 1, int(q * (b1 - b0) / (a1 - a0))); z[a0 + q] = (D[k][0], D[k][1])
+    for q in range(len(z)):
+        if z[q] is None:
+            o = next((z[r] for r in range(q - 1, -1, -1) if z[r]), None); n_ = next((z[r] for r in range(q + 1, len(z)) if z[r]), None)
+            if o and n_: z[q] = (o[1], n_[0])
+            elif o: z[q] = (o[1], o[1] + .3)
+            elif n_: z[q] = (max(0, n_[0] - .3), n_[0])
+    _HZ[bid] = z; return z
+
 def anc_abs(bid, spec):
     """'kelime' | 'kelime#2' | 'kelime>' (bitişi) ; +0.3 / -0.2 eklenebilir. Mutlak saniye."""
     m = re.match(r"^([^#>+\-]+)(?:#(\d+))?(>)?([+\-][0-9.]+)?$", spec)
     ww, nth, son, off = nrm(m.group(1)), int(m.group(2) or 1), bool(m.group(3)), float(m.group(4) or 0)
     if bid in WORDS:
+        # önce metindeki kelimeye göre: metin kelimeleri döküme hizalanır (whisper yazım farkları çapayı bozmasın)
+        ws = [nrm(x) for x in TXT.get(bid, '').split()]; idx = [i for i, x in enumerate(ws) if x and x.startswith(ww)]
+        if len(idx) >= nth:
+            z = hizala(bid, ws)[idx[nth - 1]]
+            if z: return (z[1] if son else z[0]) + off
         hits = [x for x in WORDS[bid] if x[2].startswith(ww)]
         if len(hits) >= nth: x = hits[nth - 1]; return (x[1] if son else x[0]) + off
         print('UYARI çapa bulunamadı', bid, spec, file=sys.stderr)

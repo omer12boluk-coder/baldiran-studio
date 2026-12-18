@@ -17,13 +17,15 @@ bg=Image.fromarray(bg).convert('RGBA')
 f=ImageFont.truetype('pm.ttf',int(E('FS',430)))
 tl=Image.new('RGBA',(W,H),(0,0,0,0)); td=ImageDraw.Draw(tl)
 INK=(26,8,8,245)
-def put(ch,cx,top,rot=0):
-    l=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(l).text((cx,top),ch,font=f,fill=INK,anchor='mt',stroke_width=int(E('SW',10)),stroke_fill=INK)
+def put(ch,cx,top,rot=0,ff=None):
+    ff=ff or f
+    l=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(l).text((cx,top),ch,font=ff,fill=INK,anchor='mt',stroke_width=int(E('SW',10)),stroke_fill=INK)
     if rot: l=l.rotate(rot,center=(cx,top+200),resample=Image.BICUBIC)
     tl.alpha_composite(l)
 put('K',E('KX',175),E('KY',20),2)
-put('T',E('TX',800),E('TY',30),-2)
-put('Ü',E('UX',1075),E('UY',25),1)
+f2=ImageFont.truetype('pm.ttf',int(E('FS2',430)))
+put('T',E('TX',800),E('TY',30),-2,f2)
+put('Ü',E('UX',1075),E('UY',25),1,f2)
 if E('OHEAD',0)==0: put('Ö',E('OX',470),E('OY',25),0)
 else:
     dd=ImageDraw.Draw(tl); cx,cy,R,g=E('DX',590),E('DY',85),E('DR',34),E('DG',60)

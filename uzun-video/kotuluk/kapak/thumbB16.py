@@ -1,0 +1,20 @@
+import os
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import numpy as np
+exec(open('thumb.py').read().split('# --- A')[0])
+bg=Image.new('RGBA',(W,H),(120,14,16,255))
+bg=glow(bg,640,360,420,(200,40,30),150)
+tex=Image.effect_noise((W,H),40).convert('L').point(lambda v:v//6)
+bg=Image.composite(bg,Image.new('RGBA',(W,H),(60,5,8,255)),Image.eval(tex,lambda v:255-v*2))
+E=lambda k,v: int(os.environ.get(k,v))
+DH=E('DH',760); d=dem.resize((int(dem.width*DH/dem.height),DH),Image.LANCZOS)
+x=640-int(d.width*0.45)+E('DX',0); y=E('DTOP',200)
+P=80; dp=Image.new('RGBA',(d.width+2*P,d.height+2*P),(0,0,0,0)); dp.paste(d,(P,P))
+sh=shadow(dp,blur=25,a=230); tmp=Image.new('RGBA',(W,H),(0,0,0,0)); tmp.paste(sh,(x+14-P,y+10-P),sh); bg=Image.alpha_composite(bg,tmp)
+bg.paste(d,(x,y),d); bg=vignette(bg,0.9)
+f=font(E('FS',380)); TT=E('TT',5)
+tl=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(tl).text((640,TT),'KÖTÜ',font=f,fill=(0,0,0,170),anchor='mt')
+bg=Image.alpha_composite(bg,tl.filter(ImageFilter.GaussianBlur(14)))
+dr=ImageDraw.Draw(bg); dr.text((640,TT),'KÖTÜ',font=f,fill=(16,6,6),anchor='mt')
+print(dr.textbbox((640,TT),'KÖTÜ',font=f,anchor='mt'), 'iblis ust', y, 'alt', y+DH)
+bg.convert('RGB').save(os.environ.get('OUT','B16.jpg'),quality=92)

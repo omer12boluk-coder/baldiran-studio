@@ -1,0 +1,26 @@
+import os
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+import numpy as np
+exec(open('thumb.py').read().split('# --- A')[0])
+E=lambda k,v: int(os.environ.get(k,v))
+bg=Image.new('RGBA',(W,H),(120,14,16,255))
+bg=glow(bg,640,330,420,(200,40,30),150)
+tex=Image.effect_noise((W,H),40).convert('L').point(lambda v:v//6)
+bg=Image.composite(bg,Image.new('RGBA',(W,H),(60,5,8,255)),Image.eval(tex,lambda v:255-v*2))
+DH=E('DH',730); d=dem.resize((int(dem.width*DH/dem.height),DH),Image.LANCZOS)
+x=661-int(d.width*0.40)+E('DX',0); y=H-DH+E('DY',40)
+P=80; dp=Image.new('RGBA',(d.width+2*P,d.height+2*P),(0,0,0,0)); dp.paste(d,(P,P))
+sh=shadow(dp,blur=25,a=230); tmp=Image.new('RGBA',(W,H),(0,0,0,0)); tmp.paste(sh,(x+14-P,y+10-P),sh)
+# yazı: önce tam (arkada), sonra iblis, sonra iblisin üstünde sadece kontur
+f=font(E('FS',420)); TT=E('TT',20); dr0=ImageDraw.Draw(bg)
+dr0.text((640,TT),'KÖTÜ',font=f,fill=(16,6,6),anchor='mt')
+bg=Image.alpha_composite(bg,tmp); bg.paste(d,(x,y),d)
+bg=vignette(bg,0.9)
+dm=Image.new('L',(W,H),0); dm.paste(d.split()[3],(x,y))
+ol=Image.new('L',(W,H),0); ImageDraw.Draw(ol).text((640,TT),'KÖTÜ',font=f,fill=0,stroke_width=E('SW',7),stroke_fill=255,anchor='mt')
+inner=Image.new('L',(W,H),0); ImageDraw.Draw(inner).text((640,TT),'KÖTÜ',font=f,fill=255,anchor='mt')
+ring=ImageChops.subtract(ol,inner.filter(ImageFilter.MinFilter(3)).point(lambda v:0)) 
+ring=ImageChops.multiply(ol,dm)
+layer=Image.new('RGBA',(W,H),(16,6,6,255)); bg.paste(layer,(0,0),ring)
+print(ImageDraw.Draw(bg).textbbox((640,TT),'KÖTÜ',font=f,anchor='mt'))
+bg.convert('RGB').save(os.environ.get('OUT','B17.jpg'),quality=92)

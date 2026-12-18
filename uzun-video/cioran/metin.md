@@ -54,6 +54,10 @@ Bir gece değil, iki gece değil. Yıllarca.
 Herkes uyurken o, şehrin boş sokaklarında sabaha kadar yürüdü.
 
 Cioran sonradan bu yılları hayatının en önemli deneyimi olarak anlattı.
+Bir gece annesi, kanepede kıvranan oğluna baktı ve şunu söyledi: Böyle olacağını bilseydim, seni doğurmazdım.
+Cioran'ın anlattığına göre bu söz onu yıkmadı. Tersine, rahatlattı.
+Demek ki ben bir kazaydım, diye düşündü. O zaman her şeyi bu kadar ciddiye almaya ne gerek var?
+
 Uyku, ona göre, insanın her gün dünyayı unutmasıydı.
 Uyuyamayan insan ise hiçbir şeyi unutamaz. Her şeyle, her saniye yüz yüzedir.
 
@@ -160,6 +164,7 @@ Sen gece saat üçte en çok neyi düşünüyorsun? Yorumlara yaz.
 ## Doğrulanacaklar (senaryo kesinleşmeden)
 - Doğum: 8 Nisan 1911, Rășinari (o zaman Avusturya-Macaristan; bugün Romanya). "Romanya'nın dağlarında küçük bir köy" uygun mu.
 - Baba Emilian Cioran, Ortodoks papaz; evin mezarlığa yakınlığı; kafatasıyla oynama anısı (Cioran'ın röportajları; "anlattığına göre").
+- Annenin "bilseydim doğurmazdım / aldırırdım" sözü ve Cioran'ın tepkisi (röportajlar); yumuşatılmış çeviri kullanıldı.
 - On yaşında Sibiu'ya yatılı okul (1921) ve "cennetten kovulma" ifadesi.
 - Uykusuzluk: başlangıç yaşı (yaklaşık 17-20; "yirmili yaşlarının başında" mı "gençliğinde" mi), Sibiu'da gece yürüyüşleri.
 - "Pe culmile disperării" 1934; Cioran 22/23 yaşında; ödül aldı.

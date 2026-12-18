@@ -37,6 +37,8 @@ def S(im, fx=.5, fy=.5, z0=1.0, z1=1.1, fx1=None, fy1=None, fit=False, dark=0, o
     if fx1 is not None: d['fx1'] = fx1
     if fy1 is not None: d['fy1'] = fy1
     return d
+def SOZ(metin, bas=None, kim='Emil Cioran', **kw):
+    k = K('soz', metin=metin, kim=kim, **kw); k['kw_bas'] = bas; return k
 def K(kart, w=1, son=None, ov=(), **kw):
     d = dict(kart=kart, kw=kw, ov=list(ov), w=w)
     if son: d['son'] = son
@@ -51,35 +53,35 @@ def title(big, sub=None, size=140, t0=0): return ('title', big, sub, size, t0)
 # ---------- plan ----------
 def LI(at, z0=1.0, z1=1.08, fx=.5, fy=.5, **kw): return V('li', at, fx, fy, z0, z1, **kw)
 L = {
- 'C01': [K('gece', son='sabah'), K('gece', saat='03:00', son='ama'), LI('20:21', z0=1.0, z1=1.12)],
- 'C02': [K('sokak', son='kitaplarında'),
-         K('kitap', baslik='DOĞMUŞ OLMANIN\nSAKINCASI', yil=1973, son='intihar'),
+ 'C01': [S('fuseli', fx=.45, fy=.45, z0=1.0, z1=1.12, son='bütün'), S('goya', fx=.5, fy=.62, z0=1.05, z1=1.18, son='ama'), LI('20:21', z0=1.0, z1=1.12)],
+ 'C02': [S('yildiz', fx=.5, fy=.5, z0=1.0, z1=1.12, son='kitaplarında'),
+         LI('13:36.4', z0=1.0, z1=1.1, hold=2.5, ov=[tag('DOĞMUŞ OLMANIN SAKINCASI · 1973', .5, .72, .3, -2, 50)], son='intihar'),
          LI('34:00', z0=1.05, z1=1.15, son='ve'),
          K('tarih', ust='1911 – 1995', alt='seksen dört yıl', son='adı'),
          LI('5:22', z0=1.0, z1=1.1, dark=.35, ov=[title('EMIL CIORAN', 'Romanya, 1911 · Paris, 1995', 150)])],
- 'C03': [K('soru', metin='DÜNYANIN EN\nKARAMSAR ADAMI', alt='neden yaşamaya devam etti?')],
+ 'C03': [S('melankoli', fx=.4, fy=.5, z0=1.0, z1=1.1, dark=.45, ov=[title('DÜNYANIN EN KARAMSAR ADAMI', 'neden yaşamaya devam etti?', 110)])],
  'C04': [LI('21:50', ov=[tag('RĂȘINARI · 1911', .5, .82, .3, -2)], son='babası'),
          LI('31:22', z0=1.0, z1=1.1, ov=[plate('EMILIAN CIORAN', 'Babası · köyün papazı')], son='evleri'),
          LI('26:01', z0=1.0, z1=1.12)],
  'C05': [LI('25:21', son='küçük'), LI('25:41', son='ölüm'), LI('24:01', z0=1.0, z1=1.1)],
  'O2a': [LI('26:26.5')], 'O2b': [LI('26:44')],
- 'C06': [LI('23:01', son='on'),
+ 'C06': [LI('23:01', son='10'),
          K('tarih', ust='1921', alt='Sibiu · yatılı okul', son='kendi'),
          LI('31:01', z0=1.0, z1=1.1)],
  'O1': [LI('20:41')],
- 'C07': [K('gece', saat='04:00', son='herkes'), K('sokak')],
- 'C08': [LI('37:15', son='bir'),
-         LI('38:21', dark=.5, ov=[quote('Böyle olacağını bilseydim, seni doğurmazdım.', 'annesi', .5, .5, .4, 1100)], son='yıkmadı'),
+ 'C07': [S('kafe', fx=.5, fy=.45, z0=1.0, z1=1.12, son='herkes'), S('yildiz', fx=.72, fy=.4, z0=1.25, z1=1.4)],
+ 'C08': [LI('37:15', son='bir'), S('goya', fx=.3, fy=.55, z0=1.2, z1=1.35, son='böyle-0.4'),
+         SOZ('Böyle olacağını bilseydim, seni doğurmazdım.', bas='böyle', kim='annesi', son='yıkmadı'),
          LI('38:44', son='varlığının'),
          LI('3:41', z0=1.0, z1=1.12, ov=[tag('BİR RASTLANTI', .5, .82, 'rastlantı', -3, 64)])],
  'O3': [LI('37:59')],
- 'C09': [K('gece', saat='04:30', son='uyum'), K('gece', saat='05:10', yazi='Hiçbir şeyi unutamaz.')],
+ 'C09': [S('fuseli', fx=.7, fy=.4, z0=1.25, z1=1.4, son='uyuyamayan'), SOZ('Uyuyamayan insansa hiçbir şeyi unutmaz. Her şeyle, her saniye yüz yüzedir.', bas='uyuyamayan')],
  'O4': [LI('39:51')],
- 'C10': [K('kitap', baslik='UMUTSUZLUĞUN\nDORUKLARINDA', yil=1934, alt='Bükreş · yirmi iki yaşında')],
- 'C11': [LI('52:21', son='otuz'), LI('48:21', son='bir#3'), LI('48:04', z0=1.0, z1=1.12, ov=[tag('BERLİN · 1933–1935', .5, .84, .3, -2)])],
+ 'C10': [LI('14:21', z0=1.0, z1=1.1, hold=2.5, ov=[tag('UMUTSUZLUĞUN DORUKLARINDA · 1934', .5, .82, 'umutsuzluğun', -2, 50)])],
+ 'C11': [LI('52:21', son='30'), LI('48:21', son='bir#3'), LI('48:04', z0=1.0, z1=1.12, ov=[tag('BERLİN · 1933–1935', .5, .84, .3, -2)])],
  'C12': [LI('35:21', dark=.2, son='o'),
-         K('soru', metin='DELİLİK', alt='o yıllar için kendi kullandığı kelime', son='kitaplarının'),
-         LI('54:41', z0=1.0, z1=1.1)],
+         LI('54:41', dark=.35, ov=[stamp('DELİLİK', .5, .5, 'delilik', -6, 130)], son='kitaplarının'),
+         LI('52:21', z0=1.05, z1=1.15, dark=.3)],
  'C13': [LI('40:41', son='en'), LI('51:41', z0=1.0, z1=1.12, dark=.3)],
  'C14': [K('harita', rota=('Rășinari', 'Sibiu', 'Berlin', 'Paris'), baslik='PARİS · 1937', vurgu='Paris', sure=2.4, son='fransa'),
          LI('19:54', son='ucuz'), LI('3:01')],
@@ -88,29 +90,29 @@ L = {
          LI('13:49.2', z0=1.0, z1=1.1, hold=3.0, ov=[tag('DÖRT KEZ', .72, .68, 'dört', -4, 64)], son='çıkınca'),
          LI('12:41', son='yabancı'),
          LI('4:01', z0=1.0, z1=1.12)],
- 'C17': [LI('14:01', son='ve'), LI('14:21')],
- 'C18': [LI('13:36.4', z0=1.0, z1=1.1, hold=3.0, ov=[tag('DOĞMUŞ OLMANIN SAKINCASI · 1973', .5, .72, .3, -2, 50)], son='göre'),
-         K('soru', metin='ASIL FELAKET', alt='ölmek değil, doğmak', son='ölümden'),
-         LI('35:01', dark=.25)],
+ 'C17': [LI('14:01', son='ve'), LI('33:21')],
+ 'C18': [LI('13:36.4', z0=1.0, z1=1.1, hold=3.0, ov=[tag('DOĞMUŞ OLMANIN SAKINCASI · 1973', .5, .72, .3, -2, 50)], son='asıl'),
+         SOZ('Asıl felaket ölmek değildi. Doğmaktı.', bas='asıl', kim='', son='ölümden'),
+         S('toteninsel', fx=.5, fy=.5, z0=1.0, z1=1.12)],
  'C19': [LI('14:41', son='üstelik'), LI('33:21', son='biri'),
          LI('45:01', dark=.35, ov=[tag('BİR OKURUN MEKTUBU', .5, .82, .3, -2)])],
  'C20': [LI('36:41', son='ama'), LI('35:41', z0=1.05, z1=1.15)],
- 'C21': [LI('36:01', dark=.6, ov=[quote('İntihar düşüncesi olmasaydı, çoktan kendimi öldürmüştüm.', 'Emil Cioran', .5, .5, 'intihar', 1100)])],
- 'C22': [K('kapi', son='kendini'), K('kapi', son='ve'), LI('43:41', z0=1.0, z1=1.1)],
+ 'C21': [LI('36:01', dark=.2, son='intihar'), SOZ('İntihar düşüncesi olmasaydı, çoktan kendimi öldürmüştüm.', bas='intihar')],
+ 'C22': [S('monch', fx=.5, fy=.5, z0=1.0, z1=1.12, son='ve'), LI('43:41', z0=1.0, z1=1.1)],
  'C23': [LI('41:21', son='karamsarlığını'), LI('33:11', z0=1.0, z1=1.1)],
  'O5': [LI('8:04')],
  'C24': [LI('19:56.5', z0=1.05, z1=1.15, ov=[tag('PARİS · ÇATI KATI', .5, .82, .3, -2)], son='neredeyse'),
          LI('14:01', z0=1.15, z1=1.25, ov=[stamp('REDDETTİ', .5, .5, 'reddetti', -6, 120)], son='röportajlardan'),
          LI('4:31')],
  'C25': [LI('20:21', z0=1.05, z1=1.15, son='bütün'), LI('56:01', z0=1.0, z1=1.12)],
- 'C26': [K('gece', saat='03:00', son='hayatının'), LI('43:41', z0=1.05, z1=1.15, dark=.2)],
+ 'C26': [S('abtei', fx=.5, fy=.5, z0=1.0, z1=1.1, son='hayatının'), S('toteninsel', fx=.55, fy=.5, z0=1.15, z1=1.3)],
  'C27': [K('tarih', ust='20 HAZİRAN 1995', alt='Paris · seksen dört yaşında')],
  'O6': [LI('7:34')],
- 'C28': [LI('24:21', son='ama'), K('soru', metin='YAŞADI. YAZDI.', alt='seksen dört yıl boyunca')],
- 'C29': [K('gece', saat='03:00', son='ve'), LI('44:21', z0=1.0, z1=1.1)],
- 'C30': [K('gece', saat='03:00')],
- 'C31': [K('soru', metin='SEN GECE SAAT ÜÇTE\nNEYİ DÜŞÜNÜYORSUN?')],
- 'SON': [K('soru', metin='BALDIRAN', alt='felsefe ve tarih, sorgulayarak')],
+ 'C28': [LI('24:21', son='ama'), S('gezgin', fx=.5, fy=.35, z0=1.0, z1=1.1, dark=.35, ov=[title('YAŞADI. YAZDI.', 'seksen dört yıl boyunca', 130)])],
+ 'C29': [S('yildiz', fx=.35, fy=.55, z0=1.1, z1=1.25, son='ve'), S('monet', fx=.5, fy=.5, z0=1.0, z1=1.12)],
+ 'C30': [S('melankoli', fx=.3, fy=.5, z0=1.15, z1=1.28)],
+ 'C31': [S('yildiz', fx=.5, fy=.5, z0=1.0, z1=1.08, dark=.5, ov=[title('SEN GECE SAAT ÜÇTE', 'en çok neyi düşünüyorsun?', 120)])],
+ 'SON': [S('monet', fx=.5, fy=.5, z0=1.05, z1=1.12, dark=.5, ov=[title('BALDIRAN', 'felsefe ve tarih, sorgulayarak', 150)])],
 }
 
 ORD = []
@@ -264,7 +266,32 @@ def render_card(sh, t):
         elif k in ('t_ac', 't_ikinci', 't_dolu', 't_buyuk', 't_rota', 'kirmizi', 't_imza', 't_damga'): v = R(sh, v)
         elif k == 'sonuc': v = (R(sh, v[0]), v[1])
         kw[k] = v
+    if sh['kart'] == 'soz': kw['zamanlar'] = soz_zaman(sh)
     return kartlar.KARTLAR[sh['kart']](t, sh['dur'], **kw)
+
+def soz_zaman(sh):
+    """Sözün kelimelerini Ömer'in kaydındaki kelimelerle sırayla eşleştirir; çekim içi saniye listesi."""
+    key = ('sz', sh['sid'], sh['start'])
+    if key in _SZ: return _SZ[key]
+    ws = [nrm(w) for w in sh['kw']['metin'].split()]
+    bas = R(sh, sh['kw_bas']) if sh.get('kw_bas') else 0.0
+    kay = [x for x in WORDS.get(sh['sid'], []) if x[0] - sh['start'] >= bas - .3]
+    out = []; k = 0
+    for w in ws:
+        for k2 in range(k, min(k + 4, len(kay))):
+            if kay[k2][2][:4] == w[:4] or (len(w) > 3 and w[:3] == kay[k2][2][:3]):
+                out.append(kay[k2][0] - sh['start']); k = k2 + 1; break
+        else: out.append(None)
+    if all(x is None for x in out): r_ = None
+    else:
+        for i in range(len(out)):                        # eşleşmeyenleri komşulardan doldur
+            if out[i] is None:
+                p_ = next((out[j] for j in range(i - 1, -1, -1) if out[j] is not None), None)
+                n_ = next((out[j] for j in range(i + 1, len(out)) if out[j] is not None), None)
+                out[i] = (p_ + .25) if p_ is not None else (n_ - .25)
+        r_ = out
+    _SZ[key] = r_; return r_
+_SZ = {}
 
 def draw_overlays(fr, sh, t):
     for o in sh['ov']:
@@ -329,7 +356,7 @@ def frame_at(T):
         if a <= T < b:
             if tur == 'orij':
                 im = cached(('oc', c), lambda: orij_cap(c)); fr.paste(im, (round(W / 2 - im.width / 2), H - 80 - im.height), im)
-            elif 'kart' not in sh or sh['kart'] not in ('soru',):
+            elif 'kart' not in sh or sh['kart'] not in ('soru', 'soz'):
                 im = cached(('cap', c), lambda: cap_img(c)); fr.paste(im, (round(W / 2 - im.width / 2), H - 70 - im.height), im)
             break
     fr = finish(fr, T)

@@ -156,7 +156,7 @@ Ve sabah olunca, bir gün daha kalmayı seçebilir misin?
 
 Gece saat üçte tavana bakarken bu düşünceler sana tanıdık geliyorsa, yalnız değilsin.
 
-Sen gece saat üçte en çok neyi düşünüyorsun? Yorumlara yazabilirsin.
+Peki sen gece saat üçte en çok neyi düşünüyorsun? Yorumlara yaz.
 
 ---
 

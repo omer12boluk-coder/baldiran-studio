@@ -1,0 +1,124 @@
+C01    0.09-   2.89 benz 1.00 | Gece saat üç,
+C01    3.70-   4.85 benz 1.00 | herkes uyuyor.
+C01    5.53-   8.91 benz 1.00 | Sen tavana bakıyorsun ve kafanda tek bir soru dönüyor.
+C01    9.51-  11.54 benz 1.00 | Bütün bunların ne anlamı var?
+C01   12.69-  15.39 benz 0.97 | Çomuz için bu soru sabah olunca geçer.
+C01   16.02-  18.68 benz 1.00 | Ama bir adam için hiç geçmedi.
+C02   19.47-  22.12 benz 1.00 | Yıllarca neredeyse hiç uyuyamadı.
+C02   22.76-  26.62 benz 1.00 | Kitaplarında doğmuş olmayı bir talihsizlik olarak anlattı.
+C02   26.62-  29.34 benz 1.00 | İntihar fikrini övdü
+C02   29.34-  31.73 benz 1.00 | ve 84 yaşına kadar yaşadı.
+C02   32.45-  34.52 benz 0.96 | Adı Emil Çiyoran.
+C03   35.75-  39.75 benz 1.00 | Dünyanın en karamsar adamı neden yaşamaya devam etti?
+C04   41.89-  47.32 benz 0.99 | Çiyoran 1911'de Romanya 'nın dağlarında küçük bir köyde doğdu.
+C04   48.19-  50.02 benz 1.00 | Babası köyün papazıydı.
+C04   50.80-  53.08 benz 1.00 | Evleri mezarlığın hemen yanındaydı.
+C05   53.08-  60.28 benz 1.00 | Anlattığına göre mezar kazıcılar eski mezarları açarken çıkan kafataslarını çocuklara verirdi.
+C05   60.98-  64.06 benz 1.00 | Küçük Emilde onlarla top gibi oynardı.
+C05   64.79-  67.39 benz 1.00 | Ölüm onun için korkunç bir şey değildi.
+C05   67.94-  69.79 benz 1.00 | Bahçedeki bir oyuncaktı.
+C06   70.53-  74.95 benz 1.00 | Ama çocukluğunu hayatının tek mutlu dönemi olarak anlattı.
+C06   75.19-  78.34 benz 1.00 | 10 yaşında şehre yatılı okula gönderildi.
+C06   78.34-  82.34 benz 0.97 | Kendi değişiyle o gün cennetten kovuldu.
+C07   82.87-  88.16 benz 1.00 | Yirmili yaşlarının başında başına bir şey geldi.
+C07   88.64-  89.86 benz 1.00 | Uyuyamamaya başladı.
+C07   90.86-  93.16 benz 1.00 | Bir gece değil, iki gece değil,
+C07   93.36-  95.82 benz 1.00 | yıllarca.
+C07  101.54- 112.12 benz 1.00 | herkes uyurken o şehrin boş sokaklarında sabaha kadar yürüdü.
+      atlanan: Herkes uyurken o, şehrin boş sokaklarında sabaha kadar yürüdü. Çiyoran
+C08  119.51- 124.70 benz 0.99 | Çiyoran sonradan bu yılları hayatının en önemli deneyimi olarak anlattı.
+      atlanan: Çiyoran sonradan bu yılları hayatının önemli deneyimi olarak anlattı.
+C08  124.70- 130.98 benz 1.00 | Bir gece annesi, kanepede kıvranan oğluna baktı ve şunu söyledi.
+C08  130.52- 134.18 benz 1.00 | Böyle olacağını bilseydim, seni doğurmazdım.
+C08  135.05- 138.00 benz 0.96 | Çivaranın anlattığına göre bu söz onu yıkmadı.
+C08  138.39- 139.83 benz 1.00 | Tersine rahatlattı.
+C08  140.52- 145.68 benz 0.99 | Varlığının bir aslantı olduğunu, kimsenin onu özellikle istemediğini anladı.
+C08  146.12- 148.38 benz 1.00 | Ve bu ona garip bir hafiflik verdi.
+C09  149.30- 154.69 benz 1.00 | Uyku ona göre insanın her gün dünyayı unutmasıydı.
+C09  165.88- 168.92 benz 0.94 | Uyuyamayan insansa hiçbir şeyi unutmaz,
+      atlanan: Uyuyamayan insan, uyuyamayan insansa hiçbir şeyi unutmaz, her şeyle her saniye yüzleşir.
+C09  169.43- 172.01 benz 1.00 | her şeyle her saniye yüz yüzedir.
+C10  177.12- 182.28 benz 1.00 | 22 yaşında bu gecelerden bir kitap çıktı
+      atlanan: 22 yaşında bu gecelerden birinde
+C10  182.28- 183.80 benz 1.00 | adı
+C10  183.80- 185.62 benz 1.00 | umutsuzluğun doruklarında
+C11  196.97- 200.19 benz 0.99 | genç çiyoranın hayatında karanlık bir sayfa var.
+      atlanan: genç yorunun hayatında karanlık bir sayfa var 30 yıllarda romanya'da faşist
+C11  200.65- 207.82 benz 0.98 | 30 'lü yıllarda Romanya'da faşist bir hareket yükseliyordu. Çiyoran ona sempatiyle yazıları yazdı.
+C11  208.26- 213.23 benz 0.97 | Bir sürü Almanya'da yaşadı ve oradaki rejimi hayranlık duyan satırları bile kaleme aldı.
+C12  218.84- 222.11 benz 0.96 | Yıllar sonra bu yazılardan derin bu utanç duydu.
+      atlanan: Yıllar sonra bu yazılardan derin bir utanç duydu.
+C12  222.77- 226.16 benz 0.89 | O dönem kendi için kullandığı kelime delilikti.
+C12  227.17- 230.50 benz 1.00 | Kitaplarının bazılarının yeniden basılmasını istemedi.
+C13  230.91- 241.14 benz 0.98 | Belki de dünyadaki her kesin yanca karşı duyduğu o derin şüphe biraz da bu yüzdendi.
+C13  241.69- 244.82 benz 1.00 | En çok kendi gençliğine güvenmemeyi öğrenmişti.
+C14  249.00- 255.58 benz 1.00 | 26 yaşında bir bursla Paris 'e gitti
+      atlanan: 26 yaşında bir bursla Paris 'e gitti
+C14  255.58- 257.92 benz 1.00 | bir daha ülkesinde yaşamadı
+C14  257.92- 260.53 benz 1.00 | Fransa 'yı bisikletle dolaştı
+C14  263.78- 266.29 benz 1.00 | ucuz otellerde kaldı
+      atlanan: ucuz otellerde kaldı
+C15  266.35- 269.12 benz 1.00 | hiçbir zaman gerçek bir işi olmadı
+C15  269.70- 272.74 benz 1.00 | yıllarca Üniversiteye öğrenci olarak kaydoldu,
+C15  273.06- 274.39 benz 1.00 | ders için değil,
+C15  275.24- 278.37 benz 1.00 | öğrenci yemek hanesinde ucuza yemek yiyebilmek için.
+C15  285.11- 289.35 benz 1.00 | Bu, kırk yaşına geldiğinde yaş sınırına takılana kadar sürdü.
+      atlanan: Kırk yaşına geldiğinde yaş sınırına takılana kadar sürdü.
+C16  294.07- 296.30 benz 1.00 | Sonra çok zor bir şey yaptı,
+      atlanan: Sonra çok zor bir şey yaptı.
+C16  302.66- 304.12 benz 1.00 | ana dilini bıraktı
+      atlanan: ana dilini bıraktı. sonra çok zor bir şey yaptı
+C16  304.34- 307.80 benz 1.00 | 30 yaşından sonra yalnızca Fransızca yazdı
+C16  314.28- 320.22 benz 1.00 | ilk Fransızca kitabı çürümenin kitabını 4 kez baştan yazdığını anlatır
+      atlanan: ilk Fransızca kitabı çürümenin kitabını 4 kez baştan yazdığını anlatır
+C16  320.22- 326.78 benz 1.00 | Kitap çıkınca Fransız eleştirmenler onu dilin en büyük ustalarından biri saydı.
+C16  327.12- 333.68 benz 1.00 | Bir yabancı Fransızları kendi dillerinde şaşırtmıştı.
+C17  335.02- 337.12 benz 0.98 | Çiyora 'nın kitapları uzun değildir.
+C17  337.80- 339.94 benz 1.00 | Çoğu tek cümlelik düşüncelerden oluşur
+C17  339.94- 343.03 benz 1.00 | ve neredeyse hepsi aynı yere döner.
+C18  344.24- 347.22 benz 1.00 | En ünlü kitaplarından birinin adı her şeyi söyler.
+C18  347.22- 349.75 benz 1.00 | Doğmuş olmanın sakıncası.
+C18  350.93- 354.07 benz 0.99 | Çiyorana göre asıl felaket ölmek değildi.
+C18  354.32- 355.04 benz 0.94 | Doğumaktı.
+C18  356.06- 361.21 benz 0.94 | Ölümden korkuyoruz. Ama bizi bütün o acılara sokan şey aslında doğumdu.
+C19  362.79- 368.29 benz 0.98 | Bu kadar karanlı kitapları kim okur?
+C19  369.00- 369.95 benz 1.00 | Okuyanlar oldu.
+C19  370.50- 374.88 benz 1.00 | Üstelik çoğu okudukça daha kötü değil, daha iyi hissettiğini söyledi.
+C19  374.88- 381.03 benz 0.95 | Biri ona bir mektupta kitaplarının onu intihardan vazgeçirdiğini anlatmıştı.
+C20  382.00- 384.82 benz 1.00 | Hayatı boyunca intihar fikrinden söz etti
+C20  384.82- 386.71 benz 1.00 | ama bunu hiç yapmadı.
+C21  390.03- 393.77 benz 1.00 | Kendisi bunu şöyle açıklıyordu.
+      atlanan: Kendisi bunu şöyle açıklıyordu.
+C21  394.50- 398.00 benz 1.00 | İntihar düşüncesi olmasaydı çoktan kendimi öldürmüştüm.
+C22  398.89- 401.86 benz 1.00 | Birçok yorumcuya göre demek istediği şuydu.
+C22  401.86- 407.40 benz 1.00 | Bir kapının açık olduğunu bilmek, insanın odada kalmasını kolaylaştırır.
+C22  408.03- 410.14 benz 1.00 | Kendini mahkum gibi hissetmezsin.
+C22  410.72- 412.40 benz 1.00 | Kalmayı sen seçersin.
+C22  412.82- 415.71 benz 1.00 | Ve her sabah bir gün daha kalmayı seçersin.
+C23  416.12- 424.43 benz 0.97 | Yani ciyoran içinde bu fikir bir çıkış değil, bir dayanma biçimiydi.
+C23  425.01- 428.70 benz 1.00 | Karamsarlığını yazdıkça ona katlanabiliyordu.
+C24  430.55- 437.72 benz 0.99 | Çiyoran ömrünü son yıllarını Paris'te küçük bir çatı katında yıllardır birlikte yaşadığı Simon 'la geçirdi.
+C24  438.10- 440.51 benz 1.00 | Neredeyse bütün ödülleri reddetti.
+C24  440.81- 442.49 benz 1.00 | Röportajlardan kaçtı.
+C24  443.09- 446.36 benz 0.97 | Ünlü olmaktan kendi değişiyle korkuyordu.
+C25  447.58- 450.35 benz 1.00 | Seksenli yaşlarında hafızası gitmeye başladı.
+C25  451.11- 457.10 benz 0.96 | Bütün hayatı boyunca birinci bir yük olduğunu yazan adam sonunda birinci yavaş yavaş kaybetti.
+C26  462.27- 469.19 benz 1.00 | Gençliğinde hiçbir şeyi unutamadığı için uyuyamayan adam hayatının sonunda her şeyi unuttu.
+      atlanan: Gençliğinde hiçbir şeyi unutma.
+C27  470.10- 476.34 benz 0.92 | 1995'te, 84 yaşında Paris'te öldü. Chiara 'nın
+C28  480.40- 483.09 benz 0.96 | Chiara 'nın bize bıraktığı şey bir cevap değil.
+      atlanan: bize bırak...
+C28  483.70- 484.92 benz 1.00 | Hayata bir anlam bulamadı.
+C28  484.92- 486.42 benz 1.00 | Ama yaşadı,
+C28  487.26- 487.79 benz 1.00 | yazdı,
+C28  488.31- 489.86 benz 1.00 | seksen dört yıl boyunca.
+C29  490.55- 493.16 benz 1.00 | Belki de asıl soru hayatın anlamı değil,
+C29  493.34- 494.94 benz 1.00 | belki asıl soru şu.
+C29  505.53- 508.68 benz 0.99 | Bir anlam bulamazsan da sabaha kadar dayanabilir misin
+      atlanan: Bir anlam bulamazsan da belki de asıl soru hayatın anlamı değil. Belki asıl soru şu.
+C29  508.68- 512.84 benz 1.00 | ve sabah olunca bir gün daha kalmayı seçebilir misin?
+C30  512.84- 518.99 benz 1.00 | Gece saat üçte tavana bakarken bu düşünceler sana tanıdık geliyorsa yalnız değilsin.
+C31  522.21- 525.09 benz 0.95 | Peki sen gece üçte en çok neyi düşünüyorsun?
+      atlanan: Bu yüzden bunu güvendiğim biriyle konuş.
+C31  525.67- 526.48 benz 1.00 | Yorumlara yaz.
+çıkarılan nefes/gürültü (ham kayıtta): [(234.83, 235.04), (250.42, 250.98), (329.71, 330.06), (390.28, 391.39), (418.14, 418.39), (418.49, 418.81), (419.42, 419.63), (513.85, 514.03)]

@@ -1,1 +1,35 @@
-{}
+{
+ "abtei": {
+  "kunye": "Caspar David Friedrich · Meşelikteki Manastır · 1810"
+ },
+ "caillebotte": {
+  "kunye": "Gustave Caillebotte · Paris Sokağı, Yağmurlu Gün · 1877"
+ },
+ "fuseli": {
+  "kunye": "Henry Fuseli · Kâbus · 1781"
+ },
+ "gezgin": {
+  "kunye": "Caspar David Friedrich · Sisler Denizi Üzerindeki Gezgin · 1818"
+ },
+ "goya": {
+  "kunye": "Francisco Goya · Aklın Uykusu Canavarlar Doğurur · 1799"
+ },
+ "kafe": {
+  "kunye": "Vincent van Gogh · Gece Kafe Terası · 1888"
+ },
+ "melankoli": {
+  "kunye": "Edvard Munch · Melankoli · 1894"
+ },
+ "monch": {
+  "kunye": "Caspar David Friedrich · Deniz Kıyısında Keşiş · 1810"
+ },
+ "monet": {
+  "kunye": "Claude Monet · İzlenim, Gün Doğumu · 1872"
+ },
+ "toteninsel": {
+  "kunye": "Arnold Böcklin · Ölüler Adası · 1883"
+ },
+ "yildiz": {
+  "kunye": "Vincent van Gogh · Yıldızlı Gece · 1889"
+ }
+}

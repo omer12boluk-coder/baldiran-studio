@@ -1,0 +1,20 @@
+import os
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import numpy as np
+exec(open('thumb.py').read().split('# --- A')[0])
+bg=Image.new('RGBA',(W,H),(120,14,16,255))
+bg=glow(bg,640,330,420,(200,40,30),150)
+tex=Image.effect_noise((W,H),40).convert('L').point(lambda v:v//6)
+bg=Image.composite(bg,Image.new('RGBA',(W,H),(60,5,8,255)),Image.eval(tex,lambda v:255-v*2))
+DH=int(os.environ.get('DH','760'))
+d=dem.resize((int(dem.width*DH/dem.height),DH),Image.LANCZOS)
+x=W-d.width+int(os.environ.get('DX','0')); y=H-d.height+int(os.environ.get('DY','30'))
+P=80; dp=Image.new('RGBA',(d.width+2*P,d.height+2*P),(0,0,0,0)); dp.paste(d,(P,P))
+sh=shadow(dp,blur=25,a=230); tmp=Image.new('RGBA',(W,H),(0,0,0,0)); tmp.paste(sh,(x+14-P,y+10-P),sh); bg=Image.alpha_composite(bg,tmp)
+bg.paste(d,(x,y),d)
+bg=vignette(bg,0.9)
+f=font(int(os.environ.get('FS','380'))); dr=ImageDraw.Draw(bg)
+TX=int(os.environ.get('TX','30')); TY=int(os.environ.get('TY','150'))
+dr.text((TX,TY),'KÖTÜ',font=f,fill=(16,6,6),anchor='la')
+print(dr.textbbox((TX,TY),'KÖTÜ',font=f,anchor='la'))
+bg.convert('RGB').save(os.environ.get('OUT','B13.jpg'),quality=92)

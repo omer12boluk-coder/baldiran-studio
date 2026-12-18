@@ -65,7 +65,7 @@ L = {
          V('ex', '7:11.6', son='yanında'),                  # cihazın başında basmaya devam
          V('ex', '22:51.5', z0=1.0, z1=1.06, ov=[tag('BEYAZ ÖNLÜK', .25, .2, 'beyaz', -3)], son='sen'),   # deneyci
          V('ex', '7:50.45')],                               # dönüp bakıyor -> deneyci masada
- 'O1': [V('ex', '11:20.5', z0=1.0, z1=1.05)],              # ses filmin 26:49'u; görüntü: adam, arkasında deneyci
+ 'O1': [V('ex', '26:49.15', z0=1.0, z1=1.05)],             # filmin orijinal sahnesi: deneyci bir katılımcıya "You have no other choice" diyor
  'M02': [K('soru', metin='BASAR MIYDIN?', alt='Dürüst ol.')],
  'M03': [V('ob', '43:01', son='bin'), V('ob', '0:16', ov=[tag('1961 · YALE ÜNİVERSİTESİ', .5, .82, 'bin', -2)], son='ve'),
          V('ob', '22:16', son='hazırlarken'), V('ob', '34:50'), V('ob', '36:46', son='fark'), V('ob', '28:31', son='videonun'),

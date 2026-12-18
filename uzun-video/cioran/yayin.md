@@ -30,3 +30,5 @@ Müzik: Erik Satie, Gnossienne no. 1 · Chopin, Prelüd op. 28 no. 4 · Agnus De
 
 **Etiketler:** emil cioran, cioran, cioran felsefesi, karamsarlık, nihilizm, doğmuş olmanın sakıncası, çürümenin kitabı, umutsuzluğun doruklarında, varoluş, felsefe, uykusuzluk
 **Kategori:** Eğitim · **Dil:** Türkçe
+
+- 18 Ara 23:44: kapak A (Munch, "MUTSUZLUĞUNU SEV.") konuldu. Gösterim ~50'den 131'e sıçradı (Göz atma), TO %4,9'dan %1,5'e düştü (~2 tıklama; yeni ~80 gösterimden tıklama yok). Öneri: Studio "Test ve karşılaştır" ile A / C yarıştır.

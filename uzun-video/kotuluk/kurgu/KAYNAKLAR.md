@@ -20,3 +20,7 @@ Deprem klipleri Wikimedia Commons'tan; üst etiketler ve logolar kırpıldı. Do
 - quake: Natural Disaster, Earthquake, Tremor, Rumble · crack: Ice, Break, Ice Crack Medium · marker: Marker Pen, Scribble On Cardboard Sheet, Short
 - pencil: Pencil, Draw, Rub On Paper 02 · riser: Designed, Riser, Transition, Reverse, Eerie, Fast, Short · heart: Human, Heartbeat, Cinematic, 58 BPM
 - paper: Document, Thick, Many Pages, Slide On Table 02 · type: Typewriter, Old, Hermes, Typing 03 · hall: Ambience, Room Tone, Empty Hall, Deep 02
+
+## Koyu tarz denemesi (18 Aralık 2026) — gerçek uydu görselleri
+- "Dark Nights in Antakya" (4 ve 8 Şubat 2023 gece ışıkları), NASA Earth Observatory / NASA SVS 31224, Black Marble — kamu malı. Wikimedia Commons: File:Dark Nights in Antakya (SVS31224).tiff → `gorsel/antakya_gece.jpg`
+- Türkiye gece ışıkları, NASA Black Marble (VIIRS, 2016), NASA GIBS üzerinden — kamu malı → `gorsel/bm_turkiye.jpg`, `gorsel/bm_zoom.jpg`

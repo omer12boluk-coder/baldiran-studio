@@ -1,0 +1,402 @@
+M01    0.07-   2.76 benz 1.00 | Bir yabancı düşün.
+SON OKUMA M01: 2.06 yerine 2.90 (benzerlik 1.00 -> 1.00)
+M01    2.90-   4.78 benz 1.00 | Onu hiç tanımıyorsun.
+SON OKUMA M01: 3.88 yerine 4.44 (benzerlik 0.96 -> 0.98)
+M01    4.33-   7.84 benz 0.96 | Duvarın öbür tarafında bir sandalyaya bağlı oturuyor.
+M01    8.26-   9.71 benz 1.00 | Önünde bir düğme var.
+M01    9.94-  12.59 benz 1.00 | Her bastığında ona elektrik veriyorsun.
+M01   12.84-  15.40 benz 0.97 | Her seferinde voltaj biraz daha artıyor.
+M01   20.07-  22.50 benz 1.00 | Yanında beyaz önlüklü bir adam duruyor.
+      atlanan: Yanındaki beyaz önlüklü bir adam duruyor.
+M01   23.09-  27.25 benz 0.93 | Sen durmak istediğinde sana sakin bir sesle tek cümle söylüyor.
+M02   28.76-  30.08 benz 1.00 | Basar mıydın?
+M02   35.61-  38.34 benz 1.00 | Dürüst ol.
+      atlanan: Dürüst ol. Düğmeye basar mıydın?
+SON OKUMA M03: 36.20 yerine 38.72 (benzerlik 1.00 -> 1.00)
+M03   38.72-  40.59 benz 1.00 | Çoğumuz hemen hayır deriz.
+M03   41.14-  42.29 benz 1.00 | Ben de öyle dedim.
+M03   42.70-  45.15 benz 1.00 | Ben öyle biri değilim. Ben dururum.
+M03   45.90-  52.08 benz 0.96 | 1961'de Amerika'da bir psikolog bu soruyu gerçekten sordu. Kâğıt
+M03   52.08-  52.70 benz 0.84 | üzerinde değil
+SON OKUMA M03: 52.70 yerine 53.26 (benzerlik 1.00 -> 1.00)
+M03   53.26-  55.54 benz 1.00 | gerçek insanlara, gerçek bir odada
+SON OKUMA M03: 55.54 yerine 66.35 (benzerlik 0.55 -> 1.00)
+M03   66.35-  69.89 benz 1.00 | ve o odada çekilmiş görüntüler bugün hâlâ duruyor.
+M03   70.47-  73.07 benz 1.00 | Bu videoyu hazırlarken o görüntüleri izledim.
+SON OKUMA M03: 77.84 yerine 79.28 (benzerlik 1.00 -> 1.00)
+M03   79.28-  83.72 benz 1.00 | insanların yüzlerini, terlemelerini, sinirli gülüşlerini
+      atlanan: İnsanların yüzlerini, terlemelerini ve sinirli gülüşlerini.
+M03   88.66-  90.68 benz 1.00 | ve şunu fark ettim.
+      atlanan: ve şunu fark ettim. Bu hikayeyi
+M03   90.41-  94.26 benz 1.00 | Bu hikayeyi hepimiz biraz yanlış biliyoruz.
+SON OKUMA M03: 93.30 yerine 93.95 (benzerlik 1.00 -> 1.00)
+M03   93.78-  96.65 benz 1.00 | Videonun sonunda belki cevabın değişmeyecek.
+M03  106.01- 108.45 benz 1.00 | Ama sorunun kendisi değişecek.
+      atlanan: Ama sorunun kendisi değişecek. Videonun sonunda belki cevabın değişmeyecek.
+M04  109.77- 112.70 benz 0.86 | 1961 yazı New Haven
+M04  125.25- 128.68 benz 1.00 | New Haven şehrinin Yerel Gazetesinde bir ilan çıkıyor.
+      atlanan: şehrinin 1961 yazı New Haven şehrinin Yerel Gazetesinde bir ilan çıkıyor. 1961 yazı
+M04  128.80- 132.66 benz 0.99 | Hafıza üzerinde bilimsel bir araştırma için gönüllü aranıyor.
+SON OKUMA M04: 132.66 yerine 140.71 (benzerlik 0.91 -> 0.91)
+M04  140.71- 143.68 benz 0.91 | 1 saatlik katılım için 4 .5 dolar
+M04  159.36- 162.64 benz 0.94 | İlanı veren Yeyıl Üniversitesinde genç bir psikolog
+      atlanan: İlanı veren Yeyıl Üniversitesinde genç bir psikolog Stan Lee Milgrim
+SON OKUMA M04: 162.64 yerine 163.51 (benzerlik 0.93 -> 1.00)
+M04  163.51- 165.00 benz 1.00 | Stanley Milgram.
+M05  166.33- 168.56 benz 1.00 | Gelenler sıradan insanlar,
+UZUN! M05 5.5 sn / 5 kelime: içinde ikinci okuma olabilir
+M05  168.24- 173.74 benz 1.00 | postacılar, öğretmenler, satıcılar, mühendisler, işçiler,
+M05  183.00- 186.84 benz 0.91 | Laboratuara geldiğinde gri önlüklü bir adam seni karşılıyor.
+      atlanan: laboratuara geldiğinde gri önlük. Laboratuara geldiğinde gri önlüklü bir adam seni karşılıyor.
+M05  187.66- 188.72 benz 0.94 | Deneği o yönetiyor.
+SON OKUMA M05: 188.72 yerine 189.52 (benzerlik 1.00 -> 1.00)
+M05  189.52- 193.80 benz 1.00 | yanında senin gibi gönüllü gelmiş kibar orta yaşlı bir adam daha var
+SON OKUMA M06: 193.80 yerine 195.43 (benzerlik 0.88 -> 0.93)
+M06  195.43- 196.94 benz 0.98 | deneyici konuyu anlatıyor
+SON OKUMA M06: 196.94 yerine 197.64 (benzerlik 1.00 -> 1.00)
+M06  197.64- 200.16 benz 1.00 | cezanın öğrenmeye etkisi araştırılıyor
+M06  200.16- 204.14 benz 1.00 | biriniz öğretmen olacak diğeri öğrenci
+SON OKUMA M06: 204.14 yerine 204.64 (benzerlik 0.84 -> 0.90)
+M06  204.64- 206.44 benz 0.88 | kurala sıra belirleniyor
+M06  206.44- 208.52 benz 0.95 | sen kağıdını açıyorsun
+M06  209.14- 209.66 benz 1.00 | öğretmen
+      atlanan: ve
+SON OKUMA M06: 210.14 yerine 210.99 (benzerlik 1.00 -> 1.00)
+M06  210.99- 212.84 benz 1.00 | öğrenciyi yan odaya götürüyorlar
+      atlanan: çıkıyor
+SON OKUMA M06: 212.84 yerine 213.54 (benzerlik 0.98 -> 0.98)
+M06  213.54- 217.60 benz 0.98 | Bir sandalyeye bağlıyorlar. Bile yine bir elektrot takıyorlar.
+M07  217.70- 224.55 benz 1.00 | Sonra seni ana odaya alıyorlar. Ve önüne bir cihaz koyuyorlar.
+M07  225.52- 226.88 benz 1.00 | 30 düğme
+M07  237.56- 246.64 benz 1.00 | 15 volttan başlıyor. 15 'er, 15 'er artıyor. 450 volt 'a kadar gidiyor.
+      atlanan: 30 düğme 30 düğme 15 volttan başlıyor. 15 ara 15 ara artıyor. 450 volt 'a kadar gidiyor.
+M07  246.90- 249.15 benz 0.93 | Düğmelerin yanında yazılar var.
+SON OKUMA M07: 251.78 yerine 252.28 (benzerlik 1.00 -> 1.00)
+M07  252.28- 253.38 benz 1.00 | Hafif şok,
+      atlanan: Hafif şok, güçlü soğuk.
+M07  253.46- 254.76 benz 1.00 | güçlü şok,
+SON OKUMA M07: 254.28 yerine 254.62 (benzerlik 1.00 -> 1.00)
+M07  254.52- 255.52 benz 1.00 | tehlike,
+M07  255.33- 256.46 benz 1.00 | ağır şok
+SON OKUMA M07: 257.84 yerine 259.14 (benzerlik 0.96 -> 0.96)
+M07  259.14- 261.42 benz 0.96 | ve en sonunda yalnızca 3 harf
+      atlanan: ve sonunda
+M07  261.42- 263.89 benz 1.00 | x x x
+M08  269.79- 271.05 benz 0.92 | görevim basit
+      atlanan: görevim basit öğrenciye geçelim
+M08  276.10- 278.46 benz 0.97 | öğrenciye kelime çiftlerini okuyorsun
+      atlanan: öğrenciye kelime çiftlerini okutuyorsun
+M08  290.88- 295.64 benz 1.00 | her yanlış cevapta bir şok veriyorsun ve bir sonraki düğmeye geçiyorsun.
+      atlanan: her yanlış cevapta bir şok veriyorsun ve bir sonraki düğmeye geçiyorsun görevim basit Öğrenciye kelime çiftlerini okuyorsun,
+M08  301.79- 306.20 benz 1.00 | Sana da örnek olsun diye 45 voltluk bir şok veriyorlar.
+      atlanan: Sana da örnek olsun diye 45 voltluk bir şok veriyorlar.
+M08  306.76- 307.71 benz 1.00 | Canın yanıyor.
+M08  311.70- 314.26 benz 1.00 | Artık cihazın gerçek olduğunu biliyorsun.
+      atlanan: Artık cihazın gerçek olduğunu biliyorsun.
+SON OKUMA M09: 314.26 yerine 315.07 (benzerlik 1.00 -> 1.00)
+M09  315.07- 316.69 benz 1.00 | Ama bilmediğin bir şey var.
+M09  317.20- 318.39 benz 1.00 | Kur 'a Hileli.
+M09  318.96- 321.55 benz 0.89 | İki kağıtta da aslında öğretmen yazıyor.
+M09  321.62- 324.66 benz 1.00 | O kibar adam bir gönüllü değil. Bir oyuncu.
+M09  324.77- 327.95 benz 1.00 | Gerçek hayatta 47 yaşında bir muhasebeci.
+SON OKUMA M09: 336.57 yerine 336.87 (benzerlik 0.85 -> 0.85)
+M09  336.87- 340.52 benz 0.96 | Beyaz önlüklü adamsa bir lise biyoloji öğretmeni.
+      atlanan: Beyaz önlüklü adamsa lise biyoloji öğretmeni. Beyaz önlüklü adam ise...
+SON OKUMA M09: 348.10 yerine 349.29 (benzerlik 0.89 -> 0.89)
+M09  349.29- 354.30 benz 0.89 | ve sana verilen o tek gerçek örnek şok dışında hiç bir şok aslında gerçek değil
+      atlanan: Ve sana verilen o tek... ve sana verilen o tek örnek şok dışında hiç bir şok
+SON OKUMA M09: 354.30 yerine 354.73 (benzerlik 0.91 -> 0.95)
+M09  354.73- 357.52 benz 0.95 | o odada test edilen kişi sensin
+M10  363.17- 364.36 benz 0.96 | deneyi başlıyor
+SON OKUMA M10: 364.36 yerine 364.87 (benzerlik 0.90 -> 0.97)
+M10  364.87- 366.68 benz 1.00 | öğrenci ilk soruları doğru biliyor
+SON OKUMA M10: 366.68 yerine 367.16 (benzerlik 1.00 -> 1.00)
+M10  367.16- 368.86 benz 1.00 | sonra yanılmaya başlıyor
+SON OKUMA M10: 368.86 yerine 369.55 (benzerlik 1.00 -> 1.00)
+M10  369.55- 370.46 benz 1.00 | 75 volt
+SON OKUMA M10: 370.46 yerine 371.37 (benzerlik 1.00 -> 1.00)
+M10  371.37- 373.20 benz 1.00 | Yan odadan bir inleme geliyor.
+M10  373.09- 374.07 benz 1.00 | 120 volt.
+M10  374.80- 376.47 benz 1.00 | Bu acıtıyor diye bağırıyor.
+M10  394.92- 396.10 benz 1.00 | 150 volt
+      atlanan: 150 volt. Deneği başlıyor. Öğrenci ilk soruları doğru biliyor. Sonra yanılmaya başlıyor. 75 volt. Yan odadan bir inleme geliyor. 120 volt. Bu biraz acıtıyor diye bağırıyor.
+SON OKUMA M11: 396.10 yerine 397.53 (benzerlik 1.00 -> 1.00)
+M11  397.53- 398.56 benz 1.00 | ve öğretmen duruyor
+SON OKUMA M11: 398.56 yerine 399.48 (benzerlik 1.00 -> 1.00)
+M11  399.48- 401.38 benz 1.00 | dönüp beyaz önlüklü adama bakıyor
+M11  405.05- 407.06 benz 0.98 | deneyicinin elinde 4 cümle var
+      atlanan: deneyicilerin
+SON OKUMA M11: 407.06 yerine 407.74 (benzerlik 1.00 -> 1.00)
+M11  407.74- 410.00 benz 1.00 | sırayla hep aynı sakin sesle söylüyor
+SON OKUMA M11: 417.50 yerine 418.25 (benzerlik 1.00 -> 1.00)
+M11  418.25- 419.29 benz 1.00 | lütfen devam edin
+      atlanan: lütfen devam edin deney devam etmenizi geri sırayla hep aynı sakin sesle söylüyor
+M11  419.29- 422.08 benz 0.98 | Deneyi devam etmenizi gerektiriyor,
+M11  422.17- 423.41 benz 0.76 | devam etmeniz şart
+M11  423.41- 424.63 benz 0.96 | ve en sonucusu
+M11  424.63- 427.27 benz 1.00 | başka seçeneğiniz yok, devam etmelisiniz.
+SON OKUMA M11: 428.05 yerine 428.58 (benzerlik 0.96 -> 0.98)
+M11  428.58- 430.05 benz 0.96 | Bu dört cümleyi aklımda tut.
+M11  431.29- 432.51 benz 1.00 | Birazdan geri döneceğiz.
+M12  438.89- 445.55 benz 1.00 | Görüntülerde beni en çok etkileyen şey bu insanların ne kadar acı çektiği oldu.
+      atlanan: Görüntülerde beni en çok etkileyen şey bu insanın ne kadar acı çektiği oldu.
+SON OKUMA M12: 445.55 yerine 446.26 (benzerlik 1.00 -> 1.00)
+M12  446.26- 450.63 benz 1.00 | Bu adam kalbinden şikayet eden birine elektrik verdiğini düşünüyor,
+M12  450.33- 451.70 benz 1.00 | terliyor,
+M12  451.88- 453.23 benz 1.00 | kekeleyerek itiraz ediyor
+SON OKUMA M12: 453.23 yerine 453.71 (benzerlik 1.00 -> 1.00)
+M12  453.71- 455.25 benz 1.00 | ve sonunda soruyor.
+M12  455.85- 457.28 benz 0.95 | sorumluluğunu kim alacak?
+      atlanan: Bunun
+M13  458.50- 459.87 benz 0.98 | Deneyici sorumluluk bende diyor
+SON OKUMA M13: 459.87 yerine 460.87 (benzerlik 0.94 -> 0.94)
+M13  460.87- 462.16 benz 1.00 | ve adam devam ediyor.
+M13  462.56- 464.14 benz 1.00 | 270 volt,
+M13  464.24- 465.15 benz 1.00 | 300 volt.
+SON OKUMA M13: 465.45 yerine 466.16 (benzerlik 1.00 -> 1.00)
+M13  466.16- 468.09 benz 1.00 | Yan odadan çığlıklar geliyor.
+SON OKUMA M14: 470.95 yerine 473.39 (benzerlik 0.72 -> 0.90)
+M14  473.39- 477.01 benz 0.96 | 330 volttan sonrası hiç bir ses gelmiyor
+SON OKUMA M14: 477.01 yerine 477.62 (benzerlik 1.00 -> 1.00)
+M14  477.62- 479.83 benz 1.00 | öğrenci artık cevap vermiyor
+SON OKUMA M14: 490.94 yerine 492.28 (benzerlik 0.99 -> 0.99)
+M14  492.28- 495.50 benz 0.97 | Deneyici cevap vermeyi de yanlış saymanı söylüyor.
+      atlanan: deneyci cevap vermemeyi de yanlış saymalarını söylüyor deneyci cevap vermemeyi de yanlış saymanı söylüyor.
+M14  496.13- 499.25 benz 1.00 | Yani sessizliğe şok vermeye devam ediyorsun.
+UZUN! M15 6.3 sn / 8 kelime: içinde ikinci okuma olabilir
+M15  518.05- 524.31 benz 0.93 | Mirgrim bu deneyi 40 psikiyatristi anlattı ve sordu,
+      atlanan: Milgram bu deneyi kırk Milgram bu deneyi kırk bisikletçisi de anlattı. Milgram bu deneyi kırk bisikletçisi de anlattı ve sordu. Sizce insanların kaçı sonuna kadar gider?
+M15  523.92- 527.55 benz 1.00 | sizce insanların kaçı sonuna kadar gider.
+M15  527.22- 529.85 benz 1.00 | Tahminleri neredeyse aynıydı.
+M15  529.60- 531.53 benz 1.00 | Binde bir.
+M15  546.45- 551.27 benz 1.00 | yani ancak gerçekten hasta bir ruh, bir sadist
+      atlanan: Yani ancak gerçekten hasta bir ruh. Bir sadist belki. belki. Yani ancak gerçekten, yani ancak gerçekten hasta bir ruh. Yani
+SON OKUMA M16: 551.51 yerine 552.78 (benzerlik 0.67 -> 1.00)
+M16  552.78- 553.43 benz 1.00 | Sonuç
+      atlanan: belki.
+SON OKUMA M16: 553.43 yerine 553.85 (benzerlik 0.89 -> 0.89)
+M16  553.85- 555.81 benz 0.94 | 45 kişiden 26'sı,
+SON OKUMA M16: 570.37 yerine 571.23 (benzerlik 0.78 -> 1.00)
+UZUN! M16 3.6 sn / 3 kelime: içinde ikinci okuma olabilir
+M16  571.23- 574.81 benz 0.72 | 65 3
+      atlanan: yani %65, 3'te ikisi kalbinden şikayet eden ve artık Sesi çıkmayan bir adama en son düğmeye x sonuç 45 kişiden 26
+SON OKUMA M16: 586.77 yerine 591.21 (benzerlik 1.00 -> 1.00)
+M16  591.21- 601.97 benz 1.00 | 3'te ikisi kalbinden şikayet eden ve artık sesi çıkmayan bir adama en son düğmeye xx x düğmesine kadar bastı
+      atlanan: kişiden 2 3 kişiden ikisi kalbinden şikayet eden ve artık sesi çıkmayan bir adama en son düğmeye x xx x düğmesine kadar bastı
+SON OKUMA M16: 607.64 yerine 608.99 (benzerlik 0.99 -> 0.99)
+M16  608.99- 612.10 benz 0.99 | Deneyici durdurana kadar üç kez üst üste.
+      atlanan: Deneyici durdurana kadar üç kez üst üste.
+M17  612.57- 614.50 benz 1.00 | Bunlar canavar değildi.
+M17  614.95- 618.01 benz 1.00 | Postacıydı, öğretmendi, satıcıydı.
+M17  617.65- 621.29 benz 1.00 | Akşam evlerine dönüp çocuklarıyla yemek yiyen insanlardı.
+SON OKUMA M17: 627.48 yerine 630.53 (benzerlik 1.00 -> 1.00)
+M17  630.53- 636.50 benz 0.98 | ve bu sonuç o yıllarda herkesin hakkındaki bir soruya korkunç bir cevap gibi görünüyordu
+      atlanan: Ve bu sonuç o yıllarda herkesin aklındaki bir soruya korkunç bir cevap gibi görünüyordu.
+SON OKUMA M18: 642.03 yerine 643.93 (benzerlik 0.98 -> 0.98)
+M18  643.93- 649.71 benz 1.00 | çünkü bu deneyler başladığında okyanusun Öbür yanında bir dava sürüyordu.
+      atlanan: çünkü bu deneyler başladığında okyanusun öbür
+SON OKUMA M18: 651.72 yerine 653.31 (benzerlik 0.83 -> 1.00)
+M18  653.31- 658.31 benz 0.89 | 1961 Kudüs Can bir
+      atlanan: 1960
+M18  658.31- 662.75 benz 0.95 | kabinin içinde gözlüklü kel sıradan görünüşlü bir adam oturuyor.
+M18  663.45- 664.98 benz 1.00 | Adolf Eichmann
+      atlanan: Adı
+SON OKUMA M18: 704.83 yerine 705.67 (benzerlik 0.95 -> 0.95)
+M18  705.67- 712.25 benz 1.00 | Naz -ı Almanya'sında milyonlarca Yahudi 'nin ölüm kamplarına taşınmasını organize eden adam.
+      atlanan: Can bir kabinin içinde gözlüklü kel sıradan görünüşlü. Can bir kabinin içinde gözlüklü kel sıradan görünüşlü bir adam oturuyor. Adolf Ehmann Can bir kabinin içinde gözlüklü, kel sıradan görünüşlü bir adam oturuyor. Nazi Almanya'sında milyonlarca Yahudi 'nin ölüm kamplarına taşınmasını organize.
+SON OKUMA M19: 725.20 yerine 726.02 (benzerlik 1.00 -> 1.00)
+M19  726.02- 729.43 benz 1.00 | Davayı bir dergi için izleyen bir filozof var.
+      atlanan: Davayı bir dergi için izleyen bir filozof var.
+M19  739.30- 740.40 benz 1.00 | Hannah Arendt
+      atlanan: Hannah Arendt Hannah Arendt Davayı bir dergi için izleyen bir filozof var.
+M19  741.44- 743.60 benz 1.00 | Arendt bir canavar görmeyi bekliyordu.
+M19  743.85- 747.16 benz 0.95 | Karşısındaysa bir çok yoruma göre bir memur buldu.
+M19  757.29- 763.72 benz 1.00 | Kalıp cümlelerle konuşan kariyerini düşünen görevini iyi yapmaktan söz eden bir memur.
+      atlanan: Kalıp cümlelerle düşün. Kalıp cümlelerle konuşan kariyerini düşünen görevini iyi yapmaktan söz eden bir memur.
+M19  764.26- 766.33 benz 0.94 | Ehman 'ın savunması basitti.
+M19  773.26- 775.15 benz 0.93 | Emir aldım, emirleri uyudum.
+      atlanan: Emir aldım, emirleri uyudum. Ehman 'ın savunması basitti.
+M20  785.35- 789.75 benz 0.95 | Erint bunu daha sonra yazdığı kitapta bir kavramla anlattı.
+      atlanan: Erint bunu, Erint bunu daha sonra yazdığı kitapta bir kavramla anlattı.
+M20  805.90- 807.37 benz 1.00 | Kötülüğün sıradanlığı
+      atlanan: Kötülüğün sıradanlığı en büyük. Erint bunu daha sonra yazdığı bir kitapla... Aaron's bunu daha sonra yazdığı kitapta bir kavramla anlattı.
+SON OKUMA M20: 824.25 yerine 830.84 (benzerlik 1.00 -> 1.00)
+M20  830.84- 834.55 benz 1.00 | En büyük kötülükler kötü olmaya karar vermiş insanlardan değil
+      atlanan: en büyük kötülükler kötü olmaya karar vermiş insanlardan değil. Aaron's bunu daha sonra yazdığı kitapta bir kavramla anlattı. Kötülüğün sıradanlığı
+M20  880.55- 884.13 benz 1.00 | Düşünmeyi bırakmış sıradan insanlardan çıkabilir
+      atlanan: düşünmeyi bırakmış sıradan insanlardan çıkabilir. En büyük kötülükler kötü olmaya karar vermiş insanlardan değil düşünmeyi bırakmış sıradan insanlardan çıkabilir. Ve Milgram, en büyük kötülükler kötü olmaya karar vermiş insanlardan değil. Düşünmeyi bırakmış sıradan insanlardan çıkabilir. En büyük kötülükler kötü olmaya karar vermiş. En büyük kötülükler kötü olmaya karar vermiş insanlardan en büyük kötülükler kötü olmaya karar vermiş insanlardan değil.
+M21  894.11- 898.06 benz 0.99 | ve Milgram 'ın laboratuarı tam da bunu kanıtlamış gibi görünüyordu.
+      atlanan: ve Milgram 'ın laboratu ve Milgram 'ın
+M21  923.16- 928.85 benz 1.00 | emir verildiğinde sıradan insanların üçte ikisi bir yabancıyı öldürebilecek kadar ileri gidiyordu.
+      atlanan: Emir verildiğinde sıradan insanların üçte ikisi bir yabancıyı öldürebilecek kadar emir verildiğinde sıradan insanların üçte ikisi bir yabancıyı öldürebilecek kadar ileri gidiyordu. ve Mirgram 'ın laboratuarı tam da bunu kanıtlamış gibi görünüyordu.
+SON OKUMA M21: 928.85 yerine 933.14 (benzerlik 1.00 -> 1.00)
+M21  933.14- 935.46 benz 1.00 | Bu sonuç ders kitaplarına girdi,
+M21  935.68- 937.11 benz 1.00 | yıllarca böyle anlatıldı
+SON OKUMA M21: 937.11 yerine 937.43 (benzerlik 1.00 -> 1.00)
+M21  937.43- 938.93 benz 1.00 | ama dikkatli bakalım.
+SON OKUMA M22: 945.57 yerine 946.74 (benzerlik 0.99 -> 0.99)
+M22  946.74- 949.93 benz 0.99 | Hatırlıyor musun? Deneyicinin dört cümlesi vardı.
+      atlanan: Hatırlıyor musun? Deneyicinin dört cümlesi vardı. İlküçü birer...
+SON OKUMA M22: 949.93 yerine 950.74 (benzerlik 1.00 -> 1.00)
+M22  950.74- 952.63 benz 1.00 | ilk üçü birer ricaydı.
+SON OKUMA M22: 952.47 yerine 952.95 (benzerlik 0.83 -> 1.00)
+M22  952.95- 955.45 benz 1.00 | Dördüncüsü ise düpedüz bir emir.
+M22  955.68- 957.70 benz 1.00 | Başka seçeneğiniz yok.
+SON OKUMA M22: 961.63 yerine 962.71 (benzerlik 0.97 -> 1.00)
+M22  962.71- 967.15 benz 1.00 | 2009'da psikolog Jerry Burger deneyi yeniden yaptı.
+      atlanan: 2009'da psikolog Jerry Burger,
+M22  982.77- 985.75 benz 1.00 | etik kurallar yüzünden 150 voltta durdurdu
+      atlanan: Etik kurallar yüzünden 50 voltta durdurdu. 2009'da psikolog Jerry Burger, 2009'da psikolog Jerry Burger deneyi yeniden yaptı
+SON OKUMA M22: 985.75 yerine 986.31 (benzerlik 1.00 -> 1.00)
+M22  986.31- 988.67 benz 1.00 | sonuç yine çarpıcıydı
+M22  988.67- 992.31 benz 0.91 | katılımcıların %75 'i o sınırı geçmeye hazırdı
+SON OKUMA M22: 1001.52 yerine 1006.71 (benzerlik 0.97 -> 0.97)
+M22 1006.71-1009.35 benz 1.00 | Ama burger ve arkadaşları bir şeye daha baktı
+      atlanan: ama burger ve arkadaşları bir şeye daha baktı ama burger ve arkadaşları bir şeye daha baktı
+SON OKUMA M22: 1009.35 yerine 1009.92 (benzerlik 1.00 -> 1.00)
+M22 1009.92-1011.59 benz 1.00 | hangi cümleden sonra durdular
+SON OKUMA M22: 1022.81 yerine 1023.57 (benzerlik 1.00 -> 1.00)
+M22 1023.57-1024.71 benz 1.00 | ve şunu buldular
+      atlanan: ve şunu buldular o deneyde dördüncü cümleyi duyana kadar ama burger ve arkadaşları bir şeye daha baktı hangi cümleden sonra durdular
+M22 1057.80-1061.36 benz 1.00 | o deneyde dördüncü cümleyi duyanların hiç biri devam etmedi,
+      atlanan: o deneyde dördüncü cümleyi Duyanların hiçbiri devam etmedi. Hiçbiri. Ama Burger ve arkadaşları bir şeye daha baktı. Hangi cümleden sonra durdular. Ve şunu buldular. O deneyde dördüncü cümleyi duyanların hiçbiri devam etmedi. Hiçbiri. Ve şunu buldular. O deneyde dördüncü cümleyi duyanların hiçbiri devam etmedi. Hiçbiri. Ve şunu buldular,
+M22 1061.86-1063.59 benz 1.00 | hiç biri.
+M23 1063.68-1066.42 benz 0.99 | Migram 'ın kendi kayıtlarında da bunu görüyoruz.
+M23 1089.53-1093.67 benz 0.93 | Bu adama devam etmeniz şart derdinde verdiği cevaba bir bakın.
+      atlanan: Bu adama devam etmeniz şart dendiğinde verdiği cevabı bir bakın. Migram 'ın kendi kayıtlarında da bunu görüyoruz. Bu adama devam etmeniz şart dendiğinde verdiği cevabı bir bakın. Milgram 'ın kendi kayıtlarında da bunu görüyoruz. Milgram 'ın kendi kayıtlarında da bunu görüyoruz.
+M24 1104.76-1108.73 benz 0.98 | İnsanlar düz bir emri o kadar kolay itaat etmiyordu.
+      atlanan: İnsanlar düz bir emre o kadar kolay itaat et. İnsanlar düz bir emre o kadar kolay itaat.
+M24 1124.88-1130.49 benz 1.00 | Başka seçeneğin yok dendiği anda aslında bir seçenekleri olduğunu hatırlıyorlardı.
+      atlanan: Başka seçeneğin yok dendiği anda aslında bir seçenekleri olduğunu hatırlıyorlardı. İnsanlar düz bir emri o kadar kolay itaat etmiyordu.
+SON OKUMA M24: 1147.94 yerine 1149.26 (benzerlik 0.94 -> 0.94)
+M24 1149.26-1154.58 benz 0.95 | Milgrim deneyi onlarca farklı biçimde denendi ve sonuçlar hep oynadı.
+      atlanan: Milgrim deneyi onlarca farklı biçimde denendi ve sonuçlar oynadı.
+SON OKUMA M24: 1158.93 yerine 1169.93 (benzerlik 0.94 -> 0.94)
+M24 1169.93-1177.01 benz 0.95 | Deneyci odadan çıkıp talimatları telefondan verdiğinde sonuna kadar gidenler %20 civarına kadar düştü.
+      atlanan: Deneyici odadan çıkıp talimatları telefondan verdiğinde
+UZUN! M24 10.1 sn / 15 kelime: içinde ikinci okuma olabilir
+M24 1212.67-1222.78 benz 0.89 | Deney görkemli ye yıl üniversitesinden çıkarılıp başka bir şehirde salaç bir ofisi taşındığında yarıya yakına indi
+      atlanan: Deney görkemli yeyildan, Deney görkemli yeyildan, Deney görkemli yeyildi üniversitesinden çıkarılıp başka bir şehirdeki salaş bir ofise taşındığında yarı yarı Deney görkemli yeyildi üniversitesinden çıkarılıp başka bir şehirde salaş bir ofise taşındığında yarıya yakına indi Deney görkemli ye yıl üniversitesinden çıkarılıp başka bir şehirde salaç bir ofisi taşındığında yarıya yakına indi
+SON OKUMA M24: 1255.12 yerine 1257.33 (benzerlik 1.00 -> 1.00)
+M24 1257.33-1266.16 benz 0.98 | İki başka öğretmen aslında onlar da oyuncu, isyan edip masadan kalktığındaysa sonuna kadar giden neredeyse kimse kalmadı,
+      atlanan: İki başka öğretmen İki başka öğretmen aslında onlar da oyuncu. İki başka öğretmen aslında onlar da oyuncu. İki başka öğretmen aslında onlar da oyuncu. İsyan edip, aslında onlar da oyuncu. İsyan edip masadan kalktığındaysa sonuna kadar giden neredeyse kimse kalmadı.
+M24 1266.35-1267.55 benz 1.00 | yüzde on.
+SON OKUMA M25: 1280.61 yerine 1282.84 (benzerlik 1.00 -> 1.00)
+M25 1282.84-1285.44 benz 1.00 | Peki devam edenleri ne devam ettirdi?
+      atlanan: Peki devam edenleri ne devam ettirdi? Psikologlar Alex Haslam ve Stephen Ray.
+M25 1294.53-1298.83 benz 0.96 | Psikologlar Alex Haslam ve Stephen Ryher 'a göre cevap şu.
+      atlanan: Psikologlar Alex Haslam ve Stephen Ryher 'a göre cevap şu. İnsanlara
+SON OKUMA M25: 1308.11 yerine 1308.88 (benzerlik 1.00 -> 1.00)
+M25 1308.88-1312.17 benz 1.00 | İnsanlar bir emre değil, bir amaca bağlanıyordu.
+      atlanan: İnsanlar bir emre değil, bir amaca bağlanıyordu. Psikologlar Alex Haslam ve Stephen Ryher 'a göre cevap şu.
+M25 1331.61-1339.39 benz 0.97 | 'ın, bilimin, insanlığa faydalı bir araştırmanın parçası olduklarını inandıkları sürece devam ettiler.
+      atlanan: Ye yılın bilimin insanlığa faydalı bir araştırmanın parçası olduklarını inandıkları sürece devam ettiler. Ye yılın bilimin insanlığa faydalı bir araştırmanın parçacık... Yeğıl
+SON OKUMA M25: 1338.53 yerine 1339.32 (benzerlik 1.00 -> 1.00)
+M25 1338.96-1341.29 benz 1.00 | Bu yoruma itiraz edenler de var
+M25 1347.33-1351.41 benz 1.00 | ama verilerde bir şey dikkat çekiyor.
+      atlanan: ama verilerde bir şey dikkat çekiyor. Deneyci, bilimden söz ettiğinde
+UZUN! M25 6.7 sn / 8 kelime: içinde ikinci okuma olabilir
+M25 1351.10-1357.75 benz 0.98 | Deneyci, bilimden söz ettiğinde etkileydi. Emir verdiğinde değil.
+M26 1356.98-1360.51 benz 1.00 | Bir de işin öbür yüzü var.
+M26 1360.08-1364.93 benz 0.98 | Avustralyalı psikolog Cina Perry, Milgram 'ın arşivine girdi.
+UZUN! M26 5.0 sn / 5 kelime: içinde ikinci okuma olabilir
+M26 1364.58-1369.55 benz 1.00 | Kayıtları dinledi. Katılımcıların mektuplarını okudu.
+M26 1368.99-1375.85 benz 1.00 | Perry 'ye göre katılımcıların yaklaşık yarısı şokların gerçek olduğuna inanmamıştı bile.
+M26 1375.30-1380.33 benz 0.95 | Yani o %65 sanıldığı kadar sağlam bir rakam değil.
+M27 1379.79-1383.07 benz 1.00 | Peki bu deney çöpe mi atılmalı?
+M27 1382.68-1383.73 benz 1.00 | Bence hayır.
+M27 1383.73-1388.33 benz 0.97 | çünkü bence asıl korkunç olan şey tam da burada.
+M27 1387.81-1391.23 benz 1.00 | Bize hep kötülüğün emirden doğduğu anlatıldı
+M27 1391.23-1394.81 benz 1.00 | ama bu kayıtlar başka bir şey söylüyor.
+M27 1394.32-1397.59 benz 1.00 | Bu insanlar kötü olmak istemedi,
+SON OKUMA M27: 1463.59 yerine 1463.97 (benzerlik 1.00 -> 1.00)
+M27 1463.97-1465.01 benz 0.97 | iyi olmak istedim.
+      atlanan: iyi olmak istedi. Bilime yardım etmek, işini düzgün yapmak, karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi. Bilime yardım... Ama bu kayıtlar bize başka bir şey söylüyor. Ama bu kayıtlar bize başka bir şey söylüyor. Bu insanlar kötü olmak istemedi, iyi olmak istedi. Bilime yardım etmek, bilime yardım etmek, işini düzgün yapmak, karşısındaki saygın adamı hayal kırıklığına uğratmamak, ama bu insanlar kötü olmak istemedi, iyi olmak istedim. Bilime yardım etmek, işini düzgün yapmak, karşısındaki saygın hayal… Ama bu insanlar kötü… Bu insanlar kötü olmak istemedi, iyi olmak istedim. Bilime yardım etmek, bu insanlar kötü olmak istemedi,
+M27 1502.53-1509.31 benz 1.00 | Bilime yardım etmek, işini düzgün yapmak. Karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi.
+      atlanan: Bilime yardım etmek. İşini düzgün yapmak. Karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi. Bilime yardım etmek. İşini düzgün yapmak. Karşısındaki sayg... Bilime yardım etmek. Lan sus! Bilime yardım etmek. Bilime yardım etmek. İşini düzgün yapmak. karşısındaki saygın adamı hayal kırıklığına uğratmamak istedi. Bence o düğmeye bastıran şey emir değil.
+M27 1510.16-1514.12 benz 1.00 | Bence o düğmeye bastıran şey emir değil, iyi niyetti.
+M27b 1514.43-1518.92 benz 0.96 | İlginçtir. Aynı şey Ehman için de söyleniyor.
+SON OKUMA M27b: 1535.25 yerine 1536.32 (benzerlik 0.94 -> 0.94)
+M27b 1536.32-1545.07 benz 0.94 | dava'dan önce argentin'de verdiği sonradan ortaya çıkan bent kayıtlarında Eyhm 'in emir kulu bir memur gibi konuşmuyor
+      atlanan: davadan önce argentin'de verdiği, sonra da ortaya çıkan bent kadın kayıtlarında Eyhm 'inin Emir Kulu davadan önce argentin'de verdiği, ben trướcinden ortaya çıkan bent kayıtlarında Eyhm 'in emir kulu bir memur gibi konuşmuyorsun
+SON OKUMA M27b: 1551.93 yerine 1553.44 (benzerlik 1.00 -> 1.00)
+M27b 1553.44-1558.54 benz 1.00 | yaptığına inanan hatta pişman olmadığını söyleyen biri gibi konuşuyor.
+      atlanan: Yaptığına inanan hatta pişman olmadığını söyleyen biri gibi konuşuyor. Yani belki de Arrant
+SON OKUMA M27b: 1573.07 yerine 1573.91 (benzerlik 0.94 -> 0.94)
+UZUN! M27b 11.1 sn / 13 kelime: içinde ikinci okuma olabilir
+M27b 1573.91-1585.01 benz 0.94 | Yani belki de Arranton Memru da emirle değil bir inançla hareket ediyordu.
+      atlanan: Yani belki de Arrant 'ın memuru yani belki de Arrant 'ın memuru da yani belki de Arrant 'ın memuru da emirle değil bir inançla hareket ediyordu.
+SON OKUMA M28: 1579.11 yerine 1585.73 (benzerlik 1.00 -> 1.00)
+M28 1585.73-1588.47 benz 1.00 | Ve burada eski bir soruya geliyoruz.
+M28 1588.80-1591.75 benz 1.00 | Başka seçeneğim yoktu cümlesi doğru olabilir mi?
+M28 1622.35-1625.86 benz 0.95 | Fransız filozof John Paul Sartre 'a göre hayır.
+      atlanan: Fransız Filozof, Jean -Paul Sartre 'ye göre Fransız Filozof, Jean -Paul Sartre 'ye göre Fransız Filozof, Jean -Paul Sartre 'ye göre Hayır, Sartre 'ye göre Ve burada eski bir soruya geliyor Ve burada eski bir soruya geliyoruz Başka seçeneğim yoktu cümlesi doğru olabilir mi?
+M28 1626.36-1629.78 benz 1.00 | Sartre 'a göre insan seçmekten kaçamaz.
+M28 1630.48-1631.90 benz 0.95 | Seçmemekte bir seçimdir.
+SON OKUMA M28: 1648.55 yerine 1650.12 (benzerlik 0.97 -> 0.97)
+M28 1650.12-1654.25 benz 0.97 | başka çarem yoktu dediğimiz anlarda kendimizi kandırırız.
+      atlanan: Başka çarem yoktu. Başka çarem yoktu dediğimiz anlarda kendimizi kandırırız. Başka çarem yoktu dediğimiz anlarda kendimizi kandırırız. Sartr
+M28 1657.56-1661.07 benz 0.93 | Sartr buna kötü niyetler,
+      atlanan: Sartr buna bir kötü niyetler,
+M28 1661.57-1667.33 benz 0.97 | özgürlüğümüzün yükünden kaçmak için kendimizi bir eşya gibi bir çarkın dişlisi gibi öslemek.
+SON OKUMA M29: 1672.25 yerine 1673.94 (benzerlik 0.85 -> 0.85)
+M29 1673.94-1676.90 benz 0.85 | bu kanalın adı da tam bu soru ile ilgili.
+      atlanan: Bu kanalın adı da tam bu soru ile ilgili. Milattan önce
+M29 1677.62-1679.42 benz 0.90 | Milattan önce 104.
+M29 1687.47-1690.60 benz 0.99 | Atina 'yı 30 kişilik bir yönetimi yönetiyor.
+      atlanan: Atina 'yı 30 kişilik bir yönetimi yönetiyor. Tarihi
+M29 1691.09-1693.69 benz 1.00 | Tarih onlara 30 tiran diyor.
+M29 1694.13-1697.09 benz 1.00 | Bir gün Sokratesi ve 4 kişiyi daha çağırıyorlar.
+SON OKUMA M29: 1697.09 yerine 1698.00 (benzerlik 0.84 -> 1.00)
+M29 1698.00-1698.71 benz 1.00 | emir açık
+SON OKUMA M29: 1698.71 yerine 1699.45 (benzerlik 0.94 -> 0.97)
+M29 1699.45-1702.61 benz 1.00 | salam ise gidin leon adında bir adamı getirin
+SON OKUMA M29: 1702.61 yerine 1703.22 (benzerlik 1.00 -> 1.00)
+M29 1703.22-1704.79 benz 1.00 | leon idam edilecek
+M30 1704.79-1706.89 benz 1.00 | dört kişi gidiyor
+M30 1706.89-1709.05 benz 0.98 | Sokrat esse evine dönüyor
+SON OKUMA M30: 1709.05 yerine 1709.98 (benzerlik 0.98 -> 0.98)
+M30 1709.98-1714.13 benz 1.00 | platonun aktardığına göre Sokrat es bunu mahkemede şöyle anlatıyor
+SON OKUMA M30: 1717.35 yerine 1718.28 (benzerlik 1.00 -> 1.00)
+M30 1718.28-1722.98 benz 0.98 | o yönetim kısa süre sonuna yıkılmasaydı belki bu yüzden öldürülecektim
+      atlanan: o yönetim kısa süre
+M30 1728.95-1733.14 benz 1.00 | Birkaç yıl sonra bu kez başka bir mahkeme onu ölüme mahkum etti.
+      atlanan: Birkaç yıl sonra bu kez başka bir mahkeme onu ölüme mahkum etti.
+M30 1733.51-1736.90 benz 0.97 | Kaçma imkanı varken kaçmadı ve baldırını içti.
+M30 1741.32-1744.25 benz 0.96 | Sokratese de başka bir seçeneğin yok dendi.
+      atlanan: Sokrateste başka bir seçeneğim.
+M30 1744.64-1749.07 benz 0.94 | Oysa bir seçeneği olduğunu biliyordu.
+SON OKUMA M31: 1753.63 yerine 1755.72 (benzerlik 1.00 -> 1.00)
+M31 1755.72-1758.07 benz 1.00 | Videonun başındaki soruya dönelim
+      atlanan: Videonun başındaki soruya dönelim. Duvarın arkasında bir yabancı
+M31 1758.22-1764.17 benz 1.00 | Duvarın arkasında bir yabancı Önünde bir düğme Yanında beyaz önlüklü bir adam
+M31 1764.17-1766.47 benz 1.00 | Basar mıydın?
+M31 1767.19-1768.71 benz 1.00 | Belki de soru yanlıştı
+SON OKUMA M31: 1768.71 yerine 1769.56 (benzerlik 1.00 -> 1.00)
+M31 1769.56-1770.63 benz 1.00 | Asıl soru şu
+SON OKUMA M31: 1770.63 yerine 1771.55 (benzerlik 1.00 -> 1.00)
+M31 1771.55-1774.38 benz 1.00 | Sana o düğmeye bastıracak şey ne olurdu?
+M31 1774.58-1778.15 benz 1.00 | Bir emir mi? Yoksa inandığın bir amaç mı?
+M32 1778.80-1781.99 benz 1.00 | Bugün kimse bize elektrik düğmesi uzatmıyor
+SON OKUMA M32: 1781.99 yerine 1782.62 (benzerlik 1.00 -> 1.00)
+M32 1782.62-1786.49 benz 1.00 | ama hepimizin hayatında bir beyaz önlüklü adam var.
+M32 1787.19-1793.07 benz 1.00 | Bir patron, bir öğretmen, bir aile büyüğü, bir dava, bir kalabalık.
+SON OKUMA M32: 1796.52 yerine 1797.73 (benzerlik 1.00 -> 1.00)
+M32 1797.73-1799.90 benz 1.00 | herkes böyle yapıyor diyen bir ses.
+      atlanan: Herkes böyle yapıyor diyen bir ses,
+M32 1800.54-1803.64 benz 1.00 | Ve hepimiz zaman zaman o cümleyi kurarız.
+M32 1803.74-1806.69 benz 1.00 | Başka seçeneğim yoktu.
+SON OKUMA M33: 1805.57 yerine 1806.18 (benzerlik 1.00 -> 1.00)
+M33 1806.13-1811.01 benz 1.00 | Milgram 'ın deneyinde durmayı başaranlar kahraman değildi.
+M33 1810.86-1813.25 benz 0.96 | Onlar da sıralan insanlardı.
+M33 1812.93-1816.99 benz 0.91 | Tek farkları bir yandırıp kendilerini şunu sormalıydı.
+M33 1817.38-1819.81 benz 1.00 | Bu düğmeye basan kim?
+M33 1819.21-1822.58 benz 1.00 | Ben mi yoksa bana söylenen mi?
+M33 1822.73-1824.59 benz 0.94 | Dürüstçe sor kendini.
+M33 1825.36-1828.09 benz 1.00 | Senin hayatında başka seçeneğin yok diyen kim?
+UZUN! M33 5.5 sn / 5 kelime: içinde ikinci okuma olabilir
+M33 1844.50-1849.99 benz 1.00 | Ve sen gerçekten seçeneksiz misin?
+      atlanan: Ve sen gerçekten seçeneksiz misin? Senin hayatında başka seçeneğin yok diyen, senin hayatında başka seçeneğin yok diyen kim? Ve sen gerçekten seçeneksiz misin?
+çıkarılan kırıntılar (ham kayıtta): [(51.44, 51.5), (173.71, 173.75), (394.91, 395.04), (573.57, 573.62), (574.65, 574.81), (880.54, 880.74), (1553.55, 1553.63), (1583.84, 1584.01), (1718.39, 1718.52)]
+birleştirilen bitişik cümleler (ham kayıtta): [2.9, 4.33, 9.94, 52.08, 90.41, 93.78, 128.8, 168.24, 200.16, 206.44, 253.46, 254.52, 255.33, 261.42, 321.62, 324.77, 373.09, 419.29, 422.17, 423.41, 424.63, 450.33, 451.88, 464.24, 523.92, 527.22, 529.6, 617.65, 658.31, 743.85, 935.68, 955.68, 988.67, 1266.35, 1338.96, 1351.1, 1360.08, 1364.58, 1368.99, 1375.3, 1382.68, 1383.73, 1387.81, 1391.23, 1394.32, 1706.89, 1758.22, 1764.17, 1774.58, 1803.74, 1810.86, 1812.93, 1819.21, 1822.73]
+çıkarılan nefes/gürültü (ham kayıtta): [(79.56, 79.8), (94.07, 94.27), (129.0, 129.2), (166.35, 166.57), (173.33, 173.57), (239.63, 240.05), (439.48, 439.71), (518.61, 518.96), (519.12, 519.33), (527.22, 527.42), (612.88, 613.07), (1348.15, 1348.38), (1369.15, 1369.43), (1380.28, 1380.49), (1779.32, 1779.59)]

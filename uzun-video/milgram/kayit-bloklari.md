@@ -119,8 +119,6 @@ Lütfen devam edin.
 Deney, devam etmenizi gerektiriyor.
 Devam etmeniz kesinlikle şart.
 Ve en sonuncusu: Başka seçeneğiniz yok, devam etmelisiniz.
-Bu dört cümleyi aklında tut.
-Birazdan geri döneceğiz.
 
 **M12** · Görsel: Obedience 24:00-26:00 tereddüt eden öğretmen; O3 (sorumluluk).
 

@@ -113,8 +113,6 @@ Lütfen devam edin.
 Deney, devam etmenizi gerektiriyor.
 Devam etmeniz kesinlikle şart.
 Ve en sonuncusu: Başka seçeneğiniz yok, devam etmelisiniz.
-Bu dört cümleyi aklında tut.
-Birazdan geri döneceğiz.
 """),
     dict(id="M12", bolum=3, gorsel="Obedience 24:00-26:00 tereddüt eden öğretmen; O3 (sorumluluk).", metin="""
 Görüntülerde beni en çok etkileyen şey, bu insanların ne kadar acı çektiği oldu.

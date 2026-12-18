@@ -2,6 +2,7 @@
 # Dil: karanlık oda + tek sıcak ışık (noir), kanal renkleri, Anton / Cardo / Fira Sans.
 #   python3 kartlar.py deneme   -> out/kart_*.png
 import os, sys, math, random
+import numpy as np
 KOK = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(KOK, '..', '..', 'theseus'))
 from r2 import W, H, F, ANT, CAR, CARI, FIR, FIRR, NAVY, GOLD, CREAM, RED, INK, ease, eout, cached, stamp_img, paper_tag
@@ -324,7 +325,49 @@ def soru(t, dur, metin, alt=None, renk=CREAM):
     return _kamera(fr, t, dur, 1.0, 1.04)
 
 
-KARTLAR = dict(panel=panel, ilan=ilan, kura=kura, odalar=odalar, cumleler=cumleler, oran=oran, cubuklar=cubuklar,
+# ---------- söz: koyu kırmızı zemin, büyük serif söz; kelimeler Ömer söyledikçe yazılır ----------
+def _soz_duzen(metin, boyut):
+    import re as _re
+    f = F(CARI, boyut); en = 1500; satirlar = []
+    for cum in [c for c in _re.split(r'(?<=[.?!])\s+', metin) if c]:
+        satirlar.append([]); gen = 0
+        for w in cum.split():
+            g = f.getlength(w + ' ')
+            if gen + g > en and satirlar[-1]: satirlar.append([]); gen = 0
+            satirlar[-1].append(w); gen += g
+    return f, satirlar
+
+def soz(t, dur, metin='', kim='Emil Cioran', zamanlar=None):
+    def taban():
+        fr = Image.new('RGB', (W, H), (98, 16, 22)); a = np.zeros((H, W), np.float32)
+        yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot((xx - W / 2) / (W * .62), (yy - H / 2) / (H * .62))
+        k = np.clip(1.08 - r * .8, .3, 1.0)[..., None]
+        arr = np.asarray(fr, np.float32) * k + np.random.default_rng(3).normal(0, 4, (H, W, 1))
+        return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+    fr = cached(('soz_taban',), taban).copy(); d = ImageDraw.Draw(fr)
+    boyut = 84 if len(metin) < 70 else 72 if len(metin) < 120 else 62
+    f, satirlar = cached(('soz_d', metin, boyut), lambda: _soz_duzen(metin, boyut))
+    lh = int(boyut * 1.32); y0 = H / 2 - lh * len(satirlar) / 2 - 30
+    ws = [w for sat in satirlar for w in sat]
+    if not zamanlar or len(zamanlar) != len(ws): zamanlar = [0.3 + i * (max(1, dur - 1.6) / max(1, len(ws))) for i in range(len(ws))]
+    x_ilk = W / 2 - max(f.getlength(' '.join(sat)) for sat in satirlar) / 2
+    d.text((x_ilk - 30, y0 - 40), '“', font=F(CAR, 190), fill=GOLD, anchor='rm')
+    i = 0
+    for j, sat in enumerate(satirlar):
+        x = W / 2 - f.getlength(' '.join(sat)) / 2; y = y0 + j * lh
+        for w in sat:
+            a = max(0.0, min(1.0, (t - zamanlar[i] + .04) / .18))
+            if a > 0: d.text((x, y + (1 - a) * 8), w, font=f, fill=tuple(int(28 + (c - 28) * a) for c in CREAM))
+            x += f.getlength(w + ' '); i += 1
+    if kim:
+        a = max(0.0, min(1.0, (t - zamanlar[-1] - .35) / .4))
+        if a > 0:
+            d.text((W / 2, y0 + len(satirlar) * lh + 50), '— ' + kim, font=F(FIR, 40),
+                   fill=tuple(int(40 + (c - 40) * a) for c in GOLD), anchor='mm')
+    return _kamera(fr, t, dur, 1.0, 1.04, .5, .5)
+
+
+KARTLAR = dict(soz=soz, panel=panel, ilan=ilan, kura=kura, odalar=odalar, cumleler=cumleler, oran=oran, cubuklar=cubuklar,
                kitap=kitap, bant=bant, harita=harita, soru=soru)
 
 if __name__ == '__main__' and sys.argv[1:2] == ['deneme']:

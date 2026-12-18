@@ -4,7 +4,18 @@
 import sys, os, re, json, difflib, subprocess, numpy as np
 KOK = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, KOK)
 from bloklar import BLOKLAR
-from kayit_ekle import norm
+ones = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz']; tens = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan']
+def n2t(n):
+    if n == 0: return 'sıfır'
+    s = ''
+    if n >= 1000: s += ('' if n // 1000 == 1 else n2t(n // 1000)) + 'bin'; n %= 1000
+    if n >= 100: s += ('' if n // 100 == 1 else ones[n // 100]) + 'yüz'; n %= 100
+    return s + tens[n // 10] + ones[n % 10]
+TR = str.maketrans('çğıöşüâîû', 'cgiosuaiu')
+def norm(t):   # kayit_ekle.norm ile aynı (oradan içe aktarmak, modülün kendi komut satırı işini çalıştırıyordu)
+    t = t.replace('İ', 'i').replace('I', 'ı').lower()
+    t = re.sub(r'\d+', lambda m: ' ' + n2t(int(m.group())) + ' ', t)
+    t = t.translate(TR); t = re.sub(r"[^a-z ]", ' ', t); return ' '.join(t.split())
 src, wj, sj, ad = sys.argv[1:5]
 SR = 48000
 W = [dict(s=s, e=e, w=w, n=norm(w)) for s, e, w, p in json.load(open(wj)) if norm(w)]
@@ -50,9 +61,10 @@ def gurultu(a, b):
     return out
 def cumleler(t): return [x.strip() for x in re.split(r'(?<=[.?!:;])\s+', ' '.join(t.split())) if x.strip()]
 S = [(b['id'], c) for b in BLOKLAR for c in cumleler(b['metin'])]
+PENCERE = 350   # bir cümlenin tekrarları en fazla bu kadar kelime ileride aranır
 def eslesmeler(c, pos):
     ct = norm(c).replace(' ', ''); L = len(norm(c).split()); out = []
-    for i in range(pos, len(W)):
+    for i in range(pos, min(len(W), pos + PENCERE)):
         for j in range(i + max(1, int(L * .7)), min(len(W), i + int(L * 1.35) + 2) + 1):
             r = difflib.SequenceMatcher(None, ct, ''.join(x['n'].replace(' ', '') for x in W[i:j]), autojunk=False).ratio()
             if r >= .72: out.append((r, i, j))

@@ -1,4 +1,4 @@
-# Cioran kapağı v2 (başlıkla aynı çelişki): sıcak tonlu yakın plan + "İNTİHARI ÖVDÜ / 84 YIL YAŞADI".
+# Cioran kapağı v2 (başlıkla aynı çelişki): sıcak tonlu yakın plan + "HAYATTAN NEFRET ETTİ / 84 YIL YAŞADI".
 #   python3 kapak2.py out/kapak2.jpg [kare_saniyesi]
 import sys, os, subprocess, io
 import numpy as np
@@ -31,8 +31,12 @@ d = ImageDraw.Draw(fr)
 def yaz(xy, s, f, renk, golge=10):
     sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).text((xy[0] + 6, xy[1] + 8), s, font=f, fill=(0, 0, 0, 220))
     sh = sh.filter(ImageFilter.GaussianBlur(golge)); fr.paste(sh, (0, 0), sh); ImageDraw.Draw(fr).text(xy, s, font=f, fill=renk)
-yaz((58, 120), 'İNTİHARI', F(ANT, 150), (244, 236, 222))
-yaz((58, 285), 'ÖVDÜ', F(ANT, 150), (244, 236, 222))
+# Kapakta hassas kelime yok (Ömer, 18 Ara): "İNTİHARI ÖVDÜ" -> "HAYATTAN NEFRET ETTİ". Satırlar KAPAK_SATIR ile değişir.
+s1, s2 = os.environ.get('KAPAK_SATIR', 'HAYATTAN|NEFRET ETTİ').split('|')
+boy = 150
+while max(ImageDraw.Draw(fr).textlength(x, font=F(ANT, boy)) for x in (s1, s2)) > 600: boy -= 4
+yaz((58, 120 + (150 - boy)), s1, F(ANT, boy), (244, 236, 222))
+yaz((58, 285), s2, F(ANT, boy), (244, 236, 222))
 d = ImageDraw.Draw(fr); d.rectangle((62, 470, 560, 478), fill=(222, 178, 92))
 yaz((58, 500), '84 YIL YAŞADI', F(ANT, 96), (222, 178, 92), 6)
 fr.save(sys.argv[1], quality=93); print(sys.argv[1])

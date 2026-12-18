@@ -2,7 +2,8 @@
 
 **Durum (18 Ara 2026):** Gizli yüklendi, https://www.youtube.com/watch?v=-u8A0l-uamE (vidIQ postId 0d94f7ee-bfd6-471f-b11e-93a324c2799a). Kapak: montaj/out/kapak-final.jpg (kapak2.py, kare 2100). Telif kontrolü bekleniyor; herkese açık için Ömer onayı gerekli.
 
-**Başlık:** İntiharı Övdü, Seksen Dört Yaşına Kadar Yaşadı: Emil Cioran
+**Başlık:** Hayattan Nefret Etti, Seksen Dört Yaşına Kadar Yaşadı: Emil Cioran
+(18 Ara akşamı değişti. Eski başlık "İntiharı Övdü…" 7 saatte yaklaşık 40 gösterimde takılı kaldı; değişince hemen 52'ye çıktı. Kapak da montaj/out/kapak-final-v2.jpg "HAYATTAN NEFRET ETTİ / 84 YIL YAŞADI" yapıldı.)
 (yedek: Dünyanın En Karamsar Adamı Neden Yaşamaya Devam Etti? | Emil Cioran)
 
 **Açıklama:**

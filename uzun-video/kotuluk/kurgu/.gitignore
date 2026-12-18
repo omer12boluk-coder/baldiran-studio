@@ -3,3 +3,4 @@
 *.m4a
 parts/
 __pycache__/
+*.mp3

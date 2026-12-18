@@ -87,6 +87,33 @@ def iblis_frame(t, keys=IBK, dark=0.0):
     if dark > 0: img = Image.blend(img, Image.new('RGBA', (W, H), BLACK + (255,)), dark)
     return img
 
+# ---------------- gerçek klipler (Wikimedia Commons, VOA kamu malı) ----------------
+CLIPD = os.path.join(B, 'klip')
+class Clip:
+    def __init__(s, name): s.path = os.path.join(CLIPD, name + '.mp4'); s.p = None; s.i = -1; s.last = None
+    def open(s, i):
+        if s.p: s.p.kill()
+        s.p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(i / FPS), '-i', s.path, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-'], stdout=subprocess.PIPE)
+        s.i = i - 1
+    def get(s, tl):
+        i = max(0, int(tl * FPS))
+        if s.p is None or i < s.i or i > s.i + 48: s.open(i)
+        while s.i < i:
+            b = s.p.stdout.read(W * H * 3)
+            if len(b) < W * H * 3: break
+            s.last = Image.frombytes('RGB', (W, H), b); s.i += 1
+        return s.last
+_cl = {}
+def clipf(name, tl, dark=0.4, zoom=0.03):
+    if name not in _cl: _cl[name] = Clip(name)
+    im = _cl[name].get(tl)
+    z = 1 + zoom * tl / 8
+    if z > 1.001:
+        cw, ch = W / z, H / z; im = im.resize((W, H), Image.BILINEAR, box=((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2))
+    im = im.convert('RGBA')
+    if dark > 0: im = Image.blend(im, Image.new('RGBA', (W, H), BLACK + (255,)), dark)
+    return im
+
 # ---------------- harita ----------------
 GEO = json.load(open(os.path.join(B, 'tur.geo.json')))
 def proj(lon, lat, sc=95, ox=960, oy=560):
@@ -105,7 +132,7 @@ def seismo(d, t, y, x0, x1, amp, seed, col, w=4, calm=1.0):
 
 def shake(t, a, d=3.0, k=18):
     if t < a or t > a + d: return (0, 0)
-    e = (1 - (t - a) / d) ** 1.5 * k
+    e = max(0.0, 1 - (t - a) / d) ** 1.5 * k
     return (int(math.sin(t * 61) * e), int(math.cos(t * 47) * e))
 
 # ---------------- bina ----------------
@@ -190,50 +217,46 @@ def frame(tn, i):
     elif t < 38.6:  # "önce en zor yerden"
         a = 1 - fade(t, 37.6, 0.6)
         text(img, 'önce en zor yerden', (960, 540), F(CARI, 64), (170, 165, 150), alpha=fade(t, 35.6, 0.6) * a)
-    elif t < 52.4:  # C-D: tarih, saat, harita, sayı
-        ox, oy = shake(t, 44.4, 3.2, 22)
-        ma = fade(t, 42.4, 0.8)
-        lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
-        dimm = 1 - 0.65 * fade(t, 45.8, 0.6)
-        for poly in POLYS:
-            pts = [(x + ox, y + oy + 60) for x, y in poly]
-            dl.polygon(pts, fill=(24, 30, 50, int(255 * ma * dimm)))
-            dl.line(pts + [pts[0]], fill=GOLD + (int(220 * ma * dimm),), width=3)
-        ex, ey = EPI[0] + ox, EPI[1] + oy + 60
-        if t > 43.6:
+    elif t < 52.4:  # C-D: gerçek görüntü + tarih, saat, harita, sayı
+        if t < 41.0:
+            img = clipf('A_uydu', t - 38.8, 0.45)
+            text(img, '6 ŞUBAT 2023', (960, 540), F(ANT, 130), CREAM, alpha=fade(t, 38.9, 0.3))
+        elif t < 43.6:
+            img = clipf('B_gece', t - 39.5, 0.35)
+            text(img, '04:17', (960, 500), F(ANT, 200), CREAM, alpha=fade(t, 41.0, 0.15))
+            text(img, 'gece', (960, 650), F(CARI, 60), (210, 205, 190), alpha=fade(t, 41.3, 0.3))
+        elif t < 45.7:
+            ox, oy = shake(t, 44.4, 1.6, 22)
+            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            for poly in POLYS:
+                pts = [(x + ox, y + oy + 40) for x, y in poly]
+                dl.polygon(pts, fill=(24, 30, 50, 255)); dl.line(pts + [pts[0]], fill=GOLD + (220,), width=3)
+            ex, ey = EPI[0] + ox, EPI[1] + oy + 40
             for k in range(4):
                 r = ((t - 43.6) * 160 + k * 90) % 360
-                aa = int(230 * (1 - r / 360) * dimm)
-                dl.ellipse([ex - r, ey - r, ex + r, ey + r], outline=RED + (aa,), width=5)
-            dl.ellipse([ex - 14, ey - 14, ex + 14, ey + 14], fill=RED + (int(255 * dimm),))
-            tl = fade(t, 43.6, 0.4) * (1 - fade(t, 45.6, 0.4))
-            dl.text((ex + 30, ey - 50), 'Kahramanmaraş', font=F(FIRB, 40), fill=CREAM + (int(255 * tl),), anchor='lm')
-        img.alpha_composite(lay)
-        top = 1 - 0.0 * fade(t, 45.8)
-        text(img, '6 ŞUBAT 2023', (960 + ox, 130 + oy), F(ANT, 96), CREAM, alpha=fade(t, 38.9, 0.3) * top)
-        clk = fade(t, 41.0, 0.3)
-        if clk > 0:
-            text(img, '04:17', (960 + ox, 250 + oy), F(ANT, 90), GOLD, alpha=clk * (1 - 0.6 * fade(t, 43.0)))
-        if t > 45.6:
-            u = eout((t - 45.6) / 2.4); n = int(50000 * u) // 10 * 10
-            text(img, f'{n:,}'.replace(',', '.') + ('+' if u > 0.99 else ''), (960, 600), F(ANT, 230), CREAM, alpha=fade(t, 45.6, 0.2))
-            text(img, 'hayatını kaybetti', (960, 760), F(CARI, 56), (200, 195, 180), alpha=fade(t, 47.2, 0.5))
-        if t > 48.6:  # SUS: iller
+                dl.ellipse([ex - r, ey - r, ex + r, ey + r], outline=RED + (int(230 * (1 - r / 360)),), width=5)
+            dl.ellipse([ex - 14, ey - 14, ex + 14, ey + 14], fill=RED + (255,))
+            dl.text((ex + 30, ey - 50), 'Kahramanmaraş', font=F(FIRB, 40), fill=CREAM + (255,), anchor='lm')
+            img.alpha_composite(lay)
+            text(img, '6 ŞUBAT 2023 · 04:17', (960 + ox, 130 + oy), F(ANT, 70), CREAM)
+        else:
+            img = clipf('D_genis' if t < 48.3 else 'C_enkaz_gece', t - (43.5 if t < 48.3 else 47.3), 0.55 if t < 48.3 else 0.45)
+            u = eout((t - 45.7) / 2.4); n = int(50000 * u) // 10 * 10
+            text(img, f'{n:,}'.replace(',', '.') + ('+' if u > 0.99 else ''), (960, 480), F(ANT, 230), CREAM, alpha=fade(t, 45.7, 0.2))
+            text(img, 'hayatını kaybetti', (960, 640), F(CARI, 56), (220, 215, 200), alpha=fade(t, 47.2, 0.5))
             for k, s in enumerate(ILLER):
-                a = fade(t, 48.6 + k * 0.3, 0.5) * (1 - fade(t, 52.0, 0.4))
-                x = 160 + (k % 6) * 320; y = 900 + (k // 6) * 62
-                text(img, s, (x, y), F(CAR, 40), (175, 170, 158), alpha=a, shadow=False)
-        a2 = fade(t, 38.8, 0.3)
-        img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, a2 * (1 - fade(t, 52.0, 0.4)))
-    elif t < 65.2:  # E: sismograf + dört satır
-        dl = ImageDraw.Draw(img)
-        calm = 1 - 0.85 * fade(t, 56.0, 3.0)
-        seismo(dl, t, 300, 120, 1800, 150, 2, (120, 110, 100, 255), 4, calm)
-        text(img, 'Kimse depreme kötü demiyor.', (960, 560), F(CAR, 64), CREAM, alpha=fade(t, 55.0, 0.4) * (1 - fade(t, 57.9, 0.3)))
-        lines = [(58.6, 'Bizi seçmedi.'), (60.3, 'Bize kızmadı.'), (61.9, 'Acı çekmemizi istemedi.'), (63.8, 'Sadece oldu.')]
-        for k, (a, s) in enumerate(lines):
-            col = GOLD if k == 3 else CREAM
-            text(img, s, (560, 500 + k * 105), F(CAR if k < 3 else ANT, 72 if k < 3 else 82), col, anchor='lm', alpha=fade(t, a, 0.3))
+                a = fade(t, 48.6 + k * 0.3, 0.5)
+                text(img, s, (160 + (k % 6) * 320, 880 + (k // 6) * 62), F(CAR, 40), (210, 205, 192), alpha=a)
+        img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 38.8, 0.3) * (1 - fade(t, 52.0, 0.4)))
+    elif t < 65.2:  # E: gerçek görüntü + dört satır
+        if t < 58.0:
+            img = clipf('E_kepce', t - 52.4, 0.45)
+            text(img, 'Kimse depreme kötü demiyor.', (960, 540), F(CAR, 72), CREAM, alpha=fade(t, 55.0, 0.4))
+        else:
+            img = clipf('B_gece', t - 57.7, 0.72)
+            lines = [(58.6, 'Bizi seçmedi.'), (60.3, 'Bize kızmadı.'), (61.9, 'Acı çekmemizi istemedi.'), (63.8, 'Sadece oldu.')]
+            for k, (a, s) in enumerate(lines):
+                text(img, s, (560, 380 + k * 105), F(CAR if k < 3 else ANT, 72 if k < 3 else 82), GOLD if k == 3 else CREAM, anchor='lm', alpha=fade(t, a, 0.3))
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 52.5, 0.5))
     elif t < 78.3:  # F: acı + niyet = kötülük
         y = 540
@@ -246,20 +269,25 @@ def frame(tn, i):
         text(img, '=', (1230, y), F(ANT, 140), (150, 145, 135), alpha=fade(t, 76.4, 0.3))
         text(img, 'KÖTÜ', (1530, y + 10), F('pm.ttf', 170), RED, alpha=fade(t, 76.8, 0.2))
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 69.9, 0.3) * (1 - fade(t, 77.9, 0.35)))
-    elif t < 99.6:  # G-H: bina
+    elif t < 91.2:  # G: gerçek yıkım
+        img = clipf('F_araba' if t < 90.3 else 'D_genis', t - (86.3 if t < 90.3 else 83.3), 0.3)
+        text(img, 'Ama bir dakika.', (960, 140), F(CARI, 60), (220, 215, 200), alpha=fade(t, 86.4, 0.3) * (1 - fade(t, 88.6, 0.3)))
+        text(img, 'O gece yıkılan binaların bir kısmı', (960, 960), F(CAR, 52), CREAM, alpha=fade(t, 89.3, 0.3))
+        img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 86.3, 0.35))
+    elif t < 99.6:  # H: bina
         dl = ImageDraw.Draw(img)
-        ox, oy = shake(t, 89.0, 1.6, 10)
+        ox, oy = shake(t, 91.3, 1.2, 10)
         lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(lay)
-        building(dd, t, 89.4)
+        building(dd, t, 91.5)
         img.alpha_composite(lay, (ox, oy))
         text(img, 'Ama bir dakika.', (960, 140), F(CARI, 60), (200, 195, 180), alpha=fade(t, 86.4, 0.3) * (1 - fade(t, 89.0, 0.4)))
-        tag(img, t, 91.4, (1380, 700), (972 + ox, 760 + oy), 'kurallara uyulmadan')
+        tag(img, t, 92.0, (1380, 700), (972 + ox, 760 + oy), 'kurallara uyulmadan')
         if t > 93.8:
             text(img, 'DEPREM', (360, 200), F(ANT, 80), (150, 145, 135), alpha=fade(t, 93.9, 0.3))
             text(img, 'kötü değil', (360, 290), F(CARI, 56), (150, 145, 135), alpha=fade(t, 94.6, 0.3))
         if t > 96.2:
             stamp(img, t, 96.3, 'BİLE BİLE', (960, 520), 170, -7)
-        img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 86.3, 0.35) * (1 - fade(t, 99.2, 0.4)))
+        img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 91.2, 0.2) * (1 - fade(t, 99.2, 0.4)))
     elif t < 115.9:  # I: doğadan insana
         dl = ImageDraw.Draw(img)
         u = ss((t - 112.9) / 2.2)

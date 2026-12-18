@@ -75,10 +75,10 @@ L = {
          V('ex', '0:58.5', ov=[tag('SEN', .7, .14, 'laboratuvara', 3)], son='deneyi'),       # deneyci karşılıyor
          V('ex', '1:46', ov=[tag('DENEYCİ', .2, .16, 'deneyi', -3)], son='yanında'),
          V('ex', '2:00', ov=[tag('ÖBÜR GÖNÜLLÜ', .66, .2, 'yanında', 3)])],
- 'M06': [V('ex', '1:50', z0=1.0, z1=1.06, son='öğrenmeye'),   # deneyci anlatıyor (geniş)
-         V('ex', '2:06', fx=.3, fy=.42, z0=1.3, z1=1.38, son='kurayla'),   # deneyciye yakın
-         V('ex', '1:10.6', son='sen'),                      # kura kâğıtları dağıtılıyor
-         V('ex', '1:15.2', son='öğretmen#2-0.3'),           # "kâğıdını açıyorsun": kâğıtlar açılıyor
+ 'M06': [V('ex', '1:26', z0=1.0, z1=1.06, son='öğrenmeye'),   # deneyci öğrenme kuramlarını anlatıyor (geniş)
+         V('ex', '1:50', fx=.3, fy=.42, z0=1.3, z1=1.38, son='kurayla'),   # "biriniz öğrenci, biriniz öğretmen" (deneyciye yakın)
+         V('ex', '2:07.5', son='sen'),                      # kura: deneyci kâğıtları uzatıyor
+         V('ex', '2:11.3', son='öğretmen#2-0.3'),           # "kâğıdını açıyorsun": bizim adam kâğıdı açıp okuyor
          K('kura', t_ac='öğretmen#2', t_ikinci=999, son='yan'),
          V('ex', '2:19.6', son='bir'),                      # öğrenci yan odaya
          V('ex', '2:56', son='bileğine'),                   # sandalyeye bağlanıyor

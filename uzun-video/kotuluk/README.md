@@ -1,6 +1,6 @@
 # Kötülük videosu ("What Makes Someone Evil?" Türkçe uyarlaması)
 
-Durum (18 Aralık 2026): kapak seçildi, başlık önerildi, senaryo henüz yok.
+Durum (18 Aralık 2026): kapak ve başlık kesin, senaryo aşamasında.
 
 ## Kapak
 - Seçilen: `kapak/kapak-secilen.jpg` (Ömer onayı: "halkalı").
@@ -10,4 +10,4 @@ Durum (18 Aralık 2026): kapak seçildi, başlık önerildi, senaryo henüz yok.
 - Eksik: görsel 335 px'lik ekran görüntüsünden büyütüldü, yumuşak. Tablonun aslı bulununca aynı kodla yeniden üretilecek. Kaynak doğrulanmadı (tahmin: Morgan Kütüphanesi, Matali' al-Sa'ada, 1582); doğrulanana kadar "16. yüzyıl" denmeyecek.
 
 ## Başlık
-- Önerilen: "Bir İnsanı Kötü Yapan Ne?"
+- **Kesin (Ömer onayı, 18 Ara): "Bazı İnsanları Kötü Yapan Ne?"**

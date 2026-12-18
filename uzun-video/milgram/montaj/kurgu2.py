@@ -82,7 +82,8 @@ def eslestir(ws, p):
 
 # ---- elle düzeltmeler (QA raporu, 18 Ara)
 ATLA = {183345, 183797}               # 13:02 "seçenin" okumaları: daha temiz 1825.14 okuması kalsın
-EK = {98863: ('ek576.m4a', 0.95, 3.95)}  # "yüzde yetmiş beşi" -> Ömer'in yeniden okuması "yüzde yetmişi"
+EK = {98863: ('ek576.m4a', 0.95, 3.95),   # "yüzde yetmiş beşi" -> Ömer'in yeniden okuması "yüzde yetmişi"
+      167764: ('ek578b.m4a', 0.78, 2.48)}   # M29 "Milattan önce dört yüz dört": Ömer'in yeniden okuması (18 Ara)
 
 rapor = []; tut = []; p = 0
 for q, (x, y) in enumerate(ifade):
@@ -172,7 +173,8 @@ while i < len(SW):
 ZINCIR = ('highpass=f=75,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1.2:g=2,treble=g=1.5:f=9000,deesser=i=0.4,'
           'acompressor=threshold=-24dB:ratio=2.5:attack=8:release=160:makeup=3,alimiter=limit=0.89')
 EKW = {98863: [[0.09, 0.77, 'Katılımcıların'], [0.77, 1.63, 'yüzde yetmişi'], [1.63, 1.75, 'o'],
-               [1.75, 2.09, 'sınırı'], [2.09, 2.43, 'geçmeye'], [2.43, 2.87, 'hazırdı.']]}
+               [1.75, 2.09, 'sınırı'], [2.09, 2.43, 'geçmeye'], [2.43, 2.87, 'hazırdı.']],
+       167764: [[0.08, 0.36, 'Milattan'], [0.48, 0.92, 'önce'], [1.06, 1.6, 'dört yüz dört.']]}
 _uz = [(ifade[k][1], ifade[k + 1][0]) for k in range(len(ifade) - 1) if ifade[k + 1][0] - ifade[k][1] > 100]
 def rms(a, b): return np.sqrt(np.mean(A[a * H:b * H] ** 2)) if b > a else 1
 od = min(_uz, key=lambda z: rms(z[0] + 20, z[1] - 20)) if _uz else (0, 50)

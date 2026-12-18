@@ -1,4 +1,4 @@
-# K1 ses: Ömer'in kaydından tekrarları atar, temizler; kodla üretilmiş drone + deprem gürültüsü + vuruşlar ekler.
+# K1 ses: Ömer'in kaydından tekrarları atar, temizler; Satie + Epidemic Sound efektleri + kliplerin kendi sesi.
 import numpy as np, subprocess, os, wave
 import k1
 B = os.path.dirname(os.path.abspath(__file__)); SR = 48000
@@ -30,22 +30,29 @@ K = int(0.3 * SR)
 c = np.concatenate([[0], np.cumsum(vo ** 2)]); ve = np.sqrt(np.maximum(0, (c[K:] - c[:-K]) / K)); ve = np.pad(ve, (K // 2, N - len(ve) - K // 2))
 duck = 1 - 0.45 * np.clip(ve / 0.05, 0, 1)
 m = mu * 0.028 * duck * (env(0, tn(44.0), 1.5, 0.6) + env(tn(52.6), k1.DUR, 2.5, 2.5))
-# deprem gürültüsü
-br = np.cumsum(rng.normal(0, 1, N)); cs = np.concatenate([[0], np.cumsum(br)]); K = 4801; ma = (cs[K:] - cs[:-K]) / K; br = br[K // 2:K // 2 + len(ma)] - ma; br = np.pad(br, (0, N - len(br))); br /= np.abs(br).max()
-rum = br * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 3.1 * t))) * env(tn(43.9), tn(48.2), 0.4, 2.2) * 0.55
-m += rum
-def scratch(at, g):  # kalemle hızlı üstü çizme: iki kısa, parlak sürtünme
-    for k, (st, L) in enumerate([(0, 0.13), (0.16, 0.18)]):
-        i = int((at + st) * SR); n = int(L * SR); tt = np.arange(n) / SR
-        x = rng.normal(0, 1, n); x = np.diff(np.concatenate([[0], x]))  # tiz gürültü
-        x *= np.sin(np.pi * tt / L) ** 0.6 * (0.6 + 0.4 * np.sin(2 * np.pi * 90 * tt))
-        m[i:i + n] += x[:len(m) - i] * g * 0.5
-def boom(at, g):
-    i = int(at * SR); L = int(2.2 * SR); tt = np.arange(L) / SR
-    x = np.sin(2 * np.pi * (48 + 60 * np.exp(-tt * 18)) * tt) * np.exp(-tt * 2.6)
-    x += rng.normal(0, 1, L) * np.exp(-tt * 30) * 0.3
-    m[i:i + L] += x[:len(m) - i] * g
-scratch(tn(72.1), 0.35)
+# efektler: hepsi Epidemic Sound (Higgsfield üzerinden indirildi, sfx/), kodla ses üretilmez
+SFX = os.path.join(B, 'sfx')
+def sfx(name, at_orig, g, off=0.0, dur=None, fi=0.01, fo=0.15):
+    x = load(os.path.join(SFX, name + '.mp3'))[int(off * SR):]
+    if dur: x = x[:int(dur * SR)]
+    n = len(x); k = np.arange(n)
+    e = np.minimum(1, np.minimum(k / max(1, fi * SR), (n - k) / max(1, fo * SR)))
+    i = int(tn(at_orig) * SR); m[i:i + n] += (x * e * g)[:len(m) - i]
+CUE = [  # (efekt, orijinal saniye, kazanç, başlangıç ofseti, süre, giriş, çıkış)
+    ('whoosh', 28.0, .22), ('hit', 28.85, .32),
+    ('whoosh', 38.8, .18),
+    ('clock', 41.0, .30, 0, 2.6, .05, .4),
+    ('quake', 43.8, 1.5, 0, 4.4, .3, 2.0),
+    ('whoosh', 54.9, .15), ('whoosh', 58.5, .10), ('whoosh', 60.2, .10), ('whoosh', 61.8, .10), ('hit', 63.8, .35),
+    ('hit', 71.4, .30), ('marker', 72.1, .28), ('marker', 72.32, .28), ('hit', 74.2, .16), ('hit', 76.8, .35),
+    ('whoosh', 86.4, .14),
+    ('pencil', 91.15, .28, 0, 1.0), ('crack', 91.5, .45), ('pencil', 92.0, .22, 1.2, .6),
+    ('riser', 93.45, .22),
+    ('heart', 110.8, .40, 0, 5.0, .2, .8),
+    ('paper', 115.95, .40), ('paper', 117.0, .30), ('type', 122.8, .6, 0, 3.9, .02, .3), ('marker', 127.2, .35),
+    ('hall', 130.1, .45, 0, 4.9, 1.0, .8),
+]
+for c in CUE: sfx(*c)
 def amb(name, at_orig, off, dur, g, fi=0.5, fo=1.0):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(off), '-t', str(dur), '-i', os.path.join(B, 'klip', name + '.mp4'), '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     x = np.frombuffer(r, np.int16).astype(float) / 32768

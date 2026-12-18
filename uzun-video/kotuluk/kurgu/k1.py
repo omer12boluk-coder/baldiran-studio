@@ -306,84 +306,10 @@ def g_doc():
     dp.rectangle([18, 18, 1082, 1282], outline=(120, 100, 80), width=2)
     return p
 
-# ---------------- modern sahneler ----------------
-import modsahne as M
-
-def partial(pts, u):
-    """Çizginin baştan u oranı kadarı (uzunluğa göre)."""
-    if u >= 1: return pts
-    L = [0.0]
-    for a, b in zip(pts, pts[1:]): L.append(L[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
-    tgt = L[-1] * u; out = [pts[0]]
-    for i in range(1, len(pts)):
-        if L[i] <= tgt: out.append(pts[i])
-        else:
-            a, b = pts[i - 1], pts[i]; f = (tgt - L[i - 1]) / max(1e-6, L[i] - L[i - 1])
-            out.append((a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)); break
-    return out
-
-def seis_pts(t, y, x0, x1, amp, seed, calm=1.0, step=4):
-    pts = []
-    for x in range(int(x0), int(x1), step):
-        u = (x - x0) / (x1 - x0)
-        a = amp * calm * (math.sin(x * 0.11 + t * 9) * 0.5 + math.sin(x * 0.37 + seed) * 0.35 + math.sin(x * 0.053 - t * 3) * 0.4)
-        pts.append((x, y + a * math.exp(-((u - 0.55) ** 2) / 0.02) + a * 0.06))
-    return pts
-
-MAPP = [[(x, y + 40) for x, y in poly] + [(poly[0][0], poly[0][1] + 40)] for poly in POLYS]
-def m_mapfill():
-    s = M.SS()
-    for p in MAPP: s.poly(p, fill=M.FILL2 + (255,))
-    return s.out()
-
-FLOOR = dict(cx=960, base=900, fw=560, fh=95)
-def m_floors():
-    cx, base, fw, fh = FLOOR['cx'], FLOOR['base'], FLOOR['fw'], FLOOR['fh']; x0 = cx - fw // 2; out = []
-    for i in range(6):
-        y = base - (i + 1) * fh; box = (x0 - 20, y - 10, x0 + fw + 20, y + fh + 10); s = M.SS(box)
-        s.rrect((x0, y, x0 + fw, y + fh), 4, fill=M.FILL2 + (255,))
-        for wx in range(x0 + 50, x0 + fw - 60, 130):
-            if abs(wx + 30 - cx) < 70: continue
-            s.rrect((wx, y + 30, wx + 60, y + 76), 6, fill=(16, 17, 21, 255), outline=(78, 80, 90, 255), w=1.5)
-        for k, xx in enumerate([x0, cx - 6, x0 + fw]):
-            wd = 4 if (i < 2 and k == 1) else 14
-            s.rrect((xx - wd / 2, y, xx + wd / 2, y + fh), 2, fill=(176, 172, 164, 255))
-        s.rrect((x0 - 12, y - 5, x0 + fw + 12, y + 7), 5, fill=M.LINE + (255,))
-        out.append((s.out(), box))
-    s = M.SS((x0 - 100, base - 10, x0 + fw + 100, base + 20)); s.rrect((x0 - 80, base, x0 + fw + 80, base + 8), 4, fill=M.LINE + (255,))
-    out.insert(0, (s.out(), (x0 - 100, base - 10)))
-    return out
-
-def m_bust():
-    m2 = Image.new('L', (W * 2, H * 2), 0); bust(ImageDraw.Draw(m2), 2700, 1280, 2.0, 255)
-    m = m2.resize((W, H), Image.LANCZOS)
-    lay = M.vgrad((W, H), (58, 60, 70), (14, 15, 19)); lay.putalpha(m)
-    rim = ImageChops.subtract(m, m.filter(ImageFilter.MinFilter(5)))
-    r = Image.new('RGBA', (W, H), (160, 162, 172, 0)); r.putalpha(rim.point(lambda p: int(p * 0.8)))
-    lay.alpha_composite(r); return lay
-
-BLOB = None
-def m_card():
-    s = M.SS((0, 0, 1100, 1300))
-    s.rrect((6, 6, 1094, 1294), 36, fill=(24, 25, 30, 255), outline=(62, 64, 72, 255), w=2)
-    for k in range(16):
-        y = 430 + k * 50; s.rrect((90, y, 1010 - (k % 4) * 130, y + 14), 7, fill=(44, 46, 54, 255))
-    p = s.out(); dp = ImageDraw.Draw(p)
-    dp.text((90, 90), 'SORUŞTURMA', font=KN.font('b', 92), fill=CREAM)
-    dp.text((92, 245), 'Kahramanmaraş merkezli depremler · müteahhit ifadeleri', font=KN.font('n', 30), fill=M.SUB)
-    return p
-
-def m_salon():
-    img = Image.blend(M.bg(), Image.new('RGBA', (W, H), (0, 0, 0, 255)), 0.45)
-    cone = Image.new('L', (W // 4, H // 4), 0); ImageDraw.Draw(cone).polygon([(225, 0), (255, 0), (312, 270), (168, 270)], fill=255)
-    cone = cone.filter(ImageFilter.GaussianBlur(8)).resize((W, H), Image.BILINEAR)
-    lc = Image.new('RGBA', (W, H), (255, 232, 196, 0)); lc.putalpha(cone.point(lambda p: int(p * 0.2))); img.alpha_composite(lc)
-    s = M.SS()
-    s.rrect((700, 380, 1220, 1000), 10, fill=(170, 190, 210, 14), outline=(150, 162, 178, 200), w=3)
-    s.line([(760, 420), (860, 960)], (230, 236, 244, 40), 16)
-    bust(s.d, 1920, 1520, 1.1, (4, 4, 6, 255))
-    s.rrect((600, 958, 1320, 1100), 6, fill=(8, 8, 10, 255)); s.line([(600, 960), (1320, 960)], (90, 90, 100, 255), 2, caps=False)
-    img.alpha_composite(s.out()); return img
+def topband():
+    m = Image.new('L', (1, 380))
+    for y in range(380): m.putpixel((0, y), int(235 * (1 - y / 380) ** 1.3))
+    b = Image.new('RGBA', (W, 380), BLACK + (0,)); b.putalpha(m.resize((W, 380))); return b
 
 def frame(tn, i):
     t = to_orig(tn); PS = [False]
@@ -396,7 +322,7 @@ def frame(tn, i):
         a = fade(t, 28.1, 0.4)
         if a > 0:
             K(img, t, 28.1, [('BAZI İNSANLARI', 'b')], (1420, 400), 100, 'drop', 0.12)
-            K(img, t, 28.85, [('KÖTÜ', 'pm')], (1420, 570), 230, 'letters')
+            K(img, t, 28.85, [('KÖTÜ', 'b', KN.RED)], (1420, 570), 190, 'letters')
             K(img, t, 29.4, [('YAPAN NE?', 'b')], (1420, 740), 100, 'drop', 0.12)
         if t < 28.5: img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, ss((t - 27.9) / 0.6))
     elif t < 38.6:  # "önce en zor yerden"
@@ -406,50 +332,46 @@ def frame(tn, i):
         if t < 41.0:
             img = clipf('A_uydu', t - 38.8, 0.45)
             K(img, t, 38.9, [('6 Şubat', 'b'), ('2023', 'a')], (960, 540), 120, 'rise', 0.12)
-        elif t < 43.6:  # modern saat
-            img = M.bg(); PS[0] = True
-            c, R = (620, 540), 250; u = eout((t - 41.0) / 0.7)
-            sk = M.SS((c[0] - 300, c[1] - 300, c[0] + 300, c[1] + 300))
-            sk.circle(c, R, fill=M.FILL + (255,))
-            sk.arc(c, R, -90, -90 + 360 * u, M.LINE + (255,), 3)
-            for k in range(60):
-                if k / 60 > u: break
-                a = math.radians(k * 6 - 90); l, w, col = (28, 5, M.LINE) if k % 5 == 0 else (10, 2, M.SUB)
-                sk.line([(c[0] + (R - 22) * math.cos(a), c[1] + (R - 22) * math.sin(a)), (c[0] + (R - 22 - l) * math.cos(a), c[1] + (R - 22 - l) * math.sin(a))], col + (255,), w)
-            mm = 16 + KN.ease_back((t - 42.0) / 0.3, 2.5) if t > 42.0 else 16
-            am = math.radians(mm * 6 - 90); ah = math.radians((4 + mm / 60) * 30 - 90); ha = fade(t, 41.2, 0.4)
-            sk.line([c, (c[0] + 130 * math.cos(ah), c[1] + 130 * math.sin(ah))], M.LINE + (int(255 * ha),), 10)
-            sk.line([c, (c[0] + 205 * math.cos(am), c[1] + 205 * math.sin(am))], M.LINE + (int(255 * ha),), 6)
-            sk.circle(c, 12, fill=M.RED + (int(255 * ha),))
-            sk.onto(img, fade(t, 41.0, 0.25))
-            bl = cached('blob14', lambda: M.soft_blob(22, M.RED)); M.glow
-            if ha > 0: KN._paste(img, bl, (bl.width / 2, bl.height / 2), c[0], c[1], 0.7 * ha)
-            K(img, t, 41.0, [('04:17', 'b')], (1280, 480), 200, 'letters')
-            K(img, t, 41.4, [('gece', 'si', KN.DIM)], (1280, 650), 72, 'rise')
-        elif t < 45.7:  # modern harita
-            img = M.bg(); PS[0] = True
+        elif t < 43.6:  # gravür saat
+            img = G.paper(); v = G.var(tn); PS[0] = True
+            a = fade(t, 41.0, 0.25)
+            G.overlay(img, cached(('clock', v), lambda: g_clock(v)), a)
+            if a > 0:
+                c = (620, 540); rng = random.Random(200 + v); dd = ImageDraw.Draw(img)
+                mm = 16 + ss((t - 42.0) / 0.2)
+                am = math.radians(mm * 6 - 90); ah = math.radians((4 + mm / 60) * 30 - 90)
+                G.wline(dd, rng, c, (c[0] + 130 * math.cos(ah), c[1] + 130 * math.sin(ah)), 13)
+                G.wline(dd, rng, c, (c[0] + 205 * math.cos(am), c[1] + 205 * math.sin(am)), 6)
+                dd.ellipse([c[0] - 15, c[1] - 15, c[0] + 15, c[1] + 15], fill=GRED + (255,))
+            K(img, t, 41.0, [('04:17', 'ant', INK)], (1280, 480), 220, 'letters', shadow=False)
+            K(img, t, 41.4, [('gece', 'si', INK)], (1280, 670), 72, 'rise', shadow=False)
+        elif t < 45.7:  # gravür harita
+            img = G.paper(); v = G.var(tn); PS[0] = True
             ox, oy = shake(t, 44.4, 1.6, 22)
-            KN._paste(img, cached('mapfill', m_mapfill), (0, 0), ox, oy, fade(t, 43.9, 0.4))
-            sk = M.SS(); u = eout((t - 43.6) / 0.7)
-            for p in MAPP: sk.line([(x + ox, y + oy) for x, y in partial(p, u)], M.LINE + (255,), 2.5)
+            hl, outs = cached(('map', v), lambda: g_map(v))
+            G.overlay(img, hl, fade(t, 43.9, 0.4), (ox, oy))
+            dd = ImageDraw.Draw(img); u = eout((t - 43.6) / 0.6)
+            for pts in outs:
+                n = max(2, int(len(pts) * u))
+                dd.line([(x + ox, y + oy) for x, y in pts[:n]], fill=INK + (255,), width=4, joint='curve')
             ex, ey = EPI[0] + ox, EPI[1] + oy + 40
+            rl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(rl); rng = random.Random(400 + v)
             for k in range(4):
                 r = ((t - 43.6) * 160 + k * 90) % 360
-                if r > 8: sk.circle((ex, ey), r, outline=M.RED + (int(230 * (1 - r / 360)),), w=3)
-            sk.circle((ex, ey), 11, fill=M.RED + (255,))
-            sk.onto(img)
-            bl = cached('blob14', lambda: M.soft_blob(22, M.RED)); KN._paste(img, bl, (bl.width / 2, bl.height / 2), ex, ey, 0.8)
-            K(img, t, 44.0, [('Kahramanmaraş', 'n')], (ex + 34, ey - 48), 36, 'rise', anchor='l')
-            K(img, t, 43.65, [('6 Şubat 2023', 'b'), ('·', 'l', KN.DIM), ('04:17', 'l')], (960 + ox, 120 + oy), 56, 'drop', 0.08)
+                if r > 8: G.wcircle(dl, rng, (ex, ey), r, 4, GRED + (int(255 * (1 - r / 360)),), amp=2.2)
+            img.alpha_composite(rl)
+            dd = ImageDraw.Draw(img); dd.ellipse([ex - 13, ey - 13, ex + 13, ey + 13], fill=GRED + (255,))
+            G.itext(img, 'Kahramanmaraş', (ex + 34, ey - 52), F(CARI, 48), anchor='lm')
+            K(img, t, 43.65, [('6 Şubat 2023 · 04:17', 'b', INK)], (960 + ox, 120 + oy), 62, 'drop', 0.08, shadow=False)
         else:
             img = clipf('D_genis', t - 43.5, 0.55) if t < 48.3 else img
             if t >= 48.3: img = Image.blend(clipf('D_genis', 4.8, 0.55), img, fade(t, 48.3, 1.2))
             u = eout((t - 45.7) / 2.4); n = 50000 if u > 0.99 else int(50000 * u) // 10 * 10
-            text(img, f'{n:,}'.replace(',', '.') + ('+' if u > 0.99 else ''), (960, 480), KN.font('b', 200), CREAM, alpha=fade(t, 45.7, 0.2))
+            text(img, f'{n:,}'.replace(',', '.') + ('+' if u > 0.99 else ''), (960, 480), F(ANT, 230), CREAM, alpha=fade(t, 45.7, 0.2))
             K(img, t, 47.2, [('hayatını', 'si'), ('kaybetti', 'a')], (960, 672), 60, 'rise', 0.15)
             for k, s in enumerate(ILLER):
                 a = fade(t, 48.6 + k * 0.3, 0.5)
-                text(img, s, (160 + (k % 6) * 320, 880 + (k // 6) * 62), KN.font('l', 36), (210, 205, 192), alpha=a)
+                text(img, s, (160 + (k % 6) * 320, 880 + (k // 6) * 62), F(CAR, 40), (210, 205, 192), alpha=a)
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 38.8, 0.3) * (1 - fade(t, 52.0, 0.4)))
     elif t < 65.2:  # E: gerçek görüntü + dört satır
         if t < 58.0:
@@ -472,15 +394,15 @@ def frame(tn, i):
                 if u <= 0: continue
                 pts = G.wpoly(random.Random(60 + k * 3 + v), [(240, y0), (520, y1)], seg=14, amp=2.5)
                 dd.line(pts[:max(2, int(len(pts) * u))], fill=KN.RED + (255,), width=11, joint='curve')
-        K(img, t, 72.4, [('yetmez', 'a')], (380, y + 150), 58, 'rise')
+        K(img, t, 72.4, [('yetmez', 'n', KN.RED)], (380, y + 140), 46, 'rise')
         K(img, t, 73.5, [('+', 'b', KN.DIM)], (650, y), 120, 'pop')
         K(img, t, 74.2, [('NİYET', 'b', KN.GOLD)], (930, y), 150, 'drop')
         if t > 74.6:
             u = eout((t - 74.6) / 0.5); pts = G.wpoly(random.Random(80 + v), [(790, y + 100), (1070, y + 93)], seg=14, amp=1.8)
             ImageDraw.Draw(img).line(pts[:max(2, int(len(pts) * u))], fill=KN.GOLD + (255,), width=5, joint='curve')
-        K(img, t, 75.6, [('birinin', 'si', KN.DIM), ('bilerek', 'si'), ('yapması', 'si', KN.DIM)], (930, y + 155), 46, 'rise', 0.12)
+        K(img, t, 75.6, [('birinin', 'n', KN.DIM), ('bilerek', 'n'), ('yapması', 'n', KN.DIM)], (930, y + 140), 40, 'rise', 0.12)
         K(img, t, 76.4, [('=', 'b', KN.DIM)], (1230, y), 120, 'pop')
-        K(img, t, 76.8, [('KÖTÜ', 'pm')], (1530, y + 10), 170, 'letters')
+        K(img, t, 76.8, [('KÖTÜ', 'b', KN.RED)], (1530, y), 150, 'letters')
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 69.9, 0.3) * (1 - fade(t, 77.9, 0.35)))
     elif t < 91.2:  # G: gerçek yıkım
         img = clipf('F_araba', (t - 86.3) * 0.8, 0.3)
@@ -489,81 +411,76 @@ def frame(tn, i):
         K(img, t, 89.3, [('O gece yıkılan binaların', 'n'), ('bir kısmı', 'a', KN.GOLD)], (960, 960), 56, 'rise', 0.09)
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 86.3, 0.35))
     elif t < 99.6:  # H: bina
-        img = M.bg(); PS[0] = True
+        img = G.paper(); PS[0] = True; v = G.var(tn)
         ox, oy = shake(t, 91.3, 1.2, 10)
-        fl = cached('floors', m_floors)
-        for k, (im, box) in enumerate(fl):
-            u = eout((t - 91.15 - k * 0.05) / 0.35)
-            KN._paste(img, im, (0, 0), box[0] + ox, box[1] + oy + (1 - u) * 40, u)
+        G.overlay(img, G.wipe_up(cached(('bina', v), lambda: g_building(v)), eout((t - 91.2) / 0.35), 300, 950), 1.0, (ox, oy))
         u = cl((t - 91.5) / 1.5)
         if u > 0:
-            pts = cached('crack', crack_pts)
-            sk = M.SS((860, 650, 1060, 930)); sk.line([(x + ox, y + oy) for x, y in partial(pts, u)], M.RED + (255,), 5)
-            o = sk.onto(img); M.glow(img, o, (sk.x0, sk.y0), 16, 1.6)
+            pts = cached('crack', crack_pts); n = max(2, int(len(pts) * u))
+            ImageDraw.Draw(img).line([(x + ox, y + oy) for x, y in pts[:n]], fill=GRED + (255,), width=6, joint='curve')
         a = fade(t, 92.0, 0.35)
         if a > 0:
-            tip = (972 + ox, 760 + oy); sk = M.SS((900, 640, 1400, 820))
-            sk.arc(tip, 22, -90, -90 + 360 * a, M.RED + (255,), 3)
-            sk.line([(tip[0] + 22, tip[1] - 6), (tip[0] + 22 + (1340 - tip[0] - 40) * a, 700)], M.LINE + (255,), 2)
-            sk.onto(img)
-            K(img, t, 92.1, [('kurallara', 'n'), ('uyulmadan', 'a')], (1340, 698), 46, 'rise', 0.12, anchor='l')
+            dd = ImageDraw.Draw(img); rng = random.Random(30 + v); tip = (972 + ox, 760 + oy)
+            G.wcircle(dd, rng, tip, 22, 4, part=a); G.wline(dd, rng, (tip[0] + 22, tip[1] - 8), (tip[0] + 22 + 330 * a, 700), 3)
+            K(img, t, 92.1, [('kurallara', 'si', INK), ('uyulmadan', 'a', GRED)], (1340, 690), 50, 'rise', 0.12, anchor='l', shadow=False)
         if t > 93.8:
-            K(img, t, 93.9, [('DEPREM', 'b')], (360, 200), 72, 'drop')
-            K(img, t, 94.6, [('kötü', 'si', KN.DIM), ('değil', 'si', KN.DIM)], (360, 285), 54, 'rise', 0.12)
-        if t > 96.0:  # çizim geri çekilir, kelime belirir
-            img = Image.blend(img, M.bg(), 0.82 * fade(t, 96.0, 0.8))
-            K(img, t, 96.3, [('bile', 'a'), ('bile', 'a')], (960, 540), 170, 'letters')
+            K(img, t, 93.9, [('DEPREM', 'b', INK)], (360, 200), 76, 'drop', shadow=False)
+            K(img, t, 94.6, [('kötü', 'si', INK), ('değil', 'si', INK)], (360, 290), 54, 'rise', 0.12, shadow=False)
+        if t > 96.0:  # çizim kâğıda çekilir, kelime yavaşça belirir
+            img = Image.blend(img, G.paper(), 0.8 * fade(t, 96.0, 0.8))
+            a = fade(t, 96.3, 0.9); sc = 1.08 - 0.08 * eout((t - 96.3) / 2.5)
+            K(img, t, 96.3, [('bile', 'a', GRED), ('bile', 'a', GRED)], (960, 540), 160, 'letters', shadow=False)
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 91.2, 0.2) * (1 - fade(t, 99.2, 0.4)))
     elif t < 115.9:  # I: doğadan insana
-        img = M.bg(); PS[0] = True
+        img = G.paper(); PS[0] = True; v = G.var(tn)
         u = ss((t - 112.9) / 2.2)
-        img.alpha_composite(cached('mbust', m_bust))
-        sk = M.SS((0, 380, 1000, 740))
-        sk.line(seis_pts(t, 560, 0, 960, 110, 5, 1 - 0.5 * u), M.LINE + (255,), 2.5)
+        seismo(ImageDraw.Draw(img), t, 560, 0, 960, 110, 5, INK + (255,), 4, 1 - 0.5 * u)
+        img.alpha_composite(cached(('bust', v), lambda: g_bust(v)))
         if t > 113.0:
-            sk.line(partial([(960, 560), (1100, 600), (1350, 760)], u), M.RED + (255,), 4)
-        o = sk.onto(img); M.glow(img, o, (sk.x0, sk.y0), 14, 0.8)
-        if t > 113.0:
-            sk2 = M.SS((950, 540, 1400, 800)); sk2.line(partial([(960, 560), (1100, 600), (1350, 760)], u), M.RED + (255,), 4); sk2.onto(img)
-            bl = cached('blob120', lambda: M.soft_blob(120, M.RED)); KN._paste(img, bl, (bl.width / 2, bl.height / 2), 1350, 760, 0.85 * u)
-            bc = cached('blob40', lambda: M.soft_blob(46, (255, 120, 100))); KN._paste(img, bc, (bc.width / 2, bc.height / 2), 1350, 760, u)
-        K(img, t, 111.0, [('Kötülük', 'n'), ('tam da', 'n'), ('burada.', 'a')], (560, 300), 62, 'rise', 0.12)
-        K(img, t, 113.0, [('doğadan', 'si', KN.DIM), ('çıkıp', 'si', KN.DIM)], (560, 820), 52, 'rise', 0.12)
-        K(img, t, 114.0, [('insanın', 'a'), ('içine', 'a')], (560, 895), 52, 'rise', 0.12)
+            G.ink(img, cached('wash', g_wash), GRED, alpha=0.55 * u)
+            r = 40 + 80 * u; m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([1350 - r, 760 - r, 1350 + r, 760 + r], fill=255)
+            G.ink(img, G.hatch_mask(random.Random(90 + v), (1350 - 130, 760 - 130, 1350 + 130, 760 + 130), -45, 7, 3, m), GRED, alpha=u)
+            pts = G.wpoly(random.Random(95 + v), [(960, 560), (1100, 600), (1350, 760)], seg=10, amp=1.8)
+            ImageDraw.Draw(img).line(pts[:max(2, int(len(pts) * u))], fill=GRED + (255,), width=5, joint='curve')
+        K(img, t, 111.0, [('Kötülük', 'n', INK), ('tam da', 'n', INK), ('burada.', 'a', GRED)], (560, 300), 62, 'rise', 0.12, shadow=False)
+        K(img, t, 113.0, [('doğadan', 'si', INK), ('çıkıp', 'si', INK)], (560, 820), 52, 'rise', 0.12, shadow=False)
+        K(img, t, 114.0, [('insanın', 'a', GRED), ('içine', 'a', GRED)], (560, 895), 52, 'rise', 0.12, shadow=False)
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 110.7, 0.3) * (1 - fade(t, 115.6, 0.3)))
     elif t < 130.0:  # J: soruşturma dosyası
         z = 0.78 + 0.08 * ss((t - 116) / 14) + 0.08 * ss((t - 126.6) / 2.5)
-        p = cached('card', m_card).copy(); PS[0] = True
+        p = cached('doc', g_doc).copy(); dp = ImageDraw.Draw(p)
+        dp.text((110, 110), 'SORUŞTURMA', font=F(ANT, 110), fill=INK)
+        dp.text((110, 330), 'Kahramanmaraş merkezli depremler · müteahhit ifadeleri', font=F(CARI, 40), fill=(80, 66, 54))
         if t > 117.0:
-            a = fade(t, 117.0, 0.2); sk = M.SS((0, 0, 1100, 1300))
-            sk.rrect((800, 104, 1010, 168), 32, fill=M.RED + (int(255 * a),)); pl = sk.out()
-            ImageDraw.Draw(pl).text((905, 136), 'DOSYA', font=KN.font('b', 30), fill=(255, 255, 255, int(255 * a)), anchor='mm')
-            p.alpha_composite(pl)
+            sw = Image.new('RGBA', p.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sw)
+            ds.text((770, 130), 'DOSYA', font=F(ANT, 64), fill=GRED + (int(200 * fade(t, 117.0, 0.15)),))
+            p.paste(sw.rotate(10, center=(850, 170)), (0, 0), sw.rotate(10, center=(850, 170)))
         q1, q2 = 'Ben projeye uygun yaptım.', 'Denetim de onayladı.'
         n1 = int(len(q1) * cl((t - 122.8) / 1.8)); n2 = int(len(q2) * cl((t - 125.3) / 1.2))
-        bx = Image.new('RGBA', p.size, (0, 0, 0, 0))
+        bx = Image.new('RGBA', p.size, (0, 0, 0, 0)); db = ImageDraw.Draw(bx)
         if t > 122.6:
-            a = fade(t, 122.6, 0.3); sk = M.SS((0, 0, 1100, 1300))
-            sk.rrect((70, 630, 1030, 910), 22, fill=(36, 37, 45, int(255 * a)))
-            sk.rrect((70, 630, 80, 910), 4, fill=M.RED + (int(255 * a),))
-            if t > 127.2: sk.line(partial([(120, 872), (980, 872)], eout((t - 127.2) / 0.8)), M.RED + (255,), 6)
-            bx = sk.out(); db = ImageDraw.Draw(bx)
-            db.text((120, 690), '“' + q1[:n1], font=KN.font('si', 70), fill=CREAM + (255,))
-            db.text((120, 780), q2[:n2] + ('”' if n2 == len(q2) else ''), font=KN.font('si', 70), fill=CREAM + (255,))
+            db.rectangle([80, 640, 1020, 900], fill=(240, 232, 212, 255)); rq = random.Random(40 + G.var(tn))
+            for a, b in [((80, 640), (1020, 640)), ((1020, 640), (1020, 900)), ((1020, 900), (80, 900)), ((80, 900), (80, 640))]: G.wline(db, rq, a, b, 3)
+            db.text((120, 680), '“' + q1[:n1], font=F(CARI, 64), fill=(30, 24, 20, 255))
+            db.text((120, 780), q2[:n2] + ('”' if n2 == len(q2) else ''), font=F(CARI, 64), fill=(30, 24, 20, 255))
+            if t > 127.2:
+                ul = cl((t - 127.2) / 0.8)
+                pts = G.wpoly(random.Random(41), [(120, 872), (980, 866)], seg=16, amp=2.0)
+                db.line(pts[:max(2, int(len(pts) * ul))], fill=GRED + (255,), width=8, joint='curve')
         p = p.convert('RGBA'); p.alpha_composite(bx)
         pw, ph = int(1100 * z), int(1300 * z)
-        ps = p.resize((pw, ph), Image.LANCZOS)
-        img = M.bg()
+        ps = p.resize((pw, ph), Image.BICUBIC).rotate(-2, expand=True, resample=Image.BICUBIC)
+        img = cached('desk', g_desk).copy()
         cy = 540 - int(150 * ss((t - 122) / 1.5))
-        sh, off = M.shadow_of(ps, 40, 170)
-        img.alpha_composite(sh, (960 - ps.width // 2 + off[0], cy - ps.height // 2 + 120 + off[1]))
         img.alpha_composite(ps, (960 - ps.width // 2, cy - ps.height // 2 + 120))
+        apply_vig(img, 0.7)
         K(img, t, 116.3, [('yüzlerce müteahhit hakkında', 'n'), ('soruşturma', 'a', KN.GOLD)], (960, 1000), 44, 'rise', 0.08, t_out=120.0)
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 115.9, 0.3) * (1 - fade(t, 129.7, 0.4)))
     else:  # K: karanlık salon, cam kabin
         a = fade(t, 130.1, 1.2) * (1 - fade(t, 134.2, 0.8)); v = G.var(tn)
-        img = Image.blend(img, cached('msalon', m_salon), a)
-        K(img, t, 131.0, [('çok daha', 'si'), ('karanlık', 'a', KN.GOLD), ('bir salonda', 'si')], (960, 160), 56, 'rise', 0.13, t_out=134.0)
+        img = Image.blend(img, cached(('salon', v), lambda: g_salon(v)), a)
+        img.alpha_composite(cached('band', topband), (0, 0))
+        K(img, t, 131.0, [('çok daha', 'n'), ('karanlık', 'n', KN.GOLD), ('bir salonda', 'n')], (960, 130), 62, 'rise', 0.13, t_out=134.0)
     if PS[0]: grain(img, i, 5)
     else:
         apply_vig(img, 0.35); grain(img, i, 10)

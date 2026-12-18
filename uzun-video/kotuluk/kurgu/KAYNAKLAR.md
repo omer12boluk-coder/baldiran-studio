@@ -14,3 +14,9 @@ Deprem klipleri Wikimedia Commons'tan; üst etiketler ve logolar kırpıldı. Do
 - Kapaktaki iblis minyatürü: kaynağı henüz doğrulanmadı (README), videoda yok.
 - Türkiye sınırı: johan/world.geo.json (Natural Earth türevi, kamu malı).
 - Efektler kodla üretildi (`ses.py`); gerçek ortam sesi B, C ve E kliplerinden.
+
+## Ses efektleri (Epidemic Sound, Higgsfield üzerinden, 19 Aralık 2026 — video başına yeniden indirilir, `sfx/` repoya konmaz)
+- whoosh: Swooshes, Whoosh, Softs · hit: Swooshes, Whoosh, Soft Hit, Short · clock: Clocks, Tick, Old Alarm Clock Ticking
+- quake: Natural Disaster, Earthquake, Tremor, Rumble · crack: Ice, Break, Ice Crack Medium · marker: Marker Pen, Scribble On Cardboard Sheet, Short
+- pencil: Pencil, Draw, Rub On Paper 02 · riser: Designed, Riser, Transition, Reverse, Eerie, Fast, Short · heart: Human, Heartbeat, Cinematic, 58 BPM
+- paper: Document, Thick, Many Pages, Slide On Table 02 · type: Typewriter, Old, Hermes, Typing 03 · hall: Ambience, Room Tone, Empty Hall, Deep 02

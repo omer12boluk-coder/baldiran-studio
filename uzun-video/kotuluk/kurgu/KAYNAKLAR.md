@@ -13,4 +13,4 @@ Deprem klipleri Wikimedia Commons'tan; üst etiketler ve logolar kırpıldı. Do
 - Ortam sesi: Gaziantep VOA klibinin (kamu malı) sesi; görüntüsü dikey olduğu için v3'te kullanılmıyor.
 - Kapaktaki iblis minyatürü: kaynağı henüz doğrulanmadı (README), videoda yok.
 - Türkiye sınırı: johan/world.geo.json (Natural Earth türevi, kamu malı).
-- Müzik ve efektler kodla üretildi (`ses.py`); gerçek ortam sesi B, C ve E kliplerinden.
+- Efektler kodla üretildi (`ses.py`); gerçek ortam sesi B, C ve E kliplerinden.

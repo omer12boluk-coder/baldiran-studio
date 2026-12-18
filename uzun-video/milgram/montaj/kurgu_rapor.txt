@@ -1,4 +1,4 @@
-ifade 790, tutulan 274, süre 785.9 sn, blok 34
+ifade 790, tutulan 274, süre 787.0 sn, blok 34
 ATILDI (metinde yok 0.46)    0.08-   0.59 | Altyazı M .K.
 TUTULDU    1.35-   2.21 [0-3 1.00] M01 | Bir yabancı düşün.  <=> bir yabanci dusun
 TUTULDU    3.02-   4.14 [3-6 1.00] M01 | Onu hiç tanımıyorsun.  <=> onu hic tanimiyorsun
@@ -114,7 +114,7 @@ ATILDI (kelime yok)      204.76- 204.81
 TUTULDU  205.03- 206.50 [204-207 0.84] M06 | Kura 'yla sıra belirleniyor.  <=> kurayla belirleniyor sen
 TUTULDU  207.34- 208.65 [206-209 0.95] M06 | sen kağıdını açıyorsun.  <=> sen kagidi aciyorsun
 TUTULDU  209.03- 210.22 [209-212 0.65] M06 | ve öğretmen çıkıyor.  <=> ogretmen ogrenciyi yan
-ESKİ OKUMA ATILDI       209.03- 210.22 | ve öğretmen çıkıyor.
+TAŞMA KIRPILDI          209.03- 210.22 | ve öğretmen çıkıyor.
 TUTULDU  211.11- 212.93 [210-214 1.00] M06 | öğrenciyi yan odaya götürüyorlar.  <=> ogrenciyi yan odaya goturuyorlar
 TUTULDU  213.66- 215.01 [214-217 0.96] M06 | bir sandalye bağlıyorlar.  <=> bir sandalyeye bagliyorlar
 TUTULDU  215.59- 217.31 [217-221 0.97] M06 | bile yine bir elektrot takıyorlar.  <=> bilegine bir elektrot takiyorlar
@@ -759,11 +759,12 @@ TUTULDU 1309.01-1312.07 [907-914 1.00] M25 | İnsanlar bir emre değil, bir amac
 TUTULDU 1312.95-1314.96 [914-918 0.74] M25 | Ye yılın birimin insanda  <=> yale in bilimin insanliga
 ATILDI (metinde yok 0.43) 1316.09-1316.22 | Altyazı M .K.
 ATILDI (kelime yok)     1316.79-1316.89
-ESKİ OKUMA ATILDI      1312.95-1314.96 | Ye yılın birimin insanda
+TAŞMA KIRPILDI         1312.95-1314.96 | Ye yılın birimin insanda
 TUTULDU 1317.17-1323.62 [915-927 0.94] M25 | Yiye yılın bilimin insanlığa faydalı bir araştırmanın parçası olduklarını inandıkları sürece devam ettiler.  <=> in bilimin insanliga faydali bir arastirmanin parcasi olduklarina inandiklari surece devam ettiler
 ATILDI (kelime yok)     1324.16-1324.84
 ÖN EK KABUL 1325.29-1326.04 | Yeylem <=> yale in
 ESKİ OKUMA ATILDI      1317.17-1323.62 | Yiye yılın bilimin insanlığa faydalı bir araştırmanın parçası olduklarını inandıkları sürece devam ettiler.
+ESKİ OKUMA ATILDI      1312.95-1314.96 | Ye yılın birimin insanda
 TUTULDU 1325.29-1326.04 [914-916 0.50] M25 | Yeylem  <=> yale in
 TUTULDU 1326.39-1329.95 [916-922 0.97] M25 | Bilimin insanlığa faydalı bir araştırmanın parçacık.  <=> bilimin insanliga faydali bir arastirmanin parcasi
 ATILDI (metinde yok 0.42) 1330.39-1330.55 | Altyazı M .K.
@@ -1033,10 +1034,9 @@ TUTULDU 1790.97-1791.67 [1316-1318 0.92] M32 | Bidava!  <=> bir dava
 TUTULDU 1791.89-1792.75 [1318-1320 1.00] M32 | Bir kalabalık.  <=> bir kalabalik
 ATILDI (kelime yok)     1793.66-1793.69
 TUTULDU 1793.95-1795.54 [1320-1326 1.00] M32 | herkes böyle yapıyor diyen bir ses  <=> herkes boyle yapiyor diyen bir ses
-ÖN EK KABUL 1796.98-1797.44 | Altyazı M .K. <=> kalabalik
+ATILDI (metinde yok 0.46) 1796.98-1797.44 | Altyazı M .K.
 ESKİ OKUMA ATILDI      1793.95-1795.54 | herkes böyle yapıyor diyen bir ses
-TUTULDU 1796.98-1797.44 [1319-1320 0.56] M32 | Altyazı M .K.  <=> kalabalik
-TUTULDU 1797.86-1799.87 [1320-1326 1.00] M32 | herkes böyle yapıyor diyen bir ses.  <=> herkes boyle yapiyor diyen bir ses
+TUTULDU 1797.86-1799.87 [1320-1326 0.99] M32 | herkes böyle yapıyor diyen bir ses.  <=> herkes boyle yapiyor diyen bir ses
 DURAKSIZ TEKRAR (kesilemez) 1800.97-1803.51 | Ve hepimiz zaman zaman o cümleyi kurarız.
 TUTULDU 1800.97-1803.51 [1326-1333 1.00] M32 | Ve hepimiz zaman zaman o cümleyi kurarız.  <=> ve hepimiz zaman zaman o cumleyi kurariz
 TUTULDU 1804.34-1805.70 [1333-1336 1.00] M32 | Başka seçeneğim yoktu.  <=> baska secenegim yoktu

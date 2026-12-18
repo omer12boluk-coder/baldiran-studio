@@ -90,7 +90,8 @@ for q, (x, y) in enumerate(ifade):
     onek = False
     if r < (.75 if kisa else .6):
         # istisna: hemen ardından (<=0.5 sn) gelen ifadenin metinde hemen önündeki 1-3 kelimeyse (ör. "Yılan" = "Yale'in") kalsın
-        if q + 1 < len(ifade) and ifade[q + 1][0] - y <= 50:
+        uydurma = any(k in ''.join(ws) for k in ('altyazi', 'abone', 'izlediginiz', 'tesekkur'))
+        if not uydurma and q + 1 < len(ifade) and ifade[q + 1][0] - y <= 50:
             w2 = norm(onb[f'{ifade[q + 1][0]}-{ifade[q + 1][1]}']['t']).split()
             if w2:
                 r2, s2, e2 = eslestir(w2, p)
@@ -121,7 +122,16 @@ for q, (x, y) in enumerate(ifade):
         z = tut.pop(); rapor.append(f'ESKİ OKUMA ATILDI      {z["x"] / 100:7.2f}-{z["y"] / 100:7.2f} | {z["t"]}')
     if tut and s < tut[-1]['e'] - 1:
         z = tut[-1]
-        if s <= z['s'] + 1 or (e >= z['e'] and r >= .85 and (e - s) >= .8 * (z['e'] - z['s'])):
+        zw = norm(z['t']).split()
+        # yeni ifade öncekinin içinde geçiyorsa (bir kısmının yeniden okunması) taşma değil, tekrar
+        n = len(ws); tekrar = False
+        for i in range(max(1, len(zw) - n + 1)):
+            if difflib.SequenceMatcher(None, ''.join(zw[i:i + n]), ''.join(ws), autojunk=False).ratio() >= .7:
+                tekrar = True; break
+        if s > z['s'] and r >= .9 and not tekrar and (e - s) >= 2:
+            # önceki ifadenin eşleşmesi taşmış (ör. "ve öğretmen çıkıyor" + "öğrenciyi..."): ikisi de kalır
+            z['e'] = s; rapor.append(f'TAŞMA KIRPILDI         {z["x"] / 100:7.2f}-{z["y"] / 100:7.2f} | {z["t"]}')
+        elif s <= z['s'] + 1 or (e >= z['e'] and r >= .85 and (e - s) >= .8 * (z['e'] - z['s'])):
             tut.pop(); rapor.append(f'ESKİ OKUMA ATILDI      {z["x"] / 100:7.2f}-{z["y"] / 100:7.2f} | {z["t"]}')
         elif e > z['e'] + 1:
             # kısmen örtüşüyor ama yeni kısım da var: sadece yeni kısma göre eşleştir

@@ -80,8 +80,13 @@ def eslestir(ws, p):
             if r > en[0]: en = (r, s, s + LL)
     return en
 
+# ---- elle düzeltmeler (QA raporu, 18 Ara)
+ATLA = {183345, 183797}               # 13:02 "seçenin" okumaları: daha temiz 1825.14 okuması kalsın
+EK = {98863: ('ek576.m4a', 0.95, 3.95)}  # "yüzde yetmiş beşi" -> Ömer'in yeniden okuması "yüzde yetmişi"
+
 rapor = []; tut = []; p = 0
 for q, (x, y) in enumerate(ifade):
+    if x in ATLA: rapor.append(f'ATILDI (elle) {x / 100:7.2f}'); continue
     o = onb[f'{x}-{y}']; ws = norm(o['t']).split()
     zaman = f'{x / 100:7.2f}-{y / 100:7.2f}'
     if not ws: rapor.append(f'ATILDI (kelime yok)     {zaman}'); continue
@@ -164,6 +169,10 @@ while i < len(SW):
     else: i += 1
 
 # ---- 4) birleştir
+ZINCIR = ('highpass=f=75,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1.2:g=2,treble=g=1.5:f=9000,deesser=i=0.4,'
+          'acompressor=threshold=-24dB:ratio=2.5:attack=8:release=160:makeup=3,alimiter=limit=0.89')
+EKW = {98863: [[0.09, 0.77, 'Katılımcıların'], [0.77, 1.63, 'yüzde yetmişi'], [1.63, 1.75, 'o'],
+               [1.75, 2.09, 'sınırı'], [2.09, 2.43, 'geçmeye'], [2.43, 2.87, 'hazırdı.']]}
 _uz = [(ifade[k][1], ifade[k + 1][0]) for k in range(len(ifade) - 1) if ifade[k + 1][0] - ifade[k][1] > 100]
 def rms(a, b): return np.sqrt(np.mean(A[a * H:b * H] ** 2)) if b > a else 1
 od = min(_uz, key=lambda z: rms(z[0] + 20, z[1] - 20)) if _uz else (0, 50)
@@ -197,16 +206,55 @@ for n, z in enumerate(tut):
         b = min(z['y'] + 30, (z['y'] + sonra_s) // 2)                   # en çok 0,3 sn sönüm
     z['_b'] = b
     seg = A[a * H:b * H].copy()
+    ek_w = None
+    if z['x'] in EK:
+        dosya, e0, e1 = EK[z['x']]
+        zin = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(SES_DIR, dosya), '-af', ZINCIR,
+                                            '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+        yeni = zin[int(e0 * SR):int(e1 * SR)].copy()
+        def kon(v):                                   # konuşma kısmının etkin seviyesi
+            fr = v[:len(v) // H * H].reshape(-1, H); r = np.sqrt((fr ** 2).mean(1)); r = r[r > np.percentile(r, 60)]
+            return np.sqrt((r ** 2).mean())
+        yeni *= kon(seg) / kon(yeni)
+        seg = yeni; ek_w = EKW[z['x']]
+        rapor.append(f'EK SES {z["x"] / 100:.2f} <- {dosya}')
     if not bitisik:
         f = min(int(.02 * SR), len(seg) // 4); rr = np.linspace(0, 1, f); seg[:f] = seg[:f] * rr + oda(f) * (1 - rr)
     if not (sonraki is not None and sonraki['q'] == z['q'] + 1 and (sonraki['x'] - z['y']) <= 80):
         g = min(int(.06 * SR), len(seg) // 4); rr = np.linspace(1, 0, g); seg[-g:] = seg[-g:] * rr + oda(g) * (1 - rr)
     bloklar.setdefault(z['blok'], [t, t])
-    for w in z['w']:
-        if a / 100 <= w[0] < b / 100: kel.append([round(t + w[0] - a / 100, 2), round(t + w[1] - a / 100, 2), w[2], 1.0])
+    if ek_w is not None:
+        for w in ek_w: kel.append([round(t + w[0], 2), round(t + w[1], 2), w[2], 1.0])
+    else:
+        for w in z['w']:
+            if a / 100 <= w[0] < b / 100: kel.append([round(t + w[0] - a / 100, 2), round(t + w[1] - a / 100, 2), w[2], 1.0])
     ekle(seg); bloklar[z['blok']][1] = t
 
 y = np.concatenate(out)
+
+np.save(os.path.join(SES_DIR, f'_temizlik_oncesi{ad}.npy'), y.copy())
+# ---- 5) cümle aralarındaki kısa ağız sesi / nefes adacıklarını oda sesine çevir
+fr = y[:len(y) // H * H].reshape(-1, H); db = 20 * np.log10(np.sqrt((fr ** 2).mean(1)) + 1e-9)
+taban = np.percentile(db, 5); esik = taban + 9
+konusma = np.zeros(len(db), bool)
+for w in kel: konusma[max(0, int(w[0] * 100) - 4):int(w[1] * 100) + 4] = True
+sessiz = db < esik + 5
+i = 0; temiz = []
+while i < len(db):
+    if sessiz[i]: i += 1; continue
+    j = i
+    while j < len(db):                     # adacık: en az 3 kare (30 ms) sessizlikle ayrılana kadar
+        if sessiz[j] and sessiz[j:j + 3].all(): break
+        j += 1
+    tepe = db[i:j].max(); sure = (j - i) / 100
+    if sure <= .5 and tepe < -24 and not konusma[max(0, i - 3):j + 3].any():
+        a_, b_ = max(0, i - 2) * H, min(len(db), j + 1) * H
+        n_ = b_ - a_; f_ = min(int(.01 * SR), n_ // 4); r_ = np.ones(n_, np.float32)
+        r_[:f_] = np.linspace(1, 0, f_); r_[-f_:] = np.linspace(0, 1, f_)
+        y[a_:b_] = y[a_:b_] * r_ + oda(n_) * (1 - r_)
+        if tepe > -45: temiz.append(f'TEMİZLENDİ {i / 100:7.2f}-{j / 100:7.2f} tepe {tepe:.1f} dB')
+    i = j
+rapor += temiz
 o = os.path.join(SES_DIR, f'omer{ad}-kurgu.wav')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_s16le', o], input=y.tobytes())
 json.dump(kel, open(os.path.join(SES_DIR, f'w{ad}.json'), 'w'), ensure_ascii=False)

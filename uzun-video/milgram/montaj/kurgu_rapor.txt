@@ -1,4 +1,4 @@
-ifade 790, tutulan 274, süre 787.0 sn, blok 34
+ifade 790, tutulan 274, süre 785.4 sn, blok 34
 ATILDI (metinde yok 0.46)    0.08-   0.59 | Altyazı M .K.
 TUTULDU    1.35-   2.21 [0-3 1.00] M01 | Bir yabancı düşün.  <=> bir yabanci dusun
 TUTULDU    3.02-   4.14 [3-6 1.00] M01 | Onu hiç tanımıyorsun.  <=> onu hic tanimiyorsun
@@ -1056,14 +1056,12 @@ ATILDI (kelime yok)     1828.27-1828.29
 TUTULDU 1828.65-1829.84 [1375-1378 1.00] M33 | Ve sen gerçekten...  <=> ve sen gercekten
 TUTULDU 1830.11-1831.07 [1378-1380 1.00] M33 | seçeneksiz misin?  <=> seceneksiz misin
 ATILDI (metinde yok 0.42) 1832.46-1832.74 | Altyazı M .K.
+ATILDI (elle) 1833.45
+ATILDI (kelime yok)     1837.44-1837.47
+ATILDI (elle) 1837.97
 ESKİ OKUMA ATILDI      1830.11-1831.07 | seçeneksiz misin?
 ESKİ OKUMA ATILDI      1828.65-1829.84 | Ve sen gerçekten...
-ESKİ OKUMA ATILDI      1825.14-1827.84 | Senin hayatında başka seçeneğin yok diyen kim?
-TUTULDU 1833.45-1836.42 [1368-1374 0.95] M33 | Senin hayatında başka seçenin yok diyen  <=> senin hayatinda baska secenegin yok diyen
-ATILDI (kelime yok)     1837.44-1837.47
-ESKİ OKUMA ATILDI      1833.45-1836.42 | Senin hayatında başka seçenin yok diyen
-TUTULDU 1837.97-1840.76 [1368-1375 0.96] M33 | Senin hayatında başka seçenin yok diyen kim?  <=> senin hayatinda baska secenegin yok diyen kim
-TUTULDU 1841.71-1843.01 [1375-1378 1.00] M33 | Ve sen gerçekten...  <=> ve sen gercekten
+TUTULDU 1841.71-1843.01 [1375-1378 0.99] M33 | Ve sen gerçekten...  <=> ve sen gercekten
 TUTULDU 1843.25-1844.12 [1378-1380 1.00] M33 | Seçen eksiz misin?  <=> seceneksiz misin
 ATILDI (metinde yok 0.42) 1845.11-1845.46 | Altyazı M .K.
 ATILDI (metinde yok 0.39) 1845.75-1846.83 | Abone olmayı unutmayın.
@@ -1075,5 +1073,231 @@ ATILDI (kelime yok)     1850.88-1850.91
 ATILDI (metinde yok 0.39) 1851.17-1851.48 | abone olmayı unutmayın
 ATILDI (metinde yok 0.42) 1851.82-1852.07 | Altyazı M .K.
 ATILDI (metinde yok 0.37) 1852.70-1853.00 | Hıh!
+EK SES 988.63 <- ek576.m4a
+TEMİZLENDİ    3.43-   3.44 tepe -42.4 dB
+TEMİZLENDİ    3.51-   3.55 tepe -42.0 dB
+TEMİZLENDİ    8.54-   8.55 tepe -43.6 dB
+TEMİZLENDİ   11.42-  11.43 tepe -42.7 dB
+TEMİZLENDİ   14.23-  14.24 tepe -42.5 dB
+TEMİZLENDİ   17.01-  17.03 tepe -41.8 dB
+TEMİZLENDİ   17.50-  17.61 tepe -37.0 dB
+TEMİZLENDİ   25.07-  25.08 tepe -33.7 dB
+TEMİZLENDİ   25.70-  25.73 tepe -42.8 dB
+TEMİZLENDİ   30.57-  30.59 tepe -40.9 dB
+TEMİZLENDİ   34.49-  34.69 tepe -34.9 dB
+TEMİZLENDİ   39.95-  39.98 tepe -30.9 dB
+TEMİZLENDİ   40.02-  40.17 tepe -31.0 dB
+TEMİZLENDİ   41.82-  41.83 tepe -41.1 dB
+TEMİZLENDİ   43.62-  43.64 tepe -29.3 dB
+TEMİZLENDİ   45.47-  45.48 tepe -42.1 dB
+TEMİZLENDİ   49.37-  49.50 tepe -38.5 dB
+TEMİZLENDİ   52.75-  52.97 tepe -35.7 dB
+TEMİZLENDİ   53.00-  53.01 tepe -41.1 dB
+TEMİZLENDİ   54.53-  54.54 tepe -41.9 dB
+TEMİZLENDİ   58.68-  58.69 tepe -43.4 dB
+TEMİZLENDİ   61.68-  61.69 tepe -43.5 dB
+TEMİZLENDİ   69.49-  69.55 tepe -38.8 dB
+TEMİZLENDİ   69.63-  69.98 tepe -29.8 dB
+TEMİZLENDİ   70.01-  70.06 tepe -39.9 dB
+TEMİZLENDİ   76.69-  76.70 tepe -42.6 dB
+TEMİZLENDİ   77.00-  77.01 tepe -38.2 dB
+TEMİZLENDİ   77.16-  77.34 tepe -39.3 dB
+TEMİZLENDİ   81.82-  81.84 tepe -39.4 dB
+TEMİZLENDİ   84.64-  84.74 tepe -38.2 dB
+TEMİZLENDİ   84.87-  84.91 tepe -41.7 dB
+TEMİZLENDİ   92.35-  92.55 tepe -36.4 dB
+TEMİZLENDİ   92.62-  92.63 tepe -31.9 dB
+TEMİZLENDİ   94.38-  94.39 tepe -43.6 dB
+TEMİZLENDİ   99.73-  99.95 tepe -31.6 dB
+TEMİZLENDİ  100.07- 100.08 tepe -33.8 dB
+TEMİZLENDİ  117.79- 117.80 tepe -40.7 dB
+TEMİZLENDİ  117.86- 117.88 tepe -33.0 dB
+TEMİZLENDİ  120.99- 121.01 tepe -43.2 dB
+TEMİZLENDİ  123.36- 123.38 tepe -42.0 dB
+TEMİZLENDİ  123.41- 123.43 tepe -43.4 dB
+TEMİZLENDİ  131.77- 131.78 tepe -43.0 dB
+TEMİZLENDİ  135.60- 135.61 tepe -40.1 dB
+TEMİZLENDİ  135.68- 135.75 tepe -37.2 dB
+TEMİZLENDİ  135.81- 135.87 tepe -31.3 dB
+TEMİZLENDİ  135.90- 136.14 tepe -36.8 dB
+TEMİZLENDİ  136.19- 136.20 tepe -40.4 dB
+TEMİZLENDİ  138.04- 138.05 tepe -43.5 dB
+TEMİZLENDİ  142.18- 142.22 tepe -42.3 dB
+TEMİZLENDİ  146.52- 146.53 tepe -42.6 dB
+TEMİZLENDİ  146.95- 146.96 tepe -43.0 dB
+TEMİZLENDİ  149.71- 149.81 tepe -36.7 dB
+TEMİZLENDİ  176.29- 176.30 tepe -42.1 dB
+TEMİZLENDİ  178.78- 178.79 tepe -40.7 dB
+TEMİZLENDİ  178.83- 178.84 tepe -36.2 dB
+TEMİZLENDİ  186.91- 186.92 tepe -40.9 dB
+TEMİZLENDİ  189.71- 189.72 tepe -40.3 dB
+TEMİZLENDİ  189.77- 189.84 tepe -39.6 dB
+TEMİZLENDİ  192.30- 192.31 tepe -41.3 dB
+TEMİZLENDİ  200.33- 200.34 tepe -33.4 dB
+TEMİZLENDİ  211.40- 211.44 tepe -40.4 dB
+TEMİZLENDİ  221.59- 221.60 tepe -43.5 dB
+TEMİZLENDİ  221.76- 221.77 tepe -36.3 dB
+TEMİZLENDİ  228.21- 228.24 tepe -42.0 dB
+TEMİZLENDİ  229.12- 229.13 tepe -36.7 dB
+TEMİZLENDİ  231.87- 231.92 tepe -25.3 dB
+TEMİZLENDİ  231.99- 232.03 tepe -33.4 dB
+TEMİZLENDİ  239.21- 239.22 tepe -42.5 dB
+TEMİZLENDİ  239.25- 239.26 tepe -37.7 dB
+TEMİZLENDİ  254.16- 254.18 tepe -42.2 dB
+TEMİZLENDİ  261.74- 261.75 tepe -42.7 dB
+TEMİZLENDİ  270.70- 270.71 tepe -43.6 dB
+TEMİZLENDİ  281.39- 281.42 tepe -42.2 dB
+TEMİZLENDİ  293.17- 293.20 tepe -41.4 dB
+TEMİZLENDİ  293.24- 293.26 tepe -39.9 dB
+TEMİZLENDİ  293.29- 293.30 tepe -41.2 dB
+TEMİZLENDİ  293.35- 293.41 tepe -39.6 dB
+TEMİZLENDİ  293.45- 293.75 tepe -28.6 dB
+TEMİZLENDİ  297.20- 297.23 tepe -40.5 dB
+TEMİZLENDİ  300.56- 300.73 tepe -39.0 dB
+TEMİZLENDİ  302.83- 302.84 tepe -41.9 dB
+TEMİZLENDİ  302.93- 302.94 tepe -43.3 dB
+TEMİZLENDİ  302.98- 302.99 tepe -42.5 dB
+TEMİZLENDİ  303.03- 303.07 tepe -42.2 dB
+TEMİZLENDİ  309.84- 309.85 tepe -42.2 dB
+TEMİZLENDİ  315.36- 315.37 tepe -42.8 dB
+TEMİZLENDİ  315.42- 315.46 tepe -39.4 dB
+TEMİZLENDİ  328.98- 329.17 tepe -37.6 dB
+TEMİZLENDİ  333.61- 333.62 tepe -41.0 dB
+TEMİZLENDİ  338.21- 338.39 tepe -29.1 dB
+TEMİZLENDİ  345.39- 345.58 tepe -37.3 dB
+TEMİZLENDİ  345.72- 345.75 tepe -38.1 dB
+TEMİZLENDİ  345.79- 346.00 tepe -36.9 dB
+TEMİZLENDİ  348.20- 348.26 tepe -42.9 dB
+TEMİZLENDİ  351.60- 351.66 tepe -32.7 dB
+TEMİZLENDİ  351.73- 351.74 tepe -43.5 dB
+TEMİZLENDİ  354.24- 354.25 tepe -42.8 dB
+TEMİZLENDİ  367.73- 367.74 tepe -43.2 dB
+TEMİZLENDİ  367.81- 367.82 tepe -43.4 dB
+TEMİZLENDİ  372.50- 372.51 tepe -41.2 dB
+TEMİZLENDİ  374.55- 374.56 tepe -43.5 dB
+TEMİZLENDİ  380.96- 381.20 tepe -31.0 dB
+TEMİZLENDİ  383.92- 383.93 tepe -43.2 dB
+TEMİZLENDİ  393.29- 393.52 tepe -31.4 dB
+TEMİZLENDİ  393.57- 393.60 tepe -40.8 dB
+TEMİZLENDİ  404.69- 404.71 tepe -42.5 dB
+TEMİZLENDİ  409.42- 409.45 tepe -35.7 dB
+TEMİZLENDİ  413.06- 413.08 tepe -42.1 dB
+TEMİZLENDİ  422.75- 422.76 tepe -42.5 dB
+TEMİZLENDİ  427.33- 427.34 tepe -43.1 dB
+TEMİZLENDİ  427.38- 427.41 tepe -38.9 dB
+TEMİZLENDİ  428.36- 428.38 tepe -39.9 dB
+TEMİZLENDİ  428.72- 428.74 tepe -38.0 dB
+TEMİZLENDİ  443.63- 443.64 tepe -42.8 dB
+TEMİZLENDİ  449.23- 449.24 tepe -42.5 dB
+TEMİZLENDİ  463.80- 463.82 tepe -41.3 dB
+TEMİZLENDİ  465.33- 465.34 tepe -43.3 dB
+TEMİZLENDİ  475.66- 475.92 tepe -25.7 dB
+TEMİZLENDİ  479.27- 479.28 tepe -42.8 dB
+TEMİZLENDİ  479.77- 479.86 tepe -36.2 dB
+TEMİZLENDİ  485.96- 486.13 tepe -29.4 dB
+TEMİZLENDİ  489.01- 489.02 tepe -42.1 dB
+TEMİZLENDİ  490.93- 490.95 tepe -41.3 dB
+TEMİZLENDİ  491.84- 491.97 tepe -31.5 dB
+TEMİZLENDİ  498.88- 498.89 tepe -40.0 dB
+TEMİZLENDİ  505.65- 505.67 tepe -33.1 dB
+TEMİZLENDİ  509.31- 509.32 tepe -40.3 dB
+TEMİZLENDİ  511.36- 511.39 tepe -41.1 dB
+TEMİZLENDİ  516.37- 516.38 tepe -41.0 dB
+TEMİZLENDİ  526.94- 527.11 tepe -30.5 dB
+TEMİZLENDİ  531.75- 531.76 tepe -42.2 dB
+TEMİZLENDİ  531.93- 531.94 tepe -42.5 dB
+TEMİZLENDİ  532.89- 532.94 tepe -42.2 dB
+TEMİZLENDİ  537.28- 537.31 tepe -43.2 dB
+TEMİZLENDİ  537.49- 537.50 tepe -42.1 dB
+TEMİZLENDİ  537.54- 537.58 tepe -43.2 dB
+TEMİZLENDİ  538.45- 538.47 tepe -43.1 dB
+TEMİZLENDİ  538.53- 538.58 tepe -40.9 dB
+TEMİZLENDİ  538.62- 538.66 tepe -43.1 dB
+TEMİZLENDİ  541.05- 541.06 tepe -42.3 dB
+TEMİZLENDİ  541.12- 541.22 tepe -41.8 dB
+TEMİZLENDİ  541.87- 542.00 tepe -38.4 dB
+TEMİZLENDİ  542.03- 542.06 tepe -42.3 dB
+TEMİZLENDİ  544.23- 544.31 tepe -40.2 dB
+TEMİZLENDİ  544.35- 544.36 tepe -41.3 dB
+TEMİZLENDİ  544.41- 544.42 tepe -43.5 dB
+TEMİZLENDİ  544.47- 544.48 tepe -41.9 dB
+TEMİZLENDİ  544.51- 544.63 tepe -39.6 dB
+TEMİZLENDİ  544.69- 544.88 tepe -39.9 dB
+TEMİZLENDİ  544.91- 545.09 tepe -37.1 dB
+TEMİZLENDİ  547.83- 548.10 tepe -32.6 dB
+TEMİZLENDİ  548.19- 548.20 tepe -43.3 dB
+TEMİZLENDİ  548.25- 548.30 tepe -42.2 dB
+TEMİZLENDİ  548.33- 548.37 tepe -42.7 dB
+TEMİZLENDİ  549.77- 549.78 tepe -40.8 dB
+TEMİZLENDİ  549.82- 549.91 tepe -40.1 dB
+TEMİZLENDİ  550.00- 550.03 tepe -42.0 dB
+TEMİZLENDİ  550.06- 550.07 tepe -43.3 dB
+TEMİZLENDİ  551.52- 551.54 tepe -42.6 dB
+TEMİZLENDİ  551.58- 551.67 tepe -38.5 dB
+TEMİZLENDİ  551.72- 551.80 tepe -38.6 dB
+TEMİZLENDİ  554.38- 554.39 tepe -40.6 dB
+TEMİZLENDİ  558.50- 558.65 tepe -39.5 dB
+TEMİZLENDİ  568.56- 568.57 tepe -42.9 dB
+TEMİZLENDİ  568.75- 568.77 tepe -41.5 dB
+TEMİZLENDİ  568.84- 568.92 tepe -41.6 dB
+TEMİZLENDİ  568.98- 569.01 tepe -40.3 dB
+TEMİZLENDİ  574.48- 574.68 tepe -38.4 dB
+TEMİZLENDİ  574.71- 574.72 tepe -42.4 dB
+TEMİZLENDİ  576.75- 576.76 tepe -41.9 dB
+TEMİZLENDİ  576.79- 576.82 tepe -40.7 dB
+TEMİZLENDİ  577.44- 577.45 tepe -43.0 dB
+TEMİZLENDİ  578.32- 578.47 tepe -37.0 dB
+TEMİZLENDİ  578.53- 578.54 tepe -42.1 dB
+TEMİZLENDİ  578.61- 578.62 tepe -43.3 dB
+TEMİZLENDİ  578.65- 578.66 tepe -41.9 dB
+TEMİZLENDİ  578.70- 578.88 tepe -39.7 dB
+TEMİZLENDİ  581.87- 581.89 tepe -42.2 dB
+TEMİZLENDİ  582.26- 582.29 tepe -41.3 dB
+TEMİZLENDİ  582.32- 582.35 tepe -39.6 dB
+TEMİZLENDİ  588.29- 588.30 tepe -41.1 dB
+TEMİZLENDİ  588.36- 588.43 tepe -39.3 dB
+TEMİZLENDİ  588.53- 588.65 tepe -38.0 dB
+TEMİZLENDİ  588.72- 588.73 tepe -43.5 dB
+TEMİZLENDİ  588.78- 588.90 tepe -40.9 dB
+TEMİZLENDİ  591.36- 591.44 tepe -40.7 dB
+TEMİZLENDİ  591.53- 591.60 tepe -40.4 dB
+TEMİZLENDİ  591.69- 591.73 tepe -42.6 dB
+TEMİZLENDİ  592.87- 592.95 tepe -40.2 dB
+TEMİZLENDİ  601.04- 601.06 tepe -41.7 dB
+TEMİZLENDİ  607.29- 607.30 tepe -40.9 dB
+TEMİZLENDİ  607.36- 607.38 tepe -28.9 dB
+TEMİZLENDİ  615.11- 615.12 tepe -43.4 dB
+TEMİZLENDİ  625.10- 625.11 tepe -43.4 dB
+TEMİZLENDİ  633.11- 633.23 tepe -38.4 dB
+TEMİZLENDİ  636.74- 636.89 tepe -28.4 dB
+TEMİZLENDİ  653.71- 653.83 tepe -40.3 dB
+TEMİZLENDİ  669.90- 669.95 tepe -40.1 dB
+TEMİZLENDİ  670.63- 670.70 tepe -41.7 dB
+TEMİZLENDİ  670.77- 670.78 tepe -39.1 dB
+TEMİZLENDİ  672.85- 672.96 tepe -33.5 dB
+TEMİZLENDİ  672.99- 673.02 tepe -38.0 dB
+TEMİZLENDİ  681.77- 681.79 tepe -40.7 dB
+TEMİZLENDİ  693.78- 693.87 tepe -40.7 dB
+TEMİZLENDİ  703.34- 703.36 tepe -39.3 dB
+TEMİZLENDİ  707.47- 707.58 tepe -34.7 dB
+TEMİZLENDİ  713.97- 713.98 tepe -42.2 dB
+TEMİZLENDİ  714.71- 714.89 tepe -31.2 dB
+TEMİZLENDİ  715.01- 715.02 tepe -26.7 dB
+TEMİZLENDİ  715.10- 715.11 tepe -43.2 dB
+TEMİZLENDİ  718.07- 718.22 tepe -40.6 dB
+TEMİZLENDİ  738.09- 738.34 tepe -29.9 dB
+TEMİZLENDİ  741.51- 741.69 tepe -35.3 dB
+TEMİZLENDİ  746.08- 746.16 tepe -29.5 dB
+TEMİZLENDİ  750.58- 750.59 tepe -43.5 dB
+TEMİZLENDİ  760.13- 760.15 tepe -42.4 dB
+TEMİZLENDİ  765.22- 765.29 tepe -41.9 dB
+TEMİZLENDİ  765.36- 765.37 tepe -43.0 dB
+TEMİZLENDİ  765.41- 765.42 tepe -43.1 dB
+TEMİZLENDİ  765.55- 765.65 tepe -39.7 dB
+TEMİZLENDİ  769.19- 769.24 tepe -42.6 dB
+TEMİZLENDİ  771.54- 771.61 tepe -42.0 dB
+TEMİZLENDİ  776.52- 776.54 tepe -43.1 dB
+TEMİZLENDİ  779.46- 779.49 tepe -37.3 dB
+TEMİZLENDİ  782.21- 782.23 tepe -42.4 dB
 EKSİK? M07: agir sok
 EKSİK? M29: yuz dort

@@ -1,6 +1,6 @@
-# Cioran — metin v1 (18 Aralık 2026)
+# Cioran — metin v2 (18 Aralık 2026)
 
-Kalıp: Sokrates uzun videosu (CTR %5,4). Açılış sahnesi + çelişki, vaat, sade kronoloji, "aklında tut" kurulumu ve karşılığı, tek benzetme, doruk, miras, izleyiciye soru.
+Kalıp: Sokrates uzun videosu (CTR %5,4), ama kalıp cümleler olmadan (Ömer, 18 Ara): "bu videoda anlatacağız", "aklında tut", "hatırlıyor musun", "dürüst olmamız lazım", "abone ol" yok. Kurulum ve karşılığı kendiliğinden çalışır (uykusuzluk → unutma).
 
 Başlık adayları (küçük sebep / büyük çelişki):
 1. *İntiharı Övdü, Seksen Dört Yaşına Kadar Yaşadı: Cioran*
@@ -27,9 +27,7 @@ Kitaplarında doğmuş olmayı bir talihsizlik olarak anlattı. İntihar fikrini
 Ve seksen dört yaşına kadar yaşadı.
 Adı Emil Cioran.
 
-Bu videoda Cioran'ın hikâyesini baştan sona anlatacağız.
 Dünyanın en karamsar adamı neden yaşamaya devam etti?
-Ve sonunda bu sorunun senin gecelerinle ne ilgisi olduğunu göreceğiz.
 
 — — — [2 SANİYE SUS, NEFES AL] — — —
 
@@ -55,8 +53,6 @@ Yirmili yaşlarının başında başına bir şey geldi: uyuyamamaya başladı.
 Bir gece değil, iki gece değil. Yıllarca.
 Herkes uyurken o, şehrin boş sokaklarında sabaha kadar yürüdü.
 
-Bu ayrıntıyı aklında tut. Hikâyenin sonunda geri döneceğiz.
-
 Cioran sonradan bu yılları hayatının en önemli deneyimi olarak anlattı.
 Uyku, ona göre, insanın her gün dünyayı unutmasıydı.
 Uyuyamayan insan ise hiçbir şeyi unutamaz. Her şeyle, her saniye yüz yüzedir.
@@ -68,7 +64,6 @@ Adı: Umutsuzluğun Doruklarında.
 
 **[IV · Bir utanç]**
 
-Burada dürüst olmamız lazım.
 Genç Cioran'ın hayatında karanlık bir sayfa var.
 Otuzlu yıllarda Romanya'da faşist bir hareket yükseliyordu ve Cioran ona sempatiyle yazılar yazdı.
 Bir süre Almanya'da yaşadı ve oradaki rejime hayranlık duyan satırlar bile kaleme aldı.
@@ -108,23 +103,20 @@ En ünlü kitaplarından birinin adı her şeyi söyler: Doğmuş Olmanın Sakı
 Cioran'a göre asıl felaket ölmek değildi. Doğmaktı.
 Ölümden korkuyoruz, ama bizi bütün o acılara sokan şey doğumdu.
 
-Bu kadar karanlık bir adamın kitaplarını kimin okuyacağını düşünürsün.
-Ama tuhaf bir şey oldu.
-İnsanlar bu kitapları okuyunca daha kötü değil, daha iyi hissettiklerini söylediler.
+Bu kadar karanlık kitapları kim okur?
+Okuyanlar oldu. Üstelik çoğu, okudukça daha kötü değil, daha iyi hissettiğini söyledi.
 Biri ona bir mektupta, kitaplarının onu intihardan vazgeçirdiğini yazmıştı.
 
 — — — [2 SANİYE SUS, NEFES AL] — — —
 
 **[VII · İntihar fikri]**
 
-İşte Cioran'ın asıl çelişkisi burada.
 Hayatı boyunca intihar fikrinden söz etti. Ama bunu hiç yapmadı.
 
 Kendisi bunu şöyle açıklıyordu:
 İntihar düşüncesi olmasaydı, çoktan kendimi öldürmüştüm.
 
-Kulağa saçma geliyor, değil mi?
-Ama birçok yorumcuya göre Cioran'ın demek istediği şuydu:
+Birçok yorumcuya göre demek istediği şuydu:
 Bir kapının açık olduğunu bilmek, insanın odada kalmasını kolaylaştırır.
 Kendini mahkûm gibi hissetmezsin. Kalmayı sen seçersin.
 Ve her sabah, bir gün daha kalmayı seçersin.
@@ -143,8 +135,7 @@ Neredeyse bütün ödülleri reddetti. Röportajlardan kaçtı.
 Seksenli yaşlarında hafızası gitmeye başladı.
 Bütün hayatı boyunca bilincin bir yük olduğunu yazan adam, sonunda bilincini yavaş yavaş kaybetti.
 
-Hatırlıyor musun? Gençliğinde hiçbir şeyi unutamadığı için uyuyamamıştı.
-Hayatının sonunda ise her şeyi unuttu.
+Gençliğinde hiçbir şeyi unutamadığı için uyuyamayan adam, hayatının sonunda her şeyi unuttu.
 
 Bin dokuz yüz doksan beşte, seksen dört yaşında Paris'te öldü.
 
@@ -162,8 +153,7 @@ Ve sabah olunca, bir gün daha kalmayı seçebilir misin?
 Gece saat üçte tavana bakarken bu düşünceler sana tanıdık geliyorsa, yalnız değilsin.
 Bunu güvendiğin biriyle konuş. Zor bir an yaşıyorsan yüz on ikiyi ara.
 
-Bu hikâye seni düşündürdüyse yorumlara yaz.
-Felsefe ve tarihi sorgulayarak anlattığımız Baldıran'a abone olmayı unutma.
+Sen gece saat üçte en çok neyi düşünüyorsun? Yorumlara yaz.
 
 ---
 

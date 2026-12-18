@@ -10,3 +10,8 @@ uzun-video/milgram/montaj/out/
 __pycache__/
 uzun-video/milgram/montaj/muzik/
 uzun-video/milgram/ses/
+uzun-video/nietzsche/montaj/img/*.jpg
+uzun-video/nietzsche/montaj/out/
+uzun-video/nietzsche/montaj/voice_map.json
+uzun-video/nietzsche/montaj/muzik/
+uzun-video/nietzsche/ses/

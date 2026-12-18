@@ -1,4 +1,4 @@
-# Nietzsche — taslak metin v1 (18 Aralık 2026)
+# Nietzsche — metin v2 (18 Aralık 2026, doğrulama düzeltmeleri işlendi)
 
 Örnek alınan: Sokrates uzun videosu (`src/Sokrates3.tsx`, 894 kelime, CTR %5,4).
 O metnin kalıbı, burada da aynen:
@@ -43,7 +43,7 @@ Ve öldükten sonra başına gelen, delilikten çok daha kötü olan şey neydi?
 
 Nietzsche bin sekiz yüz kırk dörtte, Almanya'da küçük bir köyde doğdu.
 Babası köyün papazıydı.
-Nietzsche dört yaşındayken babası bir beyin hastalığından öldü. Henüz otuz altı yaşındaydı.
+Nietzsche dört yaşındayken babası bir beyin hastalığından öldü. Henüz otuz beş yaşındaydı.
 Bu ayrıntıyı aklında tut. Hikâyenin sonunda geri döneceğiz.
 
 Ev kadınlarla doldu: annesi, büyükannesi, halaları ve küçük kız kardeşi Elisabeth.
@@ -52,7 +52,7 @@ Herkes onun da babası gibi papaz olacağını düşünüyordu.
 
 Ama üniversitede bir gün bir kitapçıda eski bir kitaba rastladı.
 Schopenhauer'ın kitabıydı. Hayatın acıdan ibaret olduğunu söyleyen karamsar bir filozof.
-Nietzsche kitabı eve götürdü ve iki hafta boyunca neredeyse uyumadan okudu.
+Kendi anlattığına göre kitabı eve götürdü ve iki hafta boyunca neredeyse uyumadan okudu.
 O günden sonra papaz olmayacaktı.
 
 — — — [2 SANİYE SUS, NEFES AL] — — —
@@ -64,8 +64,8 @@ Yirmi dört yaşındaydı.
 Üniversitenin en genç profesörlerinden biriydi.
 
 Aynı yıllarda dönemin en ünlü bestecisi Richard Wagner'le tanıştı.
-Wagner onun babası yaşındaydı. Nietzsche ona hayrandı.
-Ama bu dostluk uzun sürmedi. Wagner'in operaları gittikçe milliyetçi ve dindar bir havaya büründü.
+Wagner, Nietzsche'nin babasıyla aynı yıl doğmuştu. Nietzsche ona hayrandı.
+Ama bu dostluk uzun sürmedi. Nietzsche'ye göre Wagner'in operaları gittikçe milliyetçi ve dindar bir havaya büründü.
 Nietzsche ondan ayrıldı. Hayatının en büyük kırgınlığıydı.
 
 Ve sağlığı bozulmaya başladı.
@@ -80,7 +80,7 @@ Sonraki on yıl boyunca Nietzsche'nin bir evi olmadı.
 Yazları İsviçre dağlarında, kışları İtalya'nın ve Fransa'nın sahil kasabalarında, ucuz pansiyonlarda kaldı.
 Gözleri o kadar kötüydü ki uzun metin yazamıyordu.
 Bu yüzden kısa paragraflar halinde, bazen tek cümlelik düşünceler halinde yazdı.
-Bir ara, yarı kör bir adam yazabilsin diye icat edilmiş bir yazı makinesi bile denedi.
+Bir ara, kâğıda bakmadan yazabilmek için yuvarlak, tuhaf bir yazı makinesi bile denedi.
 
 Bir kez âşık oldu. Lou Salomé adında, zeki ve özgür ruhlu genç bir kadına.
 Ona evlenme teklif etti. Lou reddetti.
@@ -140,7 +140,7 @@ Frengi bu kadar yıl sessiz kalıp böyle ilerlemez diyenler var.
 Bazıları yıllarca süren baş ağrılarını ve gözlerini hatırlatıp beyinde yavaş büyüyen bir tümörden söz ediyor.
 Bazıları ise kalıtsal bir damar hastalığından.
 
-Hatırlıyor musun? Babası da otuz altı yaşında bir beyin hastalığından ölmüştü.
+Hatırlıyor musun? Babası da otuz beş yaşında bir beyin hastalığından ölmüştü.
 
 Bir de şu var.
 Nietzsche acımayı bir zayıflık olarak görmüştü. Güçlü insanın acımaya ihtiyacı olmadığını yazmıştı.
@@ -163,7 +163,7 @@ Onun notlarını topladı, kesti, birleştirdi ve Nietzsche'nin hiç yazmadığ�
 Mektuplarını değiştirdi, bazılarını kendisi yazdı.
 
 Nietzsche bin dokuz yüzde öldü.
-Otuz yıl sonra Elisabeth, Nietzsche Arşivi'nin kapısında bir ziyaretçiyi karşılıyordu.
+Otuz üç yıl sonra Elisabeth, Nietzsche Arşivi'nin kapısında bir ziyaretçiyi karşılıyordu.
 Adolf Hitler'i.
 
 — — — [2 SANİYE SUS, NEFES AL] — — —

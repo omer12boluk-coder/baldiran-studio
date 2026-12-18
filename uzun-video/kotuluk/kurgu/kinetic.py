@@ -12,19 +12,18 @@ _f = {}
 def font(style, size):
     k = (style, size)
     if k in _f: return _f[k]
-    if style in ('n',): f = ImageFont.truetype(os.path.join(FD, 'Poppins-SemiBold.ttf'), size)
-    elif style == 'b': f = ImageFont.truetype(os.path.join(FD, 'Poppins-Bold.ttf'), size)
-    elif style == 'ant': f = ImageFont.truetype(os.path.join(FD, 'Anton-Regular.ttf'), size)
-    elif style == 'pm': f = ImageFont.truetype(os.path.join(B, 'pm.ttf'), size)
-    elif style == 's':
-        f = ImageFont.truetype(os.path.join(FD, 'PlayfairDisplay-VF.ttf'), size); f.set_variation_by_name('Regular')
-    elif style in ('si', 'a', 'g'):
-        f = ImageFont.truetype(os.path.join(FD, 'PlayfairDisplay-Italic-VF.ttf'), size)
-        f.set_variation_by_name('Italic' if style == 'si' else 'Bold Italic')
+    def inter(w):
+        f = ImageFont.truetype(os.path.join(FD, 'Inter-VF.ttf'), size, layout_engine=ImageFont.Layout.RAQM)
+        f.set_variation_by_axes([32, w]); return f
+    if style == 'n': f = inter(600)
+    elif style in ('b', 'ant'): f = inter(700)
+    elif style == 'l': f = inter(300)
+    elif style == 's': f = ImageFont.truetype(os.path.join(FD, 'InstrumentSerif-Regular.ttf'), size)
+    elif style in ('si', 'a', 'g', 'pm'): f = ImageFont.truetype(os.path.join(FD, 'InstrumentSerif-Italic.ttf'), size)
     _f[k] = f
     return f
 
-DEF = {'n': CREAM, 'b': CREAM, 's': CREAM, 'si': CREAM, 'a': RED, 'g': GOLD, 'ant': CREAM, 'pm': RED}
+DEF = {'l': CREAM, 'n': CREAM, 'b': CREAM, 's': CREAM, 'si': CREAM, 'a': RED, 'g': GOLD, 'ant': CREAM, 'pm': RED}
 
 _w = {}
 def word_img(s, style, size, col, shadow):
@@ -71,7 +70,7 @@ def K(img, t, t0, parts, xy, size, mode='rise', stagger=0.09, t_out=None, anchor
     words = []
     for p in parts:
         s, st = p[0], p[1]; col = p[2] if len(p) > 2 else DEF[st]
-        sz = int(size * (1.12 if st in ('a', 'g', 'si', 's') else 1.0))
+        sz = int(size * (1.22 if st in ('a', 'g', 'si', 's') else 1.0))
         for wd in s.split(' '): words.append((wd, st, col, sz))
     sp = [font(st, sz).getlength(' ') for _, st, _, sz in words]
     ws = [font(st, sz).getlength(wd) for wd, st, _, sz in words]

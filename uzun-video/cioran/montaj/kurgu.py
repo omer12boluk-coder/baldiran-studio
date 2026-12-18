@@ -63,6 +63,35 @@ def sessizlik_once(t):   # t'den önce biten (ya da t'yi kapsayan) son sessizli�
 def sessizlik_sonra(t):
     c = [s for s, e in SIL if e >= t - .02]
     return c[0] if c else len(A) / SR
+_MODEL = []
+def _yazi(x, y):
+    if not _MODEL:
+        from faster_whisper import WhisperModel; _MODEL.append(WhisperModel('small', compute_type='int8'))
+    seg = A[int(x * SR):int(y * SR)]; seg16 = np.interp(np.arange(0, len(seg), 3), np.arange(len(seg)), seg).astype(np.float32)
+    ss, _ = _MODEL[0].transcribe(seg16, language='tr', condition_on_previous_text=False, beam_size=5)
+    return ' '.join(z.text for z in ss)
+def son_okuma(a, b, c):
+    """Cümle aralığını 0,3 sn'lik duraklardan adalara böler; cümleyle en iyi örtüşen EN GEÇ başlayan ada dizisini seçer.
+    Böylece aralığın içinde saklı kalan yarım okuma/tekrar ('herkes uyurken o... herkes uyurken o') dışarıda kalır."""
+    i0, i1 = int(a * 100), min(_nf, int(b * 100)); ad = []; bas = None; bos = 0
+    for q in range(i0, i1):
+        if SES[q]:
+            if bas is None: bas = q
+            bos = 0; son = q
+        elif bas is not None:
+            bos += 1
+            if bos >= 30: ad.append((bas / 100, (son + 1) / 100)); bas = None
+    if bas is not None: ad.append((bas / 100, (son + 1) / 100))
+    if len(ad) < 2: return a, b, ''
+    hedef = norm(c).replace(' ', '')
+    def benz(x, y): return difflib.SequenceMatcher(None, hedef, norm(_yazi(x, y)).replace(' ', ''), autojunk=False).ratio()
+    tum = benz(ad[0][0], ad[-1][1]); en = (tum, 0)
+    for k in range(1, len(ad)):
+        r = benz(ad[k][0], ad[-1][1])
+        if r >= max(.8, en[0] - .03): en = (r, k)
+    if en[1] == 0: return a, b, ''
+    yeni_a = max(a, ad[en[1]][0] - .12)
+    return yeni_a, b, f'{a:.2f} yerine {yeni_a:.2f} (benzerlik {tum:.2f} -> {en[0]:.2f})'
 pos = 0; secim = []; rapor = []; RAPOR_G = []
 for k, (bid, c) in enumerate(S):
     es = eslesmeler(c, pos)
@@ -83,15 +112,45 @@ for k, (bid, c) in enumerate(S):
         else: gruplar.append([x])
     r, i, j = max(gruplar[-1], key=lambda x: (round(x[0], 2), -(x[2] - x[1])))
     a = max(sessizlik_once(W[i]['s']), W[i - 1]['e'] if i else 0); b = min(sessizlik_sonra(W[j - 1]['e'] - .05), W[j]['s'] if j < len(W) else 1e9)
+    a, b, not_ = son_okuma(a, b, c)
+    if not_: rapor.append(f'SON OKUMA {bid}: {not_}')
     if secim and secim[-1]['j'] == i and secim[-1]['b'] > a:      # bitişik cümleler: üst üste binmesin
         orta = (W[i - 1]['e'] + W[i]['s']) / 2; secim[-1]['b'] = orta; a = orta
     secim.append(dict(bid=bid, c=c, a=a, b=b, i=i, j=j, r=r)); pos = j
     atlanan = ' '.join(x['w'] for x in W[secim[-2]['j'] if len(secim) > 1 else 0:i])
+    if b - a > .55 * L + 1.8: rapor.append(f'UZUN! {bid} {b - a:.1f} sn / {L} kelime: içinde ikinci okuma olabilir')
     rapor.append(f"{bid} {a:7.2f}-{b:7.2f} benz {r:.2f} | {' '.join(x['w'] for x in W[i:j])}" + (f"\n      atlanan: {atlanan}" if atlanan else ''))
 # cümle içi temizlik: kelime olmayan ses parçaları (nefes, öksürük) ve 0,7 sn'den uzun duraklar
+RAPOR_A = []
+def adalar(a, b):
+    """a..b içindeki ses adaları: en az 0,12 sn sessizlikle ayrılmış SES çerçeve dizileri (saniye)."""
+    out = []; k = int(a * 100); n = min(_nf, int(b * 100)); bas = None; bos = 0
+    for q in range(k, n):
+        if SES[q]:
+            if bas is None: bas = q
+            bos = 0; son = q
+        elif bas is not None:
+            bos += 1
+            if bos >= 12: out.append((bas / 100, (son + 1) / 100)); bas = None
+    if bas is not None: out.append((bas / 100, (son + 1) / 100))
+    return out
+def kirinti(a, b):
+    """Kelime olmayan kısa ses kırıntıları ('he', kelime kuyruğu, dil şaklaması): kenarda 0,3 sn'den kısa ve
+    sessizlikle ayrılmış adalar; içeride 0,22 sn'den kısa ve iki yanı 0,2 sn sessiz adalar."""
+    ad = adalar(a, b); at = []
+    if len(ad) < 2: return at
+    for q, (x, y) in enumerate(ad):
+        once = x - ad[q - 1][1] if q else 9; sonra = ad[q + 1][0] - y if q + 1 < len(ad) else 9
+        kenar = q == 0 or q == len(ad) - 1
+        if (kenar and y - x < .3 and min(once, sonra) >= .12) or (y - x < .22 and once >= .2 and sonra >= .2):
+            at.append((x - .01, y + .01))
+    return at
 def parcala(a, b, i, j):
     a, b = kirp(a, b)
     parca = [[a, b]]
+    for g0, g1 in kirinti(a, b):
+        parca = [[x, y] for x, y in parca if y <= g0 or x >= g1] + [[x, g0] for x, y in parca if x < g0 < y] + [[g1, y] for x, y in parca if x < g1 < y]
+        RAPOR_A.append((round(g0, 2), round(g1, 2)))
     for g0, g1 in gurultu(a, b):                                   # nefes/öksürük: çıkar
         parca = [[x, y] for x, y in parca if y <= g0 or x >= g1] + [[x, g0] for x, y in parca if x < g0 < y] + [[g1, y] for x, y in parca if x < g1 < y]
         RAPOR_G.append((round(g0, 2), round(g1, 2)))
@@ -100,6 +159,15 @@ def parcala(a, b, i, j):
             orta = (s0 + e0) / 2; kes = (orta - (e0 - s0) / 2 + .22, orta + (e0 - s0) / 2 - .22)
             parca = [[x, y] for x, y in parca if y <= kes[0] or x >= kes[1]] + [[x, kes[0]] for x, y in parca if x < kes[0] < y] + [[kes[1], y] for x, y in parca if x < kes[1] < y]
     return sorted([x, y] for x, y in parca if y - x > .05)
+BIRLESEN = []
+# Aynı okumada art arda (arada gerçek durak olmadan) söylenmiş cümleleri bölme: araya sessizlik koymak tekleme yaratır.
+_bir = []
+for s_ in secim:
+    p_ = _bir[-1] if _bir else None
+    if p_ and p_['bid'] == s_['bid'] and -0.05 <= s_['a'] - p_['b'] < 0.25:
+        p_['b'] = s_['b']; p_['j'] = s_['j']; p_['c'] += ' ' + s_['c']; BIRLESEN.append(round(s_['a'], 2))
+    else: _bir.append(dict(s_))
+secim = _bir
 out = []; yeni = []; t = 0.0; onceki_blok = None; bloklar = {}
 def ekle(x):
     global t
@@ -123,5 +191,8 @@ yeni = [z[:4] for z in yeni]
 json.dump(yeni, open(os.path.join(os.path.dirname(src), f'w{ad}.json'), 'w'), ensure_ascii=False)
 vm = {bid_: dict(file=os.path.relpath(o, KOK), words=os.path.relpath(os.path.join(os.path.dirname(src), f'w{ad}.json'), KOK), a=round(max(0, a - .05), 3), b=round(b + .05, 3)) for bid_, (a, b) in bloklar.items()}
 json.dump(vm, open(os.path.join(KOK, 'voice_map.json'), 'w'), ensure_ascii=False, indent=1)
-open(os.path.join(KOK, 'kurgu_rapor.txt'), 'w').write('\n'.join(rapor) + '\nçıkarılan nefes/gürültü (ham kayıtta): ' + str(RAPOR_G) + '\n')
+open(os.path.join(KOK, 'kurgu_rapor.txt'), 'w').write('\n'.join(rapor) + '\nçıkarılan kırıntılar (ham kayıtta): ' + str(RAPOR_A) + '\nbirleştirilen bitişik cümleler (ham kayıtta): ' + str(BIRLESEN) + '\nçıkarılan nefes/gürültü (ham kayıtta): ' + str(RAPOR_G) + '\n')
 print('\n'.join(rapor)); print(o, round(len(y) / SR, 1), 'sn,', len(vm), 'blok')
+# son süpürme: kurgudan sonra kalan tek tük nefes/ağız seslerini sessize çevir
+subprocess.run([sys.executable, os.path.join(KOK, 'nefes.py'), o, o + '.n.wav', '--sil'], check=True, stdout=subprocess.DEVNULL)
+os.replace(o + '.n.wav', o)

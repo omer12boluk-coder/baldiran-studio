@@ -9,14 +9,14 @@ Gece saat üç. Tavana bakıyorsun: bütün bunların ne anlamı var?
 Emil Cioran bu soruyla seksen dört yıl yaşadı. Yıllarca uyuyamadı, doğmuş olmayı bir talihsizlik saydı, intihar fikrini övdü. Ve yaşamaya devam etti.
 
 00:00 Saat üç
-00:38 Mezarlıktaki çocuk
-01:41 Uykusuzluk
-03:19 Bir utanç
-04:02 Paris'te sonsuz öğrenci
-05:00 Doğmuş olmanın sakıncası
-05:46 İntihar fikri
-06:43 Son
-07:32 Gece saat üç
+00:36 Mezarlıktaki çocuk
+01:38 Uykusuzluk
+03:09 Bir utanç
+03:47 Paris'te sonsuz öğrenci
+04:37 Doğmuş olmanın sakıncası
+05:17 İntihar fikri
+06:09 Son
+06:56 Gece saat üç
 
 Arşiv görüntüleri ve Cioran'ın sesi: Apocalipsa după Cioran (Gabriel Liiceanu, 1990). Yorum ve eleştiri amacıyla kısa alıntılar.
 Tablolar (kamu malı): Fuseli, Kâbus (1781) · Goya, Aklın Uykusu Canavarlar Doğurur (1799) · Van Gogh, Yıldızlı Gece (1889) ve Gece Kafe Terası (1888) · Munch, Melankoli (1894) · C. D. Friedrich, Deniz Kıyısında Keşiş (1810), Meşelikteki Manastır (1810), Sisler Denizi Üzerindeki Gezgin (1818) · Böcklin, Ölüler Adası (1883) · Monet, İzlenim, Gün Doğumu (1872).

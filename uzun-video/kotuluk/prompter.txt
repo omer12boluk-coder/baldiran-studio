@@ -1,4 +1,4 @@
-BAZI İNSANLARI KÖTÜ YAPAN NE? / PROMPTER (v2, 18 Aralık: kayıtlara bölündü)
+BAZI İNSANLARI KÖTÜ YAPAN NE? / PROMPTER (v3, 18 Aralık: yeni açılış, kayıt 1A)
 Arkadaşına anlatır gibi, yavaş oku.
 Her satır sonunda kısa dur. Boş satırda biraz daha uzun dur.
 Takılırsan 1 saniye sus, o cümlenin başından yeniden oku.
@@ -18,29 +18,36 @@ OKUNUŞLAR
 - Light Yagami → Layt Yagami
 - Vaas → Vas
 - Paul Bloom → Pol Blum
+- Alexandre Cabanel → Aleksandr Kabanel
 
 
 
-=== KAYIT 1 · Açılış ve deprem ===
+=== KAYIT 1A · Yeni açılış (bunu yeniden kaydet) ===
 
-Bu bir iblis.
-Yüzyıllar önce,
-bir yazmanın sayfasına çizilmiş.
+Bu bir şeytan.
+Daha doğrusu,
+cennetten yeni kovulmuş bir melek.
 
-Boynuzları var, sivri kulakları var,
-ağzından bir diş sarkıyor.
+Fransız ressam Alexandre Cabanel,
+onu bin sekiz yüz kırk yedide resmetti.
 
-Ama yüzüne bakın.
-Korkmuş gibi.
-Elini kaldırmış,
-sanki yalvarıyor.
+Yüzünü kolunun arkasına saklamış.
+Gözleri öfkeyle bize bakıyor.
 
-Bu iblis kötü mü?
-[SUS 2 sn] İblisin yüzü ekranda kalır.
+Ama yakından bakın.
+Gözünde bir damla yaş var.
+
+Ağlayan bir şeytan.
+Bu şeytan kötü mü?
+[SUS 2 sn] Gözü ekranda kalır.
 
 Belki de değil.
 O zaman soralım:
 Birini gerçekten kötü yapan ne?
+[SUS 3 sn] Kayıt 1A bitti. Buradan sonrası kayıt 1'de var.
+
+=== KAYIT 1 · Deprem (kaydedildi) ===
+
 
 Önce en zor yerden başlayalım.
 
@@ -460,11 +467,11 @@ Ama aynı oda bize başka bir şey de gösteriyor.
 Hayır diyen biri,
 yanındakileri de durdurabiliyor.
 
-Yüzyıllar önce çizilmiş bu iblise dönelim.
-Korkmuş gibi bakıyor.
-Elini kaldırmış.
+Başta gördüğümüz o düşmüş meleğe dönelim.
+Öfkeyle bakıyor.
+Ama ağlıyor.
 
-Belki yalvarmıyordur.
+Belki öfkesi bize değildir.
 Belki bize bir şey gösteriyordur.
 
 Sen olsan,

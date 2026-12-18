@@ -9,7 +9,7 @@ while i < len(lines) and not lines[i].startswith('==='):
     head.append(lines[i]); i += 1
 secs = []
 for l in lines[i:]:
-    m = re.match(r'=== KAYIT (\d+) · (.*) ===', l)
+    m = re.match(r'=== KAYIT (\w+) · (.*) ===', l)
     if m: secs.append([m.group(1), m.group(2), []]); continue
     secs[-1][2].append(l)
 e = html.escape

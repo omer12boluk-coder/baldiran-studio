@@ -9,7 +9,7 @@ W, H, FPS = 1920, 1080, 24
 NAVY = (14, 18, 32); GOLD = (222, 178, 92); CREAM = (239, 230, 212); RED = (196, 40, 36); BLACK = (6, 7, 12)
 
 # --- kayıttan atılan tekrarlar (orijinal saniye) ---
-CUTS = [(30.7, 35.1), (65.2, 69.8), (78.3, 86.3), (99.6, 110.7)]
+CUTS = [(0.0, 27.9), (30.7, 35.1), (65.2, 69.8), (78.3, 86.3), (99.6, 110.7)]
 END = 135.0
 def to_orig(tn):
     t = tn
@@ -73,7 +73,12 @@ def cam(keys, t):
 IBK = [(0, .5, .5, .62), (1.5, .5, .5, .64), (4.0, .3, .14, 1.15), (6.6, .32, .15, 1.2), (8.0, .44, .24, 1.4),
        (12.2, .44, .25, 1.45), (13.8, .35, .18, 1.6), (16.2, .36, .18, 1.65), (17.6, .82, .3, 1.3),
        (19.4, .83, .31, 1.33), (21.0, .55, .32, .92), (30.7, .5, .4, .8)]
-def iblis_frame(t, keys=IBK, dark=0.0):
+CAB = Image.open(os.path.join(B, 'cabanel.jpg')).convert('RGB')
+CAB = CAB.resize((2800, round(2800 * CAB.height / CAB.width)), Image.LANCZOS)
+CABBG = Image.blend(CAB.resize((W, H)).filter(ImageFilter.GaussianBlur(40)), Image.new('RGB', (W, H), NAVY), 0.6)
+CABK = [(27.9, .47, .36, 1.2), (30.7, .45, .34, 1.35)]
+def iblis_frame(t, keys=IBK, dark=0.0, IB=IB, IBBG=IBBG):
+    IBW, IBH = IB.size
     cx, cy, s = cam(keys, t)
     img = IBBG.copy()
     cw, ch = W / s, H / s
@@ -205,15 +210,14 @@ def frame(tn, i):
     d = ImageDraw.Draw(img)
     if t < 30.7:  # A-B: iblis
         dark = 0.55 * ss((t - 24.0) / 1.2)
-        img = iblis_frame(t, dark=dark)
+        img = iblis_frame(t, CABK, dark=0.5, IB=CAB, IBBG=CABBG)
         apply_vig(img, 0.6)
-        text(img, 'KÖTÜ MÜ?', (1380, 820), F('pm.ttf', 170), RED, alpha=fade(t, 20.1, 0.25) * (1 - fade(t, 23.6, 0.5)))
-        a = fade(t, 27.0, 0.5)
+        a = fade(t, 28.1, 0.4)
         if a > 0:
-            text(img, 'BAZI İNSANLARI', (960, 420), F(ANT, 120), CREAM, alpha=a)
-            text(img, 'KÖTÜ', (960, 590), F('pm.ttf', 230), RED, alpha=fade(t, 28.2, 0.3))
-            text(img, 'YAPAN NE?', (960, 760), F(ANT, 120), CREAM, alpha=fade(t, 29.0, 0.3))
-        if t < 0.6: img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, ss(t / 0.6))
+            text(img, 'BAZI İNSANLARI', (1420, 400), F(ANT, 120), CREAM, alpha=a)
+            text(img, 'KÖTÜ', (1420, 570), F('pm.ttf', 230), RED, alpha=fade(t, 28.9, 0.25))
+            text(img, 'YAPAN NE?', (1420, 740), F(ANT, 120), CREAM, alpha=fade(t, 29.4, 0.3))
+        if t < 28.5: img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, ss((t - 27.9) / 0.6))
     elif t < 38.6:  # "önce en zor yerden"
         a = 1 - fade(t, 37.6, 0.6)
         text(img, 'önce en zor yerden', (960, 540), F(CARI, 64), (170, 165, 150), alpha=fade(t, 35.6, 0.6) * a)
@@ -222,7 +226,6 @@ def frame(tn, i):
             img = clipf('A_uydu', t - 38.8, 0.45)
             text(img, '6 ŞUBAT 2023', (960, 540), F(ANT, 130), CREAM, alpha=fade(t, 38.9, 0.3))
         elif t < 43.6:
-            img = clipf('B_gece', t - 39.5, 0.35)
             text(img, '04:17', (960, 500), F(ANT, 200), CREAM, alpha=fade(t, 41.0, 0.15))
             text(img, 'gece', (960, 650), F(CARI, 60), (210, 205, 190), alpha=fade(t, 41.3, 0.3))
         elif t < 45.7:
@@ -240,7 +243,8 @@ def frame(tn, i):
             img.alpha_composite(lay)
             text(img, '6 ŞUBAT 2023 · 04:17', (960 + ox, 130 + oy), F(ANT, 70), CREAM)
         else:
-            img = clipf('D_genis' if t < 48.3 else 'C_enkaz_gece', t - (43.5 if t < 48.3 else 47.3), 0.55 if t < 48.3 else 0.45)
+            img = clipf('D_genis', t - 43.5, 0.55) if t < 48.3 else img
+            if t >= 48.3: img = Image.blend(clipf('D_genis', 4.8, 0.55), img, fade(t, 48.3, 1.2))
             u = eout((t - 45.7) / 2.4); n = int(50000 * u) // 10 * 10
             text(img, f'{n:,}'.replace(',', '.') + ('+' if u > 0.99 else ''), (960, 480), F(ANT, 230), CREAM, alpha=fade(t, 45.7, 0.2))
             text(img, 'hayatını kaybetti', (960, 640), F(CARI, 56), (220, 215, 200), alpha=fade(t, 47.2, 0.5))
@@ -253,7 +257,7 @@ def frame(tn, i):
             img = clipf('E_kepce', t - 52.4, 0.45)
             text(img, 'Kimse depreme kötü demiyor.', (960, 540), F(CAR, 72), CREAM, alpha=fade(t, 55.0, 0.4))
         else:
-            img = clipf('B_gece', t - 57.7, 0.72)
+            seismo(ImageDraw.Draw(img), t, 220, 120, 1800, 150, 2, (120, 110, 100, 255), 4, 0.15)
             lines = [(58.6, 'Bizi seçmedi.'), (60.3, 'Bize kızmadı.'), (61.9, 'Acı çekmemizi istemedi.'), (63.8, 'Sadece oldu.')]
             for k, (a, s) in enumerate(lines):
                 text(img, s, (560, 380 + k * 105), F(CAR if k < 3 else ANT, 72 if k < 3 else 82), GOLD if k == 3 else CREAM, anchor='lm', alpha=fade(t, a, 0.3))
@@ -270,7 +274,7 @@ def frame(tn, i):
         text(img, 'KÖTÜ', (1530, y + 10), F('pm.ttf', 170), RED, alpha=fade(t, 76.8, 0.2))
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 69.9, 0.3) * (1 - fade(t, 77.9, 0.35)))
     elif t < 91.2:  # G: gerçek yıkım
-        img = clipf('F_araba' if t < 90.3 else 'D_genis', t - (86.3 if t < 90.3 else 83.3), 0.3)
+        img = clipf('F_araba', (t - 86.3) * 0.8, 0.3)
         text(img, 'Ama bir dakika.', (960, 140), F(CARI, 60), (220, 215, 200), alpha=fade(t, 86.4, 0.3) * (1 - fade(t, 88.6, 0.3)))
         text(img, 'O gece yıkılan binaların bir kısmı', (960, 960), F(CAR, 52), CREAM, alpha=fade(t, 89.3, 0.3))
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 86.3, 0.35))
@@ -307,12 +311,12 @@ def frame(tn, i):
     elif t < 130.0:  # J: soruşturma dosyası
         z = 0.78 + 0.08 * ss((t - 116) / 14) + 0.08 * ss((t - 126.6) / 2.5)
         p = PAPER.copy(); dp = ImageDraw.Draw(p)
-        dp.text((110, 130), 'SORUŞTURMA', font=F(ANT, 110), fill=(60, 50, 40))
-        dp.text((110, 280), 'Kahramanmaraş merkezli depremler · müteahhit ifadeleri', font=F(FIR, 34), fill=(90, 80, 70))
+        dp.text((110, 110), 'SORUŞTURMA', font=F(ANT, 110), fill=(60, 50, 40))
+        dp.text((110, 330), 'Kahramanmaraş merkezli depremler · müteahhit ifadeleri', font=F(FIR, 34), fill=(90, 80, 70))
         if t > 117.0:
             sw = Image.new('RGBA', p.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sw)
-            ds.text((730, 170), 'DOSYA', font=F(ANT, 80), fill=RED + (int(200 * fade(t, 117.0, 0.15)),))
-            p.paste(sw.rotate(12, center=(820, 220)), (0, 0), sw.rotate(12, center=(820, 220)))
+            ds.text((770, 130), 'DOSYA', font=F(ANT, 64), fill=RED + (int(200 * fade(t, 117.0, 0.15)),))
+            p.paste(sw.rotate(10, center=(850, 170)), (0, 0), sw.rotate(10, center=(850, 170)))
         q1, q2 = 'Ben projeye uygun yaptım.', 'Denetim de onayladı.'
         n1 = int(len(q1) * cl((t - 122.8) / 1.8)); n2 = int(len(q2) * cl((t - 125.3) / 1.2))
         bx = Image.new('RGBA', p.size, (0, 0, 0, 0)); db = ImageDraw.Draw(bx)

@@ -9,6 +9,7 @@ def tn(o): return o - sum(b - a for a, b in k1.CUTS if o >= b)
 keep, s = [], 0.0
 for a, b in k1.CUTS: keep.append((s, a)); s = b
 keep.append((s, k1.END))
+keep = [(a, b) for a, b in keep if b - a > 0.1]
 flt = ''.join(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={b-a-0.04}:d=0.04[s{i}];" for i, (a, b) in enumerate(keep))
 flt += ''.join(f'[s{i}]' for i in range(len(keep))) + f'concat=n={len(keep)}:v=0:a=1,highpass=f=90,equalizer=f=220:t=q:w=1.0:g=-3,equalizer=f=3200:t=q:w=1.2:g=3,lowpass=f=14000,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=11[v]'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-filter_complex', flt, '-map', '[v]', '-ar', str(SR), '-ac', '1', os.path.join(B, 'k1_voice.wav')], check=True)
@@ -22,7 +23,7 @@ def env(a, b, fi=2.0, fo=2.0):
 def load(path, mono=True):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     return np.frombuffer(r, np.int16).astype(float) / 32768
-mu = load(os.path.join(B, 'muzik.mp3'))[:N]; mu = np.pad(mu, (0, N - len(mu)))
+mu = load(os.path.join(B, 'gnossienne1.mp3'))[:N]; mu = np.pad(mu, (0, N - len(mu)))
 mu /= np.sqrt(np.mean(mu[:SR * 60] ** 2)) + 1e-9
 vo = load(os.path.join(B, 'k1_voice.wav')); vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
 K = int(0.3 * SR)
@@ -33,12 +34,18 @@ m = mu * 0.028 * duck * (env(0, tn(44.0), 1.5, 0.6) + env(tn(52.6), k1.DUR, 2.5,
 br = np.cumsum(rng.normal(0, 1, N)); cs = np.concatenate([[0], np.cumsum(br)]); K = 4801; ma = (cs[K:] - cs[:-K]) / K; br = br[K // 2:K // 2 + len(ma)] - ma; br = np.pad(br, (0, N - len(br))); br /= np.abs(br).max()
 rum = br * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 3.1 * t))) * env(tn(43.9), tn(48.2), 0.4, 2.2) * 0.55
 m += rum
+def scratch(at, g):  # kalemle hızlı üstü çizme: iki kısa, parlak sürtünme
+    for k, (st, L) in enumerate([(0, 0.13), (0.16, 0.18)]):
+        i = int((at + st) * SR); n = int(L * SR); tt = np.arange(n) / SR
+        x = rng.normal(0, 1, n); x = np.diff(np.concatenate([[0], x]))  # tiz gürültü
+        x *= np.sin(np.pi * tt / L) ** 0.6 * (0.6 + 0.4 * np.sin(2 * np.pi * 90 * tt))
+        m[i:i + n] += x[:len(m) - i] * g * 0.5
 def boom(at, g):
     i = int(at * SR); L = int(2.2 * SR); tt = np.arange(L) / SR
     x = np.sin(2 * np.pi * (48 + 60 * np.exp(-tt * 18)) * tt) * np.exp(-tt * 2.6)
     x += rng.normal(0, 1, L) * np.exp(-tt * 30) * 0.3
     m[i:i + L] += x[:len(m) - i] * g
-boom(tn(20.1), 0.25); boom(tn(28.2), 0.35); boom(tn(72.1), 0.25); boom(tn(96.3), 0.55); boom(tn(117.0), 0.2)
+boom(tn(28.9), 0.3); scratch(tn(72.1), 0.35); boom(tn(96.3), 0.55); boom(tn(117.0), 0.2)
 def amb(name, at_orig, off, dur, g, fi=0.5, fo=1.0):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(off), '-t', str(dur), '-i', os.path.join(B, 'klip', name + '.mp4'), '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     x = np.frombuffer(r, np.int16).astype(float) / 32768

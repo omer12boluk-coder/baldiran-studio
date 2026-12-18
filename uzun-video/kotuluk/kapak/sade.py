@@ -1,5 +1,5 @@
 # Kötülük kapağı, Ömer'in istediği hâl (18 Ara): iblis minyatürü olduğu gibi, yazısız.
-# Sadece temizlenir (filigran, sol çerçeve çizgisi, sağ üstteki komşu figür parçası) ve parşömen yanlara uzatılarak 1280x720 yapılır.
+# Sadece temizlenir (filigran, sağ üstteki komşu figür parçası; sol çerçeve çizgisi kadraj dışına alınır) ve parşömen yanlara uzatılarak 1280x720 yapılır.
 # Uzatılan parşömen, minyatürün kendi parşömen renginden (satır satır) üretilir; desen tekrarı yok.
 # Kaynak: Seyyid Muhammed es-Suûdî, Matâliü's-Saâde (1582), kamu malı. Çalıştırma: python3 sade.py <kaynak.png> <çıkış.jpg>
 import sys
@@ -8,16 +8,18 @@ from scipy import ndimage as nd
 from PIL import Image, ImageFilter
 SRC, OUT = sys.argv[1], sys.argv[2]
 W, H = 1280, 720
-src = Image.open(SRC).convert('RGB'); a = np.array(src).astype(float); sh, sw = a.shape[:2]
+src = Image.open(SRC).convert('RGB')
+# sol çerçeve çizgisi yalnız ilk 12 piksel; iblisin sırtı ve şalvarı o çizgiye kadar uzanıyor, ona dokunulmaz
+src = src.crop((12, 0, src.width, src.height)); a = np.array(src).astype(float); sh, sw = a.shape[:2]
 R, G, B = a[..., 0], a[..., 1], a[..., 2]
 # figür maskesi (iblis): pembe, mavi, altın ve koyu çizgiler; parşömen dışarıda kalır
 fig = (R - G > 55) | (B - R > 8) | ((G - B > 55) & (R < 205)) | ((R + G + B) < 330)
-fig[:, :28] = False; fig[575:, 330:] = False; fig[:70, 415:] = False
+fig[575:, 318:] = False; fig[:70, 403:] = False
 fig = nd.binary_closing(fig, iterations=3); fig = nd.binary_fill_holes(fig)
 lab, n = nd.label(fig); fig = lab == (np.argmax(nd.sum(fig, lab, range(1, n + 1))) + 1)
 fig = nd.binary_dilation(fig, iterations=6)
 parsomen = ~fig
-parsomen[:, :28] = False; parsomen[575:, 330:] = False; parsomen[:70, 415:] = False   # temizlenecek yerler örnek olmasın
+parsomen[:, :6] = False; parsomen[575:, 318:] = False; parsomen[:70, 403:] = False   # temizlenecek yerler örnek olmasın
 
 # satır başına parşömen rengi (yumuşatılmış)
 satir = np.zeros((sh, 3))
@@ -39,7 +41,7 @@ def parsomen_dokusu(w, h, seed=1):
 
 # temizlik: filigran, sol çerçeve, sağ üst parça -> üretilmiş parşömen
 temiz = parsomen_dokusu(sw, sh, seed=7)
-sil = np.zeros((sh, sw), bool); sil[:, :28] = True; sil[575:, 330:] = True; sil[:70, 415:] = True
+sil = np.zeros((sh, sw), bool); sil[575:, 318:] = True; sil[:70, 403:] = True
 sil &= ~nd.binary_erosion(fig, iterations=6)          # figüre dokunma
 yum = nd.gaussian_filter(sil.astype(float), 4)
 a2 = a * (1 - yum[..., None]) + temiz * yum[..., None]
@@ -48,10 +50,10 @@ a2 = a * (1 - yum[..., None]) + temiz * yum[..., None]
 s = H / sh; fw = int(round(sw * s))
 figim = Image.fromarray(a2.astype('uint8')).resize((fw, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 40, 2))
 can = parsomen_dokusu(W, H, seed=3)
-x0 = (W - fw) // 2 + 110
+x0 = 0   # figür sola dayalı: kaynaktaki çerçeve kesiği kapağın kenarına denk gelir, boşluk sağda
 al = np.ones((H, fw)); r = 70
 ramp = np.linspace(0, 1, r) ** 1.2
-al[:, :r] *= ramp; al[:, -r:] *= ramp[::-1]
+al[:, -r:] *= ramp[::-1]   # yalnız sağ kenar parşömene erir
 fm = np.array(Image.fromarray(fig.astype('uint8') * 255).resize((fw, H))) > 127   # figürün kendisi hiç solmasın
 al = np.maximum(al, nd.gaussian_filter(fm.astype(float), 3))
 reg = can[:, x0:x0 + fw]

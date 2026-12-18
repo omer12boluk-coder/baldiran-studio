@@ -23,7 +23,7 @@ def env(a, b, fi=2.0, fo=2.0):
 def load(path, mono=True):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     return np.frombuffer(r, np.int16).astype(float) / 32768
-mu = load(os.path.join(B, 'gnossienne1.mp3'))[:N]; mu = np.pad(mu, (0, N - len(mu)))
+mu = load(os.path.join(B, 'gymnopedie1.mp3'))[:N]; mu = np.pad(mu, (0, N - len(mu)))
 mu /= np.sqrt(np.mean(mu[:SR * 60] ** 2)) + 1e-9
 vo = load(os.path.join(B, 'k1_voice.wav')); vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
 K = int(0.3 * SR)
@@ -45,7 +45,7 @@ def boom(at, g):
     x = np.sin(2 * np.pi * (48 + 60 * np.exp(-tt * 18)) * tt) * np.exp(-tt * 2.6)
     x += rng.normal(0, 1, L) * np.exp(-tt * 30) * 0.3
     m[i:i + L] += x[:len(m) - i] * g
-boom(tn(28.9), 0.3); scratch(tn(72.1), 0.35); boom(tn(96.3), 0.55); boom(tn(117.0), 0.2)
+scratch(tn(72.1), 0.35)
 def amb(name, at_orig, off, dur, g, fi=0.5, fo=1.0):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(off), '-t', str(dur), '-i', os.path.join(B, 'klip', name + '.mp4'), '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     x = np.frombuffer(r, np.int16).astype(float) / 32768

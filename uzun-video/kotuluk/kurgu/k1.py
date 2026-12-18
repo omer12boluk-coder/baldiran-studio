@@ -289,8 +289,11 @@ def frame(tn, i):
         if t > 93.8:
             text(img, 'DEPREM', (360, 200), F(ANT, 80), (150, 145, 135), alpha=fade(t, 93.9, 0.3))
             text(img, 'kötü değil', (360, 290), F(CARI, 56), (150, 145, 135), alpha=fade(t, 94.6, 0.3))
-        if t > 96.2:
-            stamp(img, t, 96.3, 'BİLE BİLE', (960, 520), 170, -7)
+        if t > 96.0:  # bina geri çekilir, kelime yavaşça belirir (damga yok)
+            k = fade(t, 96.0, 0.8)
+            img = Image.blend(img, Image.new('RGBA', (W, H), BLACK + (255,)), 0.7 * k)
+            a = fade(t, 96.3, 0.9); sc = 1.08 - 0.08 * eout((t - 96.3) / 2.5)
+            text(img, 'bile bile', (960, 540), F(CARI, int(150 * sc)), (225, 70, 60), alpha=a)
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 91.2, 0.2) * (1 - fade(t, 99.2, 0.4)))
     elif t < 115.9:  # I: doğadan insana
         dl = ImageDraw.Draw(img)

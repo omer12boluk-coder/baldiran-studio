@@ -1,5 +1,7 @@
 # Cioran — yayın bilgileri
 
+**Durum (18 Ara 2026):** Gizli yüklendi, https://www.youtube.com/watch?v=-u8A0l-uamE (vidIQ postId 0d94f7ee-bfd6-471f-b11e-93a324c2799a). Kapak: montaj/out/kapak-final.jpg (kapak2.py, kare 2100). Telif kontrolü bekleniyor; herkese açık için Ömer onayı gerekli.
+
 **Başlık:** İntiharı Övdü, Seksen Dört Yaşına Kadar Yaşadı: Emil Cioran
 (yedek: Dünyanın En Karamsar Adamı Neden Yaşamaya Devam Etti? | Emil Cioran)
 

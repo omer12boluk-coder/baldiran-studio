@@ -1,7 +1,10 @@
-BAZI İNSANLARI KÖTÜ YAPAN NE? / PROMPTER (v1, 18 Aralık)
+BAZI İNSANLARI KÖTÜ YAPAN NE? / PROMPTER (v2, 18 Aralık: kayıtlara bölündü)
 Arkadaşına anlatır gibi, yavaş oku.
 Her satır sonunda kısa dur. Boş satırda biraz daha uzun dur.
 Takılırsan 1 saniye sus, o cümlenin başından yeniden oku.
+Her KAYIT ayrı bir ses dosyası: kayit-1, kayit-2... Aralarda istediğin kadar ara ver.
+Her kaydın başında 3 saniye hiç konuşma (oda sesi lazım).
+[SUS] gördüğün yerde sus, sayarak bekle. [KLİP] gördüğün yerde sen susarsın, videoda o kişi konuşur; sen klipten sonraki satırdan devam edersin.
 
 OKUNUŞLAR
 - Robespierre → Robespiyer
@@ -17,6 +20,9 @@ OKUNUŞLAR
 - Paul Bloom → Pol Blum
 
 
+
+=== KAYIT 1 · Açılış ve deprem ===
+
 Bu bir iblis.
 Yüzyıllar önce,
 bir yazmanın sayfasına çizilmiş.
@@ -30,6 +36,7 @@ Elini kaldırmış,
 sanki yalvarıyor.
 
 Bu iblis kötü mü?
+[SUS 2 sn] İblisin yüzü ekranda kalır.
 
 Belki de değil.
 O zaman soralım:
@@ -41,6 +48,7 @@ Altı Şubat iki bin yirmi üç.
 Gece dördü on yedi geçe.
 Kahramanmaraş'ta yer sarsıldı.
 Elli binden fazla insan hayatını kaybetti.
+[SUS 3 sn] Deprem görüntüleri, müzik yok.
 
 Bundan büyük bir acı düşünmek zor.
 Ama kimse depreme kötü demiyor.
@@ -60,6 +68,7 @@ kurallara uyulmadan yapılmıştı.
 
 Deprem kötü değil.
 Peki o binayı bile bile çürük yapan?
+[SUS 1 sn]
 
 Kötülük tam burada,
 doğadan çıkıp insanın içine giriyor.
@@ -74,6 +83,9 @@ Bu cümleyi aklınızda tutun.
 Videonun sonunda,
 çok daha karanlık bir salonda,
 tekrar duyacağız.
+
+
+=== KAYIT 2 · Sadizm ===
 
 Ama bilmek de tek başına yetmiyor.
 
@@ -106,7 +118,7 @@ Başkasının acısını izlemekten zevk alan birini.
 
 Kara Şövalye'de Alfred,
 Joker için şöyle der:
-"Bazı insanlar sadece dünyanın yanışını izlemek ister."
+[KLİP] Alfred · Kara Şövalye (2008) | Some men just want to watch the world burn. | Bazı insanlar sadece dünyanın yanışını izlemek ister. | ~4 sn
 
 Para istemiyor.
 Güç istemiyor.
@@ -140,6 +152,9 @@ Seri katillerde değil,
 sıradan insanlarda.
 
 Ama tek yüzü bu mu?
+
+
+=== KAYIT 3 · Empati ===
 
 Joker'in de Voyvoda'nın da ortak bir eksiği var:
 Karşısındakinin acısını hissetmiyorlar.
@@ -180,6 +195,9 @@ bize haklı görünmeye başlıyor.
 Yani empatisi olmayanlar kötülük yapabiliyor.
 Ama empatisi olanlar da.
 
+
+=== KAYIT 4 · İyilik adına ===
+
 Seçime bakınca işler daha da karışıyor.
 
 Death Note'ta Light Yagami,
@@ -194,6 +212,7 @@ Suçun olmadığı bir dünya istiyor.
 Ama defterdeki isimler çoğaldıkça,
 kimin yaşayacağına kendisi karar vermeye başlıyor.
 Sonunda kendini yeni dünyanın tanrısı ilan ediyor.
+[KLİP] Light Yagami · Death Note, 1. bölüm (2006) | Shin sekai no kami to naru. | Yeni dünyanın tanrısı olacağım. | ~4 sn
 
 Tarihte bunun gerçeği de var.
 
@@ -201,6 +220,7 @@ Fransız Devrimi'nin liderlerinden Robespierre,
 Bin yedi yüz doksan dörtte meclis kürsüsünde şöyle dedi:
 "Terör, hızlı, sert ve esnemez adaletten başka bir şey değildir.
 O hâlde erdemden doğar."
+[SUS 2 sn] Giyotin sesi.
 
 Erdem adına giyotin çalıştı.
 Resmi kayıtlara göre,
@@ -220,6 +240,9 @@ Demek ki iyi niyet de kurtarmıyor.
 Kendini haklı sanmak,
 kötülüğün en iyi kılığı olabilir.
 
+
+=== KAYIT 5 · Sebepsiz zulüm ===
+
 Peki ya hiç bahanesi olmayan?
 
 Roma imparatoru Caligula.
@@ -230,6 +253,7 @@ cellatlarına şöyle emir verirdi:
 Bir gün de kalabalığa kızıp,
 şöyle dediği anlatılır:
 "Keşke Roma halkının tek bir boynu olsaydı."
+[SUS 1 sn]
 
 Bugün tarihçiler,
 bu hikâyelerin bir kısmının abartıldığını düşünüyor.
@@ -239,8 +263,9 @@ Sınırsız güç,
 ve o gücü acı vermek için kullanmak.
 
 Far Cry Üç oyunundaki Vaas'ı hatırlayın.
-Esirine deliliğin tanımını anlatırken,
-asıl korkunç olan sözleri değil.
+Esirine deliliğin tanımını anlatıyor.
+[KLİP] Vaas · Far Cry 3 (2012) | Did I ever tell you what the definition of insanity is? Insanity is doing the exact same thing over and over again, expecting things to change. | Sana hiç deliliğin tanımını söyledim mi? Delilik, aynı şeyi tekrar tekrar yapıp bir şeylerin değişmesini beklemektir. | ~20 sn
+Asıl korkunç olan sözleri değil.
 Onu hiçbir şeyin durdurmayacağını bilmesi.
 
 Bahanesi yok.
@@ -252,6 +277,9 @@ Ve içimiz biraz rahatlar.
 
 Çünkü kötülük böyle bir şeyse,
 bizden çok uzakta demektir.
+
+
+=== KAYIT 6 · İblis, Avgustinus, Niçe ===
 
 Saf kötülüğün en eski adı da belli:
 İblis.
@@ -316,6 +344,9 @@ Ama bir şeyi gösteriyor:
 Kötü kelimesi neredeyse hep dışarıdan söylenir.
 Hep başkası içindir.
 
+
+=== KAYIT 7 · Eichmann ===
+
 Peki ya içeriden bakarsak?
 
 Bin dokuz yüz altmış bir, Kudüs.
@@ -358,6 +389,9 @@ En büyük kötülükleri her zaman canavarlar yapmıyor.
 Düşünmeyi bırakan,
 sıradan insanlar yapıyor.
 
+
+=== KAYIT 8 · Milgram ve kapanış ===
+
 Aynı yıl Amerika'da,
 Yale Üniversitesi'nde,
 psikolog Stanley Milgram bir deney yaptı.
@@ -376,11 +410,12 @@ Ama gönüllüler bunu bilmiyordu.
 
 Beyaz önlüklü bir adam,
 sadece şunu söylüyordu:
-"Devam etmeniz gerekiyor."
+[KLİP] Deneyci · Milgram'ın Obedience filmi (1962), arşiv | The experiment requires that you continue. | Deney, devam etmenizi gerektiriyor. | ~5 sn
 
 Gönüllülerin üçte ikiye yakını,
 en sona kadar gitti.
 Dört yüz elli volta kadar.
+[SUS 2 sn]
 
 Onlar sadist değildi.
 Psikopat değildi.
@@ -434,3 +469,4 @@ Belki bize bir şey gösteriyordur.
 
 Sen olsan,
 o düğmeye basar mıydın?
+[SUS 5 sn] Kayıt bitti. Ekran kararır.

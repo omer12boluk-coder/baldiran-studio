@@ -23,8 +23,6 @@ Tablolar (kamu malı): Fuseli, Kâbus (1781) · Goya, Aklın Uykusu Canavarlar D
 Kaynaklar: Cioran, Umutsuzluğun Doruklarında (1934), Çürümenin Kitabı (1949), Acılık Tasımları (1952), Doğmuş Olmanın Sakıncası (1973); Liiceanu ile 1990 söyleşisi.
 Müzik: Erik Satie, Gnossienne no. 1 · Chopin, Prelüd op. 28 no. 4 · Agnus Dei Ethereal (Patrick Jordan Patrikios) · Porgi Amor (half.cool).
 
-Kendini çok kötü hissediyorsan yalnız kalma; güvendiğin biriyle konuş.
-
 #Cioran #felsefe #karamsarlık #varoluşçuluk #uykusuzluk #Baldıran
 
 **Etiketler:** emil cioran, cioran, cioran felsefesi, karamsarlık, nihilizm, doğmuş olmanın sakıncası, çürümenin kitabı, umutsuzluğun doruklarında, varoluş, felsefe, uykusuzluk

@@ -10,7 +10,7 @@ bg=redbg(); dr=ImageDraw.Draw(bg)
 dr.text((W//2,30),'KÖTÜ',font=font(400),fill=(14,6,6),anchor='mt')
 bb=dr.textbbox((W//2,30),'KÖTÜ',font=font(400),anchor='mt'); print('yazi',bb)
 d=dem.resize((int(dem.width*500/dem.height),500),Image.LANCZOS)
-a=np.array(d); fade=np.clip(np.arange(d.width)/70,0,1); a[...,3]=(a[...,3]*fade[None,:]).astype(np.uint8); d=Image.fromarray(a)
+a=np.array(d); fade=np.ones(d.width); a[...,3]=(a[...,3]*fade[None,:]).astype(np.uint8); d=Image.fromarray(a)
 x=W//2-int(d.width*0.45); y=H-d.height+10
 bg.alpha_composite(shadow(d,blur=25,a=240),(x+14,y+10)); bg.paste(d,(x,y),d)
 bg=vignette(bg,0.9); bg.convert('RGB').save('B6.jpg',quality=92)

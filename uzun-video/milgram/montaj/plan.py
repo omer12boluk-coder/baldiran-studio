@@ -58,29 +58,48 @@ BOLUMKARE = {2: ('ob', '0:16'), 3: ('ob', '12:20'), 4: ('ob', '43:05'), 5: ('eic
 ORT = '— Obedience, 1962'
 
 L = {
- 'M01': [V('ob', '3:01', z0=1.0, z1=1.12),
-         V('ob', '3:31', ov=[tag('BİR YABANCI', .62, .2, 'tanımıyorsun', 2)]),
-         V('ex', '7:44', z0=1.05, z1=1.15),
-         V('ob', '6:01', z0=1.0, z1=1.1),
-         V('ob', '1:02', ov=[tag('BEYAZ ÖNLÜK', .3, .2, 'beyaz', -3)])],
+ 'M01': [V('ob', '3:01', z0=1.0, z1=1.12, son='onu'),
+         V('ob', '3:31', ov=[tag('BİR YABANCI', .62, .2, 'tanımıyorsun', 2)], son='önünde'),
+         V('ex', '7:47.6', son='var>'),                     # "bir düğme var": düğmeler, el yok
+         V('ex', '7:34.75', son='ve'),                      # "her bastığında": basıyor, lamba yanıyor, yüzü
+         V('ob', '6:01', z0=1.0, z1=1.1, son='yanında'),
+         V('ob', '1:02', ov=[tag('BEYAZ ÖNLÜK', .3, .2, 'beyaz', -3)], son='sen'),
+         V('ex', '7:50.45')],                               # dönüp bakıyor -> deneyci masada
  'O1': [V('ob', '19:51.9', z0=1.05, z1=1.12)],
  'M02': [K('soru', metin='BASAR MIYDIN?', alt='Dürüst ol.')],
  'M03': [V('ob', '43:01', son='bin'), V('ob', '0:16', ov=[tag('1961 · YALE ÜNİVERSİTESİ', .5, .82, 'bin', -2)], son='ve'),
          V('ob', '22:16', son='hazırlarken'), V('ob', '34:50'), V('ob', '36:46', son='fark'), V('ob', '28:31', son='videonun'),
          V('ob', '25:46', z0=1.0, z1=1.08, ov=[title('BAŞKA SEÇENEĞİN YOK', 'Milgram deneyi', 150)])],
  'M04': [V('ob', '0:20', son='hafıza'), K('ilan', son='ilanı'), S('milgram', .5, .3, 1.0, 1.06, fit=True, ov=[plate('STANLEY MILGRAM', 'Yale Üniversitesi · psikolog')])],
- 'M05': [V('ob', '0:31'), V('ex', '2:02'), V('ob', '1:16', ov=[tag('DENEYCİ', .3, .2, 'gri', -3)]), V('ob', '0:46', ov=[tag('ÖBÜR GÖNÜLLÜ', .62, .22, 'yanında', 3)])],
- 'M06': [V('ob', '2:16'), K('kura', t_ac='öğretmen#2', t_ikinci=999, son='yan'), V('ob', '3:16'), V('ob', '4:01'), V('ex', '2:42')],
- 'M07': [V('ob', '6:02', son='otuz'), K('panel', son='düğmelerin', odak=False), V('ob', '7:01', son='hafif'), K('panel', w=3, gruplar=[('hafif', 'HAFİF ŞOK'), ('güçlü', 'GÜÇLÜ ŞOK'), ('tehlike', 'TEHLİKE: AĞIR ŞOK'), ('üç', 'XXX')], odak=False)],
- 'M08': [V('ob', '9:01'), V('ob', '6:16', ov=[tag('ÖRNEK ŞOK', .62, .2, 'örnek', 3)]), K('panel', olaylar=[('kırk', 45)])],
+ 'M05': [V('ob', '0:31', son='laboratuvara'),
+         V('ex', '0:58.5', ov=[tag('SEN', .7, .14, 'laboratuvara', 3)], son='deneyi'),       # deneyci karşılıyor
+         V('ex', '1:46', ov=[tag('DENEYCİ', .2, .16, 'deneyi', -3)], son='yanında'),
+         V('ex', '2:00', ov=[tag('ÖBÜR GÖNÜLLÜ', .66, .2, 'yanında', 3)])],
+ 'M06': [V('ex', '1:50', z0=1.0, z1=1.06, son='öğrenmeye'),   # deneyci anlatıyor (geniş)
+         V('ex', '2:06', fx=.3, fy=.42, z0=1.3, z1=1.38, son='kurayla'),   # deneyciye yakın
+         V('ex', '1:10.6', son='sen'),                      # kura kâğıtları dağıtılıyor
+         V('ex', '1:15.2', son='öğretmen#2-0.3'),           # "kâğıdını açıyorsun": kâğıtlar açılıyor
+         K('kura', t_ac='öğretmen#2', t_ikinci=999, son='yan'),
+         V('ex', '2:19.6', son='bir'),                      # öğrenci yan odaya
+         V('ex', '2:56', son='bileğine'),                   # sandalyeye bağlanıyor
+         V('ex', '4:01')],                                  # elektrot
+ 'M07': [V('ex', '4:54', son='otuz'), K('panel', son='düğmelerin', odak=False), V('ob', '7:01', son='hafif'), K('panel', w=3, gruplar=[('hafif', 'HAFİF ŞOK'), ('güçlü', 'GÜÇLÜ ŞOK'), ('tehlike', 'TEHLİKE: AĞIR ŞOK'), ('üç', 'XXX')], odak=False)],
+ 'M08': [V('ex', '5:57', son='öğrenciye'),                 # cihazın başında
+         V('ex', '6:47.2', son='her'),                      # kelime çiftleri listesi
+         V('ex', '8:08.85', son='sana'),                    # düğmeye basıyor, lamba yanıyor
+         V('ex', '5:14.1', ov=[tag('ÖRNEK ŞOK', .62, .2, 'örnek', 3)], son='kırk'),   # bileğine elektrot
+         K('panel', olaylar=[('kırk', 45)])],
  'M09': [K('kura', t_ac=0.2, t_ikinci='kağıtta>', son='kibar'),
          V('ob', '38:46', ov=[stamp('OYUNCU', .66, .3, 'oyuncu', -6, 110), tag('47 YAŞINDA MUHASEBECİ', .5, .82, 'muhasebeci', -2)]),
          V('ob', '1:31', ov=[tag('LİSE BİYOLOJİ ÖĞRETMENİ', .5, .82, 'biyoloji', -2)]),
-         K('odalar', vurgu='ogretmen', son=None)],
- 'M10': [V('ob', '9:16'), V('ob', '10:01', son='yetmiş'), K('panel', w=2, olaylar=[('yetmiş', 75), ('yüz', 120), ('yüz#2', 150)]), K('odalar', ses=True)],
+         K('odalar', vurgu='ogretmen', son='o#3'),
+         V('ex', '10:46.8')],                               # test edilen tek kişi: sen
+ 'M10': [V('ex', '7:24.5', son='öğrenci'), V('ex', '7:27.9', son='sonra'), V('ex', '7:42.1', son='yetmiş'), K('panel', w=2, olaylar=[('yetmiş', 75), ('yüz', 120), ('yüz#2', 150)]), K('odalar', ses=True)],
  'O2': [V('ob', '12:44.5', z0=1.05, z1=1.15)],
- 'M11': [V('ob', '13:00', son='elinde-0.6'), V('ob', '13:16'), K('cumleler', w=3, zamanlar=('lütfen', 'deney', 'devam#3', 'başka')),
-         V('ob', '20:00')],
+ 'M11': [V('ex', '10:52', son='elinde-0.6'),           # duruyor, dönüp deneyciye bakıyor
+         V('ex', '11:16.3'),                                # kapaktaki yakın plan: arkada deneyci
+         K('cumleler', w=3, zamanlar=('lütfen', 'deney', 'devam#3', 'başka')),
+         V('ex', '11:10.6')],                               # dönüp devam ediyor
  'M12': [V('ob', '23:46'), V('ob', '24:31'), V('ob', '24:46', z0=1.05, z1=1.15)],
  'O3': [V('ob', '25:05.2')],
  'M13': [V('ob', '26:01'), K('panel', w=2, olaylar=[('iki', 270), ('üç', 300)]), V('ex', '16:41')],

@@ -1,7 +1,7 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 W,H=1280,720
-dem=Image.open('demon.png').convert('RGBA')
+dem=Image.open('demon_r.png').convert('RGBA')
 dem=dem.crop(dem.getbbox())
 AN='Anton-400-latin-ext.ttf'; AL='Anton-400-latin.ttf'
 def font(sz,f=AL): return ImageFont.truetype(f,sz)

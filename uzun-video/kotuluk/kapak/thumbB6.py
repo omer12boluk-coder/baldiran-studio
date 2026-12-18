@@ -11,6 +11,7 @@ dr.text((W//2,30),'KÖTÜ',font=font(400),fill=(14,6,6),anchor='mt')
 bb=dr.textbbox((W//2,30),'KÖTÜ',font=font(400),anchor='mt'); print('yazi',bb)
 d=dem.resize((int(dem.width*500/dem.height),500),Image.LANCZOS)
 a=np.array(d); fade=np.ones(d.width); a[...,3]=(a[...,3]*fade[None,:]).astype(np.uint8); d=Image.fromarray(a)
-x=W//2-int(d.width*0.45); y=H-d.height+10
-bg.alpha_composite(shadow(d,blur=25,a=240),(x+14,y+10)); bg.paste(d,(x,y),d)
+x=W//2-int(d.width*0.45); y=H-d.height-12
+P=80; dp=Image.new('RGBA',(d.width+2*P,d.height+2*P),(0,0,0,0)); dp.paste(d,(P,P))
+sh=shadow(dp,blur=25,a=230); tmp=Image.new('RGBA',(W,H),(0,0,0,0)); tmp.paste(sh,(x+14-P,y+10-P),sh); bg=Image.alpha_composite(bg,tmp); bg.paste(d,(x,y),d)
 bg=vignette(bg,0.9); bg.convert('RGB').save('B6.jpg',quality=92)

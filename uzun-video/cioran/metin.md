@@ -7,7 +7,7 @@ Başlık adayları (küçük sebep / büyük çelişki):
 2. *Dünyanın En Karamsar Adamı Neden Yaşamaya Devam Etti?*
 3. *Uyuyamayan Filozof: Emil Cioran*
 
-Hassas konu: intihar. Yöntem yok, övgü yok; fikir Cioran'ın kendi sözleriyle ve "yaşamaya devam etmenin bir yolu" olarak anlatılır. Sonda kısa bir yardım cümlesi var. YouTube bu konudaki videolara kendiliğinden yardım kutusu ekleyebilir; bu iyi bir şey.
+Hassas konu: intihar. Yöntem yok, övgü yok; fikir Cioran'ın kendi sözleriyle ve "yaşamaya devam etmenin bir yolu" olarak anlatılır. Yardım hattı cümlesi çıkarıldı (Ömer, 18 Ara). YouTube bu konudaki videolara kendiliğinden yardım kutusu ekleyebilir; bu iyi bir şey.
 
 Kısaltma yok, sayılar yazıyla. Yorum içeren iddialar yorum olarak söylenir. Doğrulanacaklar en altta.
 
@@ -132,7 +132,7 @@ Karamsarlığını yazdıkça, ona katlanabiliyordu.
 
 **[VIII · Son]**
 
-Cioran ömrünün son yıllarını Paris'te, küçük bir çatı katında, yıllardır birlikte yaşadığı Simone'la geçirdi.
+Cioran ömrünün son yıllarını Paris'te, küçük bir çatı katında, yıllardır birlikte yaşadığı Simon'la geçirdi.
 Neredeyse bütün ödülleri reddetti. Röportajlardan kaçtı.
 Ünlü olmaktan, kendi deyişiyle, korkuyordu.
 
@@ -155,9 +155,8 @@ Belki asıl soru şu: Bir anlam bulamasan da, sabaha kadar dayanabilir misin?
 Ve sabah olunca, bir gün daha kalmayı seçebilir misin?
 
 Gece saat üçte tavana bakarken bu düşünceler sana tanıdık geliyorsa, yalnız değilsin.
-Bunu güvendiğin biriyle konuş. Zor bir an yaşıyorsan yüz on ikiyi ara.
 
-Sen gece saat üçte en çok neyi düşünüyorsun? Yorumlara yaz.
+Sen gece saat üçte en çok neyi düşünüyorsun? Yorumlara yazabilirsin.
 
 ---
 

@@ -113,7 +113,7 @@ Yani Cioran için bu fikir bir çıkış değil, bir dayanma biçimiydi.
 Karamsarlığını yazdıkça, ona katlanabiliyordu.
 
 ## C24 · Son
-Cioran ömrünün son yıllarını Paris'te, küçük bir çatı katında, yıllardır birlikte yaşadığı Simone'la geçirdi.
+Cioran ömrünün son yıllarını Paris'te, küçük bir çatı katında, yıllardır birlikte yaşadığı Simon'la geçirdi.
 Neredeyse bütün ödülleri reddetti. Röportajlardan kaçtı.
 Ünlü olmaktan, kendi deyişiyle, korkuyordu.
 
@@ -138,7 +138,6 @@ Ve sabah olunca, bir gün daha kalmayı seçebilir misin?
 
 ## C30 · Gece saat üç
 Gece saat üçte tavana bakarken bu düşünceler sana tanıdık geliyorsa, yalnız değilsin.
-Bunu güvendiğin biriyle konuş. Zor bir an yaşıyorsan yüz on ikiyi ara.
 
 ## C31 · Gece saat üç
-Sen gece saat üçte en çok neyi düşünüyorsun? Yorumlara yaz.
+Sen gece saat üçte en çok neyi düşünüyorsun? Yorumlara yazabilirsin.

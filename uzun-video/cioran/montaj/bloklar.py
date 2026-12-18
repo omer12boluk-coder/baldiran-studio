@@ -26,7 +26,16 @@ def _oku():
     return bolumler, bloklar
 
 BOLUMLER, BLOKLAR = _oku()
-ORIJINAL = []
+# Cioran'ın kendi sesi (Apocalipsa după Cioran, Liiceanu 1990). Saniye; 'sonra' bloğundan hemen sonra çalar, Türkçe altyazılı.
+ORIJINAL = [
+    dict(id='O2a', sonra='C05', bas=1586.75, son=1595.5, altyazi='Mezarcıyla arkadaştım, çok sempatik bir adamdı. / Benim için en büyük zevkin ona kafatası vermesi olduğunu bilirdi.'),
+    dict(id='O2b', sonra='C05', bas=1604.05, son=1611.3, altyazi='— Bu zevk neden? / — Kafataslarıyla futbol oynamak.'),
+    dict(id='O1', sonra='C06', bas=1241.4, son=1247.35, altyazi='Çocukluğum cennetti. / Gerçekten.'),
+    dict(id='O3', sonra='C08', bas=2279.3, son=2289.7, altyazi='“Bilseydim, seni aldırırdım.” / Bu bana inanılmaz iyi geldi. Ben basit bir kazayım.'),
+    dict(id='O4', sonra='C09', bas=2391.8, son=2407.45, altyazi='Hayat ancak unutarak mümkün. / Her akşam unutursun; yanılsamayı mümkün kılan budur. / Sabah gerçekten yeni bir hayata başlarsın.'),
+    dict(id='O5', sonra='C23', bas=484.4, son=495.5, altyazi='Dile getirilen her şey daha katlanılır olur. / İfade etmek: ilaç bu.'),
+    dict(id='O6', sonra='C27', bas=454.0, son=457.75, altyazi='— Artık iyileştiniz mi? / — İyileşmedim. Yoruldum.'),
+]
 
 def prompter():
     out = []; bol = 0

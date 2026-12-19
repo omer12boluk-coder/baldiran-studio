@@ -28,7 +28,7 @@ LINES = [
     ('e1', 0.9, 3.0, 0.6),        # Peki ya içeriden bakarsak?
     ('e2', 3.6, 6.4, 0.8),        # Bin dokuz yüz altmış bir, Kudüs.
     ('e3', 6.6, 10.0, 0.5),       # Cam bir kabinin içinde bir adam oturuyor.
-    ('e4', 10.0, 13.0, 0.5),      # Adolf Eichmann.
+    ('e4', 10.0, 11.8, 0.5),      # Adolf Eichmann. (19 Ara: 13,0'a kadar açıktı, ilk okumanın 'Milyon' başı giriyordu)
     ('e5', 21.0, 27.5, 0.7),      # Milyonlarca Yahudi'nin ölüm kamplarına taşınmasını organize etmiş bir Nazi subayı. (2. okuma)
     ('e6', 27.8, 29.9, 1.0),      # Salonda bir filozof var.
     ('e6b', 29.95, 31.8, 0.4),    # Hannah Arendt.

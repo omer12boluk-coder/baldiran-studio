@@ -75,11 +75,14 @@ TAIL = {}
 # K2'nin başına kendi sahnesiyle (k2.py kopru_frame) eklenir; K2'nin eski zamanlaması KOPRU saniye kayar.
 KOPRU_SRC = ('y758', 0.55, 5.85); KOPRU_ON, KOPRU_SON = 0.5, 0.7   # 19 Ara: y728 tutmadı, y735, y757, sonra y758; işlemsiz
 _S = {}
+EQ758 = 'equalizer=f=350:t=q:w=1.0:g=-8,equalizer=f=750:t=q:w=1.0:g=6,equalizer=f=1500:t=q:w=1.0:g=-3,equalizer=f=3000:t=q:w=1.0:g=-7,equalizer=f=6000:t=q:w=0.7:g=1.5'
 def SRCX(n):
     if n not in _S:
         x = load(os.path.join(SES, n + '.m4a'))
         if n == 'y728':   # köprü kaydı: ton ve düzey y594/y668'e eşitlenir (eslestir.py)
             from eslestir import esle; x = esle(x, [load(os.path.join(SES, 'y594.m4a')), load(os.path.join(SES, 'y668.m4a'))])
+        if n == 'y758':   # 20 Ara: köprü kaydı daha kutu/kapalı; sabit EQ ile y668/y594'e yaklaştırıldı (bant ölçümü cmp.py)
+            x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(SES, n + '.m4a'), '-af', EQ758, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout, np.int16).astype(float) / 32768
         r = rms(x); _S[n] = (x, r, np.percentile(r, 15))
     return _S[n]   # 'güç istemiyor' sonu sessizliğe sert düşüyordu: oda sesiyle yumuşak bitir (zamanlama kaymaz)
 from ses_zinciri import CH  # ortak zincir (19 Ara: daha az bas, daha kısık)

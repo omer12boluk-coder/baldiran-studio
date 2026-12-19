@@ -83,6 +83,7 @@ def SRCX(n):
         r = rms(x); _S[n] = (x, r, np.percentile(r, 15))
     return _S[n]   # 'güç istemiyor' sonu sessizliğe sert düşüyordu: oda sesiyle yumuşak bitir (zamanlama kaymaz)
 from ses_zinciri import CH  # ortak zincir (19 Ara: daha az bas, daha kısık)
+GAP = {('k2', 21.2): 0.45}   # 19 Ara: 'Örneğin'den sonra kurt cümlesi geç geliyordu (Ömer)
 OUT = {}
 for part, (src, TAKES, OLD_END) in PARTS.items():
     X0, R0, F0 = SRCX(src); X, R, FLOOR = X0, R0, F0
@@ -109,7 +110,7 @@ for part, (src, TAKES, OLD_END) in PARTS.items():
         a, b, subs = tk; s, e = trim(q(a), q(b))
         if e > q(b) + 0.15 or s < q(a) - 0.08: print(f'  uzatıldı: {src} {a}-{b} -> {s:.2f}-{e:.2f}')
         old0 = subs[0][1]
-        st = old0 if not clips and len(anchors) == 1 else t + max(0.35, old0 - prev_old_end)
+        st = old0 if not clips and len(anchors) == 1 else t + GAP.get((part, a), max(0.35, old0 - prev_old_end))
         anchors.append((st, old0))
         for src_t, old in subs[1:]: anchors.append((st + (src_t - s), old))
         clips.append((s, e + TAIL.get(a, 0), st, int(0.3 * SR) if a in TAIL else 0, X)); t = st + (e - s)

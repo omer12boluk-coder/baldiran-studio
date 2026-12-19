@@ -26,8 +26,8 @@ K = int(0.3 * SR); c = np.concatenate([[0], np.cumsum(vo ** 2)]); ve = np.sqrt(n
 ve = np.pad(ve, (K // 2, N - len(ve) - K // 2)); duck = 1 - 0.6 * np.clip(ve / 0.05, 0, 1)
 ca, cb = k2.MINV(57.6), k2.MINV(62.6)   # Alfred klibi (yeni zaman)
 TOT = N / SR
-KP = k2.KOPRU   # 19 Ara: köprü müziksiz (K1'in sonu da sessizliğe iniyor), Gnossienne 'Örneğin' ile girer
-g = np.interp(t, [0, max(0.01, KP - 0.3), KP + 0.8, ca - 1.2, ca - 0.2, cb + 0.3, cb + 1.5, TOT - 3, TOT], [0, 0, .016, .016, .004, .004, .016, .016, 0])
+KP = k2.KOPRU; KON = k2.ZM.get('KOPRU_ON', 0.0)   # 19 Ara: köprü müziksiz (K1'in sonu da sessizliğe iniyor), Gnossienne 'Örneğin' ile girer
+g = np.interp(t, [0, max(0.01, KON - 0.3), KON + 0.8, ca - 1.2, ca - 0.2, cb + 0.3, cb + 1.5, TOT - 3, TOT], [0, 0, .016, .016, .004, .004, .016, .016, 0])
 if os.path.exists(k4.KLIP):  # Light klibi çalarken müzik kısılır
     _a = (N2 + N3) / SR + k4.L('KLIP') - 0.2; _b = (N2 + N3) / SR + k4.E('KLIP') + 0.2
     g = g * (1 - 0.8 * np.interp(t, [_a - 0.6, _a, _b, _b + 0.6], [0, 1, 1, 0]))
@@ -51,8 +51,8 @@ for n, at, gn in [('whoosh', S2['kurt'] + 5.8, .10), ('whoosh', S2['amac'] + 2.6
                   ('marker', S2['kaos'] + 2.0, .2), ('hit', S2['kaos'] + 3.0, .2), ('whoosh', S2['sadizm'] + 0.4, .12),
                   ('hit', 96.4, .16), ('whoosh', S2['gundelik'] + 1.0, .12)]:
     sfx(n, k2.MINV(at), gn)
-if KP > 0:   # 20 Ara: köprü (deprem tarafı) ile kurt ayrı bölüm gibi: kararmada riser, kurt görününce hit + Gnossienne
-    sfx('riser', KP - 2.75, .08); sfx('hit', KP - 0.05, .13)
+if KP > 0:   # 20 Ara (son): deprem ile köprü arası boşluk: siyahta riser, köprü yazısı gelince hit + Gnossienne (köprü kurtla aynı bölüm)
+    sfx('riser', max(0.0, KON - 2.75), .08); sfx('hit', KON - 0.05, .13)
 for n, at, gn in [('whoosh', S3['soru'] + 2.2, .10), ('whoosh', 12.0, .10), ('marker', 16.0, .18), ('whoosh', S3['sasirtici'] + 2.4, .10),
                   ('marker', S3['meslek'] + 2.1, .14), ('marker', S3['meslek'] + 3.4, .14), ('marker', S3['meslek'] + 4.7, .14),
                   ('whoosh', S3['suclama'] + 3.4, .10), ('hit', S3['secim'] + 5.6, .16), ('whoosh', S3['masum'] + 1.0, .10),

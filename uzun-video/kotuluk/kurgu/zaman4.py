@@ -37,8 +37,8 @@ LINES = [
     ('SUS', 2.0, None, 0.6),      # giyotin sesi
     ('r7', 155.0, 157.1, 0.0),    # Erdem adına giyotin çalıştı.
     ('r8', 157.3, 161.75, 0.45),  # Resmi kayıtlara göre, on altı bin civarında insan idam edildi.
-    ('r9', 162.3, 164.95, 0.9),   # Birkaç ay sonra, sıra
-    ('r10', 166.7, 170.8, 0.6),   # Robespierre'in kendisine geldi.
+    ('r9', 166.7, 170.8, 0.9),    # Birkaç ay sonra, sıra Robespierre'in kendisine geldi. (2. tekrar; 162.5'teki yarım kalmış)
+    ('r10', 'AT', 167.72, 0),     # 'sıra' kelimesi: r9'un içinde, görsel için işaret
     ('s1', 171.5, 175.3, 1.0),    # Light da Robespierre de, kendini iyi sanıyordu.
     ('s2', 175.6, 178.7, 0.35),   # Ama ikisinde de aynı cümleyi duyuyoruz:
     ('s3', 178.9, 180.6, 0.5),    # "Doğruyu ben biliyorum.
@@ -47,10 +47,14 @@ LINES = [
     ('s6', 194.4, 198.5, 0.4),    # Kendini haklı sanmak, kötülüğün en iyi kılığı olabilir.
 ]
 t, out, clips = 0.0, {}, []
+prev = None
 for name, a, b, gap in LINES:
     st = t + gap
     if b is None: out[name] = [st, st + a]; t = st + a; continue
+    if a == 'AT':
+        p = out[prev]; x = p[0] + (b - p[2]); out[name] = [x, p[1], b]; continue
     s, e = trim(a, b); clips.append((s, e, st)); out[name] = [st, st + e - s, s]; t = st + e - s
+    prev = name
 END = t + 3.0; out['END'] = END
 v = np.zeros(int(END * SR) + SR)
 for s, e, st in clips:

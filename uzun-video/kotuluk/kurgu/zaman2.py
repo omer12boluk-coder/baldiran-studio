@@ -73,18 +73,20 @@ CLIP = (57.6, 62.6)
 TAIL = {}
 # 19 Ara: K1'den K2'ye köprü (Ömer'in kaydı y728): 'Demek ki kötülük için bilerek yapmak gerekiyor. Ama bilmek de tek başına yetmiyor.'
 # K2'nin başına kendi sahnesiyle (k2.py kopru_frame) eklenir; K2'nin eski zamanlaması KOPRU saniye kayar.
-KOPRU_SRC = ('y758', 0.55, 5.85); KOPRU_ON, KOPRU_SON = 0.5, 0.7   # 19 Ara: y728 tutmadı, y735, y757, sonra y758; işlemsiz
+KOPRU_SRC = ('y730', 1.35, 7.65); KOPRU_ON, KOPRU_SON = 0.5, 0.7   # 19 Ara: y728 tutmadı, y735, y757, sonra y758; işlemsiz
 _S = {}
+SONEQ = {'y758': 'equalizer=f=6000:t=q:w=0.8:g=-4.5,equalizer=f=3000:t=q:w=1:g=1',   # eşitlemeden sonra zincirin ardında kalan fark (ölçülerek)
+         'y730': 'equalizer=f=6000:t=q:w=0.8:g=4.5,equalizer=f=350:t=q:w=1:g=1'}
 EQ758 = 'equalizer=f=350:t=q:w=1.0:g=-8,equalizer=f=750:t=q:w=1.0:g=6,equalizer=f=1500:t=q:w=1.0:g=-3,equalizer=f=3000:t=q:w=1.0:g=-7,equalizer=f=6000:t=q:w=0.7:g=1.5'
 def SRCX(n):
     if n not in _S:
         x = load(os.path.join(SES, n + '.m4a'))
         if n == 'y728':   # köprü kaydı: ton ve düzey y594/y668'e eşitlenir (eslestir.py)
             from eslestir import esle; x = esle(x, [load(os.path.join(SES, 'y594.m4a')), load(os.path.join(SES, 'y668.m4a'))])
-        if n == 'y758':   # 20 Ara: köprü, ARKASINDAKİ kurt cümlelerine (y668 ilk dört cümle) üçte bir oktav eşitlenir
+        if n in ('y758', 'y730'):   # 20 Ara: köprü (y758, sonra y730), ARKASINDAKİ kurt cümlelerine (y668 ilk dört cümle) üçte bir oktav eşitlenir
             from eslestir import esle; y = load(os.path.join(SES, 'y668.m4a'))
             x = esle(x, [y[int(a * SR):int(b * SR)] for a, b in ((14.6, 24.9), (127.2, 131.3))])
-            x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'equalizer=f=6000:t=q:w=0.8:g=-4.5,equalizer=f=3000:t=q:w=1:g=1', '-f', 'f32le', '-'],
+            x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', SONEQ[n], '-f', 'f32le', '-'],
                               input=x.astype(np.float32).tobytes(), capture_output=True).stdout, np.float32).astype(float)   # zincirden sonra tiz fazla kalıyordu
         r = rms(x); _S[n] = (x, r, np.percentile(r, 15))
     return _S[n]   # 'güç istemiyor' sonu sessizliğe sert düşüyordu: oda sesiyle yumuşak bitir (zamanlama kaymaz)

@@ -8,10 +8,14 @@ FD = os.path.join(B, '..', '..', 'theseus', 'fonts')
 CREAM = (239, 230, 212); RED = (226, 62, 50); GOLD = (222, 178, 92); INK = (28, 22, 18); INKRED = (170, 30, 26)
 DIM = (175, 168, 152)
 
+FERAH = os.environ.get('TARZ', 'ferah') == 'ferah'
 _f = {}
 def font(style, size):
     k = (style, size)
     if k in _f: return _f[k]
+    if FERAH and style != 'pm':  # ferah tarz: hepsi Jost (ince geometrik)
+        f = ImageFont.truetype(os.path.join(FD, 'Jost-VF.ttf'), size)
+        f.set_variation_by_name({'b': 'Regular', 'ant': 'ExtraLight'}.get(style, 'Light')); _f[k] = f; return f
     if style in ('n',): f = ImageFont.truetype(os.path.join(FD, 'Poppins-SemiBold.ttf'), size)
     elif style == 'b': f = ImageFont.truetype(os.path.join(FD, 'Poppins-Bold.ttf'), size)
     elif style == 'ant': f = ImageFont.truetype(os.path.join(FD, 'Anton-Regular.ttf'), size)
@@ -71,7 +75,7 @@ def K(img, t, t0, parts, xy, size, mode='rise', stagger=0.09, t_out=None, anchor
     words = []
     for p in parts:
         s, st = p[0], p[1]; col = p[2] if len(p) > 2 else DEF[st]
-        sz = int(size * (1.12 if st in ('a', 'g', 'si', 's') else 1.0))
+        sz = int(size * (1.12 if st in ('a', 'g', 'si', 's') and not FERAH else 1.0))
         for wd in s.split(' '): words.append((wd, st, col, sz))
     sp = [font(st, sz).getlength(' ') for _, st, _, sz in words]
     ws = [font(st, sz).getlength(wd) for wd, st, _, sz in words]

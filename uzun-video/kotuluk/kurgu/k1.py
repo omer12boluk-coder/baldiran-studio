@@ -22,10 +22,14 @@ _f = {}
 def F(n, s):
     k = (n, s)
     if k not in _f:
+        if KN.FERAH and n in (ANT, CAR, CARI, FIR, FIRB):
+            f = ImageFont.truetype(os.path.join(FD, 'Jost-VF.ttf'), s)
+            f.set_variation_by_name({ANT: 'ExtraLight', FIRB: 'Regular'}.get(n, 'Light')); _f[k] = f; return f
         p = os.path.join(B, n) if n == 'pm.ttf' else os.path.join(FD, n)
         _f[k] = ImageFont.truetype(p, s)
     return _f[k]
 ANT, CAR, CARI, FIR, FIRB = 'Anton-Regular.ttf', 'Cardo-Regular.ttf', 'Cardo-Italic.ttf', 'FiraSans-Regular.ttf', 'FiraSans-Bold.ttf'
+import kinetic as KN
 
 def cl(x): return max(0.0, min(1.0, x))
 def ss(x): x = cl(x); return x * x * (3 - 2 * x)
@@ -322,7 +326,7 @@ def k_band():
     b = Image.new('RGBA', (W, 300), (0, 0, 0, 0)); b.putalpha(m.point(lambda p: int(p * 0.85))); return b
 def k_clockbg():
     bg = KY.cover(Image.open(os.path.join(B, 'gorsel', 'bm_zoom.jpg')))
-    img = KY.darken(bg.filter(ImageFilter.GaussianBlur(6)), 0.72); KY.vig(img, 0.6); return img
+    img = KY.darken(bg.filter(ImageFilter.GaussianBlur(30)), 0.62); KY.vig(img, 0.6); return img
 def k_seispts(x0=160, x1=1760, amp=170, seed=4, peak=0.55, width=0.012):
     rng = random.Random(seed); pts = []
     for x in range(int(x0), int(x1), 3):
@@ -344,13 +348,13 @@ def k_map():
     return img, (ex, ey)
 KGBG = KBG  # açık lacivert denendi, beğenilmedi: koyu zemin
 def k_grid():
-    img = KY.base(KGBG); d = ImageDraw.Draw(img)
-    for x in range(0, W, 60): d.line([(x, 0), (x, H)], fill=(16, 21, 34), width=1)
-    for y in range(0, H, 60): d.line([(0, y), (W, y)], fill=(16, 21, 34), width=1)
-    return img
+    # ferah tarz: gerçek enkaz görüntüsünün bulanık, soluk hâli
+    import ferah as FR
+    fr = clipf('G_insanlar', 3.0, 0.0, 0.0).convert('RGB')
+    img = FR.bg(fr, blur=34, dark=0.62, sat=0.35); FR.vig(img, 0.5); return img
 def k_bina(cx, base_y, fh, fill=False):
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    if fill: d.rectangle([cx - 330, base_y - 6 * fh, cx + 330, base_y], fill=KGBG + (235,))
+    if fill: d.rectangle([cx - 330, base_y - 6 * fh, cx + 330, base_y], fill=(16, 18, 22, 215))
     KY.building(d, cx, base_y, 620, fh); return lay
 def k_crack(cx, base_y, fh):
     rng = random.Random(3); pts = [(cx - 2, base_y - 2 * fh + 14)]
@@ -363,20 +367,21 @@ def k_bust(cy, s=1.25):
     r = Image.new('RGBA', (W, H), KLINE + (0,)); r.putalpha(rim.point(lambda p: int(p * 0.6))); lay.alpha_composite(r)
     return lay
 def k_desk():
-    img = KY.base((12, 13, 16))
-    lm = Image.new('L', (W, H), 0); ImageDraw.Draw(lm).ellipse([300, -200, 1620, 1150], fill=255)
-    lit = Image.new('RGBA', (W, H), (38, 40, 46, 255)); lit.putalpha(lm.filter(ImageFilter.GaussianBlur(220))); img.alpha_composite(lit)
-    return img
+    import ferah as FR
+    fr = clipf('C_enkaz_gece', 2.0, 0.0, 0.0).convert('RGB')
+    img = FR.bg(fr, blur=40, dark=0.6, sat=0.3); FR.vig(img, 0.5); return img
 def k_doc():
-    p = Image.new('RGBA', (1100, 1300), (226, 224, 218, 255)); dp = ImageDraw.Draw(p)
-    dp.rectangle([60, 60, 1040, 70], fill=(30, 30, 34))
-    dp.text((60, 110), 'SORUŞTURMA', font=KN.font('b', 96), fill=(24, 24, 28), anchor='la')
-    KY.label(dp, (62, 250), 'DOSYA NO · KAHRAMANMARAŞ MERKEZLİ DEPREMLER', 22, (90, 90, 96), 'la', 4)
-    dp.line([(60, 300), (1040, 300)], fill=(160, 160, 165), width=2)
+    p = Image.new('RGBA', (1100, 1300), (16, 18, 22, 205)); dp = ImageDraw.Draw(p)
+    dp.rectangle([0, 0, 1099, 1299], outline=(240, 238, 232, 60), width=2)
+    KY.label(dp, (60, 70), 'DOSYA', 22, (200, 198, 192), 'la', 5); KY.label(dp, (1040, 70), 'KAHRAMANMARAŞ MERKEZLİ DEPREMLER', 20, (140, 140, 138), 'ra', 4)
+    dp.line([(0, 120), (1100, 120)], fill=(240, 238, 232, 50), width=2)
+    dp.text((550, 200), 'SORUŞTURMA', font=KN.font('n', 96), fill=(240, 238, 232), anchor='mm')
+    dp.line([(250, 290), (530, 290)], fill=(240, 238, 232, 110), width=2); dp.line([(570, 290), (850, 290)], fill=(240, 238, 232, 110), width=2)
+    dp.polygon([(550, 282), (558, 290), (550, 298), (542, 290)], outline=(240, 238, 232, 200))
     for k in range(5):
-        y = 360 + k * 46; dp.rectangle([60, y, 1040 - (k % 3) * 160, y + 14], fill=(200, 199, 194))
+        y = 360 + k * 46; dp.rectangle([60, y, 1040 - (k % 3) * 160, y + 6], fill=(240, 238, 232, 40))
     for k in range(4):
-        y = 960 + k * 46; dp.rectangle([60, y, 1040 - (k % 2) * 260, y + 14], fill=(200, 199, 194))
+        y = 960 + k * 46; dp.rectangle([60, y, 1040 - (k % 2) * 260, y + 6], fill=(240, 238, 232, 40))
     return p
 
 def topband():
@@ -543,11 +548,11 @@ def frame(tn, i):
         n1 = int(len(q1) * cl((t - 122.8) / 1.8)); n2 = int(len(q2) * cl((t - 125.3) / 1.2))
         if t > 122.6:
             db = ImageDraw.Draw(p)
-            db.rectangle([60, 640, 1040, 900], fill=(232, 230, 224), outline=(30, 30, 34), width=2)
-            KY.label(db, (90, 670), 'MÜTEAHHİT İFADESİ', 18, (110, 110, 116), 'la', 4)
+            db.rectangle([60, 640, 1040, 900], fill=(10, 12, 15, 235), outline=(240, 238, 232, 70), width=2)
+            KY.label(db, (90, 670), 'MÜTEAHHİT İFADESİ', 18, (150, 150, 148), 'la', 4)
             f = KN.font('si', 60)
-            db.text((90, 760), '“' + q1[:n1], font=f, fill=(24, 24, 28), anchor='ls')
-            db.text((90, 850), q2[:n2] + ('”' if n2 == len(q2) else ''), font=f, fill=(24, 24, 28), anchor='ls')
+            db.text((90, 760), '“' + q1[:n1], font=f, fill=(240, 238, 232), anchor='ls')
+            db.text((90, 850), q2[:n2] + ('”' if n2 == len(q2) else ''), font=f, fill=(240, 238, 232), anchor='ls')
             if t > 127.2:
                 ul = cl((t - 127.2) / 0.8); db.line([(90, 868), (90 + 550 * ul, 868)], fill=KN.RED, width=5)
         pw, ph = int(1100 * z), int(1300 * z)

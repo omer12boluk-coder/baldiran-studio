@@ -15,7 +15,7 @@ def rms(x):
 # 'CLIP': Alfred klibi eski 57.6-62.6 arası, gerçek hızda (ses yok, klibin kendi sesi çalar)
 K2 = [
     # 19 Ara: Ömer'in yeni okuması ses/y668 (eski y597). Çapalar eski kelimelerle eşleştirildi.
-    (7.0, 10.3, [(7.48, 0.3)]),  # ama bilmek de tek başına yetmiyor
+    ('y728', 8.3, 9.9, [(8.6, 0.3)]),  # Örneğin, (19 Ara: 'Ama bilmek de...' artık K2'nin başındaki köprü sahnesinde, KOPRU)
     (21.2, 24.9, [(21.5, 2.8)]),  # bir kurt kuzuyu parçalarken ne yaptığını bilir
     (14.6, 17.2, [(15.04, 6.1)]),  # yine de kimse ona kötü demez
     (17.3, 20.3, [(17.68, 8.3)]),  # kurt açtır hepsi bu kadar (2. okumada 'Kurt' bir önceki cümleye yapışık)
@@ -70,11 +70,19 @@ K3 = [
 ]
 PARTS = {'k2': ('y668', K2, 114.0), 'k3': ('y600', K3, 92.0)}
 CLIP = (57.6, 62.6)
-TAIL = {}   # 'güç istemiyor' sonu sessizliğe sert düşüyordu: oda sesiyle yumuşak bitir (zamanlama kaymaz)
+TAIL = {}
+# 19 Ara: K1'den K2'ye köprü (Ömer'in kaydı y728): 'Demek ki kötülük için bilerek yapmak gerekiyor. Ama bilmek de tek başına yetmiyor.'
+# K2'nin başına kendi sahnesiyle (k2.py kopru_frame) eklenir; K2'nin eski zamanlaması KOPRU saniye kayar.
+KOPRU_SRC = ('y728', 0.8, 7.9); KOPRU_ON, KOPRU_SON = 0.5, 0.7
+_S = {}
+def SRCX(n):
+    if n not in _S:
+        x = load(os.path.join(SES, n + '.m4a')); r = rms(x); _S[n] = (x, r, np.percentile(r, 15))
+    return _S[n]   # 'güç istemiyor' sonu sessizliğe sert düşüyordu: oda sesiyle yumuşak bitir (zamanlama kaymaz)
 from ses_zinciri import CH  # ortak zincir (19 Ara: daha az bas, daha kısık)
 OUT = {}
 for part, (src, TAKES, OLD_END) in PARTS.items():
-    X = load(os.path.join(SES, src + '.m4a')); R = rms(X); FLOOR = np.percentile(R, 15)
+    X0, R0, F0 = SRCX(src); X, R, FLOOR = X0, R0, F0
     def q(v):
         if not isinstance(v, tuple): return v
         _, a, b = v; r = R[int(a * 50):int(b * 50)]; return a + np.argmin(np.convolve(r, np.ones(6) / 6, 'same')) / 50
@@ -93,13 +101,15 @@ for part, (src, TAKES, OLD_END) in PARTS.items():
         if tk == 'CLIP':
             st = t + max(0.4, CLIP[0] - prev_old_end); anchors += [(st, CLIP[0]), (st + CLIP[1] - CLIP[0], CLIP[1])]
             t = st + CLIP[1] - CLIP[0]; prev_old_end = CLIP[1]; continue
+        if isinstance(tk[0], str): X, R, FLOOR = SRCX(tk[0]); tk = tk[1:]
+        else: X, R, FLOOR = X0, R0, F0
         a, b, subs = tk; s, e = trim(q(a), q(b))
         if e > q(b) + 0.15 or s < q(a) - 0.08: print(f'  uzatıldı: {src} {a}-{b} -> {s:.2f}-{e:.2f}')
         old0 = subs[0][1]
         st = old0 if not clips and len(anchors) == 1 else t + max(0.35, old0 - prev_old_end)
         anchors.append((st, old0))
         for src_t, old in subs[1:]: anchors.append((st + (src_t - s), old))
-        clips.append((s, e + TAIL.get(a, 0), st, int(0.3 * SR) if a in TAIL else 0)); t = st + (e - s)
+        clips.append((s, e + TAIL.get(a, 0), st, int(0.3 * SR) if a in TAIL else 0, X)); t = st + (e - s)
         # bu cümlenin bittiği eski zaman: son çapa + kalan süre (eski hızda)
         prev_old_end = subs[-1][1] + (e - subs[-1][0])
     END = max(t + 1.0, anchors[-1][0] + max(0.5, OLD_END - anchors[-1][1]))
@@ -107,16 +117,23 @@ for part, (src, TAKES, OLD_END) in PARTS.items():
     nw = [x for x, _ in anchors]; od = [y for _, y in anchors]
     assert all(np.diff(nw) > 0) and all(np.diff(od) > 0), (part, anchors)
     v = np.zeros(int(END * SR) + SR)
-    for s, e, st, fo in clips:
-        x = X[int(s * SR):int(e * SR)].copy(); f = int(0.012 * SR); fo = fo or f * 3
+    for s, e, st, fo, XX in clips:
+        x = XX[int(s * SR):int(e * SR)].copy(); f = int(0.012 * SR); fo = fo or f * 3
         x[:f] *= np.linspace(0, 1, f); x[-fo:] *= np.linspace(1, 0, fo)
         i = int(st * SR); v[i:i + len(x)] += x
     v = v[:int(END * SR)]
+    KOPRU = 0.0
+    if part == 'k2':   # köprü cümlesi başa
+        X, R, FLOOR = SRCX(KOPRU_SRC[0]); ks, ke = trim(KOPRU_SRC[1], KOPRU_SRC[2]); kx = X[int(ks * SR):int(ke * SR)].copy()
+        f = int(0.012 * SR); kx[:f] *= np.linspace(0, 1, f); kx[-f * 3:] *= np.linspace(1, 0, f * 3)
+        KOPRU = round((KOPRU_ON + len(kx) / SR + KOPRU_SON) * 24) / 24
+        pre = np.zeros(int(KOPRU * SR)); i = int(KOPRU_ON * SR); pre[i:i + len(kx)] += kx
+        v = np.concatenate([pre, v]); print('köprü', round(KOPRU, 2), 'kaynak', round(ks, 2), round(ke, 2))
     raw = os.path.join(B, f'voice_{part}_raw.wav')
     w = wave.open(raw, 'w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(v, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', CH + ',apad', '-t', str(END), '-ar', str(SR), '-ac', '1', os.path.join(B, f'voice_{part}.wav')], check=True)
-    OUT[part] = {'anchors': anchors, 'END': END}
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', CH + ',apad', '-t', str(END + KOPRU), '-ar', str(SR), '-ac', '1', os.path.join(B, f'voice_{part}.wav')], check=True)
+    OUT[part] = {'anchors': anchors, 'END': END, 'KOPRU': KOPRU}
     print(part, 'yeni süre', round(END, 2), 'eski', OLD_END)
-    for (s, e, st, _) in clips: print(f'  {st:7.2f} +{e - s:4.2f}  [{s:6.2f}]')
+    for (s, e, st, _, _x) in clips: print(f'  {st:7.2f} +{e - s:4.2f}  [{s:6.2f}]')
 json.dump(OUT, open(os.path.join(B, 'zaman2.json'), 'w'), indent=0)

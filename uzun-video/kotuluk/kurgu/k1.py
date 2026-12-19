@@ -23,8 +23,8 @@ def F(n, s):
     k = (n, s)
     if k not in _f:
         if KN.FERAH and n in (ANT, CAR, CARI, FIR, FIRB):
-            f = ImageFont.truetype(os.path.join(FD, 'Jost-VF.ttf'), s)
-            f.set_variation_by_name({ANT: 'ExtraLight', FIRB: 'Regular'}.get(n, 'Light')); _f[k] = f; return f
+            f = ImageFont.truetype(os.path.join(FD, 'Lexend-VF.ttf'), s)
+            f.set_variation_by_name({ANT: 'Light', FIRB: 'Medium'}.get(n, 'Regular')); _f[k] = f; return f
         p = os.path.join(B, n) if n == 'pm.ttf' else os.path.join(FD, n)
         _f[k] = ImageFont.truetype(p, s)
     return _f[k]
@@ -478,23 +478,23 @@ def frame(tn, i):
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 52.5, 0.5))
     elif t < 78.3:  # F: acı + niyet = kötülük
         img = blurbg(clipf('E_kepce', 7.8, 0.35), 1.0, 0.72); y = 540; v = G.var(tn)
-        K(img, t, 71.4, [('ACI', 'b')], (380, y), 150, 'drop')
+        K(img, t, 71.4, [('ACI', 'b')], (380, y), 118, 'drop')
         if t > 72.1:  # kırmızı kalemle üstü çizilir
             dd = ImageDraw.Draw(img)
             for k, (a, y0, y1) in enumerate([(72.1, y + 18, y - 22), (72.32, y - 30, y + 28)]):
                 u = eout((t - a) / 0.22)
                 if u <= 0: continue
-                pts = G.wpoly(random.Random(60 + k * 3 + v), [(240, y0), (520, y1)], seg=14, amp=2.5)
+                pts = G.wpoly(random.Random(60 + k * 3 + v), [(270, y0), (490, y1)], seg=14, amp=2.5)
                 dd.line(pts[:max(2, int(len(pts) * u))], fill=KN.RED + (255,), width=11, joint='curve')
         K(img, t, 72.4, [('yetmez', 'n', KN.RED)], (380, y + 140), 46, 'rise')
-        K(img, t, 73.5, [('+', 'b', KN.DIM)], (650, y), 120, 'pop')
-        K(img, t, 74.2, [('NİYET', 'b', KN.GOLD)], (930, y), 150, 'drop')
+        K(img, t, 73.5, [('+', 'b', KN.DIM)], (655, y), 96, 'pop')
+        K(img, t, 74.2, [('NİYET', 'b', KN.GOLD)], (930, y), 118, 'drop')
         if t > 74.6:
             u = eout((t - 74.6) / 0.5); pts = G.wpoly(random.Random(80 + v), [(790, y + 100), (1070, y + 93)], seg=14, amp=1.8)
             ImageDraw.Draw(img).line(pts[:max(2, int(len(pts) * u))], fill=KN.GOLD + (255,), width=5, joint='curve')
         K(img, t, 75.6, [('birinin', 'n', KN.DIM), ('bilerek', 'n'), ('yapması', 'n', KN.DIM)], (930, y + 140), 40, 'rise', 0.12)
-        K(img, t, 76.4, [('=', 'b', KN.DIM)], (1230, y), 120, 'pop')
-        K(img, t, 76.8, [('KÖTÜ', 'b', KN.RED)], (1530, y), 150, 'letters')
+        K(img, t, 76.4, [('=', 'b', KN.DIM)], (1235, y), 96, 'pop')
+        K(img, t, 76.8, [('KÖTÜ', 'b', KN.RED)], (1530, y), 118, 'letters')
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 69.9, 0.3) * (1 - fade(t, 77.9, 0.35)))
     elif t < 91.2:  # G: gerçek yıkım
         img = clipf('F_araba', (t - 86.3) * 0.8, 0.3)

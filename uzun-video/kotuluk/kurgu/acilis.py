@@ -22,6 +22,19 @@ CAP = [(0.8, 2.6, 'Bu bir şeytan.'), (2.8, 6.0, 'Daha doğrusu, cennetten yeni 
        (17.8, 20.3, 'Ağlayan bir şeytan. Bu şeytan kötü mü?'),
        (22.3, 27.2, 'Belki de değil. O zaman soralım: Birini gerçekten kötü yapan ne?')]
 END = 31.2
+# konuşmaya uygun kısa metinler (videonun geri kalanı gibi, kutusuz). Zamanlar tahmini: kayıt 1A gelince ayarlanır.
+D, GO, RD = KN.DIM, KN.GOLD, KN.RED
+KCAP = [(0.8, 2.6, [('Bu bir', 'n'), ('şeytan.', 'b')]),
+        (2.8, 6.0, [('cennetten yeni kovulmuş', 'n', D), ('bir melek', 'b', GO)]),
+        (10.3, 13.7, [('gözleri', 'n'), ('öfkeyle', 'b', RD), ('bize bakıyor', 'n')]),
+        (14.0, 17.4, [('ama yakından bakın:', 'n', D), ('bir damla', 'n'), ('yaş', 'b', GO)]),
+        (17.8, 21.6, [('Ağlayan bir şeytan.', 'n'), ('Kötü mü?', 'b', RD)]),
+        (22.3, 24.5, [('Belki de', 'n'), ('değil.', 'b')]),
+        (24.7, 27.0, [('O zaman soralım:', 'n', D)])]
+def _bot():
+    g = Image.linear_gradient('L').resize((W, 360))
+    lay = Image.new('RGBA', (W, 360), (0, 0, 0, 0)); lay.putalpha(g.point(lambda p: int(p * 0.55))); return lay
+BOT = _bot()
 ALTYAZI = os.environ.get('ALTYAZI', '0') == '1'  # Ömer'in sesiyle gerek yok; varsayılan kapalı
 
 def painting(t):
@@ -53,6 +66,10 @@ def frame(t, i):
         KY.label(dl, (80, 120), 'ALEXANDRE CABANEL', 26, KN.CREAM, 'la', 6)
         KY.label(dl, (80, 165), 'DÜŞMÜŞ MELEK · 1847', 22, (200, 194, 180), 'la', 6)
         img.alpha_composite(Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 0)), lay, a))
+    ab = fade(t, 0.6, 0.6) * (1 - fade(t, 26.6, 0.6))
+    if ab > 0 and not ALTYAZI:
+        lay = BOT.copy(); lay.putalpha(lay.getchannel('A').point(lambda p: int(p * ab))); img.alpha_composite(lay, (0, H - 360))
+        for a0, a1, parts in KCAP: KN.K(img, t, a0, parts, (960, 955), 58, 'rise', 0.1, t_out=a1)
     # altyazı (taslak: ses gelince kalkar)
     for a0, a1, s in (CAP if ALTYAZI else []):
         al = fade(t, a0, 0.2) * (1 - fade(t, a1, 0.2))

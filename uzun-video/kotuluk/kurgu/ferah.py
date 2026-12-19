@@ -12,10 +12,13 @@ WHITE = (240, 238, 232); SOFT = (200, 198, 192); FAINT = (140, 140, 138); RED = 
 def TR(s): return s.replace('i', 'İ').replace('ı', 'I').upper()
 
 _f = {}
+FONT = 'Lexend-VF.ttf'  # Jost çok ince kaldı (19 Ara, Ömer: zor okunuyor) -> Lexend, bir kademe kalın, küçükler büyük
 def J(size, w='Light'):
     k = (size, w)
     if k not in _f:
-        f = ImageFont.truetype(os.path.join(FD, 'Jost-VF.ttf'), size); f.set_variation_by_name(w); _f[k] = f
+        sz = round(size * 1.25) if size < 40 else size
+        ww = {'ExtraLight': 'Light', 'Light': 'Light' if size >= 60 else 'Regular', 'Regular': 'Medium'}.get(w, w)
+        f = ImageFont.truetype(os.path.join(FD, FONT), sz); f.set_variation_by_name(ww); _f[k] = f
     return _f[k]
 
 def bg(im, blur=34, dark=0.45, sat=0.55, focus=None):
@@ -36,11 +39,14 @@ def vig(img, k=0.55):
     m = m.filter(ImageFilter.GaussianBlur(220)).point(lambda p: int((255 - p) * k))
     d = Image.new('RGBA', (W, H), (0, 0, 0, 255)); d.putalpha(m); img.alpha_composite(d)
 
-def text(img, xy, s, size, col=WHITE, w='Light', anchor='mm', track=0, alpha=255, caps=False):
+def text(img, xy, s, size, col=WHITE, w='Light', anchor='mm', track=0, alpha=255, caps=False, shadow=True):
     """İsteğe bağlı harf aralıklı yazı. alpha ile saydamlık."""
     if caps: s = TR(s)
     f = J(size, w); lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     x, y = xy
+    if shadow:
+        sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); text(sh, (x + 2, y + 4), s, size, (0, 0, 0), w, anchor, track, int(alpha * 0.75), False, shadow=False)
+        img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(max(4, size // 10))))
     if track:
         tw = sum(f.getlength(c) + track for c in s) - track
         if anchor[0] == 'm': x -= tw / 2

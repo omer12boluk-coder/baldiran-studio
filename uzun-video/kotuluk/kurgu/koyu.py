@@ -215,7 +215,7 @@ def s7():
     return img
 
 # ---------- 8. Karanlık salon: cam kabin ----------
-def s8():
+def s8(txt=True):
     img = base((5, 6, 10)); d = ImageDraw.Draw(img)
     cone = Image.new('L', (W, H), 0); ImageDraw.Draw(cone).polygon([(900, 0), (1020, 0), (1260, 1080), (660, 1080)], fill=110)
     lit = Image.new('RGBA', (W, H), (150, 160, 180, 255)); lit.putalpha(cone.filter(ImageFilter.GaussianBlur(50))); img.alpha_composite(lit)
@@ -228,7 +228,7 @@ def s8():
     for x in (300, 1620):
         d.rectangle([x - 40, 300, x + 40, 1080], fill=(8, 9, 13))
     vig(img, 0.7)
-    K(img, T, 0, [('çok daha', 'n'), ('karanlık', 'n', KN.GOLD), ('bir salonda', 'n')], (960, 130), 62, 'rise')
+    if txt: K(img, T, 0, [('çok daha', 'n'), ('karanlık', 'n', KN.GOLD), ('bir salonda', 'n')], (960, 130), 62, 'rise')
     return img
 
 if __name__ == '__main__':

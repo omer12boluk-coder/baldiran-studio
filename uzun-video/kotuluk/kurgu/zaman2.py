@@ -73,7 +73,8 @@ CLIP = (57.6, 62.6)
 TAIL = {}
 # 19 Ara: K1'den K2'ye köprü (Ömer'in kaydı y728): 'Demek ki kötülük için bilerek yapmak gerekiyor. Ama bilmek de tek başına yetmiyor.'
 # K2'nin başına kendi sahnesiyle (k2.py kopru_frame) eklenir; K2'nin eski zamanlaması KOPRU saniye kayar.
-KOPRU_SRC = ('y735', 0.7, 6.6); KOPRU_ON, KOPRU_SON = 0.5, 2.4; KOPRU_DB = -3.0   # köprü zincirden sonra KOPRU_DB kadar ayarlanır (deprem sonuyla aynı seviye; loudnorm dinamik olduğu için önce değil)   # 20 Ara: son deneme y735 (deprem tarafına eşitli)
+KOPRU_SRC = ('y735', 0.7, 6.6); KOPRU_ON, KOPRU_SON = 0.5, 2.4; KOPRU_DB = -3.0; KOPRU_SES = False   # 20 Ara: Ömer: köprü yalnız yazıyla, ses yok (süre ve yazı zamanları y735 okumasından)
+#  # köprü zincirden sonra KOPRU_DB kadar ayarlanır (deprem sonuyla aynı seviye; loudnorm dinamik olduğu için önce değil)   # 20 Ara: son deneme y735 (deprem tarafına eşitli)
 _S = {}
 SONEQ = {'y758': 'equalizer=f=6000:t=q:w=0.8:g=-4.5,equalizer=f=3000:t=q:w=1:g=1',   # eşitlemeden sonra zincirin ardında kalan fark (ölçülerek)
          'y735': 'equalizer=f=1400:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1:g=-2,equalizer=f=6000:t=q:w=0.8:g=-3.5',
@@ -141,7 +142,7 @@ for part, (src, TAKES, OLD_END) in PARTS.items():
         X, R, FLOOR = SRCX(KOPRU_SRC[0]); ks, ke = trim(KOPRU_SRC[1], KOPRU_SRC[2]); kx = X[int(ks * SR):int(ke * SR)].copy()
         f = int(0.012 * SR); kx[:f] *= np.linspace(0, 1, f); kx[-f * 3:] *= np.linspace(1, 0, f * 3)
         KOPRU = round((KOPRU_ON + len(kx) / SR + KOPRU_SON) * 24) / 24
-        pre = np.zeros(int(KOPRU * SR)); i = int(KOPRU_ON * SR); pre[i:i + len(kx)] += kx
+        pre = np.zeros(int(KOPRU * SR)); i = int(KOPRU_ON * SR); pre[i:i + len(kx)] += kx * (1 if KOPRU_SES else 0)
         v = np.concatenate([pre, v]); print('köprü', round(KOPRU, 2), 'kaynak', round(ks, 2), round(ke, 2))
     raw = os.path.join(B, f'voice_{part}_raw.wav')
     w = wave.open(raw, 'w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)

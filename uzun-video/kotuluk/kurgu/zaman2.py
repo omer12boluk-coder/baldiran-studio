@@ -16,7 +16,7 @@ def rms(x):
 K2 = [
     # 19 Ara: Ömer'in yeni okuması ses/y668 (eski y597). Çapalar eski kelimelerle eşleştirildi.
     # ('y758', 6.85, 7.65, [(7.05, 0.3)]),  # Örneğin (19 Ara: köprü yeniden okundu, y757 2. okuma), (19 Ara: 'Ama bilmek de...' artık K2'nin başındaki köprü sahnesinde, KOPRU)  [20 Ara: Ömer 'Örneğin'i çıkardı]
-    (7.0, 10.3, [(7.48, 0.3)]),  # ama bilmek de tek başına yetmiyor (20 Ara: köprüsüz ilk hâle dönüldü, Ömer)
+    (8.40, 10.3, [(8.45, 0.3)]),  # (ama) bilmek de tek başına yetmiyor (20 Ara: köprüsüz ilk hâl; Ömer 'Ama'yı da çıkardı, eskisi 7.0)
     (21.2, 24.9, [(21.5, 2.8)]),  # bir kurt kuzuyu parçalarken ne yaptığını bilir
     (14.6, 17.2, [(15.04, 6.1)]),  # yine de kimse ona kötü demez
     (17.3, 20.3, [(17.68, 8.3)]),  # kurt açtır hepsi bu kadar (2. okumada 'Kurt' bir önceki cümleye yapışık)

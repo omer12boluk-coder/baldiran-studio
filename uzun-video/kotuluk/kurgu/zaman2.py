@@ -31,7 +31,7 @@ K2 = [
     (185.6, 192.4, [(186.1, 49.3), (188.18, 51.0), (191.0, 52.0)]),  # çünkü hepimizin korktuğu şeyi anlatıyor başkasının acısını izlemekten zevk alan birini
     (199.4, 203.0, [(199.68, 54.9)]),  # karaşovalyede alfred joker için şöyle der
     'CLIP',
-    (206.9, 209.5, [(207.14, 62.8), (208.46, 64.0)]),  # para istemiyor güç istemiyor
+    (211.3, 214.4, [(211.55, 62.8), (212.9, 64.0)]),  # para istemiyor, güç istemiyor (son, eksiksiz okuma; 207'deki 'istemiyo' diye bitiyordu)
     (215.4, 217.2, [(215.62, 65.2)]),  # yalnızca kaos
     (225.6, 237.2, [(226.18, 68.3), (227.98, 69.8), (229.72, 71.0), (232.64, 73.6), (234.98, 76.0), (236.24, 77.0)]),  # sadizm diyoruz başkasının acısını bile bile ve keyifle istemek kötülüğün en tanıdık yüzü bu ve sandığımız kadar da nadir değil
     (275.2, 281.0, [(275.3, 79.6)]),  # 2013de kanadalı psikologlar gönüllülere laboratuarda dört iş önerdi
@@ -70,7 +70,7 @@ K3 = [
 ]
 PARTS = {'k2': ('y668', K2, 114.0), 'k3': ('y600', K3, 92.0)}
 CLIP = (57.6, 62.6)
-TAIL = {206.9: 0.35}   # 'güç istemiyor' sonu sessizliğe sert düşüyordu: oda sesiyle yumuşak bitir (zamanlama kaymaz)
+TAIL = {}   # 'güç istemiyor' sonu sessizliğe sert düşüyordu: oda sesiyle yumuşak bitir (zamanlama kaymaz)
 from ses_zinciri import CH  # ortak zincir (19 Ara: daha az bas, daha kısık)
 OUT = {}
 for part, (src, TAKES, OLD_END) in PARTS.items():

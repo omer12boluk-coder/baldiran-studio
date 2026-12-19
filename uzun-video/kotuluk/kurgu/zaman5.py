@@ -27,7 +27,7 @@ def trim(a, b, n='y648'):
 LINES = [
     ('c1', 3.0, 4.9, 0.6),        # Peki ya hiç bahanesi olmayan? (2.16-2.64'teki yorgan sürtünmesi dışarıda)
     ('c2', 5.4, 7.75, 0.7),       # Roma imparatoru Caligula.
-    ('c3', 7.8, 12.6, 0.7),       # Romalı tarihçi Suetonius'a göre cellatlarına şöyle emir verirdi:
+    ('c3', 7.8, 12.6, 0.15),      # (19 Ara: tek cümle, kısa ara) Romalı tarihçi Suetonius'a göre cellatlarına şöyle emir verirdi:
     ('c4', 12.6, 15.7, 0.5),      # "Öyle vur ki, öldüğünü hissetsin."
     ('c5', 15.8, 20.25, 0.9),     # Bir gün de kalabalığa kızıp şöyle dediği anlatılır:
     ('c6', 20.3, 23.9, 0.45),     # "Keşke Roma halkının tek bir boynu olsaydı."

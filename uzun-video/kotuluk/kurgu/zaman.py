@@ -1,4 +1,4 @@
-# Ömer'in yeni kayıtları (19 Aralık): ses/y593 = Kayıt 1A (açılış), ses/y594 = Kayıt 1 (deprem, baştan); 19 Ara yeniden okuma ses/y667.
+# Ömer'in kayıtları (19 Aralık): ses/y593 = Kayıt 1A (açılış), ses/y594 = Kayıt 1 (deprem). (y667 yeniden okuması denendi, Ömer eskisini istedi.)
 # En iyi tekrarları seçer, sessizliği enerjiyle kırpar, cümleleri eski görsel zamanlarına (çapa) yakın dizer.
 # Çıktılar: voice_ak.wav (açılış + K1 tek ses, işlenmiş), zaman.json (yeni zaman -> eski zaman haritası).
 # Eski birleşik zaman: açılış 0-27.9, K1 = 27.9 + eski tn.
@@ -8,7 +8,7 @@ SES = os.path.join(B, '..', 'ses')
 def load(p):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     return np.frombuffer(r, np.int16).astype(float) / 32768
-SRC = {'a': load(os.path.join(SES, 'y593.m4a')), 'b': load(os.path.join(SES, 'y667.m4a'))}
+SRC = {'a': load(os.path.join(SES, 'y593.m4a')), 'b': load(os.path.join(SES, 'y594.m4a'))}
 HOP = int(0.02 * SR)
 def rms(x):
     n = len(x) // HOP; return np.sqrt(np.mean(x[:n * HOP].reshape(n, HOP) ** 2, 1) + 1e-12)
@@ -34,34 +34,34 @@ TAKES = [
     ('a', 48.0, 54.5, 17.8, 'Ağlayan bir şeytan. Bu şeytan kötü mü?'),
     ('a', 55.0, 'S1', 22.3, 'Belki de değil. O zaman soralım:'),
     ('a', 'S1', 62.6, 28.12, 'Birini gerçekten kötü yapan ne?'),
-    # 19 Ara: Kayıt 1 Ömer'in yeni okuması ses/y667 (eski y594)
-    ('b', 0.7, 3.4, 31.14, 'Önce en zor yerden başlayalım.'),
-    ('b', 3.4, 6.2, 34.36, 'Altı Şubat 2023.'),
-    ('b', 6.2, 11.0, 36.68, 'Gece dört on yedide Kahramanmaraş\'ta yer sarsıldı.'),
-    ('b', 11.0, 15.4, 41.2, 'Elli binden fazla insanımız hayatını kaybetti.'),
-    ('b', 23.5, 26.9, 48.0, 'Bundan büyük bir acı düşünmek zor.'),
-    ('b', 26.9, 30.0, 50.88, 'Ama kimse depreme kötü demiyor.'),
-    ('b', 30.0, 33.9, 53.82, 'Çünkü deprem bizi seçmedi, bize kızmadı,'),
-    ('b', 33.9, 36.4, 57.4, 'acı çekmemizi istemedi.'),
-    ('b', 36.4, 39.0, 59.36, 'Sadece oldu.'),
-    ('b', 42.3, 45.35, 60.34, 'Demek ki kötülük için acı yetmiyor.'),   # 39.8'deki yarım deneme atlanır
-    ('b', 45.4, 48.1, 64.46, 'Arkasında bir niyet olmalı.'),
-    ('b', 48.1, 50.7, 66.96, 'Birinin bilerek yapması gerekiyor.'),
-    ('b', 83.3, 85.4, 69.6, 'Ama bir dakika.'),
-    ('b', 85.4, 90.1, 72.26, 'O gece yıkılan binaların bir kısmı kurallara uyulmadan yapılmıştı.'),
-    ('b', 90.4, 92.3, 76.9, 'Deprem kötü değil.'),
-    ('b', 92.3, 95.8, 78.62, 'Peki o binayı bile bile çürük yapan?'),
-    ('b', 104.0, 107.6, 82.9, 'İşte kötülük burada başlıyor.'),
-    ('b', 107.6, 109.5, 85.0, 'Aynı enkaz.'),
-    ('b', 109.5, 112.4, 86.0, 'Ama bu sefer arkasında bir insan var.'),
-    ('b', 112.6, 118.1, 89.2, 'Depremden sonra yüzlerce müteahhit hakkında soruşturma açıldı.'),
-    ('b', 118.1, 121.7, 93.2, 'Savunmalarda sık duyulan cümle şuydu:'),
-    ('b', 121.7, 123.85, 96.4, 'Ben projeye uygun yaptım.'),
-    ('b', 123.85, 126.8, 98.2, 'Denetim de onayladı.'),
-    ('b', 135.0, 137.95, 99.9, 'Bu cümleyi aklınızda tutun.'),
-    ('b', 137.95, 143.2, 101.96, 'Videonun sonunda çok daha karanlık bir salonda onu tekrar duyacağız.'),
+    ('b', 0.8, 4.0, 31.14, 'Önce en zor yerden başlayalım.'),
+    ('b', 43.4, 'S2', 34.36, 'Altı Şubat 2023.'),
+    ('b', 'S2', 51.2, 36.68, 'Gece dört on yedide Kahramanmaraş\'ta yer sarsıldı.'),
+    ('b', 37.0, 41.5, 41.2, 'Elli binden fazla insanımızı kaybettik.'),
+    ('b', 72.4, 75.4, 48.0, 'Bundan büyük bir acı düşünmek zor.'),
+    ('b', 75.4, 78.6, 50.88, 'Ama kimse depreme kötü demiyor.'),
+    ('b', 78.6, 'S3', 53.82, 'Çünkü deprem bizi seçmedi, bize kızmadı,'),
+    ('b', 'S3', 84.6, 57.4, 'acı çekmemizi istemedi.'),
+    ('b', 84.6, 87.6, 59.36, 'Sadece oldu.'),
+    ('b', 87.6, 91.3, 60.34, 'Demek ki kötülük için acı yetmiyor.'),
+    ('b', 91.3, 93.8, 64.46, 'Arkasında bir niyet olmalı.'),
+    ('b', 93.8, 96.6, 66.96, 'Birinin bilerek yapması gerekiyor.'),
+    ('b', 107.4, 110.9, 69.6, 'Ama bir dakika.'),
+    ('b', 110.9, 116.6, 72.26, 'O gece yıkılan binaların bir kısmı kurallara uyulmadan yapılmıştı.'),
+    ('b', 128.3, 'S4', 76.9, 'Deprem kötü değil.'),
+    ('b', 'S4', 134.0, 78.62, 'Peki o binayı bile bile çürük yapan?'),
+    ('b', 146.8, 'S5', 82.9, 'İşte kötülük burada başlıyor.'),
+    ('b', 'S5', 'S6', 85.0, 'Aynı enkaz.'),
+    ('b', 'S6', 154.4, 86.0, 'Ama bu sefer arkasında bir insan var.'),
+    ('b', 154.5, 161.0, 89.2, 'Depremden sonra yüzlerce müteahhit hakkında soruşturma açıldı.'),
+    ('b', 169.4, 'S7', 93.2, 'Soruşturmalarda sık duyulan cümle şuydu:'),
+    ('b', 'S7', 174.9, 96.4, 'Ben projeye uygun yaptım.'),
+    ('b', 174.9, 177.8, 98.2, 'Denetim de onayladı.'),
+    ('b', 178.2, 'S8', 99.9, 'Bu cümleyi aklınızda tutun.'),
+    ('b', 'S8', 187.5, 101.96, 'Videonun sonunda çok daha karanlık bir salonda onu tekrar duyacağız.'),
 ]
-SPLIT = {'S1': ('a', 58.5, 59.9)}   # y594'ün bölme noktaları y667'de gerekmedi
+SPLIT = {'S1': ('a', 58.5, 59.9), 'S2': ('b', 45.8, 47.2), 'S3': ('b', 81.9, 83.2), 'S4': ('b', 129.9, 130.9),
+         'S5': ('b', 149.2, 150.4), 'S6': ('b', 150.9, 151.6), 'S7': ('b', 172.2, 173.0), 'S8': ('b', 180.7, 181.4)}
 SP = {k: quiet_split(*v) for k, v in SPLIT.items()}
 OLD_END = 27.9 + 79.0   # eski K1 süresi 79.0
 

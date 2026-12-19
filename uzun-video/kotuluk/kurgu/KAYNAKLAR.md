@@ -55,7 +55,7 @@ Deprem klipleri Wikimedia Commons'tan; üst etiketler ve logolar kırpıldı. Do
 - louis16.jpg — Swebach-Desfontaines, "Supplice de Louis XVI, place de la Révolution", 21 Ocak 1793, Musée Carnavalet G.28718 (CC0; arka plan dokusu)
 - robespierre_idam.jpg — Giacomo Aliprandi (gravür), Giacomo Beys (çizim), "Robespierre'in idamı", yaklaşık 1799 (kamu malı)
 - Death Note defteri ekranda kodla çizildi (dizinin görüntüsü değil).
-- **TELİF**: Death Note, 1. bölüm (2006), Light'ın "Shin sekai no kami to naru" repliği. Klip: `klip/I_light.mp4` (6,4 sn, Japonca ses, Türkçe altyazı). Ayrıntı: telif-listesi.md.
+- **TELİF**: Death Note, 1. bölüm (2006), Light'ın "Shin sekai no kami to naru" repliği. Klip: `klip/I_light.mp4` (7,6 sn, Ryuk'un sırıtışıyla kararır; Japonca ses, Türkçe altyazı). Ayrıntı: telif-listesi.md.
 - Robespierre'in sözü: "Siyasi ahlakın ilkeleri üzerine" konuşması, Ulusal Konvansiyon, 5 Şubat 1794 (17 Pluviôse II).
 - Terör döneminde resmi idam sayısı: yaklaşık 16.600-17.000 (Donald Greer, "The Incidence of the Terror during the French Revolution", 1935).
 - Robespierre'in idamı: 28 Temmuz 1794 (10 Thermidor II).
@@ -69,3 +69,16 @@ Deprem klipleri Wikimedia Commons'tan; üst etiketler ve logolar kırpıldı. Do
 - Sözler: Suetonius, "Caligula" 30. bölüm: "Öyle vur ki öldüğünü hissetsin" ("ita feri ut se mori sentiat") ve "Keşke Roma halkının tek bir boynu olsaydı". Suetonius'un aktarımıdır; abartı olabileceği videoda söyleniyor.
 - Caligula'nın saltanatı: Milattan sonra 37-41.
 - **TELİF**: Far Cry 3 (Ubisoft, 2012), Vaas'ın "deliliğin tanımı" sahnesi. Klip: `klip/J_vaas.mp4` (19,6 sn, oyunun sesi, Türkçe altyazı). Ayrıntı: telif-listesi.md.
+
+## Kayıt 6 · İblis, Augustinus, Nietzsche görselleri (gorsel/k6/, Wikimedia Commons, hepsi kamu malı; künye gorsel/k6/meta.json)
+- iblis2.jpg — "Bütün melekler Âdem'e secde ediyor, İblis hariç", İran minyatürü, British Library, Or. 11837, yaprak 9v
+- iblis3.jpg — "Âdem ve melekler, İblis izliyor", Topkapı Sarayı Müzesi Kütüphanesi, Bağdat 282, yaprak 16
+- iblis1.jpg — Paris BnF, Supplément Persan 1559, yaprak 10v (indirildi, kullanılmadı)
+- augustinus.jpg — Sandro Botticelli, "Aziz Augustinus çalışma odasında", yaklaşık 1480, Ognissanti, Floransa
+- brookes.jpg — "Brookes köle gemisinin yük planı", 1788 (kölelik karşıtı afiş)
+- fetih2.jpg — John Vanderlyn, "Kolomb'un karaya çıkışı", 1847, ABD Kongre Binası
+- nietzsche.jpg — Friedrich Nietzsche, Gustav Adolf Schultze fotoğrafı, 1882
+- fetih.jpg — indirildi, kullanılmadı
+- İblis'in sözü: Kur'an, Araf Suresi 12. ayet ("Ben ondan hayırlıyım; beni ateşten yarattın, onu çamurdan yarattın"). Benzeri Sad Suresi 76.
+- Augustinus: kötülük iyiliğin yokluğudur (privatio boni), İtiraflar 3. kitap 7. bölüm; Enchiridion 11.
+- Nietzsche: "Ahlakın Soykütüğü Üzerine" (1887), birinci inceleme ("iyi ve kötü", "iyi ve aşağı"; köle ahlakı). Videoda "tartışılır" deniyor.

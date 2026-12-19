@@ -15,7 +15,7 @@ def rms(x):
 # 'CLIP': Alfred klibi eski 57.6-62.6 arası, gerçek hızda (ses yok, klibin kendi sesi çalar)
 K2 = [
     # 19 Ara: Ömer'in yeni okuması ses/y668 (eski y597). Çapalar eski kelimelerle eşleştirildi.
-    ('y757', 14.2, 15.25, [(14.5, 0.3)]),  # Örneğin (19 Ara: köprü yeniden okundu, y757 2. okuma), (19 Ara: 'Ama bilmek de...' artık K2'nin başındaki köprü sahnesinde, KOPRU)
+    ('y758', 6.85, 7.65, [(7.05, 0.3)]),  # Örneğin (19 Ara: köprü yeniden okundu, y757 2. okuma), (19 Ara: 'Ama bilmek de...' artık K2'nin başındaki köprü sahnesinde, KOPRU)
     (21.2, 24.9, [(21.5, 2.8)]),  # bir kurt kuzuyu parçalarken ne yaptığını bilir
     (14.6, 17.2, [(15.04, 6.1)]),  # yine de kimse ona kötü demez
     (17.3, 20.3, [(17.68, 8.3)]),  # kurt açtır hepsi bu kadar (2. okumada 'Kurt' bir önceki cümleye yapışık)
@@ -73,7 +73,7 @@ CLIP = (57.6, 62.6)
 TAIL = {}
 # 19 Ara: K1'den K2'ye köprü (Ömer'in kaydı y728): 'Demek ki kötülük için bilerek yapmak gerekiyor. Ama bilmek de tek başına yetmiyor.'
 # K2'nin başına kendi sahnesiyle (k2.py kopru_frame) eklenir; K2'nin eski zamanlaması KOPRU saniye kayar.
-KOPRU_SRC = ('y757', 8.6, 14.0); KOPRU_ON, KOPRU_SON = 0.5, 0.7   # 19 Ara: y728 tutmadı, y735 sonra y757 (2. okuma); işlemsiz
+KOPRU_SRC = ('y758', 0.55, 5.85); KOPRU_ON, KOPRU_SON = 0.5, 0.7   # 19 Ara: y728 tutmadı, y735, y757, sonra y758; işlemsiz
 _S = {}
 def SRCX(n):
     if n not in _S:
@@ -83,7 +83,7 @@ def SRCX(n):
         r = rms(x); _S[n] = (x, r, np.percentile(r, 15))
     return _S[n]   # 'güç istemiyor' sonu sessizliğe sert düşüyordu: oda sesiyle yumuşak bitir (zamanlama kaymaz)
 from ses_zinciri import CH  # ortak zincir (19 Ara: daha az bas, daha kısık)
-HARD = {14.2}   # 'Örneğin' penceresi kelime bitince kapanır (arkasındaki nefes girmesin)
+HARD = {6.85}   # 'Örneğin' penceresi kelime bitince kapanır (arkasındaki nefes girmesin)
 GAP = {('k2', 21.2): 0.3}   # 19 Ara: 'Örneğin'den sonra kurt cümlesi geç geliyordu (Ömer)
 OUT = {}
 for part, (src, TAKES, OLD_END) in PARTS.items():

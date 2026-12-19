@@ -94,3 +94,15 @@ Deprem klipleri Wikimedia Commons'tan; üst etiketler ve logolar kırpıldı. Do
 - Dava: Kudüs Bölge Mahkemesi, Nisan–Aralık 1961; Eichmann 1962'de idam edildi. Eichmann 1906–1962, Arendt 1906–1975.
 - Hannah Arendt, "Kudüs'te Eichmann: Kötülüğün Sıradanlığı Üzerine Bir Rapor" (1963).
 - Eleştiri: Bettina Stangneth, "Kudüs'ten Önce Eichmann" (2011; Sassen kayıtları). Videoda "bazı tarihçilere göre" ve "rol yapmış olabilir" diye söyleniyor.
+
+## Kayıt 8 · Milgram ve kapanış (gorsel/k8/, Wikimedia Commons; künye gorsel/k8/meta.json)
+- yale.jpg — Yale Üniversitesi eski kampüs, fotoğraf: Politologista, CC BY-SA 4.0 (videoda künye yazılı)
+- milgram1974.jpg — Stanley Milgram, 22 Mart 1974 (kamu malı)
+- milgram1954.jpg — Stanley Milgram, 1954 (indirildi, kullanılmadı)
+- ilan.png — deneyin gazete ilanı, New Haven, 18 Haziran 1961 (kamu malı)
+- sema.png — deney şeması (E deneyci, T gönüllü, L oyuncu), Fred the Oyster, CC BY-SA 4.0 (videoda künye yazılı)
+- Şok jeneratörü paneli kodla çizildi (30 anahtar, 15-450 volt, Milgram'ın panel etiketleri Türkçeleştirildi).
+- Cabanel, Düşmüş Melek (1847), Vlad (Ambras), Caligula (Getty), Joker karesi (Kara Şövalye) önceki bölümlerden.
+- **TELİF**: Milgram'ın "Obedience" filmi (1962) ve onu kullanan belgesel (Sundance filigranlı). Klip: `klip/K_milgram.mp4` (4 sn), kaynak YouTube eTX42lVDwA4 ("Milgram Obedience Study"), 64,3-68,3 sn civarı; ham kesit `klip/K_milgram_ham.webm`.
+- Milgram, "Behavioral Study of Obedience" (1963): 40 gönüllüden 26'sı 450 volta kadar gitti.
+- Milgram, "Obedience to Authority" (1974): deneyci odadan çıkıp telefonla talimat verince itaat yaklaşık beşte bire düştü (deney 7); devam etmeyi reddeden iki kişi yanına oturtulunca 40 kişiden 4'ü sonuna kadar gitti (deney 17). Videoda oranlar kesirle gösteriliyor.

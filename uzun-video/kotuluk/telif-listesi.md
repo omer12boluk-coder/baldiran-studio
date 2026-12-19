@@ -55,3 +55,4 @@ YouTube bu ortamdan erişilemiyor. Ya bulut makinesinden (Higgsfield) indirilece
   Kaynak: archive.org "death-note-ep-01-rebirth-1" (mkv, 2. ses kanalı Japonca), 1. bölüm 1261,32-1267,72 sn. (Aynı arşivdeki mp4'ler Portekizce/Hintçe dublajlı.)
 - Far Cry 3 · Vaas, "deliliğin tanımı" BULUNDU: `kurgu/klip/J_vaas.mp4` (19,6 sn, 1080p, oyunun kendi sesi; köşedeki filigran hafif yakınlaştırmayla dışarıda).
   Kaynak: archive.org "thedefinitionofinsanity", 0,4-20,0 sn. Oyunun İngilizce altyazısı alt kararmanın altında, Türkçe altyazı üstünde.
+- Milgram · "Obedience" (1962) BULUNDU: `kurgu/klip/K_milgram.mp4` (4 sn, 240p; şok jeneratörü yakın planı, deneycinin sesi "The experiment requires that you continue, teacher. 330 volts."). Kaynak: YouTube eTX42lVDwA4 ("Milgram Obedience Study", Sundance filigranlı belgesel), indirilen kesitte 20,3-24,3 sn. Filigran kırpıldı, klip küçük çerçevede.

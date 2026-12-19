@@ -2,7 +2,7 @@
 # altta geçici anlatım satırı (GECICI=1). Ses gelince TIMING ses satırlarına göre güncellenir.
 # Kullanım: python3 k2.py [a b out]  -> k2_video.mp4
 import os, sys, subprocess
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from ferah import *
 
 FPS = 24
@@ -68,6 +68,28 @@ def push(base, t, a, b, z0=1.0, z1=1.05, fx=0.5, fy=0.5):
     z = z0 + (z1 - z0) * ss((t - a) / (b - a)); cw, ch = W / z, H / z
     x0 = (W - cw) * fx; y0 = (H - ch) * fy
     return base.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+def PLAIN(key):
+    # görselsiz yazı sahneleri: sahte bulanık resim yok, sade koyu zemin, ortada hafif aydınlık
+    def mk():
+        im = Image.new('RGBA', (W, H), (11, 12, 15, 255)); m = Image.new('L', (W, H), 0)
+        ImageDraw.Draw(m).ellipse([360, 140, 1560, 940], fill=255)
+        lit = Image.new('RGBA', (W, H), (30, 32, 38, 255)); lit.putalpha(m.filter(ImageFilter.GaussianBlur(260))); im.alpha_composite(lit)
+        return im
+    return C(key, mk)
+def GRAD(img, side='left', frac=0.62, k=0.92):
+    # görsel keskin kalır, yazının olduğu taraf koyulaşır
+    if side in ('left', 'right'):
+        g = Image.linear_gradient('L').rotate(-90 if side == 'left' else 90, expand=True).resize((int(W * frac), H))
+        lay = Image.new('RGBA', g.size, (8, 9, 12, 255)); lay.putalpha(g.point(lambda p: int(p * k)))
+        img.alpha_composite(lay, (0 if side == 'left' else W - g.width, 0))
+    else:
+        g = Image.linear_gradient('L').resize((W, int(H * frac)))
+        lay = Image.new('RGBA', g.size, (8, 9, 12, 255)); lay.putalpha(g.point(lambda p: int(p * k)))
+        img.alpha_composite(lay, (0, H - g.height))
+def SPOT(img, k=0.6):
+    m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([300, 300, 1620, 800], fill=255)
+    lay = Image.new('RGBA', (W, H), (6, 7, 10, 255)); lay.putalpha(m.filter(ImageFilter.GaussianBlur(140)).point(lambda p: int(p * k)))
+    img.alpha_composite(lay)
 def BG(key, *a, **k):
     def mk():
         im = bg(*a, **k); vig(im); return im
@@ -84,18 +106,24 @@ def INSET(img, t, a, im, box, **k):
     if u >= 1: img.paste(lay, (0, 0))
     else: img.paste(Image.blend(img, lay, u), (0, 0))
 
+def _pp():
+    im = PLAIN('plain').copy(); panel(im, (240, 150, 1680, 930)); hair(im, 240, 240, 1680, 50); return im
+
 def frame(t):
     sc = next(s for s in S if s[1] <= t < s[2]) if t < DUR else S[-1]
     n, a, b = sc
     if n == 'kurt':
-        img = push(BG('kurt', I('kurt.jpg'), blur=22, dark=0.5, focus=(0, 300, 1440, 1400)), t, a, b, 1.0, 1.06)
-        T(img, t, 0.4, (960, 400), 'Bir kurt, kuzuyu parçalarken ne yaptığını bilir.', 34, SOFT)
-        T(img, t, 5.8, (960, 520), 'KURT AÇTIR', 130, WHITE, 'Light', 'mm', 14, d=1.0)
-        DIV(img, t, 6.6, 960, 615, 260)
-        T(img, t, 8.4, (960, 680), 'o kadar.', 36, SOFT)
+        img = push(BG('kurt', I('kurt.jpg'), blur=0, dark=0.12, sat=0.9, focus=(0, 330, 1440, 1140)), t, a, b, 1.0, 1.06, 0.8, 0.4)
+        GRAD(img, 'left', 0.66, 0.95)
+        T(img, t, 0.4, (130, 380), 'Bir kurt, kuzuyu parçalarken', 34, SOFT, 'Light', 'lm')
+        T(img, t, 1.0, (130, 430), 'ne yaptığını bilir.', 34, SOFT, 'Light', 'lm')
+        T(img, t, 5.8, (124, 560), 'KURT AÇTIR', 110, WHITE, 'Light', 'lm', 12, d=1.0)
+        u = eo((t - 6.6) / 0.9)
+        if u > 0: hair(img, 130, 650, 130 + 420 * u, 130)
+        T(img, t, 8.4, (130, 710), 'o kadar.', 36, SOFT, 'Light', 'lm')
         credit(img, 'CANIS LUPUS · WIKIMEDIA COMMONS')
     elif n == 'amac':
-        img = push(BG('amac', I('vlad_1499_gravur.jpg'), blur=40, dark=0.7, sat=0.2), t, a, b, 1.0, 1.03)
+        img = PLAIN('plain').copy()
         T(img, t, a + 0.2, (960, 330), 'Bizi asıl ürperten,', 34, SOFT)
         u = eo((t - a - 1.2) / 2.2)
         if u > 0:
@@ -119,13 +147,13 @@ def frame(t):
         if t > a + 6: diamond(img, 440, 740, 5, RED, True, int(255 * A(t, a + 6)))
         T(img, t, a + 6, (465, 740), 'Ambras Şatosu portresi, 16. yüzyıl', 22, FAINT, 'Regular', 'lm', rise=0)
     elif n == 'y1462':
-        img = push(BG('1462', I('aman_elciler.jpg'), blur=26, dark=0.55), t, a, b, 1.04, 1.0)
-        T(img, t, a + 0.3, (960, 360), 'RİVAYETE GÖRE', 22, SOFT, 'Regular', 'mm', 8)
-        T(img, t, a + 0.6, (960, 500), '1462', 190, WHITE, 'ExtraLight', 'mm', 20, d=1.2)
-        DIV(img, t, a + 1.5, 960, 625, 300)
-        T(img, t, a + 1.9, (960, 700), 'Fatih Sultan Mehmet\'in ordusu Eflak\'a girdiğinde,', 32, SOFT)
-        T(img, t, a + 4.9, (960, 752), 'karşısında kazıklardan bir orman buldu.', 32)
-        T(img, t, a + 7.8, (960, 830), 'binlerce ceset', 24, RED, 'Regular', 'mm', 6)
+        img = push(BG('1462', I('aman_elciler.jpg'), blur=0, dark=0.15, sat=0.85), t, a, b, 1.06, 1.0, 0.5, 0.3)
+        GRAD(img, 'bottom', 0.62, 0.96)
+        T(img, t, a + 0.3, (960, 640), 'RİVAYETE GÖRE', 22, SOFT, 'Regular', 'mm', 8)
+        T(img, t, a + 0.6, (960, 740), '1462', 150, WHITE, 'ExtraLight', 'mm', 18, d=1.2)
+        T(img, t, a + 1.9, (960, 860), 'Fatih Sultan Mehmet\'in ordusu Eflak\'a girdiğinde,', 32, SOFT)
+        T(img, t, a + 4.9, (960, 912), 'karşısında kazıklardan bir orman buldu.', 32)
+        T(img, t, a + 7.8, (960, 985), 'binlerce ceset', 24, RED, 'Regular', 'mm', 6)
         credit(img, 'THEODOR AMAN · KAZIKLI VOYVODA VE TÜRK ELÇİLERİ · 19. YÜZYIL')
     elif n == 'brosur':
         img = PANEL('brp', 'brb', I('vlad_1499_gravur.jpg'), blur=30, dark=0.62, sat=0.3).copy()
@@ -150,7 +178,7 @@ def frame(t):
         T(img, t, a + 2.6, (960, 930), 'düşmanlarının propagandasıydı.', 38)
         credit(img, 'BAMBERG 1491 · DRACOLE WAJDA, 1500 CİVARI · KAMU MALI')
     elif n in ('efsane', 'korku'):
-        img = push(BG('efs', I('vlad_1499_gravur.jpg'), blur=14, dark=0.72, sat=0.0), t, 45.4, 54.6, 1.0, 1.08)
+        img = push(BG('efs', I('vlad_1499_gravur.jpg'), blur=0, dark=0.55, sat=0.0), t, 45.4, 54.6, 1.0, 1.08); SPOT(img, 0.75)
         if n == 'efsane':
             T(img, t, a + 0.2, (960, 460), 'Ama efsane', 40, SOFT)
             T(img, t, a + 1.0, (960, 560), 'NEDEN BU KADAR TUTTU?', 84, WHITE, 'Light', 'mm', 10, d=1.0)
@@ -167,7 +195,7 @@ def frame(t):
         img = C('kclip', lambda: None)
         img = clip_frame(t - a)
     elif n == 'kaos':
-        img = BG('kaosb', I('vlad_1499_gravur.jpg'), blur=50, dark=0.78, sat=0.0).copy()
+        img = PLAIN('plain').copy()
         for k, (s, y, at) in enumerate([('PARA', 380, a + 0.2), ('GÜÇ', 500, a + 1.4)]):
             T(img, t, at, (960, y), s, 54, FAINT, 'Light', 'mm', 14, alpha=170)
             u = eo((t - at - 0.6) / 0.4); wd = tw(s, 54, 'Light', 14) / 2 + 20
@@ -178,18 +206,18 @@ def frame(t):
         if t > a + 3.4: diamond(img, 960 - tw('KAOS', 96, 'Light', 18) / 2 - 40, 690, 7, RED, True, int(255 * A(t, a + 3.4)))
         T(img, t, a + 2.7, (960, 770), 'yalnızca', 26, SOFT)
     elif n == 'sadizm':
-        img = push(BG('sadb', I('vlad_ambras.jpg'), blur=60, dark=0.75, sat=0.3), t, a, b, 1.0, 1.04)
+        img = PLAIN('plain').copy()
         T(img, t, a + 0.4, (960, 420), 'SADİZM', 150, WHITE, 'ExtraLight', 'mm', 24, d=1.2)
         DIV(img, t, a + 1.2, 960, 540, 300)
         T(img, t, a + 1.8, (960, 620), 'Başkasının acısını', 38, SOFT)
         T(img, t, a + 3.0, (960, 680), 'bile bile ve keyifle istemek.', 38)
         T(img, t, a + 5.6, (960, 800), 'KÖTÜLÜĞÜN EN TANIDIK YÜZÜ', 22, FAINT, 'Regular', 'mm', 8)
     elif n == 'nadir':
-        img = BG('nadb', I('kurt.jpg'), blur=60, dark=0.78, sat=0.1).copy()
+        img = PLAIN('plain').copy()
         T(img, t, a + 0.2, (960, 520), 'Ve sandığımız kadar', 40, SOFT)
         T(img, t, a + 1.0, (960, 600), 'NADİR DEĞİL', 72, WHITE, 'Light', 'mm', 12, d=1.0)
     elif n == 'deney':
-        img = PANEL('dep', 'nadb', I('kurt.jpg'), blur=60, dark=0.78, sat=0.1).copy()
+        img = C('dep', lambda: _pp()).copy()
         text(img, (300, 205), 'LABORATUVAR', 20, SOFT, 'Regular', 'lm', 4)
         text(img, (1620, 205), 'KANADA · 2013', 20, FAINT, 'Regular', 'rm', 4)
         u = eo((t - a - 0.3) / 1.0)
@@ -211,14 +239,14 @@ def frame(t):
         T(img, t, 100.0, (1270, 820), 'bir kısmı keyif aldığını söyledi', 22, RED, 'Regular', 'mm', 3)
         credit(img, 'BUCKELS, JONES, PAULHUS · PSYCHOLOGICAL SCIENCE · 2013')
     elif n == 'gundelik':
-        img = push(BG('gunb', I('aman_elciler.jpg'), blur=45, dark=0.68, sat=0.25), t, a, b, 1.0, 1.05)
+        img = PLAIN('plain').copy()
         T(img, t, a + 0.2, (960, 380), 'ARAŞTIRMACILAR BUNA', 22, SOFT, 'Regular', 'mm', 8)
         T(img, t, a + 1.0, (960, 500), 'GÜNDELİK SADİZM', 110, WHITE, 'Light', 'mm', 14, d=1.2)
         T(img, t, a + 2.2, (960, 595), 'dedi.', 32, SOFT)
         DIV(img, t, a + 3.0, 960, 660, 300)
         T(img, t, a + 3.4, (960, 735), 'Seri katillerde değil, sıradan insanlarda.', 34)
     else:  # son
-        img = BG('sonb', I('vlad_1499_gravur.jpg'), blur=60, dark=0.85, sat=0.0).copy()
+        img = PLAIN('plain').copy()
         T(img, t, a + 0.3, (960, 540), 'Ama tek yüzü bu mu?', 48, WHITE, d=1.0)
     # sahne geçişi: kısa kararma
     k = min(ss((t - a) / 0.35) if a > 0 else 1.0, 1 - ss((t - (b - 0.35)) / 0.35))

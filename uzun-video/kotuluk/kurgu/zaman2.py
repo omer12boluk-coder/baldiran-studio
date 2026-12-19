@@ -73,13 +73,13 @@ CLIP = (57.6, 62.6)
 TAIL = {}
 # 19 Ara: K1'den K2'ye köprü (Ömer'in kaydı y728): 'Demek ki kötülük için bilerek yapmak gerekiyor. Ama bilmek de tek başına yetmiyor.'
 # K2'nin başına kendi sahnesiyle (k2.py kopru_frame) eklenir; K2'nin eski zamanlaması KOPRU saniye kayar.
-KOPRU_SRC = ('y730', 1.35, 7.65); KOPRU_ON, KOPRU_SON = 0.5, 2.4; KOPRU_DB = -3.0; KOPRU_SES = True   # 20 Ara: yazılı (sessiz) denendi; Ömer y730'u bu düzenle istedi
+KOPRU_SRC = ('y728', 1.55, 7.6); KOPRU_ON, KOPRU_SON = 0.5, 2.4; KOPRU_DB = -2.7; KOPRU_SES = True   # 20 Ara: yazılı (sessiz) denendi; Ömer y730, sonra y728'i bu düzenle istedi
 #  # köprü zincirden sonra KOPRU_DB kadar ayarlanır (deprem sonuyla aynı seviye; loudnorm dinamik olduğu için önce değil)   # 20 Ara: son deneme y735 (deprem tarafına eşitli)
 _S = {}
 SONEQ = {'y758': 'equalizer=f=6000:t=q:w=0.8:g=-4.5,equalizer=f=3000:t=q:w=1:g=1',   # eşitlemeden sonra zincirin ardında kalan fark (ölçülerek)
          'y735': 'equalizer=f=1400:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1:g=-2,equalizer=f=6000:t=q:w=0.8:g=-3.5',
          'y722': 'equalizer=f=3000:t=q:w=1:g=-1.5,equalizer=f=6000:t=q:w=0.8:g=2.5',
-         'y728': 'equalizer=f=180:t=q:w=1:g=-1.5,equalizer=f=6000:t=q:w=0.8:g=2',
+         'y728': 'equalizer=f=350:t=q:w=1:g=-1,equalizer=f=1400:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1:g=-2',
          'y730': 'equalizer=f=90:t=q:w=1:g=3,equalizer=f=1400:t=q:w=1:g=1.5,equalizer=f=3000:t=q:w=1:g=-1.5,equalizer=f=6000:t=q:w=0.8:g=2'}
 EQ758 = 'equalizer=f=350:t=q:w=1.0:g=-8,equalizer=f=750:t=q:w=1.0:g=6,equalizer=f=1500:t=q:w=1.0:g=-3,equalizer=f=3000:t=q:w=1.0:g=-7,equalizer=f=6000:t=q:w=0.7:g=1.5'
 def SRCX(n):

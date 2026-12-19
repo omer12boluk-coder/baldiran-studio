@@ -94,7 +94,7 @@ def frame(t):
         T(img, t, L('c8'), (560, 380), 'Ama Caligula', 42, SOFT)
         T(img, t, L('c8') + 0.9, (560, 450), 'bir şeyin simgesi oldu:', 42, SOFT)
         T(img, t, L('c9'), (560, 580), 'SINIRSIZ GÜÇ', 84, WHITE, 'Light', 'mm', 12, d=1.0)
-        KN.K(img, t, WT('c9', 79.55), [('ve o gücü', 'n'), ('acı vermek', 'b', RED), ('için kullanmak.', 'n')], (560, 690), 44, 'rise', 0.1)
+        KN.K(img, t, WT('c9', 2.85), [('ve o gücü', 'n'), ('acı vermek', 'b', RED), ('için kullanmak.', 'n')], (560, 690), 44, 'rise', 0.1)
         credit(img, 'CALİGULA PORTRE BAŞI · GETTY MÜZESİ')
     elif n == 'vaas':
         img = push(BL('k5b_vaas', VAAS_STILL(), dark=0.62, sat=0.4), t, a, b, 1.0, 1.05)

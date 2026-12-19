@@ -1,4 +1,4 @@
-# Kayıt 5 (Sebepsiz zulüm, Caligula), ses/y648 (19 Aralık, Ömer'in 2. okuması; c9 y627'den: y648'de 'acı çekmek' okunmuş). En iyi tekrarlar, sessizlik kırpılır, cümleler sırayla dizilir.
+# Kayıt 5 (Sebepsiz zulüm, Caligula), ses/y648 (19 Aralık, Ömer'in 2. okuması; c9 y657'den (ayrı okuma)). En iyi tekrarlar, sessizlik kırpılır, cümleler sırayla dizilir.
 # Görseller (k5.py) bu dosyanın yazdığı k5_zaman.json'daki cümle zamanlarına göre çizilir.
 # Çıktılar: voice_k5.wav, k5_zaman.json {ad: [başlangıç, bitiş]}
 import numpy as np, subprocess, os, json, wave
@@ -34,7 +34,7 @@ LINES = [
     ('SUS', 1.0, None, 0.0),
     ('c7', 26.0, 31.7, 0.0),      # Bugün tarihçiler bu hikâyelerin bir kısmının abartıldığını düşünüyor.
     ('c8', 31.8, 34.9, 0.8),      # Ama Caligula bir şeyin simgesi oldu:
-    ('c9', 77.45, 81.5, 0.4, 'y627'),  # Sınırsız güç ve o gücü acı vermek için kullanmak. (y648'de "acı çekmek" okunmuş)
+    ('c9', 0.9, 5.2, 0.4, 'y657'),  # Sınırsız güç ve o gücü acı vermek için kullanmak. (Ömer'in ayrı kaydı y657)
     ('c10', 39.3, 42.9, 1.0),     # Far Cry 3 oyunundaki Vaas'ı hatırlayın.
     ('c11', 42.9, 46.2, 0.35),    # Esirine deliliğin tanımını anlatıyor.
     ('KLIP', 19.6, None, 0.5),    # Vaas: "the definition of insanity"

@@ -16,6 +16,7 @@ def rms(x):
 K2 = [
     # 19 Ara: Ömer'in yeni okuması ses/y668 (eski y597). Çapalar eski kelimelerle eşleştirildi.
     # ('y758', 6.85, 7.65, [(7.05, 0.3)]),  # Örneğin (19 Ara: köprü yeniden okundu, y757 2. okuma), (19 Ara: 'Ama bilmek de...' artık K2'nin başındaki köprü sahnesinde, KOPRU)  [20 Ara: Ömer 'Örneğin'i çıkardı]
+    (7.0, 10.3, [(7.48, 0.3)]),  # ama bilmek de tek başına yetmiyor (20 Ara: köprüsüz ilk hâle dönüldü, Ömer)
     (21.2, 24.9, [(21.5, 2.8)]),  # bir kurt kuzuyu parçalarken ne yaptığını bilir
     (14.6, 17.2, [(15.04, 6.1)]),  # yine de kimse ona kötü demez
     (17.3, 20.3, [(17.68, 8.3)]),  # kurt açtır hepsi bu kadar (2. okumada 'Kurt' bir önceki cümleye yapışık)
@@ -73,7 +74,8 @@ CLIP = (57.6, 62.6)
 TAIL = {}
 # 19 Ara: K1'den K2'ye köprü (Ömer'in kaydı y728): 'Demek ki kötülük için bilerek yapmak gerekiyor. Ama bilmek de tek başına yetmiyor.'
 # K2'nin başına kendi sahnesiyle (k2.py kopru_frame) eklenir; K2'nin eski zamanlaması KOPRU saniye kayar.
-KOPRU_SRC = ('y728', 1.55, 7.6); KOPRU_ON, KOPRU_SON = 2.4, 0.5; KOPRU_DB = -0.7; KOPRU_SES = True   # 20 Ara: yazılı (sessiz) denendi; Ömer y730, sonra y728'i bu düzenle istedi
+KOPRU_SRC = ('y728', 1.55, 7.6); KOPRU_ON, KOPRU_SON = 2.4, 0.5; KOPRU_DB = -0.7; KOPRU_SES = True; KOPRU_KULLAN = False   # 20 Ara: köprü denemeleri (y728..y758) tutmadı; köprüsüz ilk hâl
+#  # 20 Ara: yazılı (sessiz) denendi; Ömer y730, sonra y728'i bu düzenle istedi
 #  # köprü zincirden sonra KOPRU_DB kadar ayarlanır (deprem sonuyla aynı seviye; loudnorm dinamik olduğu için önce değil)   # 20 Ara: son deneme y735 (deprem tarafına eşitli)
 _S = {}
 SONEQ = {'y758': 'equalizer=f=6000:t=q:w=0.8:g=-4.5,equalizer=f=3000:t=q:w=1:g=1',   # eşitlemeden sonra zincirin ardında kalan fark (ölçülerek)
@@ -111,7 +113,7 @@ for part, (src, TAKES, OLD_END) in PARTS.items():
         k = 0
         while not hard and i1 + 1 < len(R) and R[i1 + 1] > thr * 0.5 and k < 40: i1 += 1; k += 1
         return i0 / 50 - 0.07, min((i1 + 1) / 50 + 0.14, b) if hard else (i1 + 1) / 50 + 0.14
-    SKIP = 2.5 if part == 'k2' else 0.0   # 20 Ara: 'Örneğin' çıktı; K2 eski görüntünün 2,5. sn'sinden başlar, kurt köprüden hemen sonra gelir
+    SKIP = 2.5 if (part == 'k2' and KOPRU_KULLAN) else 0.0   # 20 Ara: 'Örneğin' çıktı; K2 eski görüntünün 2,5. sn'sinden başlar, kurt köprüden hemen sonra gelir
     clips, anchors, t, prev_old_end = [], [(0.0, SKIP)], 0.0, 0.0
     for tk in TAKES:
         if tk == 'CLIP':
@@ -139,7 +141,7 @@ for part, (src, TAKES, OLD_END) in PARTS.items():
         i = int(st * SR); v[i:i + len(x)] += x
     v = v[:int(END * SR)]
     KOPRU = 0.0
-    if part == 'k2':   # köprü cümlesi başa
+    if part == 'k2' and KOPRU_KULLAN:   # köprü cümlesi başa
         X, R, FLOOR = SRCX(KOPRU_SRC[0]); ks, ke = trim(KOPRU_SRC[1], KOPRU_SRC[2]); kx = X[int(ks * SR):int(ke * SR)].copy()
         f = int(0.012 * SR); kx[:f] *= np.linspace(0, 1, f); kx[-f * 3:] *= np.linspace(1, 0, f * 3)
         KOPRU = round((KOPRU_ON + len(kx) / SR + KOPRU_SON) * 24) / 24

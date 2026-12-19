@@ -65,11 +65,12 @@ K3 = [
     (107.6, 109.8, [(107.74, 62.2)]),               # Neye tutarsak onu aydınlatıyor.
     (110.4, 117.0, [(110.58, 64.8), (112.98, 68.3), (115.62, 69.8)]),  # Tek bir çocuğun ... sayıya dönüşüyor.
     (117.5, 124.2, [(117.70, 74.4), (118.74, 75.6), (120.30, 77.8), (122.70, 80.2)]),  # Ve el fenerini ...
-    (145.3, 149.8, [(145.52, 84.3)]),               # Yani empatisi olmayanlar kötülük yapabiliyor. (son tekrar)
+    (147.0, 149.8, [(147.30, 84.3)]),               # Yani empatisi olmayanlar kötülük yapabiliyor. (ilk, detone 'yani' 145.2 atıldı)
     (149.9, 152.6, [(150.10, 87.8)]),               # Ama empatisi olanlar da.
 ]
 PARTS = {'k2': ('y668', K2, 114.0), 'k3': ('y600', K3, 92.0)}
 CLIP = (57.6, 62.6)
+TAIL = {206.9: 0.35}   # 'güç istemiyor' sonu sessizliğe sert düşüyordu: oda sesiyle yumuşak bitir (zamanlama kaymaz)
 from ses_zinciri import CH  # ortak zincir (19 Ara: daha az bas, daha kısık)
 OUT = {}
 for part, (src, TAKES, OLD_END) in PARTS.items():
@@ -98,7 +99,7 @@ for part, (src, TAKES, OLD_END) in PARTS.items():
         st = old0 if not clips and len(anchors) == 1 else t + max(0.35, old0 - prev_old_end)
         anchors.append((st, old0))
         for src_t, old in subs[1:]: anchors.append((st + (src_t - s), old))
-        clips.append((s, e, st)); t = st + (e - s)
+        clips.append((s, e + TAIL.get(a, 0), st, int(0.3 * SR) if a in TAIL else 0)); t = st + (e - s)
         # bu cümlenin bittiği eski zaman: son çapa + kalan süre (eski hızda)
         prev_old_end = subs[-1][1] + (e - subs[-1][0])
     END = max(t + 1.0, anchors[-1][0] + max(0.5, OLD_END - anchors[-1][1]))
@@ -106,9 +107,9 @@ for part, (src, TAKES, OLD_END) in PARTS.items():
     nw = [x for x, _ in anchors]; od = [y for _, y in anchors]
     assert all(np.diff(nw) > 0) and all(np.diff(od) > 0), (part, anchors)
     v = np.zeros(int(END * SR) + SR)
-    for s, e, st in clips:
-        x = X[int(s * SR):int(e * SR)].copy(); f = int(0.012 * SR)
-        x[:f] *= np.linspace(0, 1, f); x[-f * 3:] *= np.linspace(1, 0, f * 3)
+    for s, e, st, fo in clips:
+        x = X[int(s * SR):int(e * SR)].copy(); f = int(0.012 * SR); fo = fo or f * 3
+        x[:f] *= np.linspace(0, 1, f); x[-fo:] *= np.linspace(1, 0, fo)
         i = int(st * SR); v[i:i + len(x)] += x
     v = v[:int(END * SR)]
     raw = os.path.join(B, f'voice_{part}_raw.wav')
@@ -117,5 +118,5 @@ for part, (src, TAKES, OLD_END) in PARTS.items():
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', CH + ',apad', '-t', str(END), '-ar', str(SR), '-ac', '1', os.path.join(B, f'voice_{part}.wav')], check=True)
     OUT[part] = {'anchors': anchors, 'END': END}
     print(part, 'yeni süre', round(END, 2), 'eski', OLD_END)
-    for (s, e, st) in clips: print(f'  {st:7.2f} +{e - s:4.2f}  [{s:6.2f}]')
+    for (s, e, st, _) in clips: print(f'  {st:7.2f} +{e - s:4.2f}  [{s:6.2f}]')
 json.dump(OUT, open(os.path.join(B, 'zaman2.json'), 'w'), indent=0)

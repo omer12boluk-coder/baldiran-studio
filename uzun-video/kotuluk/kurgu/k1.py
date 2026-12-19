@@ -342,14 +342,15 @@ def k_map():
         lay = Image.new('RGBA', (W, y1 - y0), (4, 5, 12, 255)); lay.putalpha(g); img.alpha_composite(lay, (0, y0))
     ex = (37.04 - KY.LON0) / (KY.LON1 - KY.LON0) * W; ey = oy + (KY.LAT1 - 37.17) / (KY.LAT1 - KY.LAT0) * mh
     return img, (ex, ey)
+KGBG = (30, 37, 56)
 def k_grid():
-    img = KY.base(); d = ImageDraw.Draw(img)
-    for x in range(0, W, 60): d.line([(x, 0), (x, H)], fill=(16, 21, 34), width=1)
-    for y in range(0, H, 60): d.line([(0, y), (W, y)], fill=(16, 21, 34), width=1)
+    img = KY.base(KGBG); d = ImageDraw.Draw(img)
+    for x in range(0, W, 60): d.line([(x, 0), (x, H)], fill=(40, 48, 70), width=1)
+    for y in range(0, H, 60): d.line([(0, y), (W, y)], fill=(40, 48, 70), width=1)
     return img
 def k_bina(cx, base_y, fh, fill=False):
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    if fill: d.rectangle([cx - 330, base_y - 6 * fh, cx + 330, base_y], fill=KBG + (235,))
+    if fill: d.rectangle([cx - 330, base_y - 6 * fh, cx + 330, base_y], fill=KGBG + (235,))
     KY.building(d, cx, base_y, 620, fh); return lay
 def k_crack(cx, base_y, fh):
     rng = random.Random(3); pts = [(cx - 2, base_y - 2 * fh + 14)]
@@ -516,9 +517,9 @@ def frame(tn, i):
             K(img, t, 92.1, [('kurallara', 'n'), ('uyulmadan', 'b', KN.RED)], (1280, tip[1] - 62), 50, 'rise', 0.12, anchor='l')
         K(img, t, 93.9, [('DEPREM', 'b')], (240, 190), 76, 'drop', anchor='l')
         K(img, t, 94.6, [('kötü değil', 'n', KN.DIM)], (240, 270), 46, 'rise', anchor='l')
-        KY.vig(img, 0.5)
+        KY.vig(img, 0.3)
         if t > 96.0:
-            img = Image.blend(img, KY.base(), 0.94 * fade(t, 96.0, 0.8))
+            img = Image.blend(img, KY.base(KGBG), 0.94 * fade(t, 96.0, 0.8))
             K(img, t, 96.3, [('bile', 'b', KN.RED), ('bile', 'b', KN.RED)], (960, 540), 180, 'letters')
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 91.2, 0.2) * (1 - fade(t, 99.2, 0.4)))
     elif t < 115.9:  # I: aynı enkaz, ama arkasında bir insan var
@@ -533,31 +534,37 @@ def frame(tn, i):
         K(img, t, 111.0, [('İşte kötülük', 'n'), ('burada başlıyor.', 'b', KN.RED)], (960, 85), 62, 'rise', 0.12)
         K(img, t, 113.0, [('Aynı enkaz,', 'n', KN.DIM)], (960, 950), 48, 'rise')
         K(img, t, 113.8, [('ama bu sefer arkasında', 'n'), ('bir insan var.', 'b', KN.RED)], (960, 1022), 48, 'rise', 0.1)
-        KY.vig(img, 0.45)
+        KY.vig(img, 0.3)
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 110.7, 0.3) * (1 - fade(t, 115.6, 0.3)))
-    elif t < 130.0:  # J: soruşturma dosyası, koyu masa
-        z = (0.78 + 0.08 * ss((t - 116) / 14) + 0.08 * ss((t - 126.6) / 2.5)) * 0.82
-        p = cached('kdoc', k_doc).copy()
+    elif t < 130.0:  # J: soruşturma dosyası
+        z = 0.78 + 0.08 * ss((t - 116) / 14) + 0.08 * ss((t - 126.6) / 2.5)
+        p = cached('doc', g_doc).copy(); dp = ImageDraw.Draw(p)
+        dp.text((110, 110), 'SORUŞTURMA', font=F(ANT, 110), fill=INK)
+        dp.text((110, 330), 'Kahramanmaraş merkezli depremler · müteahhit ifadeleri', font=F(CARI, 40), fill=(80, 66, 54))
+        if t > 117.0:
+            sw = Image.new('RGBA', p.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sw)
+            ds.text((770, 130), 'DOSYA', font=F(ANT, 64), fill=GRED + (int(200 * fade(t, 117.0, 0.15)),))
+            p.paste(sw.rotate(10, center=(850, 170)), (0, 0), sw.rotate(10, center=(850, 170)))
         q1, q2 = 'Ben projeye uygun yaptım.', 'Denetim de onayladı.'
         n1 = int(len(q1) * cl((t - 122.8) / 1.8)); n2 = int(len(q2) * cl((t - 125.3) / 1.2))
+        bx = Image.new('RGBA', p.size, (0, 0, 0, 0)); db = ImageDraw.Draw(bx)
         if t > 122.6:
-            db = ImageDraw.Draw(p)
-            db.rectangle([60, 640, 1040, 900], fill=(232, 230, 224), outline=(30, 30, 34), width=2)
-            KY.label(db, (90, 670), 'MÜTEAHHİT İFADESİ', 18, (110, 110, 116), 'la', 4)
-            f = KN.font('si', 60)
-            db.text((90, 760), '“' + q1[:n1], font=f, fill=(24, 24, 28), anchor='ls')
-            db.text((90, 850), q2[:n2] + ('”' if n2 == len(q2) else ''), font=f, fill=(24, 24, 28), anchor='ls')
+            db.rectangle([80, 640, 1020, 900], fill=(240, 232, 212, 255)); rq = random.Random(40 + G.var(tn))
+            for a, b in [((80, 640), (1020, 640)), ((1020, 640), (1020, 900)), ((1020, 900), (80, 900)), ((80, 900), (80, 640))]: G.wline(db, rq, a, b, 3)
+            db.text((120, 680), '“' + q1[:n1], font=F(CARI, 64), fill=(30, 24, 20, 255))
+            db.text((120, 780), q2[:n2] + ('”' if n2 == len(q2) else ''), font=F(CARI, 64), fill=(30, 24, 20, 255))
             if t > 127.2:
-                ul = cl((t - 127.2) / 0.8); db.line([(90, 868), (90 + 550 * ul, 868)], fill=KN.RED, width=5)
+                ul = cl((t - 127.2) / 0.8)
+                pts = G.wpoly(random.Random(41), [(120, 872), (980, 866)], seg=16, amp=2.0)
+                db.line(pts[:max(2, int(len(pts) * ul))], fill=GRED + (255,), width=8, joint='curve')
+        p = p.convert('RGBA'); p.alpha_composite(bx)
         pw, ph = int(1100 * z), int(1300 * z)
         ps = p.resize((pw, ph), Image.BICUBIC).rotate(-2, expand=True, resample=Image.BICUBIC)
-        img = cached('kdesk', k_desk).copy()
-        cy = 470 - int(150 * ss((t - 122) / 1.5))
-        shd = Image.new('RGBA', ps.size, (0, 0, 0, 0)); shd.putalpha(ps.getchannel('A').point(lambda v: int(v * 0.6)))
-        img.alpha_composite(shd.filter(ImageFilter.BoxBlur(18)), (960 - ps.width // 2 + 20, cy - ps.height // 2 + 30))
-        img.alpha_composite(ps, (960 - ps.width // 2, cy - ps.height // 2))
-        KY.vig(img, 0.7)
-        K(img, t, 116.3, [('yüzlerce müteahhit hakkında', 'n'), ('soruşturma', 'b', KN.GOLD)], (960, 1010), 44, 'rise', 0.08, t_out=120.0)
+        img = cached('desk', g_desk).copy()
+        cy = 540 - int(150 * ss((t - 122) / 1.5))
+        img.alpha_composite(ps, (960 - ps.width // 2, cy - ps.height // 2 + 120))
+        apply_vig(img, 0.7)
+        K(img, t, 116.3, [('yüzlerce müteahhit hakkında', 'n'), ('soruşturma', 'b', KN.GOLD)], (960, 1000), 44, 'rise', 0.08, t_out=120.0)
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 115.9, 0.3) * (1 - fade(t, 129.7, 0.4)))
     else:  # K: karanlık salon, cam kabin
         a = fade(t, 130.1, 1.2) * (1 - fade(t, 134.2, 0.8))

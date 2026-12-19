@@ -22,6 +22,7 @@ CAP = [(0.8, 2.6, 'Bu bir şeytan.'), (2.8, 6.0, 'Daha doğrusu, cennetten yeni 
        (17.8, 20.3, 'Ağlayan bir şeytan. Bu şeytan kötü mü?'),
        (22.3, 27.2, 'Belki de değil. O zaman soralım: Birini gerçekten kötü yapan ne?')]
 END = 31.2
+ALTYAZI = os.environ.get('ALTYAZI', '0') == '1'  # Ömer'in sesiyle gerek yok; varsayılan kapalı
 
 def painting(t):
     cx, cy, s = cam(KEYS, t)
@@ -53,7 +54,7 @@ def frame(t, i):
         KY.label(dl, (80, 165), 'DÜŞMÜŞ MELEK · 1847', 22, (200, 194, 180), 'la', 6)
         img.alpha_composite(Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 0)), lay, a))
     # altyazı (taslak: ses gelince kalkar)
-    for a0, a1, s in CAP:
+    for a0, a1, s in (CAP if ALTYAZI else []):
         al = fade(t, a0, 0.2) * (1 - fade(t, a1, 0.2))
         if al > 0:
             lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); f = KN.font('n', 38)
@@ -61,11 +62,18 @@ def frame(t, i):
             dl.rectangle([bb[0] - 22, bb[1] - 14, bb[2] + 22, bb[3] + 14], fill=(0, 0, 0, 150))
             dl.text((960, 985), s, font=f, fill=KN.CREAM, anchor='mm')
             img.alpha_composite(Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 0)), lay, al))
+    if t > 26.9: img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, 1 - ss((t - 26.9) / 1.0))
     if t < 1.2: img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, ss(t / 1.2))
     grain(img, i, 8)
     return img.convert('RGB')
 
 if __name__ == '__main__':
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == 'parca':  # birleştirme için: sadece 0-27.9 görüntü
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                              '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', os.path.join(B, 'acilis_parca.mp4')], stdin=subprocess.PIPE)
+        for i in range(int(27.9 * FPS)): p.stdin.write(frame(i / FPS, i).tobytes())
+        p.stdin.close(); p.wait(); print('parca ok'); sys.exit()
     out = os.path.join(B, 'acilis_video.mp4')
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)

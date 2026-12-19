@@ -23,13 +23,16 @@ def env(a, b, fi=2.0, fo=2.0):
 def load(path, mono=True):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     return np.frombuffer(r, np.int16).astype(float) / 32768
-mu = load(os.path.join(B, 'gymnopedie1.mp3'))[:N]; mu = np.pad(mu, (0, N - len(mu)))
-mu /= np.sqrt(np.mean(mu[:SR * 60] ** 2)) + 1e-9
+MOFF = float(os.environ.get('MUSIC_OFF', '0'))  # birleşik videoda müzik açılıştan devam eder
+mu = load(os.path.join(B, 'gymnopedie1.mp3'))
+NORM = np.sqrt(np.mean(mu[:SR * 60] ** 2)) + 1e-9
+mu = mu[int(MOFF * SR):][:N]; mu = np.pad(mu, (0, N - len(mu)))
+mu /= NORM
 vo = load(os.path.join(B, 'k1_voice.wav')); vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
 K = int(0.3 * SR)
 c = np.concatenate([[0], np.cumsum(vo ** 2)]); ve = np.sqrt(np.maximum(0, (c[K:] - c[:-K]) / K)); ve = np.pad(ve, (K // 2, N - len(ve) - K // 2))
 duck = 1 - 0.45 * np.clip(ve / 0.05, 0, 1)
-m = mu * 0.028 * duck * (env(0, tn(44.0), 1.5, 0.6) + env(tn(52.6), k1.DUR, 2.5, 2.5))
+m = mu * 0.028 * duck * (env(0, tn(44.0), 0.05 if MOFF else 1.5, 0.6) + env(tn(52.6), k1.DUR, 2.5, 2.5))
 # efektler: hepsi Epidemic Sound (Higgsfield üzerinden indirildi, sfx/), kodla ses üretilmez
 SFX = os.path.join(B, 'sfx')
 def sfx(name, at_orig, g, off=0.0, dur=None, fi=0.01, fo=0.15):
@@ -48,7 +51,7 @@ CUE = [  # (efekt, orijinal saniye, kazanç, başlangıç ofseti, süre, giriş,
     ('pencil', 91.15, .28, 0, 1.0), ('crack', 91.5, .45), ('pencil', 92.0, .22, 1.2, .6),
     ('riser', 93.45, .22),
     ('heart', 110.8, .40, 0, 5.0, .2, .8),
-    ('paper', 115.95, .40), ('type', 122.8, .6, 0, 3.9, .02, .3), ('marker', 127.2, .35),
+    ('paper', 115.95, .40), ('paper', 117.0, .30), ('type', 122.8, .6, 0, 3.9, .02, .3), ('marker', 127.2, .35),
     ('hall', 130.1, .45, 0, 4.9, 1.0, .8),
 ]
 for c in CUE: sfx(*c)

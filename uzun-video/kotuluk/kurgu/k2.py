@@ -114,7 +114,7 @@ def BG(key, *a, **k):
     return C(key, mk)
 def PANEL(key, base_key, *a, **k):
     def mk():
-        im = BG(base_key, *a, **k).copy(); panel(im, (240, 170, 1680, 930)); return im
+        im = BG(base_key, *a, **k).copy(); panel(im, (240, 150, 1680, 930)); hair(im, 240, 240, 1680, 50); return im
     return C(key, mk)
 def INSET(img, t, a, im, box, **k):
     u = A(t, a, 0.8)
@@ -143,21 +143,32 @@ def frame(t):
         T(img, t, 0.4, (130, 380), 'Bir kurt, kuzuyu parçalarken', 34, SOFT, 'Light', 'lm')
         T(img, t, 1.0, (130, 430), 'ne yaptığını bilir.', 34, SOFT, 'Light', 'lm')
         T(img, t, 5.8, (124, 560), 'KURT AÇTIR', 110, WHITE, 'Light', 'lm', 12, d=1.0)
-        T(img, t, 8.4, (130, 690), 'o kadar.', 36, SOFT, 'Light', 'lm')
+        u = eo((t - 6.6) / 0.9)
+        if u > 0: hair(img, 130, 650, 130 + 420 * u, 130)
+        T(img, t, 8.4, (130, 710), 'o kadar.', 36, SOFT, 'Light', 'lm')
         credit(img, 'CANIS LUPUS · WIKIMEDIA COMMONS')
     elif n == 'amac':
         img = push(BL('bamac', I('vlad_1499_gravur.jpg'), sat=0.0), t, a, b, 1.0, 1.03)
-        T(img, t, a + 0.2, (960, 450), 'Bizi asıl ürperten,', 38, SOFT)
-        T(img, t, a + 1.6, (960, 570), 'ACIYI AMAÇ EDİNEN BİRİ', 80, WHITE, 'Light', 'mm', 10, d=1.0)
+        T(img, t, a + 0.2, (960, 330), 'Bizi asıl ürperten,', 34, SOFT)
+        u = eo((t - a - 1.2) / 2.2)
+        if u > 0:
+            hair(img, 660, 540, 1260, 120)
+            for x in range(660, 1261, 60): vhair(img, x, 534, 546, 90)
+            diamond(img, 660 + 600 * u, 540, 9, RED, True, 255)
+            text(img, (660, 590), 'ARAÇ', 20, FAINT, 'Regular', 'mm', 6, int(255 * cl(u * 3)))
+            text(img, (1260, 590), 'AMAÇ', 20, RED, 'Regular', 'mm', 6, int(255 * cl(u * 3)))
+        T(img, t, a + 2.6, (960, 740), 'ACIYI AMAÇ EDİNEN BİRİ', 72, WHITE, 'Light', 'mm', 10, d=1.0)
     elif n == 'vlad':
         img = PANEL('vladp', 'vladb', I('vlad_ambras.jpg'), blur=36, dark=0.55).copy()
-        INSET(img, t, a + 0.3, I('vlad_ambras.jpg'), (1040, 250, 1580, 840))
-        CAP(img, t, a + 1.2, 1310, 880, 'Ambras Şatosu portresi · 16. yüzyıl')
-        DIV(img, t, a + 0.5, 640, 400, 300, 'KAZIKLI VOYVODA', 30)
-        T(img, t, a + 1.8, (640, 490), 'Üçüncü Vlad', 60)
-        T(img, t, a + 2.8, (640, 555), 'Eflak hükümdarı', 28, FAINT, 'Regular')
-        T(img, t, a + 3.6, (640, 650), 'Düşmanlarını kazığa oturttuğu için', 30, SOFT)
-        T(img, t, a + 4.4, (640, 695), 'bu adla anılıyor.', 30, SOFT)
+        text(img, (300, 205), 'EFLAK', 20, SOFT, 'Regular', 'lm', 4)
+        text(img, (960, 205), 'HÜKÜMDARLAR', 20, FAINT, 'Regular', 'mm', 4)
+        text(img, (1620, 205), '1431 – 1476', 20, FAINT, 'Regular', 'rm', 4)
+        INSET(img, t, a + 0.3, I('vlad_ambras.jpg'), (1040, 290, 1580, 880))
+        DIV(img, t, a + 0.5, 640, 380, 300, 'KAZIKLI VOYVODA', 30)
+        T(img, t, a + 1.8, (640, 470), 'Üçüncü Vlad', 54)
+        T(img, t, a + 3.6, (640, 560), 'Düşmanlarını kazığa oturttuğu için', 28, SOFT)
+        T(img, t, a + 4.4, (640, 602), 'bu adla anılıyor.', 28, SOFT)
+        CAP(img, t, a + 1.2, 1310, 905, 'Ambras Şatosu portresi · 16. yüzyıl')
     elif n == 'y1462':
         img = push(BG('1462', I('kazik_ormani_papa1617.jpg'), blur=0, dark=0.18, sat=0.6, focus=(0, 110, 1160, 762)), t, a, b, 1.0, 1.07, 0.15, 0.3)
         GRAD(img, 'bottom', 0.72, 0.99)
@@ -169,11 +180,13 @@ def frame(t):
         credit(img, 'TEMSİLÎ · GEORG HUFNAGEL GRAVÜRÜ, PÁPA · 1617')
     elif n == 'brosur':
         img = PANEL('brp', 'brb', I('vlad_1499_gravur.jpg'), blur=30, dark=0.62, sat=0.3).copy()
-        INSET(img, t, a + 0.2, I('vlad_1499_sayfa.jpg'), (300, 250, 745, 840), sat=1, dark=0.0)
-        CAP(img, t, a + 1.0, 522, 880, 'Markus Ayrer baskısı · Nürnberg, 1499')
+        text(img, (300, 205), 'BROŞÜRLER', 20, SOFT, 'Regular', 'lm', 4)
+        text(img, (1620, 205), 'NÜRNBERG · 1499', 20, FAINT, 'Regular', 'rm', 4)
+        INSET(img, t, a + 0.2, I('vlad_1499_sayfa.jpg'), (300, 290, 745, 880), sat=1, dark=0.0)
         DIV(img, t, a + 0.4, 1240, 400, 330, 'DÖNEMİN ALMAN BROŞÜRLERİ', 26)
         T(img, t, a + 1.6, (1240, 500), 'Onu kazıkların arasında', 44)
         T(img, t, a + 2.6, (1240, 560), 'yemek yerken çizdi.', 44)
+        CAP(img, t, a + 1.0, 522, 905, 'Markus Ayrer baskısı · Nürnberg, 1499')
     elif n == 'prop':
         img = BG('propb', I('vlad_bamberg1491.jpg'), blur=36, dark=0.62, sat=0.3).copy()
         INSET(img, t, a + 0.1, I('vlad_bamberg1491.jpg'), (560, 150, 900, 690), sat=0.8, dark=0.15)
@@ -226,18 +239,26 @@ def frame(t):
         T(img, t, a + 1.0, (960, 600), 'NADİR DEĞİL', 72, WHITE, 'Light', 'mm', 12, d=1.0)
         img = REVEAL(img, BG('kurt', I('kurt.jpg'), blur=0, dark=0.12, sat=0.9, focus=(0, 330, 1440, 1140)), t, a + 1.9, 1.1)
     elif n == 'deney':
-        # görev listesi/panel yok: söylenen şey sırayla ortada, biri gider öbürü gelir
-        img = push(BOCEK(), t, a, b, 1.0, 1.06, 0.5, 0.35)
-        TT(img, t, a + 0.3, 84.0, (960, 470), 'KANADA · 2013', 22, SOFT, 'Regular', 'mm', 8)
-        TT(img, t, a + 0.8, 84.0, (960, 560), 'Gönüllülere dört iş önerildi.', 50)
-        for s_, at, et in [('Buzlu suya el sokmak', 84.1, 85.6), ('Tuvalet temizlemek', 85.6, 87.0), ('Bir ilaçlayıcıya yardım etmek', 87.0, 89.6)]:
-            TT(img, t, at, et, (960, 540), s_, 54, SOFT, d=0.4, rise=8)
-        TT(img, t, 89.7, 96.3, (960, 470), 'ya da', 32, FAINT)
-        TT(img, t, 89.9, 96.3, (960, 560), 'canlı böcekleri öğütmek', 64, WHITE, d=0.8)
-        TT(img, t, 92.6, 96.3, (960, 690), 'Böcekler aslında zarar görmedi. Gönüllüler bunu bilmiyordu.', 28, FAINT, 'Regular')
-        T(img, t, 96.5, (960, 470), 'Yaklaşık dörtte biri', 54)
-        T(img, t, 97.6, (960, 550), 'böcekleri öğütmeyi seçti.', 54)
-        T(img, t, 100.0, (960, 670), 'Bir kısmı bundan keyif aldığını söyledi.', 30, RED, 'Regular')
+        img = C('dep', lambda: _pp()).copy()
+        text(img, (300, 205), 'LABORATUVAR', 20, SOFT, 'Regular', 'lm', 4)
+        text(img, (1620, 205), 'KANADA · 2013', 20, FAINT, 'Regular', 'rm', 4)
+        u = eo((t - a - 0.3) / 1.0)
+        if u > 0: vhair(img, 860, 290, 290 + 590 * u, 60)
+        T(img, t, a + 1.0, (300, 330), 'DÖRT İŞ', 20, FAINT, 'Regular', 'lm', 4, rise=0)
+        opts = [('Buzlu suya el sokmak', 84.1), ('Tuvalet temizlemek', 85.6), ('İlaçlayıcıya yardım etmek', 87.0), ('Böcekleri öğütmek', 89.7)]
+        sel = A(t, 96.4, 0.5)
+        for i, (s, at) in enumerate(opts):
+            y = 420 + i * 90; on = i == 3
+            al = 255 if (on and sel > 0) or t < 96.4 else int(255 - 80 * sel)
+            T(img, t, at, (800, y), s, 28, WHITE if (on and sel > 0) or t < 96.4 else FAINT, 'Regular' if on and sel > 0 else 'Light', 'rm', 0, rise=0, alpha=al)
+            if on and sel > 0: diamond(img, 830, y, 6, RED, True, int(255 * sel))
+        DIV(img, t, 96.4, 1270, 400, 330, 'SONUÇ', 26)
+        T(img, t, 96.8, (1270, 500), 'Yaklaşık dörtte biri', 46)
+        T(img, t, 97.8, (1270, 560), 'böcekleri öğütmeyi seçti.', 46)
+        H_(img, t, 92.6, 1000, 650, 1540, 60)
+        T(img, t, 92.6, (1270, 710), 'Böcekler aslında zarar görmedi.', 24, FAINT, 'Regular')
+        T(img, t, 94.4, (1270, 748), 'Gönüllüler bunu bilmiyordu.', 24, FAINT, 'Regular')
+        T(img, t, 100.0, (1270, 820), 'bir kısmı keyif aldığını söyledi', 22, RED, 'Regular', 'mm', 3)
         credit(img, 'BUCKELS, JONES, PAULHUS · PSYCHOLOGICAL SCIENCE · 2013')
     elif n == 'gundelik':
         img = push(BL('bgun', I('aman_elciler.jpg')), t, a, b, 1.0, 1.05)

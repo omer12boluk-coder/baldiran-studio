@@ -36,3 +36,14 @@ Deprem klipleri Wikimedia Commons'tan; üst etiketler ve logolar kırpıldı. Do
 - Deney: Buckels, Jones & Paulhus (2013), "Behavioral confirmation of everyday sadism", Psychological Science 24(11).
 - kazik_ormani_papa1617.jpg — Georg Hufnagel'e göre gravür, Pápa kalesi, 1617 ("Karóbahúzás.jpg", kamu malı). 1462 sahnesinde TEMSİLÎ olarak kullanıldı (Vlad'ın değil, 1600 Pápa infazlarının resmi); ekranda "temsilî" diye yazıyor.
 - bocek_levha.jpg — "The Coleoptera of the British islands (Plate A)", Biodiversity Heritage Library, kamu malı (deney sahnesi zemini)
+
+## Kayıt 3 · Empati görselleri (gorsel/k3/, hepsi Wikimedia Commons, kamu malı)
+- avukat.jpg — Honoré Daumier, "Üç Avukat" (Three Lawyers), Phillips Collection
+- tulp.jpg — Rembrandt, "Dr. Nicolaes Tulp'un Anatomi Dersi", 1632, Mauritshuis
+- staal.jpg — Rembrandt, "Kumaşçılar Loncası Yöneticileri" (De Staalmeesters), 1662, Rijksmuseum
+- degas.jpg — Edgar Degas, "New Orleans'ta Pamuk Tüccarları", 1873
+- cocuk.jpg — Pieter Bruegel, "Çocuk Oyunları", 1560, Kunsthistorisches Museum
+- olum.jpg — Pieter Bruegel, "Ölümün Zaferi", yaklaşık 1562, Prado
+- issus.jpg — Albrecht Altdorfer, "İssos Savaşı", 1529, Alte Pinakothek
+- El feneri benzetmesi: Paul Bloom, "Against Empathy: The Case for Rational Compassion" (2016).
+- Psikopati yaygınlığı (yaklaşık yüzde bir): genel nüfus tahminleri, ör. Coid ve ark. (2009), British Journal of Psychiatry.

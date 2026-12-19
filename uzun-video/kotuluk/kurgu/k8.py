@@ -144,7 +144,7 @@ def scene(n, a, b, t):
         fr = clip_frame(max(0, tc)).convert('RGBA'); img.alpha_composite(fr, (560, 150))
         hair(img, 560, 145, 1360, 60); hair(img, 560, 755, 1360, 60)
         text(img, (60, 56), 'OBEDIENCE · STANLEY MILGRAM · 1962', 15, FAINT, 'Regular', 'lm', 6, 210)
-        for a_, b_, s_ in [(0.35, 2.35, 'Deney, devam etmenizi gerektiriyor, öğretmen.'), (2.4, 3.9, 'Üç yüz otuz volt.')]:
+        for a_, b_, s_ in [(0.35, 2.35, 'Deney, devam etmenizi gerektiriyor.'), (2.4, 3.9, 'Üç yüz otuz volt.')]:
             if a_ <= tc < b_:
                 al = min(1, (tc - a_) / 0.12, (b_ - tc) / 0.12); text(img, (960, 850), s_, 40, WHITE, 'Light', 'mm', 0, int(255 * al))
     elif n == 'degil':

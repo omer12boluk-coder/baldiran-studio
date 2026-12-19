@@ -15,7 +15,7 @@ def rms(x):
 # 'CLIP': Alfred klibi eski 57.6-62.6 arası, gerçek hızda (ses yok, klibin kendi sesi çalar)
 K2 = [
     # 19 Ara: Ömer'in yeni okuması ses/y668 (eski y597). Çapalar eski kelimelerle eşleştirildi.
-    ('y735', 7.0, 8.3, [(7.2, 0.3)]),  # Örneğin (19 Ara: Ömer'in yeni köprü kaydı y735), (19 Ara: 'Ama bilmek de...' artık K2'nin başındaki köprü sahnesinde, KOPRU)
+    ('y757', 14.2, 15.25, [(14.5, 0.3)]),  # Örneğin (19 Ara: köprü yeniden okundu, y757 2. okuma), (19 Ara: 'Ama bilmek de...' artık K2'nin başındaki köprü sahnesinde, KOPRU)
     (21.2, 24.9, [(21.5, 2.8)]),  # bir kurt kuzuyu parçalarken ne yaptığını bilir
     (14.6, 17.2, [(15.04, 6.1)]),  # yine de kimse ona kötü demez
     (17.3, 20.3, [(17.68, 8.3)]),  # kurt açtır hepsi bu kadar (2. okumada 'Kurt' bir önceki cümleye yapışık)
@@ -73,7 +73,7 @@ CLIP = (57.6, 62.6)
 TAIL = {}
 # 19 Ara: K1'den K2'ye köprü (Ömer'in kaydı y728): 'Demek ki kötülük için bilerek yapmak gerekiyor. Ama bilmek de tek başına yetmiyor.'
 # K2'nin başına kendi sahnesiyle (k2.py kopru_frame) eklenir; K2'nin eski zamanlaması KOPRU saniye kayar.
-KOPRU_SRC = ('y735', 0.4, 6.9); KOPRU_ON, KOPRU_SON = 0.5, 0.7   # 19 Ara: y728 tutmadı, Ömer yeniden okudu (y735); işlemsiz, düzeyi y668 ile aynı
+KOPRU_SRC = ('y757', 8.6, 14.0); KOPRU_ON, KOPRU_SON = 0.5, 0.7   # 19 Ara: y728 tutmadı, y735 sonra y757 (2. okuma); işlemsiz
 _S = {}
 def SRCX(n):
     if n not in _S:
@@ -83,14 +83,15 @@ def SRCX(n):
         r = rms(x); _S[n] = (x, r, np.percentile(r, 15))
     return _S[n]   # 'güç istemiyor' sonu sessizliğe sert düşüyordu: oda sesiyle yumuşak bitir (zamanlama kaymaz)
 from ses_zinciri import CH  # ortak zincir (19 Ara: daha az bas, daha kısık)
-GAP = {('k2', 21.2): 0.45}   # 19 Ara: 'Örneğin'den sonra kurt cümlesi geç geliyordu (Ömer)
+HARD = {14.2}   # 'Örneğin' penceresi kelime bitince kapanır (arkasındaki nefes girmesin)
+GAP = {('k2', 21.2): 0.3}   # 19 Ara: 'Örneğin'den sonra kurt cümlesi geç geliyordu (Ömer)
 OUT = {}
 for part, (src, TAKES, OLD_END) in PARTS.items():
     X0, R0, F0 = SRCX(src); X, R, FLOOR = X0, R0, F0
     def q(v):
         if not isinstance(v, tuple): return v
         _, a, b = v; r = R[int(a * 50):int(b * 50)]; return a + np.argmin(np.convolve(r, np.ones(6) / 6, 'same')) / 50
-    def trim(a, b):
+    def trim(a, b, hard=False):
         r = R[int(a * 50):int(b * 50)]; on = np.where(r > max(FLOOR * 5, 10 ** (-42 / 20)))[0]
         if not len(on): raise SystemExit(f'ses yok {src} {a}-{b}')
         thr = max(FLOOR * 5, 10 ** (-42 / 20)); i0 = int(a * 50) + on[0]; i1 = int(a * 50) + on[-1]
@@ -98,8 +99,8 @@ for part, (src, TAKES, OLD_END) in PARTS.items():
         k = 0
         while i0 > 0 and R[i0 - 1] > thr * 0.5 and k < 40: i0 -= 1; k += 1
         k = 0
-        while i1 + 1 < len(R) and R[i1 + 1] > thr * 0.5 and k < 40: i1 += 1; k += 1
-        return i0 / 50 - 0.07, (i1 + 1) / 50 + 0.14
+        while not hard and i1 + 1 < len(R) and R[i1 + 1] > thr * 0.5 and k < 40: i1 += 1; k += 1
+        return i0 / 50 - 0.07, min((i1 + 1) / 50 + 0.14, b) if hard else (i1 + 1) / 50 + 0.14
     clips, anchors, t, prev_old_end = [], [(0.0, 0.0)], 0.0, 0.0
     for tk in TAKES:
         if tk == 'CLIP':
@@ -107,7 +108,7 @@ for part, (src, TAKES, OLD_END) in PARTS.items():
             t = st + CLIP[1] - CLIP[0]; prev_old_end = CLIP[1]; continue
         if isinstance(tk[0], str): X, R, FLOOR = SRCX(tk[0]); tk = tk[1:]
         else: X, R, FLOOR = X0, R0, F0
-        a, b, subs = tk; s, e = trim(q(a), q(b))
+        a, b, subs = tk; s, e = trim(q(a), q(b), hard=a in HARD)
         if e > q(b) + 0.15 or s < q(a) - 0.08: print(f'  uzatıldı: {src} {a}-{b} -> {s:.2f}-{e:.2f}')
         old0 = subs[0][1]
         st = old0 if not clips and len(anchors) == 1 else t + GAP.get((part, a), max(0.35, old0 - prev_old_end))

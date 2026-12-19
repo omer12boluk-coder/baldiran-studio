@@ -1,7 +1,7 @@
 #!/bin/bash
 # Açılış + Kayıt 1 + Kayıt 2 (ferah tarz) -> kotuluk-k1-k2.mp4
 cd "$(dirname "$0")"; mkdir -p parts
-bash birlestir.sh
+[ "$1" = "k2" ] || bash birlestir.sh  # "bash tum.sh k2": sadece Kayıt 2 yeniden
 D=$(python3 -c "import k2;print(k2.DUR)")
 for i in 0 1 2 3; do
   a=$(python3 -c "print($D*$i/4)"); b=$(python3 -c "print($D*($i+1)/4)")

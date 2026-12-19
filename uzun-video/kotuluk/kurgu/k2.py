@@ -68,6 +68,14 @@ def push(base, t, a, b, z0=1.0, z1=1.05, fx=0.5, fy=0.5):
     z = z0 + (z1 - z0) * ss((t - a) / (b - a)); cw, ch = W / z, H / z
     x0 = (W - cw) * fx; y0 = (H - ch) * fy
     return base.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+def JOKER():
+    # Alfred klibinin ilk karesi (Joker'in ekrandaki yüzü), bulanık zemin için
+    return C('joker', lambda: clip_frame(0.5).convert('RGB'))
+def CAB():
+    return C('cab', lambda: Image.open(os.path.join(B, 'cabanel.jpg')).convert('RGB'))
+def BL(key, im, **k):
+    # görselsiz yazı sahneleri: konuya bağlı bir görselin bulanık, koyu hâli (doku olarak)
+    kw = dict(blur=40, dark=0.66, sat=0.45); kw.update(k); return BG(key, im, **kw)
 def PLAIN(key):
     # görselsiz yazı sahneleri: sahte bulanık resim yok, sade koyu zemin, ortada hafif aydınlık
     def mk():
@@ -107,7 +115,7 @@ def INSET(img, t, a, im, box, **k):
     else: img.paste(Image.blend(img, lay, u), (0, 0))
 
 def _pp():
-    im = PLAIN('plain').copy(); panel(im, (240, 150, 1680, 930)); hair(im, 240, 240, 1680, 50); return im
+    im = BL('bkurt', I('kurt.jpg'), focus=(0, 330, 1440, 1140)).copy(); panel(im, (240, 150, 1680, 930)); hair(im, 240, 240, 1680, 50); return im
 
 def frame(t):
     sc = next(s for s in S if s[1] <= t < s[2]) if t < DUR else S[-1]
@@ -123,7 +131,7 @@ def frame(t):
         T(img, t, 8.4, (130, 710), 'o kadar.', 36, SOFT, 'Light', 'lm')
         credit(img, 'CANIS LUPUS · WIKIMEDIA COMMONS')
     elif n == 'amac':
-        img = PLAIN('plain').copy()
+        img = push(BL('bamac', I('vlad_1499_gravur.jpg'), sat=0.0), t, a, b, 1.0, 1.03)
         T(img, t, a + 0.2, (960, 330), 'Bizi asıl ürperten,', 34, SOFT)
         u = eo((t - a - 1.2) / 2.2)
         if u > 0:
@@ -195,25 +203,24 @@ def frame(t):
         img = C('kclip', lambda: None)
         img = clip_frame(t - a)
     elif n == 'kaos':
-        img = PLAIN('plain').copy()
-        for k, (s, y, at) in enumerate([('PARA', 380, a + 0.2), ('GÜÇ', 500, a + 1.4)]):
-            T(img, t, at, (960, y), s, 54, FAINT, 'Light', 'mm', 14, alpha=170)
-            u = eo((t - at - 0.6) / 0.4); wd = tw(s, 54, 'Light', 14) / 2 + 20
-            if u > 0: hair(img, 960 - wd, y + 2, 960 - wd + 2 * wd * u, 170, FAINT)
-            T(img, t, at + 0.3, (960, y + 50), 'istemiyor', 20, FAINT, 'Regular', 'mm', 4, alpha=150)
-        H_(img, t, a + 2.6, 760, 600, 1160, 60)
-        T(img, t, a + 3.0, (960, 690), 'KAOS', 96, WHITE, 'Light', 'mm', 18, d=1.0)
-        if t > a + 3.4: diamond(img, 960 - tw('KAOS', 96, 'Light', 18) / 2 - 40, 690, 7, RED, True, int(255 * A(t, a + 3.4)))
-        T(img, t, a + 2.7, (960, 770), 'yalnızca', 26, SOFT)
+        img = push(BL('bkaos', JOKER(), dark=0.62, sat=0.6), t, a, b, 1.0, 1.04)
+        for k, (s_, x, at) in enumerate([('PARA', 700, a + 0.2), ('GÜÇ', 1220, a + 1.4)]):
+            T(img, t, at, (x, 380), s_, 84, SOFT, 'Light', 'mm', 14, alpha=200)
+            u = eo((t - at - 0.6) / 0.4); wd = tw(s_, 84, 'Light', 14) / 2 + 24
+            if u > 0: hair(img, x - wd, 382, x - wd + 2 * wd * u, 220, RED, 3)
+            T(img, t, at + 0.3, (x, 460), 'istemiyor', 30, SOFT, 'Regular', 'mm', 4)
+        H_(img, t, a + 2.6, 760, 560, 1160, 70)
+        T(img, t, a + 2.7, (960, 640), 'yalnızca', 34, SOFT)
+        T(img, t, a + 3.0, (960, 740), 'KAOS', 140, WHITE, 'Light', 'mm', 22, d=1.0)
     elif n == 'sadizm':
-        img = PLAIN('plain').copy()
+        img = push(BL('bsad', I('vlad_ambras.jpg'), focus=(250, 600, 2780, 2023)), t, a, b, 1.0, 1.04)
         T(img, t, a + 0.4, (960, 420), 'SADİZM', 150, WHITE, 'ExtraLight', 'mm', 24, d=1.2)
         DIV(img, t, a + 1.2, 960, 540, 300)
         T(img, t, a + 1.8, (960, 620), 'Başkasının acısını', 38, SOFT)
         T(img, t, a + 3.0, (960, 680), 'bile bile ve keyifle istemek.', 38)
         T(img, t, a + 5.6, (960, 800), 'KÖTÜLÜĞÜN EN TANIDIK YÜZÜ', 22, FAINT, 'Regular', 'mm', 8)
     elif n == 'nadir':
-        img = PLAIN('plain').copy()
+        img = BL('bkurt', I('kurt.jpg'), focus=(0, 330, 1440, 1140)).copy()
         T(img, t, a + 0.2, (960, 520), 'Ve sandığımız kadar', 40, SOFT)
         T(img, t, a + 1.0, (960, 600), 'NADİR DEĞİL', 72, WHITE, 'Light', 'mm', 12, d=1.0)
     elif n == 'deney':
@@ -239,14 +246,14 @@ def frame(t):
         T(img, t, 100.0, (1270, 820), 'bir kısmı keyif aldığını söyledi', 22, RED, 'Regular', 'mm', 3)
         credit(img, 'BUCKELS, JONES, PAULHUS · PSYCHOLOGICAL SCIENCE · 2013')
     elif n == 'gundelik':
-        img = PLAIN('plain').copy()
+        img = push(BL('bgun', I('aman_elciler.jpg')), t, a, b, 1.0, 1.05)
         T(img, t, a + 0.2, (960, 380), 'ARAŞTIRMACILAR BUNA', 22, SOFT, 'Regular', 'mm', 8)
         T(img, t, a + 1.0, (960, 500), 'GÜNDELİK SADİZM', 110, WHITE, 'Light', 'mm', 14, d=1.2)
         T(img, t, a + 2.2, (960, 595), 'dedi.', 32, SOFT)
         DIV(img, t, a + 3.0, 960, 660, 300)
         T(img, t, a + 3.4, (960, 735), 'Seri katillerde değil, sıradan insanlarda.', 34)
     else:  # son
-        img = PLAIN('plain').copy()
+        img = push(BL('bson', CAB(), dark=0.7, focus=(500, 300, 2900, 1650)), t, a, b, 1.0, 1.05)
         T(img, t, a + 0.3, (960, 540), 'Ama tek yüzü bu mu?', 48, WHITE, d=1.0)
     # sahne geçişi: kısa kararma
     k = min(ss((t - a) / 0.35) if a > 0 else 1.0, 1 - ss((t - (b - 0.35)) / 0.35))

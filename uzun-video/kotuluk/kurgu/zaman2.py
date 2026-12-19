@@ -79,7 +79,7 @@ _S = {}
 SONEQ = {'y758': 'equalizer=f=6000:t=q:w=0.8:g=-4.5,equalizer=f=3000:t=q:w=1:g=1',   # eşitlemeden sonra zincirin ardında kalan fark (ölçülerek)
          'y735': 'equalizer=f=1400:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1:g=-2,equalizer=f=6000:t=q:w=0.8:g=-3.5',
          'y722': 'equalizer=f=3000:t=q:w=1:g=-1.5,equalizer=f=6000:t=q:w=0.8:g=2.5',
-         'y728': 'equalizer=f=90:t=q:w=1:g=-1.5,equalizer=f=180:t=q:w=1:g=-1.2,equalizer=f=6000:t=q:w=0.8:g=1,highshelf=f=10000:g=-2',
+         'y728': 'equalizer=f=90:t=q:w=1:g=0.8,equalizer=f=180:t=q:w=1:g=-2,equalizer=f=1400:t=q:w=1:g=1,equalizer=f=6000:t=q:w=0.8:g=2.5,highshelf=f=10000:g=-2,rubberband=pitch=1.065:formant=preserved:pitchq=quality',   # 20 Ara: perde kurta eşit (143 -> 150 Hz)
          'y730': 'equalizer=f=90:t=q:w=1:g=3,equalizer=f=1400:t=q:w=1:g=1.5,equalizer=f=3000:t=q:w=1:g=-1.5,equalizer=f=6000:t=q:w=0.8:g=2'}
 EQ758 = 'equalizer=f=350:t=q:w=1.0:g=-8,equalizer=f=750:t=q:w=1.0:g=6,equalizer=f=1500:t=q:w=1.0:g=-3,equalizer=f=3000:t=q:w=1.0:g=-7,equalizer=f=6000:t=q:w=0.7:g=1.5'
 def SRCX(n):

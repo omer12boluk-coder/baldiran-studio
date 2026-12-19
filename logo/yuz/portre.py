@@ -68,3 +68,16 @@ lay = Image.new('RGBA', (S, S)); ImageDraw.Draw(lay).ellipse([10, 10, S-10, S-10
 
 for n, im in (('P1-lacivert', p1), ('P2-ferah-acik', p2), ('P3-siyah-beyaz', p3)):
     im.convert('RGB').save(out / f'{n}.png')
+
+# --- Açık sürümler (19 Ara, Ömer: "fazla mı karanlık") ---
+# P1b — açık lacivert: daha aydınlık mavi zemin, yüz parlak, alt kararma hafif
+bg = radial((92, 112, 158), (44, 58, 92), cy=.35); bg = glow(bg, (270, 250), 240, GOLD, .45)
+p = put(bg, grade(cut, sat=.9, bright=1.14, contrast=1.04, warm=.04)); p = bottom_fade(p, (44, 58, 92), .88); p = ring(p, CREAM, 110)
+p.convert('RGB').save(out / 'P1b-acik-lacivert.png')
+# P3b — açık siyah-beyaz: sıcak gri zemin, yüz aydınlık, altın halka
+bw = ImageOps.grayscale(cut.convert('RGB')); bw = ImageEnhance.Brightness(ImageEnhance.Contrast(bw).enhance(1.12)).enhance(1.18)
+c = ImageOps.colorize(bw, black=(20, 22, 28), white=(252, 246, 234), mid=(150, 142, 128)); c.putalpha(cut.getchannel('A'))
+bg = radial((176, 170, 160), (104, 100, 96), cy=.35); bg = glow(bg, (260, 280), 230, GOLD, .25)
+p = put(bg, c); p = bottom_fade(p, (104, 100, 96), .86)
+lay = Image.new('RGBA', (S, S)); ImageDraw.Draw(lay).ellipse([10, 10, S-10, S-10], outline=GOLD+(255,), width=14); p.alpha_composite(lay)
+p.convert('RGB').save(out / 'P3b-acik-siyah-beyaz.png')

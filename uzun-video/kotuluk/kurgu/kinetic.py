@@ -14,9 +14,12 @@ def font(style, size):
     k = (style, size)
     if k in _f: return _f[k]
     if FERAH and style != 'pm':  # ferah tarz: hepsi Jost (ince geometrik)
+        if size >= 80:  # karma: büyük başlıklar Jost
+            f = ImageFont.truetype(os.path.join(FD, 'Jost-VF.ttf'), size)
+            f.set_variation_by_name({'b': 'Regular', 'ant': 'ExtraLight'}.get(style, 'Light')); _f[k] = f; return f
         sz = round(size * 1.3) if size < 30 else (round(size * 1.12) if size < 56 else size)
         f = ImageFont.truetype(os.path.join(FD, 'Lexend-VF.ttf'), sz)
-        f.set_variation_by_name({'b': 'Medium', 'ant': 'Light'}.get(style, 'Light' if size >= 90 else 'Regular')); _f[k] = f; return f
+        f.set_variation_by_name({'b': 'Medium', 'ant': 'Light'}.get(style, 'Regular')); _f[k] = f; return f
     if style in ('n',): f = ImageFont.truetype(os.path.join(FD, 'Poppins-SemiBold.ttf'), size)
     elif style == 'b': f = ImageFont.truetype(os.path.join(FD, 'Poppins-Bold.ttf'), size)
     elif style == 'ant': f = ImageFont.truetype(os.path.join(FD, 'Anton-Regular.ttf'), size)

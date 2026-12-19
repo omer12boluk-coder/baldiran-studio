@@ -12,13 +12,17 @@ WHITE = (240, 238, 232); SOFT = (200, 198, 192); FAINT = (140, 140, 138); RED = 
 def TR(s): return s.replace('i', 'İ').replace('ı', 'I').upper()
 
 _f = {}
-FONT = 'Lexend-VF.ttf'  # Jost çok ince kaldı (19 Ara, Ömer: zor okunuyor) -> Lexend, bir kademe kalın, küçükler büyük
+FONT = 'Lexend-VF.ttf'  # 19 Ara, Ömer: karma. Büyük başlık Jost, küçük yazı Lexend (büyütülmüş)
 def J(size, w='Light'):
     k = (size, w)
     if k not in _f:
-        sz = round(size * 1.25) if size < 40 else size
-        ww = {'ExtraLight': 'Light', 'Light': 'Light' if size >= 60 else 'Regular', 'Regular': 'Medium'}.get(w, w)
-        f = ImageFont.truetype(os.path.join(FD, FONT), sz); f.set_variation_by_name(ww); _f[k] = f
+        if size >= 60:  # karma: büyük başlıklar Jost (ince, zarif)
+            f = ImageFont.truetype(os.path.join(FD, 'Jost-VF.ttf'), size); f.set_variation_by_name(w)
+        else:  # küçük yazılar Lexend (okunur), bir kademe kalın ve büyük
+            sz = round(size * 1.25) if size < 40 else size
+            ww = {'ExtraLight': 'Light', 'Light': 'Regular', 'Regular': 'Medium'}.get(w, w)
+            f = ImageFont.truetype(os.path.join(FD, FONT), sz); f.set_variation_by_name(ww)
+        _f[k] = f
     return _f[k]
 
 def bg(im, blur=34, dark=0.45, sat=0.55, focus=None):

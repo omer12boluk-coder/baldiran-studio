@@ -23,8 +23,9 @@ def F(n, s):
     k = (n, s)
     if k not in _f:
         if KN.FERAH and n in (ANT, CAR, CARI, FIR, FIRB):
-            f = ImageFont.truetype(os.path.join(FD, 'Lexend-VF.ttf'), s)
-            f.set_variation_by_name({ANT: 'Light', FIRB: 'Medium'}.get(n, 'Regular')); _f[k] = f; return f
+            big = s >= 80
+            f = ImageFont.truetype(os.path.join(FD, 'Jost-VF.ttf' if big else 'Lexend-VF.ttf'), s)
+            f.set_variation_by_name(('ExtraLight' if n == ANT else 'Light') if big else {FIRB: 'Medium'}.get(n, 'Regular')); _f[k] = f; return f
         p = os.path.join(B, n) if n == 'pm.ttf' else os.path.join(FD, n)
         _f[k] = ImageFont.truetype(p, s)
     return _f[k]

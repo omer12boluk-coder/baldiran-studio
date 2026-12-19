@@ -5,7 +5,7 @@ import os, sys, subprocess
 from PIL import Image, ImageDraw, ImageFilter
 from ferah import *
 import k2 as K
-from k2 import T, TT, CAP, BG, BL, push, GRAD, REVEAL, INSET, DIV, H_, C, A, ss, eo, cl, FPS
+from k2 import CAPS, FIT, BOTG, JOKBAR, D_, GO_, RD_, T, TT, CAP, BG, BL, push, GRAD, REVEAL, INSET, DIV, H_, C, A, ss, eo, cl, FPS
 
 G3 = os.path.join(B, 'gorsel', 'k3')
 def I(n): return C('k3' + n, lambda: Image.open(os.path.join(G3, n)).convert('RGB'))
@@ -31,13 +31,14 @@ def frame(t):
     sc = next(s for s in S if s[1] <= t < s[2]) if t < DUR else S[-1]
     n, a, b = sc
     if n == 'ortak':
-        img = push(BL('k3b_vlad', K.I('vlad_ambras.jpg'), focus=(250, 600, 2780, 2023)), t, a, b, 1.0, 1.03)
-        INSET(img, t, a + 0.3, K.JOKER().crop((120, 180, 1500, 860)), (330, 200, 910, 620))
-        INSET(img, t, a + 1.0, K.I('vlad_ambras.jpg').crop((250, 500, 2780, 2200)), (1010, 200, 1590, 620))
-        CAP(img, t, a + 0.8, 620, 655, 'Joker · Kara Şövalye, 2008')
-        CAP(img, t, a + 1.4, 1300, 655, 'Kazıklı Voyvoda · Ambras portresi')
-        T(img, t, a + 0.6, (960, 770), 'İkisinin ortak bir eksiği var:', 34, SOFT)
-        T(img, t, a + 3.3, (960, 860), 'KARŞISINDAKİNİN ACISINI HİSSETMİYORLAR', 54, WHITE, 'Light', 'mm', 8, d=1.0)
+        img = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+        jk = C('k3jk', lambda: FIT(JOKBAR().crop((330, 175, 1290, 872)), 958, H, 0.5))
+        vl = C('k3vl', lambda: FIT(K.I('vlad_ambras.jpg'), 958, H, 0.3))
+        for im, x0, at in [(jk, 0, a + 0.1), (vl, 962, a + 0.6)]:
+            u = A(t, at, 0.6)
+            if u > 0: img.paste(Image.blend(Image.new('RGBA', im.size, (0, 0, 0, 255)), im, u), (x0, 0))
+        CAPS(img, t, [(0.3, 3.2, [('Joker\'in de Voyvoda\'nın da', 'n'), ('ortak bir eksiği', 'b', GO_), ('var:', 'n')]),
+                      (3.3, 6.0, [('Karşısındakinin', 'n'), ('acısını hissetmiyorlar.', 'b', RD_)])])
     elif n == 'soru':
         img = push(BL('k3b_cab', K.CAB(), dark=0.68, focus=(500, 300, 2900, 1650)), t, a, b, 1.0, 1.04)
         T(img, t, a + 0.3, (960, 450), 'Peki kötülük bu mu?', 40, SOFT)
@@ -68,27 +69,26 @@ def frame(t):
             T(img, t, a + 0.2, (960, 880), 'Ama işin şaşırtıcı yanı şu:', 32, SOFT)
             T(img, t, a + 2.4, (960, 950), 'ÇOĞU KİMSEYE ZARAR VERMİYOR', 50, WHITE, 'Light', 'mm', 8, d=1.0)
     elif n == 'meslek':
-        img = BL('k3b_staal', I('staal.jpg'), dark=0.7, sat=0.4).copy()
-        T(img, t, a + 0.2, (960, 140), 'Bazı araştırmacılara göre', 32, SOFT)
-        for (im, box, lab, cap, at) in [(I('avukat.jpg'), (200, 230, 680, 770), 'AVUKAT', 'Daumier · Üç Avukat', a + 2.1),
-                                         (I('tulp.jpg'), (720, 230, 1200, 770), 'CERRAH', 'Rembrandt · Anatomi Dersi', a + 3.4),
-                                         (I('staal.jpg'), (1240, 230, 1720, 770), 'YÖNETİCİ', 'Rembrandt · Kumaşçılar Loncası', a + 4.7)]:
-            INSET(img, t, at, im, box, sat=0.95, dark=0.05)
-            cx = (box[0] + box[2]) / 2
-            T(img, t, at + 0.2, (cx, 830), lab, 30, WHITE, 'Regular', 'mm', 8)
-            CAP(img, t, at + 0.5, cx, 880, cap)
+        for nm, at, foc in [('avukat.jpg', a, 0.35), ('tulp.jpg', 28.5, 0.4), ('staal.jpg', 30.0, 0.35)]:
+            if t >= at: cur = (nm, at, foc)
+        nm, at, foc = cur
+        img = push(C('k3m' + nm, lambda: FIT(I(nm), W, H, foc)), t, at, at + 3.5, 1.0, 1.04)
+        if t < at + 0.3 and at > a: img = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), img, ss((t - at) / 0.3))
+        CAPS(img, t, [(25.2, 27.0, [('Bazı araştırmacılara göre,', 'n', D_)]),
+                      (27.1, 28.4, [('avukat', 'b', GO_), ('oluyorlar,', 'n')]),
+                      (28.5, 29.9, [('cerrah', 'b', GO_), ('oluyorlar,', 'n')]),
+                      (30.0, 31.6, [('şirket', 'b', GO_), ('yönetiyorlar.', 'n')])])
+        credit(img, {'avukat.jpg': 'HONORÉ DAUMIER · ÜÇ AVUKAT', 'tulp.jpg': 'REMBRANDT · DR. TULP\'UN ANATOMİ DERSİ · 1632', 'staal.jpg': 'REMBRANDT · KUMAŞÇILAR LONCASI · 1662'}[nm])
     elif n == 'masa':
         img = push(BG('k3_degas', I('degas.jpg'), blur=0, dark=0.12, sat=0.85, focus=(0, 200, 3000, 1890)), t, a, b, 1.0, 1.06, 0.4, 0.5)
-        GRAD(img, 'bottom', 0.6, 0.97)
-        T(img, t, a + 0.3, (960, 900), 'Belki de yan masada oturuyorlar.', 46)
+        CAPS(img, t, [(a + 0.2, None, [('Belki de', 'n'), ('yan masada', 'b', GO_), ('oturuyorlar.', 'n')])])
         credit(img, 'EDGAR DEGAS · NEW ORLEANS PAMUK BÜROSU · 1873')
     elif n == 'suclama':
-        img = push(BL('k3b_tulp', I('tulp.jpg'), dark=0.7, sat=0.4), t, a, b, 1.0, 1.04)
-        T(img, t, a + 0.3, (960, 360), 'Eğer kötülük empati eksikliği olsaydı,', 36, SOFT)
-        T(img, t, a + 3.4, (960, 470), 'HİÇBİR ŞEY YAPMAMIŞ BİRİNİ', 64, WHITE, 'Light', 'mm', 10, d=1.0)
-        T(img, t, a + 4.4, (960, 560), 'SUÇLAMAMIZ GEREKİRDİ', 64, WHITE, 'Light', 'mm', 10, d=1.0)
-        DIV(img, t, a + 6.6, 960, 660, 220)
-        T(img, t, a + 7.2, (960, 740), 'Sadece beyni öyle çalıştığı için.', 34, SOFT)
+        img = push(C('k3tulpF', lambda: FIT(I('tulp.jpg'), W, H, 0.55)), t, a, b, 1.0, 1.06, 0.4, 0.6)
+        CAPS(img, t, [(a + 0.2, a + 3.0, [('Eğer kötülük', 'n'), ('empati eksikliği', 'b', GO_), ('olsaydı,', 'n')]),
+                      (a + 3.2, a + 7.0, [('bir insanı daha hiçbir şey yapmadan', 'n'), ('suçlamamız', 'b', RD_), ('gerekirdi.', 'n')]),
+                      (a + 7.2, None, [('Sadece', 'n', D_), ('beyni', 'b', GO_), ('öyle çalıştığı için.', 'n', D_)])])
+        credit(img, 'REMBRANDT · DR. TULP\'UN ANATOMİ DERSİ · 1632')
     elif n == 'secim':
         img = push(BL('k3b_avk', I('avukat.jpg'), dark=0.7, sat=0.4, focus=(0, 600, 2395, 1950)), t, a, b, 1.0, 1.04)
         TT(img, t, a + 0.3, a + 2.6, (960, 540), 'Bu bize haksızlık gibi geliyor.', 46)
@@ -97,9 +97,9 @@ def frame(t):
         DIV(img, t, a + 5.2, 960, 620, 220)
         T(img, t, a + 5.6, (960, 710), 'Bir seçim.', 50, RED, 'Light')
     elif n == 'masum':
-        img = push(BL('k3b_coc2', I('cocuk.jpg'), dark=0.72, sat=0.35, focus=(600, 400, 2400, 1700)), t, a, b, 1.0, 1.05)
-        T(img, t, a + 0.3, (960, 450), 'Üstelik', 36, SOFT)
-        T(img, t, a + 1.0, (960, 560), 'EMPATİ DE MASUM DEĞİL', 88, WHITE, 'Light', 'mm', 12, d=1.0)
+        img = push(BG('k3_coc', I('cocuk.jpg'), blur=0, dark=0.05, sat=0.9), t, a, b + 1.0, 1.0, 1.03)
+        CAPS(img, t, [(a + 0.2, None, [('Üstelik empati sandığımız kadar', 'n'), ('masum', 'b', RD_), ('da değil.', 'n')])])
+        credit(img, 'PIETER BRUEGEL · ÇOCUK OYUNLARI · 1560')
     elif n == 'fener':
         sh = BG('k3_coc', I('cocuk.jpg'), blur=0, dark=0.05, sat=0.9)
         dk = BG('k3_cocd', I('cocuk.jpg'), blur=2, dark=0.9, sat=0.2)
@@ -107,16 +107,13 @@ def frame(t):
         u = ss((t - a) / 6.0); v = ss((t - a - 6.4) / 1.6)
         cx = 520 + 900 * u - 200 * v; cy = 640 - 260 * ss((t - a) / 3.0) + 200 * u; r = 300 - 150 * v
         img = SPOTLIGHT(dk, sh, cx, cy, r * A(t, a + 0.2, 0.8) + 1)
-        T(img, t, a + 0.3, (960, 110), 'PSİKOLOG PAUL BLOOM\'A GÖRE', 22, SOFT, 'Regular', 'mm', 8)
-        T(img, t, a + 1.0, (960, 180), 'Empati bir el feneri gibi.', 44)
-        TT(img, t, a + 4.2, a + 6.6, (960, 980), 'Neye tutarsak onu aydınlatıyor.', 34, SOFT)
-        T(img, t, a + 6.8, (960, 980), 'Tek bir çocuğun acısı bizi ağlatır,', 36)
+        CAPS(img, t, [(a + 0.3, a + 4.0, [('Psikolog Paul Bloom\'a göre empati bir', 'n'), ('el feneri', 'b', GO_), ('gibi.', 'n')]),
+                      (a + 4.2, a + 6.6, [('Neye tutarsak', 'n'), ('onu aydınlatıyor.', 'b')]),
+                      (a + 6.8, None, [('Tek bir', 'n'), ('çocuğun', 'b', GO_), ('acısı bizi ağlatırken,', 'n')])], grad=False)
         credit(img, 'PIETER BRUEGEL · ÇOCUK OYUNLARI · 1560')
     elif n == 'sayi':
-        img = push(BG('k3_olum', I('olum.jpg'), blur=0, dark=0.55, sat=0.15), t, a, b, 1.08, 1.0)
-        SP = Image.new('RGBA', (W, H), (0, 0, 0, 0)); img.alpha_composite(SP)
-        T(img, t, a + 0.3, (960, 430), 'binlerce yabancının ölümü ise', 38, SOFT)
-        T(img, t, a + 1.8, (960, 560), 'BİR SAYIYA DÖNÜŞÜR', 92, WHITE, 'Light', 'mm', 14, d=1.2)
+        img = push(BG('k3_olum', I('olum.jpg'), blur=0, dark=0.3, sat=0.35), t, a, b, 1.08, 1.0)
+        CAPS(img, t, [(a + 0.2, None, [('binlerce yabancının ölümü', 'n'), ('bir sayıya', 'b', RD_), ('dönüşüyor.', 'n')])])
         credit(img, 'PIETER BRUEGEL · ÖLÜMÜN ZAFERİ · 1562')
     elif n == 'taraf':
         sh = BG('k3_iss', I('issus.jpg'), blur=0, dark=0.1, sat=0.9, focus=(0, 1560, 2296, 2852))
@@ -125,9 +122,9 @@ def frame(t):
         img = HALF(dk, sh, x)
         T(img, t, a + 1.6, (480, 140), 'KENDİ TARAFIMIZ', 24, WHITE, 'Regular', 'mm', 8)
         T(img, t, a + 2.4, (1440, 140), 'KARŞI TARAF', 24, FAINT, 'Regular', 'mm', 8)
-        T(img, t, a + 3.8, (1440, 470), 'Karşı tarafa yapılan her şey', 34, SOFT)
-        T(img, t, a + 6.2, (1440, 560), 'HAKLI GÖRÜNMEYE', 58, WHITE, 'Light', 'mm', 8, d=1.0)
-        T(img, t, a + 6.9, (1440, 635), 'BAŞLIYOR', 58, WHITE, 'Light', 'mm', 8, d=1.0)
+        CAPS(img, t, [(a + 0.3, a + 3.6, [('Ve el fenerini', 'n'), ('kendi tarafımıza', 'b', GO_), ('tuttuğumuzda,', 'n')]),
+                      (a + 3.8, a + 6.0, [('karşı tarafa yapılan', 'n'), ('her şey,', 'b')]),
+                      (a + 6.2, None, [('bize', 'n'), ('haklı', 'b', RD_), ('görünmeye başlıyor.', 'n')])])
         credit(img, 'ALBRECHT ALTDORFER · İSSOS SAVAŞI · 1529')
     else:  # son
         img = push(BL('k3b_iss', I('issus.jpg'), dark=0.66, focus=(0, 1560, 2296, 2852)), t, a, b, 1.0, 1.04)

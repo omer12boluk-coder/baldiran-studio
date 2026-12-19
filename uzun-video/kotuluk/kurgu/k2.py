@@ -131,6 +131,26 @@ def BOCEK():
         im = ImageOps.invert(I('bocek_levha.jpg')).crop((0, 300, 1817, 1322))
         return BG('bocekb', im, blur=3, dark=0.72, sat=0.0)
     return C('bocek', mk)
+import kinetic as KN
+D_, GO_, RD_ = KN.DIM, KN.GOLD, KN.RED
+_BOT = {}
+def BOTG(img, k=0.62):
+    if k not in _BOT:
+        g = Image.linear_gradient('L').resize((W, 380)); l = Image.new('RGBA', (W, 380), (0, 0, 0, 255)); l.putalpha(g.point(lambda p: int(p * k))); _BOT[k] = l
+    img.alpha_composite(_BOT[k], (0, H - 380))
+def CAPS(img, t, L, grad=True):
+    # açılıştaki gibi alt yazı: kutusuz, önemli kelime renkli
+    if grad: BOTG(img)
+    for a0, a1, parts in L: KN.K(img, t, a0, parts, (960, 955), 58, 'rise', 0.1, t_out=a1)
+def FIT(im, w, h, fy=0.5):
+    # cover: kutuyu doldur, dikeyde fy hizası
+    s_ = max(w / im.width, h / im.height); im = im.resize((round(im.width * s_), round(im.height * s_)), Image.LANCZOS)
+    x = (im.width - w) // 2; y = int((im.height - h) * fy); return im.crop((x, y, x + w, y + h)).convert('RGBA')
+def JOKBAR():
+    # klibin ilk karesi; üst etiket ve alt yazı şeritleri temizlenir
+    im = clip_frame(0.5).copy(); d = ImageDraw.Draw(im); d.rectangle([0, 0, W, 174], fill=(0, 0, 0, 255)); d.rectangle([0, 872, W, H], fill=(0, 0, 0, 255)); return im
+def FULL(key, name, focus=None, dark=0.12, sat=0.9):
+    return BG(key, I(name), blur=0, dark=dark, sat=sat, focus=focus)
 def _pp():
     im = BL('bkurt', I('kurt.jpg'), focus=(0, 330, 1440, 1140)).copy(); panel(im, (240, 150, 1680, 930)); hair(im, 240, 240, 1680, 50); return im
 
@@ -138,14 +158,11 @@ def frame(t):
     sc = next(s for s in S if s[1] <= t < s[2]) if t < DUR else S[-1]
     n, a, b = sc
     if n == 'kurt':
-        img = push(BG('kurt', I('kurt.jpg'), blur=0, dark=0.12, sat=0.9, focus=(0, 330, 1440, 1140)), t, a, b, 1.0, 1.06, 0.8, 0.4)
-        GRAD(img, 'left', 0.66, 0.95)
-        T(img, t, 0.4, (130, 380), 'Bir kurt, kuzuyu parçalarken', 34, SOFT, 'Light', 'lm')
-        T(img, t, 1.0, (130, 430), 'ne yaptığını bilir.', 34, SOFT, 'Light', 'lm')
-        T(img, t, 5.8, (124, 560), 'KURT AÇTIR', 110, WHITE, 'Light', 'lm', 12, d=1.0)
-        u = eo((t - 6.6) / 0.9)
-        if u > 0: hair(img, 130, 650, 130 + 420 * u, 130)
-        T(img, t, 8.4, (130, 710), 'o kadar.', 36, SOFT, 'Light', 'lm')
+        img = push(BG('kurt', I('kurt.jpg'), blur=0, dark=0.1, sat=0.9, focus=(0, 330, 1440, 1140)), t, a, b, 1.0, 1.06, 0.8, 0.4)
+        CAPS(img, t, [(0.3, 2.6, [('Ama bilmek de tek başına', 'n', D_), ('yetmiyor.', 'b')]),
+                      (2.8, 6.0, [('Bir kurt, kuzuyu parçalarken', 'n'), ('ne yaptığını bilir.', 'b', GO_)]),
+                      (6.1, 8.2, [('Yine de kimse ona', 'n'), ('kötü', 'b', RD_), ('demez.', 'n')]),
+                      (8.3, 10.0, [('Kurt', 'n'), ('açtır,', 'b', GO_), ('o kadar.', 'n', D_)])])
         credit(img, 'CANIS LUPUS · WIKIMEDIA COMMONS')
     elif n == 'amac':
         img = push(BL('bamac', I('vlad_1499_gravur.jpg'), sat=0.0), t, a, b, 1.0, 1.03)
@@ -159,59 +176,39 @@ def frame(t):
             text(img, (1260, 590), 'AMAÇ', 20, RED, 'Regular', 'mm', 6, int(255 * cl(u * 3)))
         T(img, t, a + 2.6, (960, 740), 'ACIYI AMAÇ EDİNEN BİRİ', 72, WHITE, 'Light', 'mm', 10, d=1.0)
     elif n == 'vlad':
-        img = PANEL('vladp', 'vladb', I('vlad_ambras.jpg'), blur=36, dark=0.55).copy()
-        text(img, (300, 205), 'EFLAK', 20, SOFT, 'Regular', 'lm', 4)
-        text(img, (960, 205), 'HÜKÜMDARLAR', 20, FAINT, 'Regular', 'mm', 4)
-        text(img, (1620, 205), '1431 – 1476', 20, FAINT, 'Regular', 'rm', 4)
-        INSET(img, t, a + 0.3, I('vlad_ambras.jpg'), (1040, 290, 1580, 880))
-        DIV(img, t, a + 0.5, 640, 380, 300, 'KAZIKLI VOYVODA', 30)
-        T(img, t, a + 1.8, (640, 470), 'Üçüncü Vlad', 54)
-        T(img, t, a + 3.6, (640, 560), 'Düşmanlarını kazığa oturttuğu için', 28, SOFT)
-        T(img, t, a + 4.4, (640, 602), 'bu adla anılıyor.', 28, SOFT)
-        CAP(img, t, a + 1.2, 1310, 905, 'Ambras Şatosu portresi · 16. yüzyıl')
+        img = push(FULL('vladF', 'vlad_ambras.jpg', focus=(0, 450, 3033, 2156)), t, a, b, 1.0, 1.05, 0.5, 0.35)
+        CAPS(img, t, [(0.2, 3.2, [('Kazıklı', 'b', RD_), ('Voyvoda.', 'b')]),
+                      (3.3, 6.0, [('Eflak\'ın hükümdarı,', 'n', D_), ('Üçüncü Vlad.', 'b')]),
+                      (6.1, 9.0, [('Düşmanlarını', 'n'), ('kazığa', 'b', RD_), ('oturttuğu için bu adla anılıyor.', 'n')])])
+        credit(img, 'AMBRAS ŞATOSU PORTRESİ · 16. YÜZYIL · KUNSTHISTORISCHES MUSEUM')
     elif n == 'y1462':
-        img = push(BG('1462', I('kazik_ormani_papa1617.jpg'), blur=0, dark=0.18, sat=0.6, focus=(0, 110, 1160, 762)), t, a, b, 1.0, 1.07, 0.15, 0.3)
-        GRAD(img, 'bottom', 0.72, 0.99)
-        T(img, t, a + 0.3, (960, 640), 'RİVAYETE GÖRE', 22, SOFT, 'Regular', 'mm', 8)
-        T(img, t, a + 0.6, (960, 740), '1462', 150, WHITE, 'ExtraLight', 'mm', 18, d=1.2)
-        T(img, t, a + 1.9, (960, 860), 'Fatih Sultan Mehmet\'in ordusu Eflak\'a girdiğinde,', 32, SOFT)
-        T(img, t, a + 4.9, (960, 912), 'karşısında kazıklardan bir orman buldu.', 32)
-        T(img, t, a + 7.8, (960, 985), 'binlerce ceset', 24, RED, 'Regular', 'mm', 6)
+        img = push(BG('1462', I('kazik_ormani_papa1617.jpg'), blur=0, dark=0.12, sat=0.6, focus=(0, 110, 1160, 762)), t, a, b, 1.0, 1.07, 0.15, 0.3)
+        CAPS(img, t, [(0.2, 4.7, [('Bin dört yüz altmış ikide', 'b', GO_), ('Fatih Sultan Mehmet\'in ordusu Eflak\'a girdiğinde,', 'n')]),
+                      (4.8, 7.7, [('rivayete göre karşısında', 'n', D_), ('kazıklardan bir orman', 'b', RD_), ('buldu.', 'n')]),
+                      (7.8, 9.2, [('Binlerce', 'n'), ('ceset.', 'b', RD_)])])
         credit(img, 'TEMSİLÎ · GEORG HUFNAGEL GRAVÜRÜ, PÁPA · 1617')
     elif n == 'brosur':
-        img = PANEL('brp', 'brb', I('vlad_1499_gravur.jpg'), blur=30, dark=0.62, sat=0.3).copy()
-        text(img, (300, 205), 'BROŞÜRLER', 20, SOFT, 'Regular', 'lm', 4)
-        text(img, (1620, 205), 'NÜRNBERG · 1499', 20, FAINT, 'Regular', 'rm', 4)
-        INSET(img, t, a + 0.2, I('vlad_1499_sayfa.jpg'), (300, 290, 745, 880), sat=1, dark=0.0)
-        DIV(img, t, a + 0.4, 1240, 400, 330, 'DÖNEMİN ALMAN BROŞÜRLERİ', 26)
-        T(img, t, a + 1.6, (1240, 500), 'Onu kazıkların arasında', 44)
-        T(img, t, a + 2.6, (1240, 560), 'yemek yerken çizdi.', 44)
-        CAP(img, t, a + 1.0, 522, 905, 'Markus Ayrer baskısı · Nürnberg, 1499')
+        img = push(BG('brF', I('vlad_1499_gravur.jpg'), blur=0, dark=0.08, sat=1.0, focus=(0, 230, 1194, 902)), t, a, b, 1.0, 1.07, 0.5, 0.4)
+        CAPS(img, t, [(0.2, 3.0, [('Dönemin', 'n', D_), ('Alman broşürleri', 'b', GO_)]),
+                      (3.1, 6.2, [('onu kazıkların arasında', 'n'), ('yemek yerken', 'b', RD_), ('çizdi.', 'n')])])
+        credit(img, 'MARKUS AYRER BASKISI · NÜRNBERG · 1499')
     elif n == 'prop':
-        img = BG('propb', I('vlad_bamberg1491.jpg'), blur=36, dark=0.62, sat=0.3).copy()
-        INSET(img, t, a + 0.1, I('vlad_bamberg1491.jpg'), (560, 150, 900, 690), sat=0.8, dark=0.15)
-        INSET(img, t, a + 0.5, I('vlad_rosenwald.jpg'), (1020, 150, 1360, 690), sat=0.8, dark=0.15)
-        T(img, t, a + 1.2, (960, 880), 'Bu hikâyelerin bir kısmı,', 30, SOFT)
-        u = A(t, a + 2.4, 0.25)
-        if u > 0:
-            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).rectangle([700, 752, 1220, 818], outline=RED + (int(230 * u),), width=2)
-            img.alpha_composite(lay); text(img, (960, 786), 'PROPAGANDA', 40, RED, 'Regular', 'mm', 14, int(255 * u))
-        T(img, t, a + 2.6, (960, 930), 'düşmanlarının propagandasıydı.', 38)
+        img = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+        for k_, (nm, x0, at) in enumerate([('vlad_bamberg1491.jpg', 0, a), ('vlad_rosenwald.jpg', 960, a + 0.5)]):
+            u = A(t, at, 0.6)
+            if u > 0:
+                im = C('pr' + nm, lambda nm=nm: FIT(I(nm), 960, H, 0.25))
+                img.paste(Image.blend(Image.new('RGBA', im.size, (0, 0, 0, 255)), im, u), (x0, 0))
+        CAPS(img, t, [(0.2, 5.4, [('Bu hikâyelerin bir kısmı,', 'n'), ('düşmanlarının', 'n', D_), ('propagandasıydı.', 'b', RD_)])])
         credit(img, 'BAMBERG 1491 · DRACOLE WAJDA, 1500 CİVARI · KAMU MALI')
     elif n in ('efsane', 'korku'):
-        img = push(BG('efs', I('vlad_1499_gravur.jpg'), blur=0, dark=0.55, sat=0.0), t, 45.4, 54.6, 1.0, 1.08); SPOT(img, 0.75)
-        if n == 'efsane':
-            T(img, t, a + 0.2, (960, 460), 'Ama efsane', 40, SOFT)
-            T(img, t, a + 1.0, (960, 560), 'NEDEN BU KADAR TUTTU?', 84, WHITE, 'Light', 'mm', 10, d=1.0)
-            DIV(img, t, a + 1.8, 960, 660, 220)
-        else:
-            T(img, t, a + 0.2, (960, 430), 'Hepimizin korktuğu şey:', 34, SOFT)
-            T(img, t, a + 2.0, (960, 540), 'BAŞKASININ ACISINI İZLEMEKTEN', 58, WHITE, 'Light', 'mm', 8, d=1.0)
-            T(img, t, a + 3.0, (960, 625), 'ZEVK ALAN BİRİ', 58, RED, 'Light', 'mm', 8, d=1.0)
+        img = push(BG('efsF', I('vlad_1499_gravur.jpg'), blur=0, dark=0.25, sat=0.0), t, 45.4, 54.6, 1.0, 1.08)
+        CAPS(img, t, [(45.6, 48.9, [('Ama efsane neden', 'n'), ('bu kadar tuttu?', 'b', GO_)]),
+                      (49.2, 51.6, [('Çünkü hepimizin', 'n', D_), ('korktuğu', 'b', RD_), ('şeyi anlatıyor:', 'n', D_)]),
+                      (51.7, 54.4, [('Başkasının acısını izlemekten', 'n'), ('zevk alan', 'b', RD_), ('birini.', 'n')])])
     elif n == 'alfred':
-        img = BL('bkaos', JOKER(), dark=0.62, sat=0.6).copy()
-        T(img, t, a + 0.2, (960, 500), 'KARA ŞÖVALYE · 2008', 24, FAINT, 'Regular', 'mm', 8)
-        T(img, t, a + 0.6, (960, 570), 'Alfred, Joker için', 40, SOFT)
+        img = C('jokS', lambda: JOKBAR()).copy()
+        CAPS(img, t, [(a + 0.2, None, [('Kara Şövalye\'de', 'n', D_), ('Alfred,', 'b', GO_), ('Joker için şöyle der:', 'n')])])
     elif n == 'klip':
         img = C('kclip', lambda: None)
         img = clip_frame(t - a)
@@ -268,8 +265,8 @@ def frame(t):
         DIV(img, t, a + 3.0, 960, 660, 300)
         T(img, t, a + 3.4, (960, 735), 'Seri katillerde değil, sıradan insanlarda.', 34)
     else:  # son
-        img = push(BL('bson', CAB(), dark=0.7, focus=(500, 300, 2900, 1650)), t, a, b, 1.0, 1.05)
-        T(img, t, a + 0.3, (960, 540), 'Ama tek yüzü bu mu?', 48, WHITE, d=1.0)
+        img = push(BG('sonC', CAB(), blur=0, dark=0.2, sat=0.9, focus=(500, 300, 2900, 1650)), t, a, b, 1.0, 1.05)
+        CAPS(img, t, [(a + 0.2, None, [('Ama', 'n'), ('tek yüzü', 'b', GO_), ('bu mu?', 'n')])])
     # sahne geçişi: kısa kararma
     k = min(ss((t - a) / 0.35) if a > 0 else 1.0, 1 - ss((t - (b - 0.35)) / 0.35))
     if n == 'klip': k = 1.0

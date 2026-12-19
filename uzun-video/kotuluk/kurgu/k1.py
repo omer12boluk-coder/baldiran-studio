@@ -17,6 +17,16 @@ def to_orig(tn):
         if t >= a: t += b - a
     return t
 DUR = END - sum(b - a for a, b in CUTS)
+# 19 Aralık: yeni kayıt (zaman.py). Yeni zaman -> eski görsel zamanı haritası.
+import json as _json
+_ZP = os.path.join(B, 'zaman.json')
+ZM = _json.load(open(_ZP)) if os.path.exists(_ZP) else None
+if ZM:
+    import numpy as _np
+    _NW, _OD = zip(*ZM['anchors']); A_NEW = ZM['A_NEW']
+    def M(tnew): return float(_np.interp(tnew, _NW, _OD))      # birleşik yeni -> birleşik eski
+    def MINV(told): return float(_np.interp(told, _OD, _NW))
+    DUR = ZM['END_NEW'] - A_NEW
 
 _f = {}
 def F(n, s):
@@ -315,6 +325,13 @@ def g_doc():
 # ---------------- koyu tarz (v9): gece / soruşturma raporu ----------------
 import koyu as KY
 KBG, KLINE, KSTEEL = KY.BG, KY.LINE, KY.STEEL
+_BOTL = None
+def BOTG(img, k=0.62):
+    # alt yazı için alttan koyulaşan geçiş (açılıştaki gibi)
+    global _BOTL
+    if _BOTL is None:
+        g = Image.linear_gradient('L').resize((W, 380)); _BOTL = Image.new('RGBA', (W, 380), (0, 0, 0, 255)); _BOTL.putalpha(g.point(lambda p: int(p * k)))
+    img.alpha_composite(_BOTL, (0, H - 380))
 def k_antakya():
     a = Image.open(os.path.join(B, 'gorsel', 'antakya_gece.jpg')).convert('RGB').crop((0, 170, 2880, 1620))
     sc = 1188 / a.height; im = a.resize((round(a.width * sc), 1188), Image.LANCZOS)
@@ -352,7 +369,7 @@ def k_grid():
     # ferah tarz: gerçek enkaz görüntüsünün bulanık, soluk hâli
     import ferah as FR
     fr = clipf('G_insanlar', 3.0, 0.0, 0.0).convert('RGB')
-    img = FR.bg(fr, blur=34, dark=0.62, sat=0.35); FR.vig(img, 0.5); return img
+    img = FR.bg(fr, blur=5, dark=0.66, sat=0.5); FR.vig(img, 0.5); return img
 def k_bina(cx, base_y, fh, fill=False):
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     if fill: d.rectangle([cx - 330, base_y - 6 * fh, cx + 330, base_y], fill=(16, 18, 22, 215))
@@ -370,7 +387,7 @@ def k_bust(cy, s=1.25):
 def k_desk():
     import ferah as FR
     fr = clipf('C_enkaz_gece', 2.0, 0.0, 0.0).convert('RGB')
-    img = FR.bg(fr, blur=40, dark=0.6, sat=0.3); FR.vig(img, 0.5); return img
+    img = FR.bg(fr, blur=5, dark=0.68, sat=0.45); FR.vig(img, 0.5); return img
 def k_doc():
     p = Image.new('RGBA', (1100, 1300), (16, 18, 22, 205)); dp = ImageDraw.Draw(p)
     dp.rectangle([0, 0, 1099, 1299], outline=(240, 238, 232, 60), width=2)
@@ -391,6 +408,7 @@ def topband():
     b = Image.new('RGBA', (W, 380), BLACK + (0,)); b.putalpha(m.resize((W, 380))); return b
 
 def frame(tn, i):
+    if ZM: tn = M(tn + A_NEW) - 27.9
     t = to_orig(tn); PS = [False]
     img = Image.new('RGBA', (W, H), BLACK + (255,))
     d = ImageDraw.Draw(img)
@@ -468,14 +486,14 @@ def frame(tn, i):
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 38.8, 0.3) * (1 - fade(t, 52.0, 0.4)))
     elif t < 65.2:  # E: gerçek görüntü + dört satır
         if t < 58.0:
-            img = blurbg(clipf('E_kepce', t - 52.4, 0.35), ss((t - 54.7) / 0.6), 0.4)
-            K(img, t, 55.0, [('Kimse depreme', 'n'), ('kötü', 'a'), ('demiyor.', 'n')], (960, 540), 92, 'rise', 0.13)
+            img = clipf('E_kepce', t - 52.4, 0.2); BOTG(img)
+            K(img, t, 55.0, [('Kimse depreme', 'n'), ('kötü', 'a', KN.RED), ('demiyor.', 'n')], (960, 955), 60, 'rise', 0.13)
         else:
-            img = blurbg(clipf('E_kepce', 5.6 + (t - 58.0) * 0.3, 0.35), 1.0, 0.5)
+            img = clipf('E_kepce', 5.6 + (t - 58.0) * 0.3, 0.2); BOTG(img)
             L = [(58.6, 60.15, [('Bizi', 'n'), ('seçmedi.', 'a', KN.GOLD)]), (60.3, 61.75, [('Bize', 'n'), ('kızmadı.', 'a', KN.GOLD)]),
                  (61.9, 63.6, [('Acı çekmemizi', 'n'), ('istemedi.', 'a', KN.GOLD)]), (63.8, None, [('Sadece', 'n'), ('oldu.', 'a')])]
             for k, (a, o, parts) in enumerate(L):
-                K(img, t, a, parts, (960, 540), 110 if k == 3 else 96, 'drop' if k == 3 else 'rise', 0.12, t_out=o)
+                K(img, t, a, parts, (960, 955), 64 if k == 3 else 60, 'rise', 0.12, t_out=o)
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 52.5, 0.5))
     elif t < 78.3:  # F: acı + niyet = kötülük
         img = blurbg(clipf('E_kepce', 7.8, 0.35), 1.0, 0.72); y = 540; v = G.var(tn)
@@ -499,9 +517,9 @@ def frame(tn, i):
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 69.9, 0.3) * (1 - fade(t, 77.9, 0.35)))
     elif t < 91.2:  # G: gerçek yıkım
         img = clipf('F_araba', (t - 86.3) * 0.8, 0.3)
-        img = blurbg(img, ss((t - 86.3) / 0.4) * (1 - ss((t - 88.5) / 0.6)), 0.4)
-        K(img, t, 86.4, [('Ama', 'si'), ('bir', 'si'), ('dakika.', 'a')], (960, 540), 96, 'rise', 0.14, t_out=88.6)
-        K(img, t, 89.3, [('O gece yıkılan binaların', 'n'), ('bir kısmı', 'a', KN.GOLD)], (960, 960), 56, 'rise', 0.09)
+        BOTG(img)
+        K(img, t, 86.4, [('Ama', 'n'), ('bir', 'n'), ('dakika.', 'a', KN.GOLD)], (960, 955), 64, 'rise', 0.14, t_out=88.6)
+        K(img, t, 89.3, [('O gece yıkılan binaların', 'n'), ('bir kısmı', 'a', KN.GOLD)], (960, 955), 58, 'rise', 0.09)
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 86.3, 0.35))
     elif t < 99.6:  # H: bina, teknik kesit
         img = cached('kgrid', k_grid).copy(); cx, by, fh = 820, 930, 100

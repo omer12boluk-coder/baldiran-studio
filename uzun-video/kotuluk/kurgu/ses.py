@@ -3,7 +3,9 @@ import numpy as np, subprocess, os, wave
 import k1
 B = os.path.dirname(os.path.abspath(__file__)); SR = 48000
 SRC = os.path.join(B, '..', 'ses', 'kayit-1.m4a')
-def tn(o): return o - sum(b - a for a, b in k1.CUTS if o >= b)
+def tn(o):
+    x = o - sum(b - a for a, b in k1.CUTS if o >= b)
+    return k1.MINV(x + 27.9) - k1.A_NEW if k1.ZM else x
 
 # 1) ses: tutulacak aralıklar
 keep, s = [], 0.0
@@ -12,7 +14,10 @@ keep.append((s, k1.END))
 keep = [(a, b) for a, b in keep if b - a > 0.1]
 flt = ''.join(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={b-a-0.04}:d=0.04[s{i}];" for i, (a, b) in enumerate(keep))
 flt += ''.join(f'[s{i}]' for i in range(len(keep))) + f'concat=n={len(keep)}:v=0:a=1,highpass=f=90,equalizer=f=220:t=q:w=1.0:g=-3,equalizer=f=3200:t=q:w=1.2:g=3,lowpass=f=14000,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=11[v]'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-filter_complex', flt, '-map', '[v]', '-ar', str(SR), '-ac', '1', os.path.join(B, 'k1_voice.wav')], check=True)
+if k1.ZM:  # yeni kayıt: zaman.py'nin hazırladığı sesten K1 kısmı
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(B, 'voice_ak.wav'), '-af', f'atrim={k1.A_NEW}:{k1.ZM["END_NEW"]},asetpts=PTS-STARTPTS',
+                    '-ar', str(SR), '-ac', '1', os.path.join(B, 'k1_voice.wav')], check=True)
+else: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-filter_complex', flt, '-map', '[v]', '-ar', str(SR), '-ac', '1', os.path.join(B, 'k1_voice.wav')], check=True)
 
 # 2) müzik/efekt
 N = int(k1.DUR * SR) + SR; t = np.arange(N) / SR

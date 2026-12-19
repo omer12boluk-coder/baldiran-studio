@@ -24,13 +24,17 @@ CAP = [(0.8, 2.6, 'Bu bir şeytan.'), (2.8, 6.0, 'Daha doğrusu, cennetten yeni 
 END = 31.2
 # konuşmaya uygun kısa metinler (videonun geri kalanı gibi, kutusuz). Zamanlar tahmini: kayıt 1A gelince ayarlanır.
 D, GO, RD = KN.DIM, KN.GOLD, KN.RED
-KCAP = [(0.8, 2.6, [('Bu bir', 'n'), ('şeytan.', 'b')]),
-        (2.8, 6.0, [('cennetten yeni kovulmuş', 'n', D), ('bir melek', 'b', GO)]),
-        (10.3, 13.7, [('gözleri', 'n'), ('öfkeyle', 'b', RD), ('bize bakıyor', 'n')]),
-        (14.0, 17.4, [('ama yakından bakın:', 'n', D), ('bir damla', 'n'), ('yaş', 'b', GO)]),
-        (17.8, 21.6, [('Ağlayan bir şeytan.', 'n'), ('Kötü mü?', 'b', RD)]),
-        (22.3, 24.5, [('Belki de', 'n'), ('değil.', 'b')]),
-        (24.7, 27.0, [('O zaman soralım:', 'n', D)])]
+# Kayıt 1A (19 Aralık) gerçek zamanlarına göre (zaman.json), kutusuz, önemli kelime renkli
+KCAP = [(0.85, 2.6, [('Bu bir', 'n'), ('şeytan.', 'b')]),
+        (2.85, 6.0, [('Daha doğrusu, cennetten yeni kovulmuş', 'n', D), ('bir melek.', 'b', GO)]),
+        (11.0, 12.6, [('Yüzünü kolunun arkasına saklamış.', 'n', D)]),
+        (12.7, 14.7, [('Gözleri', 'n'), ('öfkeyle', 'b', RD), ('bize bakıyor.', 'n')]),
+        (14.9, 16.5, [('Ama yakından bakın.', 'n', D)]),
+        (16.6, 19.0, [('Gözünde bir damla', 'n'), ('yaş', 'b', GO), ('var.', 'n')]),
+        (19.16, 20.7, [('Ağlayan bir şeytan.', 'n')]),
+        (20.8, 23.3, [('Bu şeytan', 'n'), ('kötü mü?', 'b', RD)]),
+        (23.66, 25.0, [('Belki de', 'n'), ('değil.', 'b')]),
+        (25.2, 27.4, [('O zaman soralım:', 'n', D)])]
 def _bot():
     g = Image.linear_gradient('L').resize((W, 360))
     lay = Image.new('RGBA', (W, 360), (0, 0, 0, 0)); lay.putalpha(g.point(lambda p: int(p * 0.55))); return lay
@@ -49,7 +53,11 @@ def painting(t):
     return img.convert('RGBA'), box
 
 def frame(t, i):
-    if t >= 27.9: return k1.frame(t - 27.9, i)
+    tc = t  # alt yazılar yeni (ses) zamanında
+    if k1.ZM:
+        if t >= k1.A_NEW: return k1.frame(t - k1.A_NEW, i)
+        t = k1.M(t)  # görsel eski zamanında
+    elif t >= 27.9: return k1.frame(t - 27.9, i)
     img, box = painting(t)
     apply_vig(img, 0.45)
     # gözyaşı: ince halka
@@ -69,7 +77,7 @@ def frame(t, i):
     ab = fade(t, 0.6, 0.6) * (1 - fade(t, 26.6, 0.6))
     if ab > 0 and not ALTYAZI:
         lay = BOT.copy(); lay.putalpha(lay.getchannel('A').point(lambda p: int(p * ab))); img.alpha_composite(lay, (0, H - 360))
-        for a0, a1, parts in KCAP: KN.K(img, t, a0, parts, (960, 955), 58, 'rise', 0.1, t_out=a1)
+        for a0, a1, parts in KCAP: KN.K(img, tc, a0, parts, (960, 955), 58, 'rise', 0.1, t_out=a1)
     # altyazı (taslak: ses gelince kalkar)
     for a0, a1, s in (CAP if ALTYAZI else []):
         al = fade(t, a0, 0.2) * (1 - fade(t, a1, 0.2))
@@ -89,7 +97,7 @@ if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'parca':  # birleştirme için: sadece 0-27.9 görüntü
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', os.path.join(B, 'acilis_parca.mp4')], stdin=subprocess.PIPE)
-        for i in range(int(27.9 * FPS)): p.stdin.write(frame(i / FPS, i).tobytes())
+        for i in range(int((k1.A_NEW if k1.ZM else 27.9) * FPS)): p.stdin.write(frame(i / FPS, i).tobytes())
         p.stdin.close(); p.wait(); print('parca ok'); sys.exit()
     out = os.path.join(B, 'acilis_video.mp4')
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',

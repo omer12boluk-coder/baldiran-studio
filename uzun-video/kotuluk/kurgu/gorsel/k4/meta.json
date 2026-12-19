@@ -1,0 +1,37 @@
+{
+ "robespierre.jpg": {
+  "title": "File:Robespierre.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Robespierre.jpg",
+  "artist": "<bdi><a href=\"//commons.wikimedia.org/wiki/Category:18th-century_portrait_paintings_of_men,_artist_missing\" title=\"Category:18th-century portrait paintings of men, artist missing\">Unidentified painter",
+  "date": "circa 1790<div style=\"display: none;\">date QS:P571,+1790-00-00T00:00:00Z/9,P1480",
+  "license": "CC0"
+ },
+ "giyotin_emigre.jpg": {
+  "title": "File:Execution à la guillotine de 9 émigrés, place de Grève, actuelle place de l'hôtel-de-Ville, 4ème arrondissement. Estampe, G.28621.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Execution_%C3%A0_la_guillotine_de_9_%C3%A9migr%C3%A9s,_place_de_Gr%C3%A8ve,_actuelle_place_de_l%27h%C3%B4tel-de-Ville,_4%C3%A8me_arrondissement._Estampe,_G.28621.jpg",
+  "artist": "Anonyme, graveur",
+  "date": "En 1792",
+  "license": "CC0"
+ },
+ "robespierre_idam.jpg": {
+  "title": "File:L'execution de Maximilien de Robespierre a la guillotine.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:L%27execution_de_Maximilien_de_Robespierre_a_la_guillotine.jpg",
+  "artist": "<div class=\"fn value\">\nGiacomo Aliprandi (1775-1855), graveur. Giacomo Beys, dessinateur.</div>",
+  "date": "circa 1799<div style=\"display: none;\">date QS:P571,+1799-00-00T00:00:00Z/9,P1480",
+  "license": "Public domain"
+ },
+ "louis16.jpg": {
+  "title": "File:N°78 Supplice de Louis XVI, place de la révolution. Le 21 Janvier 1793 ou Ier Pluviôse An Ier de la République. G.28718.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:N%C2%B078_Supplice_de_Louis_XVI,_place_de_la_r%C3%A9volution._Le_21_Janvier_1793_ou_Ier_Pluvi%C3%B4se_An_Ier_de_la_R%C3%A9publique._G.28718.jpg",
+  "artist": "Swebach-Desfontaines, Jacques François Joseph (Metz, 19–03–1769 - Paris, 10–02–1823), dessinateur",
+  "date": "between 1793 and 1804<div style=\"display: none;\">date QS:P,+1500-00-00T00:00:00Z",
+  "license": "CC0"
+ },
+ "girondins.jpg": {
+  "title": "File:La fournée des Girondins 10-11-1793.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:La_fourn%C3%A9e_des_Girondins_10-11-1793.jpg",
+  "artist": "<div class=\"fn value\">\n<span lang=\"en\">Anonymous</span><span style=\"display:none\">Unknown author</span></div>",
+  "date": "Brissot was guillotined on 31 October 1793 which 10 brumaire",
+  "license": "Public domain"
+ }
+}

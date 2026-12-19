@@ -22,7 +22,7 @@ K2 = [
     (53.9, 55.8, [(54.18, 15.6)]),                  # Kazıklı Voyvoda.
     (55.9, 59.1, [(56.16, 16.6), (58.16, 17.2)]),   # Eflak'ın hükümdarı, Üçüncü Vlad.
     (59.4, 62.7, [(59.62, 19.0), (61.44, 19.8)]),   # Düşmanlarını kazığa oturttuğu için, bu adla anılıyor.
-    (64.7, 72.9, [(64.90, 25.0), (65.86, 26.5), (70.04, 29.5)]),  # 1462 ... kazıklardan bir orman buldu.
+    (64.3, 72.9, [(64.64, 25.0), (65.86, 26.5), (70.04, 29.5)]),  # 1462 ... kazıklardan bir orman buldu.
     (73.0, 74.5, [(73.24, 32.4)]),                  # Binlerce ceset.
     (75.6, 80.25, [(75.84, 34.2)]),                 # Dönemin Alman broşürleri ...
     (90.3, 95.0, [(90.52, 41.2)]),                  # Bu hikâyelerin bir kısmı ... (2. tekrar)
@@ -31,7 +31,7 @@ K2 = [
     (112.4, 115.9, [(112.64, 54.9)]),               # Kara Şövalye'de Alfred, Joker için şöyle der:
     'CLIP',
     (120.6, 126.0, [(120.86, 62.8), (122.76, 64.0), (124.48, 65.2)]),  # Para istemiyor. Güç istemiyor. Yalnızca kaos.
-    (158.0, 170.7, [(158.20, 68.3), (161.12, 69.8), (163.08, 71.0), (165.00, 73.6), (167.6, 76.0), (169.72, 77.0)]),
+    (158.75, 170.7, [(159.04, 68.3), (161.12, 69.8), (163.08, 71.0), (165.00, 73.6), (167.6, 76.0), (169.72, 77.0)]),
     (238.9, 245.1, [(239.06, 79.6)]),               # İki bin on üçte ... dört iş önerdi. (son tekrar)
     (245.8, 256.7, [(245.96, 84.1), (248.48, 85.6), (250.56, 87.0), (253.28, 89.7)]),  # dört iş
     (258.7, 263.5, [(258.92, 92.6)]),               # Böcekler aslında hiç zarar görmedi ...
@@ -77,15 +77,20 @@ for part, (src, TAKES, OLD_END) in PARTS.items():
     def trim(a, b):
         r = R[int(a * 50):int(b * 50)]; on = np.where(r > max(FLOOR * 5, 10 ** (-42 / 20)))[0]
         if not len(on): raise SystemExit(f'ses yok {src} {a}-{b}')
-        return max(a, a + on[0] / 50 - 0.07), min(b, a + (on[-1] + 1) / 50 + 0.14)
+        thr = max(FLOOR * 5, 10 ** (-42 / 20)); i0 = int(a * 50) + on[0]; i1 = int(a * 50) + on[-1]
+        # konuşma pencere kenarına dayanıyorsa sessizliğe kadar dışarı uzat (en çok 0,8 sn): kelime başı/sonu kesilmesin
+        k = 0
+        while i0 > 0 and R[i0 - 1] > thr * 0.5 and k < 40: i0 -= 1; k += 1
+        k = 0
+        while i1 + 1 < len(R) and R[i1 + 1] > thr * 0.5 and k < 40: i1 += 1; k += 1
+        return i0 / 50 - 0.07, (i1 + 1) / 50 + 0.14
     clips, anchors, t, prev_old_end = [], [(0.0, 0.0)], 0.0, 0.0
     for tk in TAKES:
         if tk == 'CLIP':
             st = t + max(0.4, CLIP[0] - prev_old_end); anchors += [(st, CLIP[0]), (st + CLIP[1] - CLIP[0], CLIP[1])]
             t = st + CLIP[1] - CLIP[0]; prev_old_end = CLIP[1]; continue
         a, b, subs = tk; s, e = trim(q(a), q(b))
-        if e >= q(b) - 0.001 and not isinstance(b, tuple): print('  UYARI pencere sonunda kesildi:', src, a, b)
-        if s <= q(a) + 0.001 and not isinstance(a, tuple): print('  UYARI pencere başında kesildi:', src, a, b)
+        if e > q(b) + 0.15 or s < q(a) - 0.08: print(f'  uzatıldı: {src} {a}-{b} -> {s:.2f}-{e:.2f}')
         old0 = subs[0][1]
         st = old0 if not clips and len(anchors) == 1 else t + max(0.35, old0 - prev_old_end)
         anchors.append((st, old0))

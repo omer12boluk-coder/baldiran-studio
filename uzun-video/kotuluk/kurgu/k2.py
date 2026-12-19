@@ -225,6 +225,8 @@ def frame(t):
         H_(img, t, a + 2.6, 760, 560, 1160, 70)
         T(img, t, a + 2.7, (960, 640), 'yalnızca', 34, SOFT)
         T(img, t, a + 3.0, (960, 740), 'KAOS', 140, WHITE, 'Light', 'mm', 22, d=1.0)
+        # sonda bulanıklık ve yazı gider, Joker'in kendisi görünür (klipteki ekran, alt yazısız kırpım)
+        img = REVEAL(img, push(BG('jokn', JOKER(), blur=0, dark=0.1, sat=0.9, focus=(320, 175, 1560, 870)), t, a, b, 1.0, 1.04), t, a + 3.6, 1.0)
     elif n == 'sadizm':
         img = push(BL('bsad', I('vlad_ambras.jpg'), focus=(250, 600, 2780, 2023)), t, a, b, 1.0, 1.04)
         T(img, t, a + 0.4, (960, 420), 'SADİZM', 150, WHITE, 'ExtraLight', 'mm', 24, d=1.2)

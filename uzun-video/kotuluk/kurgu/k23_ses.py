@@ -1,16 +1,17 @@
-# K2 + K3 ses: Ömer'in kaydı (voice_k2/voice_k3) + tek parça Gnossienne 1 (bölüm arasında kesilmez)
+# K2 + K3 + K4 ses: Ömer'in kaydı (voice_k2/voice_k3) + tek parça Gnossienne 1 (bölüm arasında kesilmez)
 # + Alfred klibinin kendi sesi + Epidemic efektleri (sfx/). Müzik sesin altında kısık (Ömer: müzik çok yüksekti).
-# Çıktı: k2_mix.wav, k3_mix.wav (aynı yatağın iki parçası; birleşince dikiş yok)
+# Çıktı: k2_mix.wav, k3_mix.wav, k4_mix.wav (aynı yatağın parçaları; birleşince dikiş yok)
 import numpy as np, subprocess, os, wave
-import k2, k3
+import k2, k3, k4, json
 B = os.path.dirname(os.path.abspath(__file__)); SR = 48000
 N2, N3 = int(round(k2.DUR * 24)) * SR // 24, int(round(k3.DUR * 24)) * SR // 24  # kare sayısıyla aynı uzunluk
-N = N2 + N3; t = np.arange(N) / SR
+N4 = int(round(k4.DUR * 24)) * SR // 24
+N = N2 + N3 + N4; t = np.arange(N) / SR
 def load(p, off=0, dur=None):
     a = ['ffmpeg', '-v', 'error'] + (['-ss', str(off)] if off else []) + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(a, capture_output=True).stdout, np.int16).astype(float) / 32768
 def fit(x, n): return np.pad(x, (0, max(0, n - len(x))))[:n]
-vo = np.concatenate([fit(load(os.path.join(B, 'voice_k2.wav')), N2), fit(load(os.path.join(B, 'voice_k3.wav')), N3)])
+vo = np.concatenate([fit(load(os.path.join(B, 'voice_k2.wav')), N2), fit(load(os.path.join(B, 'voice_k3.wav')), N3), fit(load(os.path.join(B, 'voice_k4.wav')), N4)])
 full = load(os.path.join(B, 'gnossienne1.mp3')); full /= np.sqrt(np.mean(full[:SR * 60] ** 2)) + 1e-9
 mu = fit(np.tile(full, 4), N)
 # sesin altında ek kısma
@@ -19,6 +20,9 @@ ve = np.pad(ve, (K // 2, N - len(ve) - K // 2)); duck = 1 - 0.5 * np.clip(ve / 0
 ca, cb = k2.MINV(57.6), k2.MINV(62.6)   # Alfred klibi (yeni zaman)
 TOT = N / SR
 g = np.interp(t, [0, 1.5, ca - 1.2, ca - 0.2, cb + 0.3, cb + 1.5, TOT - 3, TOT], [0, .02, .02, .004, .004, .02, .02, 0])
+if os.path.exists(k4.KLIP):  # Light klibi çalarken müzik kısılır
+    _a = (N2 + N3) / SR + k4.L('KLIP') - 0.2; _b = (N2 + N3) / SR + k4.E('KLIP') + 0.2
+    g = g * (1 - 0.8 * np.interp(t, [_a - 0.6, _a, _b, _b + 0.6], [0, 1, 1, 0]))
 m = mu * g * duck
 cl = load(os.path.join(B, 'klip', 'H_alfred.mp4')); i = int(ca * SR); m[i:i + len(cl)] += cl[:N - i] * 0.9
 def sfx(n, at, gain):
@@ -36,8 +40,16 @@ for n, at, gn in [('whoosh', S3['soru'] + 2.2, .10), ('whoosh', 12.0, .10), ('ma
                   ('whoosh', S3['suclama'] + 3.4, .10), ('hit', S3['secim'] + 5.6, .16), ('whoosh', S3['masum'] + 1.0, .10),
                   ('whoosh', S3['sayi'] + 1.8, .12), ('whoosh', S3['taraf'] + 0.4, .10), ('hit', S3['son'] + 3.8, .16)]:
     sfx(n, N2 / SR + k3.MINV(at), gn)
+# K4: zamanlar k4_zaman.json'dan (yeni zaman), giyotin Epidemic Sound
+O4 = (N2 + N3) / SR; S4 = {s[0]: s[1] for s in k4.S}
+for n, at, gn in [('whoosh', S4['defter'] + 0.2, .10), ('whoosh', S4['tarih'] + 0.3, .10), ('whoosh', S4['soz'] + 0.2, .08),
+                  ('giyotin', k4.L('SUS') + 0.7, .55), ('marker', k4.WT('r8', 158.70), .16), ('whoosh', S4['idam'] + 0.3, .10),
+                  ('hit', k4.L('s3'), .16)]:
+    sfx(n, O4 + at, gn)
+if os.path.exists(k4.KLIP):  # Light klibinin kendi sesi
+    ka = O4 + k4.L('KLIP') - 0.2; c4 = load(k4.KLIP); i = int(ka * SR); m[i:i + len(c4)] += c4[:N - i] * 0.9
 y = np.clip(m + vo, -1, 1)
-for name, part in [('k2_mix.wav', y[:N2]), ('k3_mix.wav', y[N2:])]:
+for name, part in [('k2_mix.wav', y[:N2]), ('k3_mix.wav', y[N2:N2 + N3]), ('k4_mix.wav', y[N2 + N3:])]:
     w = wave.open(os.path.join(B, name), 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes(np.repeat((part * 32767).astype(np.int16), 2).tobytes()); w.close()
-print('k2+k3 ses ok', N2 / SR, N3 / SR)
+print('k2+k3+k4 ses ok', N2 / SR, N3 / SR, N4 / SR)

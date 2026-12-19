@@ -47,3 +47,16 @@ Deprem klipleri Wikimedia Commons'tan; üst etiketler ve logolar kırpıldı. Do
 - issus.jpg — Albrecht Altdorfer, "İssos Savaşı", 1529, Alte Pinakothek
 - El feneri benzetmesi: Paul Bloom, "Against Empathy: The Case for Rational Compassion" (2016).
 - Psikopati yaygınlığı (yaklaşık yüzde bir): genel nüfus tahminleri, ör. Coid ve ark. (2009), British Journal of Psychiatry.
+
+## Kayıt 4 · İyilik adına görselleri (gorsel/k4/, Wikimedia Commons; künye ayrıntısı gorsel/k4/meta.json)
+- robespierre.jpg — "Robespierre.jpg", anonim portre, yaklaşık 1790 (CC0)
+- giyotin_emigre.jpg — "Execution à la guillotine de 9 émigrés, place de Grève", anonim gravür, 1792, Musée Carnavalet G.28621 (CC0)
+- girondins.jpg — "La fournée des Girondins", Girondenlerin idamı, 31 Ekim 1793, anonim gravür (kamu malı)
+- louis16.jpg — Swebach-Desfontaines, "Supplice de Louis XVI, place de la Révolution", 21 Ocak 1793, Musée Carnavalet G.28718 (CC0; arka plan dokusu)
+- robespierre_idam.jpg — Giacomo Aliprandi (gravür), Giacomo Beys (çizim), "Robespierre'in idamı", yaklaşık 1799 (kamu malı)
+- Death Note defteri ekranda kodla çizildi (dizinin görüntüsü değil).
+- **TELİF**: Death Note, 1. bölüm (2006), Light'ın "Shin sekai no kami to naru" repliği. Klip bekleniyor (`klip/I_light.mp4`); yoksa videoda yer tutucu kart çıkar.
+- Robespierre'in sözü: "Siyasi ahlakın ilkeleri üzerine" konuşması, Ulusal Konvansiyon, 5 Şubat 1794 (17 Pluviôse II).
+- Terör döneminde resmi idam sayısı: yaklaşık 16.600-17.000 (Donald Greer, "The Incidence of the Terror during the French Revolution", 1935).
+- Robespierre'in idamı: 28 Temmuz 1794 (10 Thermidor II).
+- Giyotin sesi: Epidemic Sound ("Weapons, Misc, Guillotine, Impact, Blade Fall, Thud"), Higgsfield üzerinden → `sfx/giyotin.mp3`.

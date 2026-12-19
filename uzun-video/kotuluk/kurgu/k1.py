@@ -314,6 +314,9 @@ def k_antakya():
     a = Image.open(os.path.join(B, 'gorsel', 'antakya_gece.jpg')).convert('RGB').crop((0, 170, 2880, 1620))
     sc = 1188 / a.height; im = a.resize((round(a.width * sc), 1188), Image.LANCZOS)
     x = (im.width - 2112) // 2; return im.crop((x, 0, x + 2112, 1188))
+def k_spot():
+    m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([380, 330, 1540, 750], fill=215)
+    lay = Image.new('RGBA', (W, H), (4, 5, 12, 0)); lay.putalpha(m.filter(ImageFilter.GaussianBlur(110))); return lay
 def k_band():
     m = Image.linear_gradient('L').resize((W, 300)).transpose(Image.FLIP_TOP_BOTTOM)
     b = Image.new('RGBA', (W, 300), (0, 0, 0, 0)); b.putalpha(m.point(lambda p: int(p * 0.85))); return b
@@ -398,19 +401,18 @@ def frame(tn, i):
         a = 1 - fade(t, 37.6, 0.6)
         K(img, t, 35.6, [('önce en', 'si', KN.DIM), ('zor', 'a'), ('yerden', 'si', KN.DIM)], (960, 540), 64, 'rise', 0.14, t_out=37.7)
     elif t < 52.4:  # C-D: gerçek görüntü + tarih, saat, harita, sayı
-        if t < 41.0:  # gerçek uydu: Antakya gece ışıkları, önce / sonra
-            big = cached('antakya', k_antakya); u = ss((t - 38.8) / 2.2)
-            k = 1.1 - 0.07 * u; cw, ch = W * k, H * k; cx0 = (2112 - cw) / 2 - 40 * u; cy0 = (1188 - ch) / 2
-            img = big.resize((W, H), Image.BILINEAR, box=(cx0, cy0, cx0 + cw, cy0 + ch)).convert('RGBA')
-            img = KY.darken(img, 0.25); img.alpha_composite(cached('kband', k_band), (0, 0))
+        if t < 41.0:  # gerçek uydu, tek plan: bölgenin gece ışıkları, yavaş yaklaşma
+            big = cached('bmz', lambda: Image.open(os.path.join(B, 'gorsel', 'bm_zoom.jpg')).convert('RGBA'))
+            u = ss((t - 38.8) / 2.2); bw, bh = big.size
+            k = 0.62 - 0.08 * u; cw, ch = bw * k, bw * k * 9 / 16; ex, ey = 0.45 * bw, 0.5 * bh
+            img = big.resize((W, H), Image.BICUBIC, box=(ex - cw / 2, ey - ch / 2, ex + cw / 2, ey + ch / 2))
+            img = KY.darken(img, 0.45); img.alpha_composite(cached('kspot', k_spot))
             a = fade(t, 39.2, 0.4)
             if a > 0:
-                lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
-                KY.label(dl, (420, 70), '8 ŞUBAT · DEPREMDEN SONRA', 24, KLINE, 'mm')
-                KY.label(dl, (1440, 70), '4 ŞUBAT · DEPREMDEN ÖNCE', 24, KLINE, 'mm')
-                KY.label(dl, (40, H - 30), 'NASA EARTH OBSERVATORY · BLACK MARBLE', 16, (150, 150, 150), 'ls', 2)
+                lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+                KY.label(ImageDraw.Draw(lay), (W - 40, H - 30), 'NASA BLACK MARBLE · VIIRS', 16, (150, 150, 150), 'rs', 2)
                 G.overlay(img, lay, a)
-            K(img, t, 38.9, [('6 Şubat', 'b'), ('2023', 'a')], (470, 560), 110, 'rise', 0.12)
+            K(img, t, 38.9, [('6 Şubat', 'b'), ('2023', 'a')], (960, 540), 120, 'rise', 0.12)
         elif t < 43.6:  # 04:17 + sismogram
             img = cached('clockbg', k_clockbg).copy(); d = ImageDraw.Draw(img)
             a = fade(t, 41.0, 0.3)

@@ -41,7 +41,6 @@ def sfx(name, at_orig, g, off=0.0, dur=None, fi=0.01, fo=0.15):
 CUE = [  # (efekt, orijinal saniye, kazanç, başlangıç ofseti, süre, giriş, çıkış)
     ('whoosh', 28.0, .22), ('hit', 28.85, .32),
     ('whoosh', 38.8, .18),
-    ('clock', 41.0, .30, 0, 2.6, .05, .4),
     ('quake', 43.8, 1.5, 0, 4.4, .3, 2.0),
     ('whoosh', 54.9, .15), ('whoosh', 58.5, .10), ('whoosh', 60.2, .10), ('whoosh', 61.8, .10), ('hit', 63.8, .35),
     ('hit', 71.4, .30), ('marker', 72.1, .28), ('marker', 72.32, .28), ('hit', 74.2, .16), ('hit', 76.8, .35),

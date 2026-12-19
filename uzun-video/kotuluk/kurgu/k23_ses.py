@@ -54,8 +54,8 @@ for n, at, gn in [('whoosh', S4['defter'] + 0.2, .10), ('whoosh', S4['tarih'] + 
 if os.path.exists(k4.KLIP):  # Light klibinin kendi sesi
     ka = O4 + k4.L('KLIP') - 0.2; c4 = load(k4.KLIP, af=KL); i = int(ka * SR); m[i:i + len(c4)] += c4[:N - i] * 0.9
 S5 = {s[0]: s[1] for s in k5.S}
-for n, at, gn in [('whoosh', S5['caligula'] + 0.2, .10), ('paper', S5['suet'] + 0.3, .12), ('hit', k5.WT('c4', 12.10), .14),
-                  ('whoosh', S5['boyun'] + 0.2, .10), ('hit', k5.WT('c6', 58.80), .16), ('whoosh', S5['simge'] + 0.2, .10),
+for n, at, gn in [('whoosh', S5['caligula'] + 0.2, .10), ('paper', S5['suet'] + 0.3, .12), ('hit', k5.WT('c4', 14.80), .14),
+                  ('whoosh', S5['boyun'] + 0.2, .10), ('hit', k5.WT('c6', 22.50), .16), ('whoosh', S5['simge'] + 0.2, .10),
                   ('whoosh', S5['vaas'] + 0.3, .10), ('hit', k5.L('c16') + 0.6, .16), ('whoosh', S5['saf'] + 0.3, .08)]:
     sfx(n, O5 + at, gn)
 c5 = load(k5.KLIP, af=KL); i = int(_a5 * SR); m[i:i + len(c5)] += c5[:N - i] * 0.9   # Vaas klibinin kendi sesi

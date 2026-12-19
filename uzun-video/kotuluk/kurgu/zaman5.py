@@ -1,4 +1,4 @@
-# Kayıt 5 (Sebepsiz zulüm, Caligula), ses/y627 (19 Aralık). En iyi tekrarlar, sessizlik kırpılır, cümleler sırayla dizilir.
+# Kayıt 5 (Sebepsiz zulüm, Caligula), ses/y648 (19 Aralık, Ömer'in 2. okuması; c9 y627'den: y648'de 'acı çekmek' okunmuş). En iyi tekrarlar, sessizlik kırpılır, cümleler sırayla dizilir.
 # Görseller (k5.py) bu dosyanın yazdığı k5_zaman.json'daki cümle zamanlarına göre çizilir.
 # Çıktılar: voice_k5.wav, k5_zaman.json {ad: [başlangıç, bitiş]}
 import numpy as np, subprocess, os, json, wave
@@ -6,10 +6,15 @@ B = os.path.dirname(os.path.abspath(__file__)); SR = 48000; HOP = int(0.02 * SR)
 def load(p):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     return np.frombuffer(r, np.int16).astype(float) / 32768
-X = load(os.path.join(B, '..', 'ses', 'y627.m4a'))
-n = len(X) // HOP; R = np.sqrt(np.mean(X[:n * HOP].reshape(n, HOP) ** 2, 1) + 1e-12); FLOOR = np.percentile(R, 15)
-THR = max(FLOOR * 5, 10 ** (-42 / 20))
-def trim(a, b):
+SRC = {}
+def src(n):
+    if n not in SRC:
+        X = load(os.path.join(B, '..', 'ses', n + '.m4a'))
+        k = len(X) // HOP; R = np.sqrt(np.mean(X[:k * HOP].reshape(k, HOP) ** 2, 1) + 1e-12)
+        SRC[n] = (X, R, max(np.percentile(R, 15) * 5, 10 ** (-42 / 20)))
+    return SRC[n]
+def trim(a, b, n='y648'):
+    X, R, THR = src(n)
     r = R[int(a * 50):int(b * 50)]; on = np.where(r > THR)[0]
     if not len(on): raise SystemExit(f'ses yok {a}-{b}')
     i0 = int(a * 50) + on[0]; i1 = int(a * 50) + on[-1]; k = 0
@@ -20,41 +25,42 @@ def trim(a, b):
 
 # (ad, kaynak başı, kaynak sonu, önündeki boşluk)  'KLIP'/'SUS': ses yok, süre kadar boşluk
 LINES = [
-    ('c1', 0.8, 2.9, 0.6),        # Peki ya hiç bahanesi olmayan?
-    ('c2', 3.9, 5.85, 0.7),       # Roma imparatoru Caligula.
-    ('c3', 5.85, 10.6, 0.7),      # Romalı tarihçi Suetonius'a göre cellatlarına şöyle emir verirdi:
-    ('c4', 10.7, 14.0, 0.5),      # "Öyle vur ki, öldüğünü hissetsin."
-    ('c5', 52.9, 56.75, 0.9),     # Bir gün de kalabalığa kızıp şöyle dediği anlatılır: (son tekrar)
-    ('c6', 56.8, 60.6, 0.45),     # "Keşke Roma halkının tek bir boynu olsaydı."
+    ('c1', 2.0, 4.9, 0.6),        # Peki ya hiç bahanesi olmayan?
+    ('c2', 5.4, 7.75, 0.7),       # Roma imparatoru Caligula.
+    ('c3', 7.8, 12.6, 0.7),       # Romalı tarihçi Suetonius'a göre cellatlarına şöyle emir verirdi:
+    ('c4', 12.6, 15.7, 0.5),      # "Öyle vur ki, öldüğünü hissetsin."
+    ('c5', 15.8, 20.25, 0.9),     # Bir gün de kalabalığa kızıp şöyle dediği anlatılır:
+    ('c6', 20.3, 23.9, 0.45),     # "Keşke Roma halkının tek bir boynu olsaydı."
     ('SUS', 1.0, None, 0.0),
-    ('c7', 61.0, 66.0, 0.0),      # Bugün tarihçiler bu hikâyelerin bir kısmının abartıldığını düşünüyor.
-    ('c8', 74.3, 77.3, 0.8),      # Ama Caligula bir şeyin simgesi oldu: (2. tekrar)
-    ('c9', 77.45, 81.5, 0.4),     # Sınırsız güç ve o gücü acı vermek için kullanmak.
-    ('c10', 89.9, 93.6, 1.0),     # Far Cry 3 oyunundaki Vaas'ı hatırlayın. (2. tekrar)
-    ('c11', 93.6, 96.9, 0.35),    # Esirine deliliğin tanımını anlatıyor.
+    ('c7', 26.0, 31.7, 0.0),      # Bugün tarihçiler bu hikâyelerin bir kısmının abartıldığını düşünüyor.
+    ('c8', 31.8, 34.9, 0.8),      # Ama Caligula bir şeyin simgesi oldu:
+    ('c9', 77.45, 81.5, 0.4, 'y627'),  # Sınırsız güç ve o gücü acı vermek için kullanmak. (y648'de "acı çekmek" okunmuş)
+    ('c10', 39.3, 42.9, 1.0),     # Far Cry 3 oyunundaki Vaas'ı hatırlayın.
+    ('c11', 42.9, 46.2, 0.35),    # Esirine deliliğin tanımını anlatıyor.
     ('KLIP', 19.6, None, 0.5),    # Vaas: "the definition of insanity"
-    ('c12', 102.9, 105.95, 0.7),  # Asıl korkunç olan sözleri değil.
-    ('c13', 106.0, 109.3, 0.35),  # Onu hiçbir şeyin durduramayacağını bilmesi.
-    ('c14', 114.0, 115.85, 1.0),  # Bahanesi yok. (2. tekrar)
-    ('c15', 115.9, 117.35, 0.3),  # Amacı yok.
-    ('c16', 117.4, 119.5, 0.45),  # Zulmün kendisi amaç.
-    ('c17', 119.5, 122.5, 1.0),   # Çoğumuz buna saf kötülük deriz.
-    ('c18', 122.55, 124.7, 0.35), # Ve içimiz biraz rahatlar.
-    ('c19', 125.9, 131.4, 0.6),   # Çünkü kötülük böyle bir şeyse, bizden çok uzakta demektir.
+    ('c12', 69.8, 72.5, 0.7),     # Asıl korkunç olan sözleri değil. (son tekrar)
+    ('c13', 72.6, 75.8, 0.35),    # Onu hiçbir şeyin durduramayacağını bilmesi.
+    ('c14', 75.9, 77.5, 1.0),     # Bahanesi yok.
+    ('c15', 77.5, 78.9, 0.3),     # Amacı yok.
+    ('c16', 78.95, 81.5, 0.45),   # Zulmün kendisi amaç.
+    ('c17', 81.6, 84.35, 1.0),    # Çoğumuz buna saf kötülük deriz.
+    ('c18', 84.35, 86.8, 0.35),   # Ve içimiz biraz rahatlar.
+    ('c19', 93.3, 98.4, 0.6),     # Çünkü kötülük böyle bir şeyse, bizden çok uzakta demektir. (2. tekrar)
 ]
 t, out, clips = 0.0, {}, []
 prev = None
-for name, a, b, gap in LINES:
+for L_ in LINES:
+    name, a, b, gap = L_[:4]; sn = L_[4] if len(L_) > 4 else 'y648'
     st = t + gap
     if b is None: out[name] = [st, st + a]; t = st + a; continue
     if a == 'AT':
         p = out[prev]; x = p[0] + (b - p[2]); out[name] = [x, p[1], b]; continue
-    s, e = trim(a, b); clips.append((s, e, st)); out[name] = [st, st + e - s, s]; t = st + e - s
+    s, e = trim(a, b, sn); clips.append((s, e, st, sn)); out[name] = [st, st + e - s, s]; t = st + e - s
     prev = name
 END = t + 3.0; out['END'] = END
 v = np.zeros(int(END * SR) + SR)
-for s, e, st in clips:
-    x = X[int(s * SR):int(e * SR)].copy(); f = int(0.012 * SR)
+for s, e, st, sn in clips:
+    X = src(sn)[0]; x = X[int(s * SR):int(e * SR)].copy(); f = int(0.012 * SR)
     x[:f] *= np.linspace(0, 1, f); x[-f * 3:] *= np.linspace(1, 0, f * 3); i = int(st * SR); v[i:i + len(x)] += x
 v = v[:int(END * SR)]
 raw = os.path.join(B, 'voice_k5_raw.wav')

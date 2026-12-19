@@ -81,25 +81,25 @@ def frame(t):
         TT(img, t, L('c5'), L('c6') - 0.2, (960, 820), 'Bir gün de kalabalığa kızıp şöyle dediği anlatılır:', 38, SOFT)
         if t >= L('c6') - 0.2:
             T(img, t, L('c6'), (960, 780), '"Keşke Roma halkının', 54, WHITE)
-            KN.K(img, t, WT('c6', 58.30), [('tek bir', 'n'), ('boynu', 'b', RED), ('olsaydı."', 'n')], (960, 870), 62, 'rise', 0.12)
+            KN.K(img, t, WT('c6', 21.60), [('tek bir', 'n'), ('boynu', 'b', RED), ('olsaydı."', 'n')], (960, 870), 62, 'rise', 0.12)
         credit(img, 'LODOVICO POGLIAGHI · CALİGULA FORUMDA · YAKLAŞIK 1885')
     elif n == 'abarti':
         img = push(BL('k5b_forum', FORUM_WIDE(), dark=0.74, sat=0.3), t, a, b, 1.0, 1.04)
         T(img, t, L('c7'), (960, 420), 'Bugün tarihçiler', 38, SOFT)
         T(img, t, L('c7') + 0.9, (960, 520), 'bu hikâyelerin bir kısmının', 46, WHITE)
-        T(img, t, WT('c7', 64.30), (960, 620), 'ABARTILDIĞINI DÜŞÜNÜYOR', 64, GOLD, 'Light', 'mm', 10, d=1.0)
+        T(img, t, WT('c7', 30.00), (960, 620), 'ABARTILDIĞINI DÜŞÜNÜYOR', 64, GOLD, 'Light', 'mm', 10, d=1.0)
     elif n == 'simge':
         img = push(BG('k5_headsh', HEAD_RIGHT(), blur=0, dark=0.1, sat=0.85), t, a, b, 1.0, 1.06, 0.75, 0.4)
         GRAD(img, 'left', 0.6, 0.9)
         T(img, t, L('c8'), (560, 380), 'Ama Caligula', 42, SOFT)
         T(img, t, L('c8') + 0.9, (560, 450), 'bir şeyin simgesi oldu:', 42, SOFT)
         T(img, t, L('c9'), (560, 580), 'SINIRSIZ GÜÇ', 84, WHITE, 'Light', 'mm', 12, d=1.0)
-        KN.K(img, t, WT('c9', 79.20), [('ve o gücü', 'n'), ('acı vermek', 'b', RED), ('için kullanmak.', 'n')], (560, 690), 44, 'rise', 0.1)
+        KN.K(img, t, WT('c9', 79.55), [('ve o gücü', 'n'), ('acı vermek', 'b', RED), ('için kullanmak.', 'n')], (560, 690), 44, 'rise', 0.1)
         credit(img, 'CALİGULA PORTRE BAŞI · GETTY MÜZESİ')
     elif n == 'vaas':
         img = push(BL('k5b_vaas', VAAS_STILL(), dark=0.62, sat=0.4), t, a, b, 1.0, 1.05)
         DIV(img, t, L('c10') + 0.2, 960, 380, 330, 'FAR CRY 3 · 2012', 26)
-        T(img, t, WT('c10', 92.2), (960, 500), 'VAAS', 110, WHITE, 'ExtraLight', 'mm', 24, d=1.0)
+        T(img, t, WT('c10', 41.3), (960, 500), 'VAAS', 110, WHITE, 'ExtraLight', 'mm', 24, d=1.0)
         T(img, t, L('c11'), (960, 620), 'Esirine deliliğin tanımını anlatıyor.', 38, SOFT)
     elif n == 'klip':
         img = clip_frame(t - a)
@@ -111,8 +111,8 @@ def frame(t):
         img = push(BL('k5b_vaas2', VAAS_STILL(), dark=0.74, sat=0.3), t, a, b, 1.0, 1.04)
         T(img, t, L('c12'), (960, 410), 'Asıl korkunç olan sözleri değil.', 40, SOFT)
         T(img, t, L('c13'), (960, 530), 'ONU HİÇBİR ŞEYİN', 66, WHITE, 'Light', 'mm', 10, d=1.0)
-        T(img, t, WT('c13', 107.60), (960, 625), 'DURDURAMAYACAĞINI', 66, RED, 'Light', 'mm', 10, d=1.0)
-        T(img, t, WT('c13', 108.45), (960, 720), 'bilmesi.', 40, SOFT)
+        T(img, t, WT('c13', 73.90), (960, 625), 'DURDURAMAYACAĞINI', 66, RED, 'Light', 'mm', 10, d=1.0)
+        T(img, t, WT('c13', 74.75), (960, 720), 'bilmesi.', 40, SOFT)
     elif n == 'amac':
         img = push(BL('k5b_head3', HEAD_WIDE(), dark=0.8, sat=0.2), t, a, b, 1.0, 1.05)
         g = 1 - A(t, L('c16') - 0.3, 0.3)
@@ -126,12 +126,12 @@ def frame(t):
         g = 1 - A(t, L('c19') - 0.35, 0.35)
         if g > 0:
             T(img, t, L('c17'), (960, 410), 'Çoğumuz buna', 40, SOFT, alpha=int(255 * g))
-            T(img, t, WT('c17', 120.80), (960, 520), 'SAF KÖTÜLÜK', 96, WHITE, 'Light', 'mm', 16, d=1.0, alpha=int(255 * g))
-            T(img, t, WT('c17', 121.70), (960, 615), 'deriz.', 40, SOFT, alpha=int(255 * g))
+            T(img, t, WT('c17', 82.75), (960, 520), 'SAF KÖTÜLÜK', 96, WHITE, 'Light', 'mm', 16, d=1.0, alpha=int(255 * g))
+            T(img, t, WT('c17', 83.60), (960, 615), 'deriz.', 40, SOFT, alpha=int(255 * g))
             T(img, t, L('c18'), (960, 720), 'Ve içimiz biraz rahatlar.', 36, FAINT, alpha=int(255 * g))
         if t >= L('c19') - 0.35:
             T(img, t, L('c19'), (960, 450), 'Çünkü kötülük böyle bir şeyse,', 44, SOFT)
-            KN.K(img, t, WT('c19', 128.75), [('bizden çok', 'n'), ('uzakta', 'b', GOLD), ('demektir.', 'n')], (960, 570), 64, 'rise', 0.12)
+            KN.K(img, t, WT('c19', 95.55), [('bizden çok', 'n'), ('uzakta', 'b', GOLD), ('demektir.', 'n')], (960, 570), 64, 'rise', 0.12)
     k = min(ss((t - a) / 0.35) if a > 0 else ss(t / 0.5), 1 - ss((t - (b - 0.35)) / 0.35))
     if n == 'klip': k = min(1.0, ss((t - a) / 0.25))
     if k < 1: img = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), img, max(0.0, k))

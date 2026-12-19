@@ -3,11 +3,17 @@
 import sys, pathlib
 from PIL import Image, ImageDraw, ImageFilter, ImageOps, ImageEnhance, ImageChops
 src, out = sys.argv[1], pathlib.Path(sys.argv[2])
+# yüz ortası ve baş yüksekliği (fotoğrafa oranla); IMG_1325: 0.39 0.47 0.55 · IMG_1382: 0.47 0.55 0.63
+FX, FY, HF = (float(v) for v in sys.argv[3:6]) if len(sys.argv) > 5 else (0.39, 0.47, 0.55)
+DEMOR = len(sys.argv) > 6  # yüzdeki mor/pembe ışığı dengele
+SIZE = 560 if DEMOR else 470  # IMG_1382 daha uzak çekilmiş: baş daha büyük ölçeklenir
 S = 800; NAVY = (14, 18, 32); GOLD = (222, 178, 92); CREAM = (239, 230, 212)
 
 cut = Image.open(src).convert('RGBA')
-a = cut.getchannel('A').filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(2))
+a = cut.getchannel('A').filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(2))
 cut.putalpha(a)
+if DEMOR:  # magentayı azalt: yeşili hafif kaldır, maviyi biraz indir
+    r, g, b, al = cut.split(); g = g.point(lambda v: min(255, int(v*1.035))); b = b.point(lambda v: int(v*0.98)); cut = Image.merge('RGBA', (r, g, b, al))
 # kişiyi yerleştir: yüz ortası ~ (590, 960) -> (400, 400), ölçek
 # fotoğraf kenarında kesilen omuzları uzat: kenar sütunlarını iki yana yay (tişört düz siyah)
 P = 900; W0, H0 = cut.size; ext = Image.new('RGBA', (W0 + 2*P, H0)); ext.paste(cut, (P, 0))
@@ -16,8 +22,8 @@ side.paste(cut.crop((0, 0, 6, H0)).resize((P+40, H0)), (0, 0)); side.paste(cut.c
 side = side.filter(ImageFilter.GaussianBlur(40)); side.alpha_composite(ext); ext = side  # yumuşak, çizgisiz omuz
 cut = ext
 # yüz ortası fotoğrafın ~(%38, %47)'sinde; baş (saç üstü-çene) ~%55 yükseklik -> 800'de ~440 px
-sc = 470 / (0.55*H0); cut = cut.resize((round(cut.width*sc), round(cut.height*sc)), Image.LANCZOS)
-fx, fy = (P + 0.39*W0)*sc, 0.47*H0*sc; off = (round(400-fx), round(420-fy))
+sc = SIZE / (HF*H0); cut = cut.resize((round(cut.width*sc), round(cut.height*sc)), Image.LANCZOS)
+fx, fy = (P + FX*W0)*sc, FY*H0*sc; off = (round(400-fx), round(420-fy))
 
 def radial(c_in, c_out, cx=.5, cy=.4, r=.75):
     m = Image.new('L', (S, S), 0); d = ImageDraw.Draw(m)

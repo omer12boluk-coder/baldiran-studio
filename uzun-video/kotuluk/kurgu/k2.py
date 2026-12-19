@@ -303,10 +303,13 @@ if ZM:
         if t >= 3.6:
             T(img, t, 4.6, (960, 470), 'Ama bilmek de', 44, WHITE)
             KN.K(img, t, 5.45, [('tek başına', 'n'), ('yetmiyor.', 'b', RED)], (960, 570), 64, 'rise', 0.12)
-        k = min(ss(t / 0.45), 1 - ss((t - (KOPRU - 0.35)) / 0.35))
+        k = min(ss(t / 0.45), 1 - ss((t - (KOPRU - 2.2)) / 0.9))   # 20 Ara: yazıdan sonra kararır, ~1,3 sn siyah (kurt yeni bölüm gibi)
         if k < 1: img = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), img, max(0.0, k))
         return img.convert('RGB')
-    def frame(t): return kopru_frame(t) if t < KOPRU else _frame_eski(M(t - KOPRU))
+    def frame(t):
+        if t < KOPRU: return kopru_frame(t)
+        im = _frame_eski(M(t - KOPRU)); u = ss((t - KOPRU) / 0.5)
+        return im if u >= 1 else Image.blend(Image.new('RGB', im.size, (0, 0, 0)), im.convert('RGB'), u)
     DUR = KOPRU + ZM['END']
 
 _clip = {}

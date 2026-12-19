@@ -73,9 +73,10 @@ CLIP = (57.6, 62.6)
 TAIL = {}
 # 19 Ara: K1'den K2'ye köprü (Ömer'in kaydı y728): 'Demek ki kötülük için bilerek yapmak gerekiyor. Ama bilmek de tek başına yetmiyor.'
 # K2'nin başına kendi sahnesiyle (k2.py kopru_frame) eklenir; K2'nin eski zamanlaması KOPRU saniye kayar.
-KOPRU_SRC = ('y722', 1.55, 7.85); KOPRU_ON, KOPRU_SON = 0.5, 2.4   # köprü zincirden sonra 2,8 dB kısılır (deprem sonuyla aynı seviye; loudnorm dinamik olduğu için önce değil)   # 19 Ara: y728 tutmadı, y735, y757, sonra y758; işlemsiz
+KOPRU_SRC = ('y735', 0.7, 6.6); KOPRU_ON, KOPRU_SON = 0.5, 2.4; KOPRU_DB = -3.0   # köprü zincirden sonra KOPRU_DB kadar ayarlanır (deprem sonuyla aynı seviye; loudnorm dinamik olduğu için önce değil)   # 20 Ara: son deneme y735 (deprem tarafına eşitli)
 _S = {}
 SONEQ = {'y758': 'equalizer=f=6000:t=q:w=0.8:g=-4.5,equalizer=f=3000:t=q:w=1:g=1',   # eşitlemeden sonra zincirin ardında kalan fark (ölçülerek)
+         'y735': 'equalizer=f=1400:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1:g=-2,equalizer=f=6000:t=q:w=0.8:g=-3.5',
          'y722': 'equalizer=f=3000:t=q:w=1:g=-1.5,equalizer=f=6000:t=q:w=0.8:g=2.5',
          'y728': 'equalizer=f=180:t=q:w=1:g=-1.5,equalizer=f=6000:t=q:w=0.8:g=2',
          'y730': 'equalizer=f=6000:t=q:w=0.8:g=4.5,equalizer=f=350:t=q:w=1:g=1'}
@@ -83,7 +84,7 @@ EQ758 = 'equalizer=f=350:t=q:w=1.0:g=-8,equalizer=f=750:t=q:w=1.0:g=6,equalizer=
 def SRCX(n):
     if n not in _S:
         x = load(os.path.join(SES, n + '.m4a'))
-        if n in ('y758', 'y730', 'y728', 'y722'):   # 20 Ara: köprü artık DEPREM tarafının (K1, y594) sesine eşitlenir; kurt ayrı bir giriş gibi gelir (Ömer)
+        if n in ('y758', 'y730', 'y728', 'y722', 'y735'):   # 20 Ara: köprü artık DEPREM tarafının (K1, y594) sesine eşitlenir; kurt ayrı bir giriş gibi gelir (Ömer)
             from eslestir import esle; x = esle(x, [load(os.path.join(SES, 'y594.m4a'))])
             x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', SONEQ[n], '-f', 'f32le', '-'],
                               input=x.astype(np.float32).tobytes(), capture_output=True).stdout, np.float32).astype(float)   # zincirden sonra tiz fazla kalıyordu
@@ -145,7 +146,7 @@ for part, (src, TAKES, OLD_END) in PARTS.items():
     raw = os.path.join(B, f'voice_{part}_raw.wav')
     w = wave.open(raw, 'w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(v, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', CH + (f",volume=-2.8dB:enable='lt(t,{KOPRU})'" if KOPRU else '') + ',apad', '-t', str(END + KOPRU), '-ar', str(SR), '-ac', '1', os.path.join(B, f'voice_{part}.wav')], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', CH + (f",volume={KOPRU_DB}dB:enable='lt(t,{KOPRU})'" if KOPRU else '') + ',apad', '-t', str(END + KOPRU), '-ar', str(SR), '-ac', '1', os.path.join(B, f'voice_{part}.wav')], check=True)
     OUT[part] = {'anchors': anchors, 'END': END, 'KOPRU': KOPRU}
     print(part, 'yeni süre', round(END, 2), 'eski', OLD_END)
     for (s, e, st, _, _x) in clips: print(f'  {st:7.2f} +{e - s:4.2f}  [{s:6.2f}]')

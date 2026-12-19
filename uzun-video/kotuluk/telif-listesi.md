@@ -46,3 +46,8 @@
 
 ## Telifli sahnelerin temini
 YouTube bu ortamdan erişilemiyor. Ya bulut makinesinden (Higgsfield) indirilecek ya da Ömer ekran kaydı alıp gönderecek. Her klibin kaynak saniyesi buraya eklenecek.
+
+## Durum (19 Aralık)
+- Kara Şövalye · Alfred repliği BULUNDU: `kurgu/klip/H_alfred.mp4` (5 sn, 1080p). Kaynak: YouTube Movieclips yüklemesi YHRoOBNRpds, 76.3-81.3 sn.
+  Joker'in ekrandaki yüzüyle açılıp Alfred'le bitiyor. Movieclips filigranı kalın sinema bantlarıyla kapatıldı, Türkçe altyazı alt bantta.
+  Ham 10 sn: `kurgu/klip/H_alfred_ham.mp4`. Mp4'ler git'e girmez; yeniden almak için sandbox'ta yt-dlp ile aynı adresten.

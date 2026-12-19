@@ -34,3 +34,5 @@ Deprem klipleri Wikimedia Commons'tan; üst etiketler ve logolar kırpıldı. Do
 - kurt.jpg — "Canis lupus lupus portrait 01.jpg"
 - aman_elciler.jpg — Theodor Aman, "Kazıklı Voyvoda ve Türk elçileri" (19. yüzyıl)
 - Deney: Buckels, Jones & Paulhus (2013), "Behavioral confirmation of everyday sadism", Psychological Science 24(11).
+- kazik_ormani_papa1617.jpg — Georg Hufnagel'e göre gravür, Pápa kalesi, 1617 ("Karóbahúzás.jpg", kamu malı). 1462 sahnesinde TEMSİLÎ olarak kullanıldı (Vlad'ın değil, 1600 Pápa infazlarının resmi); ekranda "temsilî" diye yazıyor.
+- bocek_levha.jpg — "The Coleoptera of the British islands (Plate A)", Biodiversity Heritage Library, kamu malı (deney sahnesi zemini)

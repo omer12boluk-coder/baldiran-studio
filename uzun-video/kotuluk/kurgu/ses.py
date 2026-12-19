@@ -61,7 +61,7 @@ def amb(name, at_orig, off, dur, g, fi=0.5, fo=1.0):
     if not len(x): return
     e = np.minimum(1, np.minimum(np.arange(len(x)) / (fi * SR), (len(x) - np.arange(len(x))) / (fo * SR)))
     i = int(tn(at_orig) * SR); m[i:i + len(x)] += (x * e * g)[:len(m) - i]
-amb('B_gece', 41.0, 1.5, 2.6, 0.35)          # gece sokak sesi
+# 04:17 sahnesinde ses yok (tik ve sokak sesi beğenilmedi), sadece müzik
 amb('C_enkaz_gece', 48.3, 1.0, 4.1, 0.7)   # SUS: enkaz başında gerçek ses
 amb('E_kepce', 52.4, 0, 5.6, 0.12)
 m = np.clip(m, -1, 1)

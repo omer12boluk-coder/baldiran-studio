@@ -342,11 +342,11 @@ def k_map():
         lay = Image.new('RGBA', (W, y1 - y0), (4, 5, 12, 255)); lay.putalpha(g); img.alpha_composite(lay, (0, y0))
     ex = (37.04 - KY.LON0) / (KY.LON1 - KY.LON0) * W; ey = oy + (KY.LAT1 - 37.17) / (KY.LAT1 - KY.LAT0) * mh
     return img, (ex, ey)
-KGBG = (30, 37, 56)
+KGBG = KBG  # açık lacivert denendi, beğenilmedi: koyu zemin
 def k_grid():
     img = KY.base(KGBG); d = ImageDraw.Draw(img)
-    for x in range(0, W, 60): d.line([(x, 0), (x, H)], fill=(40, 48, 70), width=1)
-    for y in range(0, H, 60): d.line([(0, y), (W, y)], fill=(40, 48, 70), width=1)
+    for x in range(0, W, 60): d.line([(x, 0), (x, H)], fill=(16, 21, 34), width=1)
+    for y in range(0, H, 60): d.line([(0, y), (W, y)], fill=(16, 21, 34), width=1)
     return img
 def k_bina(cx, base_y, fh, fill=False):
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
@@ -517,7 +517,7 @@ def frame(tn, i):
             K(img, t, 92.1, [('kurallara', 'n'), ('uyulmadan', 'b', KN.RED)], (1280, tip[1] - 62), 50, 'rise', 0.12, anchor='l')
         K(img, t, 93.9, [('DEPREM', 'b')], (240, 190), 76, 'drop', anchor='l')
         K(img, t, 94.6, [('kötü değil', 'n', KN.DIM)], (240, 270), 46, 'rise', anchor='l')
-        KY.vig(img, 0.3)
+        KY.vig(img, 0.5)
         if t > 96.0:
             img = Image.blend(img, KY.base(KGBG), 0.94 * fade(t, 96.0, 0.8))
             K(img, t, 96.3, [('bile', 'b', KN.RED), ('bile', 'b', KN.RED)], (960, 540), 180, 'letters')
@@ -534,7 +534,7 @@ def frame(tn, i):
         K(img, t, 111.0, [('İşte kötülük', 'n'), ('burada başlıyor.', 'b', KN.RED)], (960, 85), 62, 'rise', 0.12)
         K(img, t, 113.0, [('Aynı enkaz,', 'n', KN.DIM)], (960, 950), 48, 'rise')
         K(img, t, 113.8, [('ama bu sefer arkasında', 'n'), ('bir insan var.', 'b', KN.RED)], (960, 1022), 48, 'rise', 0.1)
-        KY.vig(img, 0.3)
+        KY.vig(img, 0.45)
         img = Image.blend(Image.new('RGBA', (W, H), BLACK + (255,)), img, fade(t, 110.7, 0.3) * (1 - fade(t, 115.6, 0.3)))
     elif t < 130.0:  # J: soruşturma dosyası, koyu masa
         z = (0.78 + 0.08 * ss((t - 116) / 14) + 0.08 * ss((t - 126.6) / 2.5)) * 0.82

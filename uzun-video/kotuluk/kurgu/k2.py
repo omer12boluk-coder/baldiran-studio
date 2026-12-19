@@ -296,13 +296,13 @@ if ZM:
     def kopru_frame(t):
         import kinetic as KN
         img = push(BL('kopru', Image.open(os.path.join(B, 'gorsel', 'antakya_gece.jpg')).convert('RGB').crop((0, 170, 2880, 1620)), dark=0.74, sat=0.3), t, 0, KOPRU, 1.0, 1.04)
-        g = 1 - A(t, 3.4, 0.3)
+        g = 1 - A(t, 3.6, 0.3)
         if g > 0:
             T(img, t, 0.5, (960, 450), 'Demek ki kötülük için', 40, SOFT, alpha=int(255 * g))
-            KN.K(img, t, 1.91, [('bilerek', 'b', KN.GOLD), ('yapmak gerekiyor.', 'n')], (960, 550), 60, 'rise', 0.12)
-        if t >= 3.4:
+            KN.K(img, t, 1.75, [('bilerek', 'b', KN.GOLD), ('yapmak gerekiyor.', 'n')], (960, 550), 60, 'rise', 0.12)
+        if t >= 3.6:
             T(img, t, 4.1, (960, 470), 'Ama bilmek de', 44, WHITE)
-            KN.K(img, t, 5.1, [('tek başına', 'n'), ('yetmiyor.', 'b', RED)], (960, 570), 64, 'rise', 0.12)
+            KN.K(img, t, 5.4, [('tek başına', 'n'), ('yetmiyor.', 'b', RED)], (960, 570), 64, 'rise', 0.12)
         k = min(ss(t / 0.45), 1 - ss((t - (KOPRU - 2.2)) / 0.9))   # 20 Ara: yazıdan sonra kararır, ~1,3 sn siyah (kurt yeni bölüm gibi)
         if k < 1: img = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), img, max(0.0, k))
         return img.convert('RGB')

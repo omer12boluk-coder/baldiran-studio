@@ -55,8 +55,17 @@ Deprem klipleri Wikimedia Commons'tan; üst etiketler ve logolar kırpıldı. Do
 - louis16.jpg — Swebach-Desfontaines, "Supplice de Louis XVI, place de la Révolution", 21 Ocak 1793, Musée Carnavalet G.28718 (CC0; arka plan dokusu)
 - robespierre_idam.jpg — Giacomo Aliprandi (gravür), Giacomo Beys (çizim), "Robespierre'in idamı", yaklaşık 1799 (kamu malı)
 - Death Note defteri ekranda kodla çizildi (dizinin görüntüsü değil).
-- **TELİF**: Death Note, 1. bölüm (2006), Light'ın "Shin sekai no kami to naru" repliği. Klip bekleniyor (`klip/I_light.mp4`); yoksa videoda yer tutucu kart çıkar.
+- **TELİF**: Death Note, 1. bölüm (2006), Light'ın "Shin sekai no kami to naru" repliği. Klip: `klip/I_light.mp4` (6,4 sn, Japonca ses, Türkçe altyazı). Ayrıntı: telif-listesi.md.
 - Robespierre'in sözü: "Siyasi ahlakın ilkeleri üzerine" konuşması, Ulusal Konvansiyon, 5 Şubat 1794 (17 Pluviôse II).
 - Terör döneminde resmi idam sayısı: yaklaşık 16.600-17.000 (Donald Greer, "The Incidence of the Terror during the French Revolution", 1935).
 - Robespierre'in idamı: 28 Temmuz 1794 (10 Thermidor II).
 - Giyotin sesi: Epidemic Sound ("Weapons, Misc, Guillotine, Impact, Blade Fall, Thud"), Higgsfield üzerinden → `sfx/giyotin.mp3`.
+
+## Kayıt 5 · Sebepsiz zulüm görselleri (gorsel/k5/, Wikimedia Commons; künye ayrıntısı gorsel/k5/meta.json)
+- caligula_getty.jpg — Caligula portre başı, J. Paul Getty Müzesi 72.AA.155 (CC0)
+- suetonius1540.jpg — Suetonius, "On İki Sezar'ın Hayatı", Robert Estienne baskısı, 1540 (kamu malı)
+- caligula_forum.png — Lodovico Pogliaghi, "Caligula forumda Castor ve Pollux heykelleri arasında tapınılırken", yaklaşık 1885 (kamu malı)
+- caligula_bust.jpg — indirildi, kullanılmadı (CC BY-SA 3.0)
+- Sözler: Suetonius, "Caligula" 30. bölüm: "Öyle vur ki öldüğünü hissetsin" ("ita feri ut se mori sentiat") ve "Keşke Roma halkının tek bir boynu olsaydı". Suetonius'un aktarımıdır; abartı olabileceği videoda söyleniyor.
+- Caligula'nın saltanatı: Milattan sonra 37-41.
+- **TELİF**: Far Cry 3 (Ubisoft, 2012), Vaas'ın "deliliğin tanımı" sahnesi. Klip: `klip/J_vaas.mp4` (19,6 sn, oyunun sesi, Türkçe altyazı). Ayrıntı: telif-listesi.md.

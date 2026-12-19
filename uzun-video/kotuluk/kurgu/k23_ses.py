@@ -1,17 +1,20 @@
 # K2 + K3 + K4 ses: Ömer'in kaydı (voice_k2/voice_k3) + tek parça Gnossienne 1 (bölüm arasında kesilmez)
 # + Alfred klibinin kendi sesi + Epidemic efektleri (sfx/). Müzik sesin altında kısık (Ömer: müzik çok yüksekti).
-# Çıktı: k2_mix.wav, k3_mix.wav, k4_mix.wav (aynı yatağın parçaları; birleşince dikiş yok)
+# K5 (Caligula) eklendi; Vaas klibinin kendi sesi.
+# Çıktı: k2_mix.wav, k3_mix.wav, k4_mix.wav, k5_mix.wav (aynı yatağın parçaları; birleşince dikiş yok)
 import numpy as np, subprocess, os, wave
-import k2, k3, k4, json
+import k2, k3, k4, k5, json
 B = os.path.dirname(os.path.abspath(__file__)); SR = 48000
 N2, N3 = int(round(k2.DUR * 24)) * SR // 24, int(round(k3.DUR * 24)) * SR // 24  # kare sayısıyla aynı uzunluk
 N4 = int(round(k4.DUR * 24)) * SR // 24
-N = N2 + N3 + N4; t = np.arange(N) / SR
-def load(p, off=0, dur=None):
-    a = ['ffmpeg', '-v', 'error'] + (['-ss', str(off)] if off else []) + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-']
+N5 = int(round(k5.DUR * 24)) * SR // 24
+N = N2 + N3 + N4 + N5; t = np.arange(N) / SR
+def load(p, off=0, dur=None, af=None):
+    a = ['ffmpeg', '-v', 'error'] + (['-ss', str(off)] if off else []) + (['-t', str(dur)] if dur else []) + ['-i', p] + (['-af', af] if af else []) + ['-f', 's16le', '-ac', '1', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(a, capture_output=True).stdout, np.int16).astype(float) / 32768
+KL = 'loudnorm=I=-18:TP=-2:LRA=11'   # klipler Ömer'in sesine yakın düzeye (Alfred -40, Vaas -28 LUFS'tu)
 def fit(x, n): return np.pad(x, (0, max(0, n - len(x))))[:n]
-vo = np.concatenate([fit(load(os.path.join(B, 'voice_k2.wav')), N2), fit(load(os.path.join(B, 'voice_k3.wav')), N3), fit(load(os.path.join(B, 'voice_k4.wav')), N4)])
+vo = np.concatenate([fit(load(os.path.join(B, 'voice_k2.wav')), N2), fit(load(os.path.join(B, 'voice_k3.wav')), N3), fit(load(os.path.join(B, 'voice_k4.wav')), N4), fit(load(os.path.join(B, 'voice_k5.wav')), N5)])
 full = load(os.path.join(B, 'gnossienne1.mp3')); full /= np.sqrt(np.mean(full[:SR * 60] ** 2)) + 1e-9
 mu = fit(np.tile(full, 4), N)
 # sesin altında ek kısma
@@ -23,8 +26,10 @@ g = np.interp(t, [0, 1.5, ca - 1.2, ca - 0.2, cb + 0.3, cb + 1.5, TOT - 3, TOT],
 if os.path.exists(k4.KLIP):  # Light klibi çalarken müzik kısılır
     _a = (N2 + N3) / SR + k4.L('KLIP') - 0.2; _b = (N2 + N3) / SR + k4.E('KLIP') + 0.2
     g = g * (1 - 0.8 * np.interp(t, [_a - 0.6, _a, _b, _b + 0.6], [0, 1, 1, 0]))
+O5 = (N2 + N3 + N4) / SR; _a5 = O5 + k5.L('KLIP') - 0.2; _b5 = O5 + k5.E('KLIP') + 0.2   # Vaas klibi çalarken müzik kısılır
+g = g * (1 - 0.85 * np.interp(t, [_a5 - 0.8, _a5, _b5, _b5 + 0.8], [0, 1, 1, 0]))
 m = mu * g * duck
-cl = load(os.path.join(B, 'klip', 'H_alfred.mp4')); i = int(ca * SR); m[i:i + len(cl)] += cl[:N - i] * 0.9
+cl = load(os.path.join(B, 'klip', 'H_alfred.mp4'), af=KL); i = int(ca * SR); m[i:i + len(cl)] += cl[:N - i] * 0.9
 def sfx(n, at, gain):
     x = load(os.path.join(B, 'sfx', n + '.mp3')); k = np.arange(len(x))
     x = x * np.minimum(1, np.minimum(k / (0.01 * SR), (len(x) - k) / (0.15 * SR))); j = int(at * SR)
@@ -47,9 +52,15 @@ for n, at, gn in [('whoosh', S4['defter'] + 0.2, .10), ('whoosh', S4['tarih'] + 
                   ('hit', k4.L('s3'), .16)]:
     sfx(n, O4 + at, gn)
 if os.path.exists(k4.KLIP):  # Light klibinin kendi sesi
-    ka = O4 + k4.L('KLIP') - 0.2; c4 = load(k4.KLIP); i = int(ka * SR); m[i:i + len(c4)] += c4[:N - i] * 0.9
+    ka = O4 + k4.L('KLIP') - 0.2; c4 = load(k4.KLIP, af=KL); i = int(ka * SR); m[i:i + len(c4)] += c4[:N - i] * 0.9
+S5 = {s[0]: s[1] for s in k5.S}
+for n, at, gn in [('whoosh', S5['caligula'] + 0.2, .10), ('paper', S5['suet'] + 0.3, .12), ('hit', k5.WT('c4', 12.10), .14),
+                  ('whoosh', S5['boyun'] + 0.2, .10), ('hit', k5.WT('c6', 58.80), .16), ('whoosh', S5['simge'] + 0.2, .10),
+                  ('whoosh', S5['vaas'] + 0.3, .10), ('hit', k5.L('c16') + 0.6, .16), ('whoosh', S5['saf'] + 0.3, .08)]:
+    sfx(n, O5 + at, gn)
+c5 = load(k5.KLIP, af=KL); i = int(_a5 * SR); m[i:i + len(c5)] += c5[:N - i] * 0.9   # Vaas klibinin kendi sesi
 y = np.clip(m + vo, -1, 1)
-for name, part in [('k2_mix.wav', y[:N2]), ('k3_mix.wav', y[N2:N2 + N3]), ('k4_mix.wav', y[N2 + N3:])]:
+for name, part in [('k2_mix.wav', y[:N2]), ('k3_mix.wav', y[N2:N2 + N3]), ('k4_mix.wav', y[N2 + N3:N2 + N3 + N4]), ('k5_mix.wav', y[N2 + N3 + N4:])]:
     w = wave.open(os.path.join(B, name), 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes(np.repeat((part * 32767).astype(np.int16), 2).tobytes()); w.close()
-print('k2+k3+k4 ses ok', N2 / SR, N3 / SR, N4 / SR)
+print('k2-k5 ses ok', N2 / SR, N3 / SR, N4 / SR, N5 / SR)

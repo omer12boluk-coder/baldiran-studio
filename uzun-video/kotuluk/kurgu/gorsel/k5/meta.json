@@ -1,0 +1,34 @@
+{
+ "caligula_getty.jpg": {
+  "title": "File:Portrait Head of Caligula - Getty Museum (72.AA.155).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_Head_of_Caligula_-_Getty_Museum_(72.AA.155).jpg",
+  "artist": "<a href=\"https://en.wikipedia.org/wiki/J._Paul_Getty_Museum\" class=\"extiw\" title=\"en:J. Paul Getty Museum\">J. Paul Getty Museum</a>",
+  "date": "",
+  "license": "CC0",
+  "size": "3285x4260"
+ },
+ "caligula_bust.jpg": {
+  "title": "File:Caligula bust.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Caligula_bust.jpg",
+  "artist": "<div class=\"fn value\">\nUnknown artist<span style=\"display: none;\">Unknown artist</span></div>",
+  "date": "",
+  "license": "CC BY-SA 3.0",
+  "size": "357x600"
+ },
+ "caligula_forum.png": {
+  "title": "File:Lodovico Pogliaghi - Caligula worshipped in the forum between the statues of Castor and Pollux.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Lodovico_Pogliaghi_-_Caligula_worshipped_in_the_forum_between_the_statues_of_Castor_and_Pollux.png",
+  "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Lodovico_Pogliaghi\" class=\"extiw\" title=\"w:en:Lodovico Pogliaghi\"><span title=\"Italian painter (1857-1950)\">Lodovico Pogliaghi</span></a></bdi>",
+  "date": "circa 1885<div style=\"display: none;\">date QS:P,+1885-00-00T00:00:00Z/9,P1480,Q5",
+  "license": "Public domain",
+  "size": "901x1323"
+ },
+ "suetonius1540.jpg": {
+  "title": "File:Suetonius Lives of the Twelve Caesars 1540.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Suetonius_Lives_of_the_Twelve_Caesars_1540.jpg",
+  "artist": "written by Gaius Suetonius Tranquillus (ca. 69/75–after 130), printed by Robert I Estienne (1503–1559)",
+  "date": "printed in 1540",
+  "license": "Public domain",
+  "size": "600x898"
+ }
+}

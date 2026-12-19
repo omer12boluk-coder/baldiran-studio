@@ -66,6 +66,14 @@ def clip_frame(tc):
         n = len(raw) // (W * H * 3); _clip['f'] = [Image.frombytes('RGB', (W, H), raw[k * W * H * 3:(k + 1) * W * H * 3]) for k in range(n)]
     fr = _clip['f']; return fr[max(0, min(int(tc * FPS), len(fr) - 1))].convert('RGBA')
 
+def KSUB(img, t, label, subs):
+    # klip üstü Türkçe alt yazı (kutusuz) + sol üstte künye; subs = [(baş, son, yazı), ...] klip saniyesi
+    GRAD(img, 'bottom', 0.3, 0.85)
+    text(img, (60, 56), label, 15, FAINT, 'Regular', 'lm', 6, 210)
+    for a_, b_, s_ in subs:
+        if a_ <= t < b_:
+            al = min(1, (t - a_) / 0.12, (b_ - t) / 0.12); text(img, (960, 950), s_, 40, WHITE, 'Light', 'mm', 0, int(255 * al))
+
 def frame(t):
     sc = next(s for s in S if s[1] <= t < s[2]) if t < DUR else S[-1]
     n, a, b = sc
@@ -105,7 +113,8 @@ def frame(t):
             T(img, t, WT('d6', 31.32), (cx, 540), 'YENİ DÜNYANIN', 70, RED, 'Light', 'mm', 10, d=1.0)
             T(img, t, WT('d6', 32.40), (cx, 625), 'TANRISI', 70, RED, 'Light', 'mm', 10, d=1.0)
     elif n == 'klip':
-        if os.path.exists(KLIP): img = clip_frame(t - a)
+        if os.path.exists(KLIP):
+            img = clip_frame(t - a); KSUB(img, t - a, 'DEATH NOTE · 1. BÖLÜM · 2006', [(0.3, 2.3, 'Ve ben...'), (4.1, 6.4, 'yeni dünyanın tanrısı olacağım!')])
         else:  # yer tutucu: Ömer'in ekran kaydı gelince klip oynar
             img = NOTE_BG().copy()
             T(img, t, a + 0.2, (960, 470), 'KLİP · DEATH NOTE, 1. BÖLÜM (2006)', 22, FAINT, 'Regular', 'mm', 8)

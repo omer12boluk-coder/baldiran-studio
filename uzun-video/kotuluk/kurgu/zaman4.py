@@ -27,7 +27,7 @@ LINES = [
     ('d4', 20.8, 23.1, 0.3),      # Suçun olmadığı bir dünya istiyor.
     ('d5', 23.45, 29.7, 0.6),     # Ama defterdeki isimler çoğaldıkça ...
     ('d6', 29.9, 33.8, 0.5),      # Sonunda kendini yeni dünyanın tanrısı ilan ediyor.
-    ('KLIP', 4.0, None, 0.5),     # Light: "Shin sekai no kami to naru" (Ömer'in ekran kaydı gelecek)
+    ('KLIP', 6.4, None, 0.5),     # Light: "Shin sekai no kami to naru" (klip/I_light.mp4, Japonca ses, 6.4 sn)
     ('r1', 113.8, 115.65, 0.6),   # Tarihte bunun gerçeği de var. (son tekrar)
     ('r2', 116.5, 119.3, 0.4),    # Fransız Devrimi'nin liderlerinden Robespierre,
     ('r3', 120.5, 123.8, 0.35),   # 1794'te meclis kürsüsünde şöyle dedi:

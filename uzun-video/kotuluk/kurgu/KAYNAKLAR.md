@@ -82,3 +82,15 @@ Deprem klipleri Wikimedia Commons'tan; üst etiketler ve logolar kırpıldı. Do
 - İblis'in sözü: Kur'an, Araf Suresi 12. ayet ("Ben ondan hayırlıyım; beni ateşten yarattın, onu çamurdan yarattın"). Benzeri Sad Suresi 76.
 - Augustinus: kötülük iyiliğin yokluğudur (privatio boni), İtiraflar 3. kitap 7. bölüm; Enchiridion 11.
 - Nietzsche: "Ahlakın Soykütüğü Üzerine" (1887), birinci inceleme ("iyi ve kötü", "iyi ve aşağı"; köle ahlakı). Videoda "tartışılır" deniyor.
+
+## Kayıt 7 · Eichmann, Arendt (gorsel/k7/, Wikimedia Commons; künye gorsel/k7/meta.json)
+- eichmann_kabin.jpg — Eichmann davası salonu, cam kabin, Kudüs, 15 Aralık 1961, Israel Government Press Office (USHMM 65289, kamu malı)
+- eichmann_dava.jpg — Adolf Eichmann duruşmada, 1961, Israel Government Press Office (kamu malı)
+- tren.jpg — Auschwitz-Birkenau rampasında seçim, 1944, "Auschwitz Albümü" 1a (kamu malı)
+- arendt_kudus.jpg — Hannah Arendt, Eichmann davasında, Kudüs, 1961 (kamu malı)
+- arsiv.jpg — Eichmann davası arşiv kutuları, fotoğraf: Talmoryair, CC BY-SA 4.0 (videoda künye yazılı)
+- eichmann_1942.jpg — Adolf Eichmann, SS üniformasıyla, 1940'lar (kamu malı)
+- eichmann_not.jpg — indirildi, kullanılmadı (küçük)
+- Dava: Kudüs Bölge Mahkemesi, Nisan–Aralık 1961; Eichmann 1962'de idam edildi. Eichmann 1906–1962, Arendt 1906–1975.
+- Hannah Arendt, "Kudüs'te Eichmann: Kötülüğün Sıradanlığı Üzerine Bir Rapor" (1963).
+- Eleştiri: Bettina Stangneth, "Kudüs'ten Önce Eichmann" (2011; Sassen kayıtları). Videoda "bazı tarihçilere göre" ve "rol yapmış olabilir" diye söyleniyor.

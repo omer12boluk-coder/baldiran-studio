@@ -81,8 +81,11 @@ def SRCX(n):
         x = load(os.path.join(SES, n + '.m4a'))
         if n == 'y728':   # köprü kaydı: ton ve düzey y594/y668'e eşitlenir (eslestir.py)
             from eslestir import esle; x = esle(x, [load(os.path.join(SES, 'y594.m4a')), load(os.path.join(SES, 'y668.m4a'))])
-        if n == 'y758':   # 20 Ara: köprü kaydı daha kutu/kapalı; sabit EQ ile y668/y594'e yaklaştırıldı (bant ölçümü cmp.py)
-            x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(SES, n + '.m4a'), '-af', EQ758, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout, np.int16).astype(float) / 32768
+        if n == 'y758':   # 20 Ara: köprü, ARKASINDAKİ kurt cümlelerine (y668 ilk dört cümle) üçte bir oktav eşitlenir
+            from eslestir import esle; y = load(os.path.join(SES, 'y668.m4a'))
+            x = esle(x, [y[int(a * SR):int(b * SR)] for a, b in ((14.6, 24.9), (127.2, 131.3))])
+            x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'equalizer=f=6000:t=q:w=0.8:g=-4.5,equalizer=f=3000:t=q:w=1:g=1', '-f', 'f32le', '-'],
+                              input=x.astype(np.float32).tobytes(), capture_output=True).stdout, np.float32).astype(float)   # zincirden sonra tiz fazla kalıyordu
         r = rms(x); _S[n] = (x, r, np.percentile(r, 15))
     return _S[n]   # 'güç istemiyor' sonu sessizliğe sert düşüyordu: oda sesiyle yumuşak bitir (zamanlama kaymaz)
 from ses_zinciri import CH  # ortak zincir (19 Ara: daha az bas, daha kısık)

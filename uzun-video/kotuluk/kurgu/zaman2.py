@@ -1,4 +1,4 @@
-# Ömer'in Kayıt 2 (ses/y597, Sadizm) ve Kayıt 3 (ses/y600, Empati) kayıtları, 19 Aralık.
+# Ömer'in Kayıt 2 (ses/y668, Sadizm; 19 Ara yeniden okuma, eskisi y597) ve Kayıt 3 (ses/y600, Empati) kayıtları, 19 Aralık.
 # En iyi tekrarları seçer, sessizliği kırpar, cümleleri eski görsel zamanlarına (çapa) yakın dizer.
 # Görseller değişmez: k2.py / k3.py yeni zamanı zaman2.json'daki çapalarla eski zamana çevirir.
 # Çıktılar: voice_k2.wav, voice_k3.wav (işlenmiş), zaman2.json.
@@ -14,32 +14,35 @@ def rms(x):
 # (pencere başı, pencere sonu, [(kaynak saniye, eski görsel saniye), ...])  ilk çift cümlenin başı
 # 'CLIP': Alfred klibi eski 57.6-62.6 arası, gerçek hızda (ses yok, klibin kendi sesi çalar)
 K2 = [
-    (0.8, 3.6, [(0.92, 0.3)]),                      # Ama bilmek de tek başına yetmiyor.
-    (4.1, 8.3, [(4.30, 2.8)]),                      # Bir kurt, kuzuyu parçalarken ne yaptığını bilir.
-    (8.6, 10.9, [(8.82, 6.1)]),                     # Yine de kimse ona kötü demez.
-    (11.1, 13.3, [(11.34, 8.3)]),                   # Kurt açtır, o kadar.
-    (48.2, 52.8, [(48.38, 10.4), (50.38, 12.8)]),   # Bizi asıl ürperten, acıyı amaç edinen biri. (5. tekrar)
-    (53.9, 55.8, [(54.18, 15.6)]),                  # Kazıklı Voyvoda.
-    (55.9, 59.1, [(56.16, 16.6), (58.16, 17.2)]),   # Eflak'ın hükümdarı, Üçüncü Vlad.
-    (59.4, 62.7, [(59.62, 19.0), (61.44, 19.8)]),   # Düşmanlarını kazığa oturttuğu için, bu adla anılıyor.
-    (64.3, 72.9, [(64.64, 25.0), (65.86, 26.5), (70.04, 29.5)]),  # 1462 ... kazıklardan bir orman buldu.
-    (73.0, 74.5, [(73.24, 32.4)]),                  # Binlerce ceset.
-    (75.6, 80.25, [(75.84, 34.2)]),                 # Dönemin Alman broşürleri ...
-    (90.3, 95.0, [(90.52, 41.2)]),                  # Bu hikâyelerin bir kısmı ... (2. tekrar)
-    (95.1, 98.4, [(95.30, 45.6)]),                  # Ama efsane neden bu kadar tuttu?
-    (103.6, 111.3, [(103.86, 49.3), (106.64, 51.0), (109.56, 52.0)]),  # Çünkü hepimizin ... zevk alan birini.
-    (112.4, 115.9, [(112.64, 54.9)]),               # Kara Şövalye'de Alfred, Joker için şöyle der:
+    # 19 Ara: Ömer'in yeni okuması ses/y668 (eski y597). Çapalar eski kelimelerle eşleştirildi.
+    (7.0, 10.3, [(7.48, 0.3)]),  # ama bilmek de tek başına yetmiyor
+    (21.2, 24.9, [(21.5, 2.8)]),  # bir kurt kuzuyu parçalarken ne yaptığını bilir
+    (14.6, 17.2, [(15.04, 6.1)]),  # yine de kimse ona kötü demez
+    (17.3, 20.3, [(17.68, 8.3)]),  # kurt açtır hepsi bu kadar (2. okumada 'Kurt' bir önceki cümleye yapışık)
+    (127.2, 131.3, [(127.52, 10.4), (128.96, 12.8)]),  # bizi asıl ürperten acıyı amaç edinen biri
+    (131.4, 133.1, [(131.84, 15.6)]),  # kazıklı boy vada
+    (133.3, 136.3, [(133.62, 16.6), (134.78, 17.2)]),  # eflakın hükümdarı üçüncü vlat düşmanlarını
+    (136.4, 140.6, [(137.38, 19.0), (138.52, 19.8)]),  # kazığa oturttuğu için bu atla anılıyor
+    (151.3, 159.8, [(151.98, 25.0), (152.9, 26.5), (156.82, 29.5)]),  # 1462de fatih sultan mehmet in ordusu eflaka girdiğinde rivayete göre karşısında kazıklardan bir orman buldu
+    (160.1, 161.7, [(160.32, 32.4)]),  # binlerce ceset
+    (172.6, 177.8, [(172.5, 34.2)]),  # dönemin alman broşürleri onu kazıkların arasında yemek yerken çizdi
+    (178.4, 182.3, [(178.72, 41.2)]),  # bu hikayelerin bir kısmı düşmanlarının propagandasıydı
+    (182.35, 185.4, [(182.52, 45.6)]),  # ama efsane neden bu kadar tuttu
+    (185.6, 192.4, [(186.1, 49.3), (188.18, 51.0), (191.0, 52.0)]),  # çünkü hepimizin korktuğu şeyi anlatıyor başkasının acısını izlemekten zevk alan birini
+    (199.4, 203.0, [(199.68, 54.9)]),  # karaşovalyede alfred joker için şöyle der
     'CLIP',
-    (120.6, 126.0, [(120.86, 62.8), (122.76, 64.0), (124.48, 65.2)]),  # Para istemiyor. Güç istemiyor. Yalnızca kaos.
-    (158.75, 170.7, [(159.04, 68.3), (161.12, 69.8), (163.08, 71.0), (165.00, 73.6), (167.6, 76.0), (169.72, 77.0)]),
-    (238.9, 245.1, [(239.06, 79.6)]),               # İki bin on üçte ... dört iş önerdi. (son tekrar)
-    (245.8, 256.7, [(245.96, 84.1), (248.48, 85.6), (250.56, 87.0), (253.28, 89.7)]),  # dört iş
-    (258.7, 263.5, [(258.92, 92.6)]),               # Böcekler aslında hiç zarar görmedi ...
-    (264.2, 267.7, [(264.44, 96.5)]),               # Yaklaşık dörtte biri ...
-    (268.1, 271.2, [(268.28, 100.0)]),              # Bir kısmı da bundan keyif aldığını söyledi.
-    (273.5, 276.45, [(273.74, 103.3), (274.82, 104.0)]),  # Araştırmacılar buna gündelik sadizm dedi.
-    (276.7, 280.45, [(276.92, 106.4)]),             # Seri katillerde değil, sıradan insanlarda.
-    (280.6, 283.0, [(280.78, 111.3)]),              # Ama tek yüzü bu mu?
+    (206.9, 209.5, [(207.14, 62.8), (208.46, 64.0)]),  # para istemiyor güç istemiyor
+    (215.4, 217.2, [(215.62, 65.2)]),  # yalnızca kaos
+    (225.6, 237.2, [(226.18, 68.3), (227.98, 69.8), (229.72, 71.0), (232.64, 73.6), (234.98, 76.0), (236.24, 77.0)]),  # sadizm diyoruz başkasının acısını bile bile ve keyifle istemek kötülüğün en tanıdık yüzü bu ve sandığımız kadar da nadir değil
+    (275.2, 281.0, [(275.3, 79.6)]),  # 2013de kanadalı psikologlar gönüllülere laboratuarda dört iş önerdi
+    (281.2, 292.0, [(281.78, 84.1), (283.88, 85.6), (285.68, 87.0), (288.56, 89.7)]),  # buzlu suya el sokmak tuvalet temizlemek bir böcek ilaçlayıcısına yardım etmek ya da canlı böcekleri küçük bir öğütme makinesini atmak
+    (294.0, 299.1, [(293.92, 92.6)]),  # böcekler aslında hiç zarar görmedi ama gönüllüler bunu bilmiyordu
+    (334.8, 338.4, [(334.92, 96.5)]),  # yaklaşık dörtte biri böcekleri öğütmeyi seçti
+    (338.5, 341.4, [(338.88, 100.0)]),  # bir kısmı da bundan keyif aldığını söyledi
+    (371.0, 375.2, [(372.04, 103.3), (373.24, 104.0)]),  # araştırmacılar buna gündelik sadizm dedi
+    (375.3, 379.5, [(375.68, 106.4)]),  # serikatillerde değil sıradan insanlarda
+    (379.6, 381.9, [(379.68, 111.3)]),  # ama tek yüzü bu mu
+
 ]
 K3 = [
     (1.4, 5.3, [(1.58, 0.6)]),                      # Joker'in de Voyvoda'nın da ortak bir eksiği var:
@@ -65,9 +68,9 @@ K3 = [
     (145.3, 149.8, [(145.52, 84.3)]),               # Yani empatisi olmayanlar kötülük yapabiliyor. (son tekrar)
     (149.9, 152.6, [(150.10, 87.8)]),               # Ama empatisi olanlar da.
 ]
-PARTS = {'k2': ('y597', K2, 114.0), 'k3': ('y600', K3, 92.0)}
+PARTS = {'k2': ('y668', K2, 114.0), 'k3': ('y600', K3, 92.0)}
 CLIP = (57.6, 62.6)
-CH = 'highpass=f=90,equalizer=f=220:t=q:w=1.0:g=-3,equalizer=f=3200:t=q:w=1.2:g=3,lowpass=f=14000,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=11'
+from ses_zinciri import CH  # ortak zincir (19 Ara: daha az bas, daha kısık)
 OUT = {}
 for part, (src, TAKES, OLD_END) in PARTS.items():
     X = load(os.path.join(SES, src + '.m4a')); R = rms(X); FLOOR = np.percentile(R, 15)

@@ -27,7 +27,7 @@ LINES = [
     ('d4', 20.8, 23.1, 0.3),      # Suçun olmadığı bir dünya istiyor.
     ('d5', 23.45, 29.7, 0.6),     # Ama defterdeki isimler çoğaldıkça ...
     ('d6', 29.9, 33.8, 0.5),      # Sonunda kendini yeni dünyanın tanrısı ilan ediyor.
-    ('KLIP', 6.4, None, 0.5),     # Light: "Shin sekai no kami to naru" (klip/I_light.mp4, Japonca ses, 6.4 sn)
+    ('KLIP', 7.6, None, 0.5),     # Light: "Shin sekai no kami to naru" + Ryuk'un sırıtışı, kararır (klip/I_light.mp4, Japonca ses, 7.6 sn)
     ('r1', 113.8, 115.65, 0.6),   # Tarihte bunun gerçeği de var. (son tekrar)
     ('r2', 116.5, 119.3, 0.4),    # Fransız Devrimi'nin liderlerinden Robespierre,
     ('r3', 120.5, 123.8, 0.35),   # 1794'te meclis kürsüsünde şöyle dedi:
@@ -43,7 +43,7 @@ LINES = [
     ('s2', 175.6, 178.7, 0.35),   # Ama ikisinde de aynı cümleyi duyuyoruz:
     ('s3', 178.9, 180.6, 0.5),    # "Doğruyu ben biliyorum.
     ('s4', 180.9, 183.6, 0.35),   # Bu yüzden sizin canınız bana ait."
-    ('s5', 191.4, 193.95, 0.9),   # Demek ki iyi niyet de kurtarmıyor. (son tekrar)
+    ('s5', 192.0, 193.95, 0.9),    # Demek ki iyi niyet de kurtarmıyor. (son tekrar)
     ('s6', 194.4, 198.5, 0.4),    # Kendini haklı sanmak, kötülüğün en iyi kılığı olabilir.
 ]
 t, out, clips = 0.0, {}, []
@@ -64,7 +64,7 @@ v = v[:int(END * SR)]
 raw = os.path.join(B, 'voice_k4_raw.wav')
 w = wave.open(raw, 'w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((np.clip(v, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
-CH = 'highpass=f=90,equalizer=f=220:t=q:w=1.0:g=-3,equalizer=f=3200:t=q:w=1.2:g=3,lowpass=f=14000,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=11'
+from ses_zinciri import CH  # ortak zincir (19 Ara: daha az bas, daha kısık)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', CH + ',apad', '-t', str(END), '-ar', str(SR), '-ac', '1', os.path.join(B, 'voice_k4.wav')], check=True)
 json.dump(out, open(os.path.join(B, 'k4_zaman.json'), 'w'), indent=0)
 for k, v in out.items():

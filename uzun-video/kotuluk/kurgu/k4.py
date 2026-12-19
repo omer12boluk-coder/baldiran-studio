@@ -191,7 +191,7 @@ def frame(t):
         T(img, t, L('s6'), (960, 540), 'KENDİNİ HAKLI SANMAK', 84, WHITE, 'Light', 'mm', 12, d=1.0)
         KN.K(img, t, WT('s6', 196.48), [('kötülüğün en iyi', 'n'), ('kılığı', 'b', GOLD), ('olabilir.', 'n')], (960, 650), 54, 'rise', 0.1)
     k = min(ss((t - a) / 0.35) if a > 0 else ss(t / 0.5), 1 - ss((t - (b - 0.35)) / 0.35))
-    if n == 'klip' and os.path.exists(KLIP): k = 1.0
+    if n == 'klip' and os.path.exists(KLIP): k = 1 - ss((t - (b - 1.3)) / 1.1)  # sonda yumuşakça kararır (Ömer: çok ani kesiliyordu)
     if k < 1: img = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), img, max(0.0, k))
     return img.convert('RGB')
 

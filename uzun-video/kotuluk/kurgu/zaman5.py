@@ -25,7 +25,7 @@ def trim(a, b, n='y648'):
 
 # (ad, kaynak başı, kaynak sonu, önündeki boşluk)  'KLIP'/'SUS': ses yok, süre kadar boşluk
 LINES = [
-    ('c1', 2.0, 4.9, 0.6),        # Peki ya hiç bahanesi olmayan?
+    ('c1', 3.0, 4.9, 0.6),        # Peki ya hiç bahanesi olmayan? (2.16-2.64'teki yorgan sürtünmesi dışarıda)
     ('c2', 5.4, 7.75, 0.7),       # Roma imparatoru Caligula.
     ('c3', 7.8, 12.6, 0.7),       # Romalı tarihçi Suetonius'a göre cellatlarına şöyle emir verirdi:
     ('c4', 12.6, 15.7, 0.5),      # "Öyle vur ki, öldüğünü hissetsin."
@@ -66,7 +66,7 @@ v = v[:int(END * SR)]
 raw = os.path.join(B, 'voice_k5_raw.wav')
 w = wave.open(raw, 'w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((np.clip(v, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
-CH = 'highpass=f=90,equalizer=f=220:t=q:w=1.0:g=-3,equalizer=f=3200:t=q:w=1.2:g=3,lowpass=f=14000,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=11'
+from ses_zinciri import CH  # ortak zincir (19 Ara: daha az bas, daha kısık)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', CH + ',apad', '-t', str(END), '-ar', str(SR), '-ac', '1', os.path.join(B, 'voice_k5.wav')], check=True)
 json.dump(out, open(os.path.join(B, 'k5_zaman.json'), 'w'), indent=0)
 for k, v in out.items():

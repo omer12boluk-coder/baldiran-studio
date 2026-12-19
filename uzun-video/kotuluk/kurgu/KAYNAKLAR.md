@@ -24,3 +24,13 @@ Deprem klipleri Wikimedia Commons'tan; üst etiketler ve logolar kırpıldı. Do
 ## Koyu tarz denemesi (18 Aralık 2026) — gerçek uydu görselleri
 - "Dark Nights in Antakya" (4 ve 8 Şubat 2023 gece ışıkları), NASA Earth Observatory / NASA SVS 31224, Black Marble — kamu malı. Wikimedia Commons: File:Dark Nights in Antakya (SVS31224).tiff → `gorsel/antakya_gece.jpg`
 - Türkiye gece ışıkları, NASA Black Marble (VIIRS, 2016), NASA GIBS üzerinden — kamu malı → `gorsel/bm_turkiye.jpg`, `gorsel/bm_zoom.jpg`
+
+## Kayıt 2 · Sadizm görselleri (gorsel/k2/, hepsi Wikimedia Commons, kamu malı)
+- vlad_ambras.jpg — "Vlad Tepes 002.jpg", Ambras Şatosu portresi, 16. yüzyıl (Kunsthistorisches Museum, Viyana)
+- vlad_bamberg1491.jpg — "Vlad Tepes - Blatt 1.jpg", Bamberg baskısı broşür kapağı, 1491
+- vlad_rosenwald.jpg — "Dracole Wajda c 1500 - Rosenwald Collection" (National Gallery of Art)
+- vlad_1499_sayfa.jpg / vlad_1499_gravur.jpg — Markus Ayrer, Nürnberg 1499 Dracole broşürü ("Blatt 3", "Impaled.gif"); küçük kaynak, 3 kat büyütüldü
+- fatih_bellini.jpg — Gentile Bellini, Fatih Sultan Mehmet portresi, 1480 (National Gallery, Londra)
+- kurt.jpg — "Canis lupus lupus portrait 01.jpg"
+- aman_elciler.jpg — Theodor Aman, "Kazıklı Voyvoda ve Türk elçileri" (19. yüzyıl)
+- Deney: Buckels, Jones & Paulhus (2013), "Behavioral confirmation of everyday sadism", Psychological Science 24(11).

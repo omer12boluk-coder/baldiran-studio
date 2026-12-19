@@ -25,15 +25,15 @@ K = int(0.3 * SR); c = np.concatenate([[0], np.cumsum(vo ** 2)]); ve = np.sqrt(n
 ve = np.pad(ve, (K // 2, N - len(ve) - K // 2)); duck = 1 - 0.6 * np.clip(ve / 0.05, 0, 1)
 ca, cb = k2.MINV(57.6), k2.MINV(62.6)   # Alfred klibi (yeni zaman)
 TOT = N / SR
-KP = k2.KOPRU   # 19 Ara: köprünün altında deprem bölümünün Gymnopédie'si sürer, Gnossienne 'Örneğin' ile girer
-g = np.interp(t, [0, max(0.01, KP - 0.6), KP + 1.2, ca - 1.2, ca - 0.2, cb + 0.3, cb + 1.5, TOT - 3, TOT], [0, 0, .016, .016, .004, .004, .016, .016, 0])
+KP = k2.KOPRU   # 19 Ara: köprü müziksiz (K1'in sonu da sessizliğe iniyor), Gnossienne 'Örneğin' ile girer
+g = np.interp(t, [0, max(0.01, KP - 0.2), KP + 1.5, ca - 1.2, ca - 0.2, cb + 0.3, cb + 1.5, TOT - 3, TOT], [0, 0, .016, .016, .004, .004, .016, .016, 0])
 if os.path.exists(k4.KLIP):  # Light klibi çalarken müzik kısılır
     _a = (N2 + N3) / SR + k4.L('KLIP') - 0.2; _b = (N2 + N3) / SR + k4.E('KLIP') + 0.2
     g = g * (1 - 0.8 * np.interp(t, [_a - 0.6, _a, _b, _b + 0.6], [0, 1, 1, 0]))
 O5 = (N2 + N3 + N4) / SR; _a5 = O5 + k5.L('KLIP') - 0.2; _b5 = O5 + k5.E('KLIP') + 0.2   # Vaas klibi çalarken müzik kısılır
 g = g * (1 - 0.85 * np.interp(t, [_a5 - 0.8, _a5, _b5, _b5 + 0.8], [0, 1, 1, 0]))
 m = mu * g * duck
-if KP > 0:
+if False:   # Gymnopédie devamı denendi, Ömer beğenmedi
     gy = load(os.path.join(B, 'gymnopedie1.mp3')); gy /= np.sqrt(np.mean(gy[:SR * 60] ** 2)) + 1e-9
     nk = int((KP + 0.4) * SR); gy = fit(gy[int(110.67 * SR):], nk); tk = np.arange(nk) / SR   # kotuluk-acilis-kayit1 sonundan devam
     m[:nk] += gy * np.interp(tk, [0, 0.8, KP - 0.6, KP + 0.4], [0, .018, .018, 0]) * duck[:nk]

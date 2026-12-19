@@ -15,7 +15,7 @@ def rms(x):
 # 'CLIP': Alfred klibi eski 57.6-62.6 arası, gerçek hızda (ses yok, klibin kendi sesi çalar)
 K2 = [
     # 19 Ara: Ömer'in yeni okuması ses/y668 (eski y597). Çapalar eski kelimelerle eşleştirildi.
-    ('y728', 8.3, 9.9, [(8.6, 0.3)]),  # Örneğin, (19 Ara: 'Ama bilmek de...' artık K2'nin başındaki köprü sahnesinde, KOPRU)
+    ('y735', 7.0, 8.3, [(7.2, 0.3)]),  # Örneğin (19 Ara: Ömer'in yeni köprü kaydı y735), (19 Ara: 'Ama bilmek de...' artık K2'nin başındaki köprü sahnesinde, KOPRU)
     (21.2, 24.9, [(21.5, 2.8)]),  # bir kurt kuzuyu parçalarken ne yaptığını bilir
     (14.6, 17.2, [(15.04, 6.1)]),  # yine de kimse ona kötü demez
     (17.3, 20.3, [(17.68, 8.3)]),  # kurt açtır hepsi bu kadar (2. okumada 'Kurt' bir önceki cümleye yapışık)
@@ -73,7 +73,7 @@ CLIP = (57.6, 62.6)
 TAIL = {}
 # 19 Ara: K1'den K2'ye köprü (Ömer'in kaydı y728): 'Demek ki kötülük için bilerek yapmak gerekiyor. Ama bilmek de tek başına yetmiyor.'
 # K2'nin başına kendi sahnesiyle (k2.py kopru_frame) eklenir; K2'nin eski zamanlaması KOPRU saniye kayar.
-KOPRU_SRC = ('y728', 0.8, 7.9); KOPRU_ON, KOPRU_SON = 0.5, 0.7
+KOPRU_SRC = ('y735', 0.4, 6.9); KOPRU_ON, KOPRU_SON = 0.5, 0.7   # 19 Ara: y728 tutmadı, Ömer yeniden okudu (y735); işlemsiz, düzeyi y668 ile aynı
 _S = {}
 def SRCX(n):
     if n not in _S:

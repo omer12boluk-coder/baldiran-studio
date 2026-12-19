@@ -77,7 +77,10 @@ KOPRU_SRC = ('y728', 0.8, 7.9); KOPRU_ON, KOPRU_SON = 0.5, 0.7
 _S = {}
 def SRCX(n):
     if n not in _S:
-        x = load(os.path.join(SES, n + '.m4a')); r = rms(x); _S[n] = (x, r, np.percentile(r, 15))
+        x = load(os.path.join(SES, n + '.m4a'))
+        if n == 'y728':   # köprü kaydı: ton ve düzey y594/y668'e eşitlenir (eslestir.py)
+            from eslestir import esle; x = esle(x, [load(os.path.join(SES, 'y594.m4a')), load(os.path.join(SES, 'y668.m4a'))])
+        r = rms(x); _S[n] = (x, r, np.percentile(r, 15))
     return _S[n]   # 'güç istemiyor' sonu sessizliğe sert düşüyordu: oda sesiyle yumuşak bitir (zamanlama kaymaz)
 from ses_zinciri import CH  # ortak zincir (19 Ara: daha az bas, daha kısık)
 OUT = {}

@@ -64,9 +64,17 @@ def frame(t):
         DIV(img, t, L('c2') + 0.6, 1330, 490, 330, 'CALİGULA', 40)
         T(img, t, L('c2') + 1.1, (1330, 590), 'Milattan sonra 37 – 41', 30, FAINT)
     elif n == 'suet':
-        img = BG('k5b_suet', I('suetonius1540.jpg'), blur=40, dark=0.66, sat=0.3).copy()
-        INSET(img, t, a + 0.2, I('suetonius1540.jpg').crop((0, 30, 600, 868)), (360, 150, 860, 850), sat=0.9, dark=0.05)
-        CAP(img, t, a + 0.8, 610, 890, 'Suetonius, On İki Sezar\'ın Hayatı · 1540 baskısı')
+        # 19 Ara: "…Caligula, Romalı tarihçi Suetonius'a göre…" tek cümle; sahne değişmesin. Caligula portresi kalır,
+        # yalnız sağdaki yazı yumuşakça Suetonius'a döner (Ömer: arada animasyon girip akışı bozuyordu).
+        a0 = L('c2') - 0.35
+        img = BG('k5b_head2', HEAD_WIDE(), blur=40, dark=0.62, sat=0.35).copy()
+        INSET(img, t, a0 + 0.2, HEAD().crop((300, 450, 3000, 3950)), (330, 140, 900, 880), sat=0.95, dark=0.05)
+        CAP(img, t, a0 + 0.8, 615, 915, 'Caligula portre başı · Getty Müzesi')
+        h = 1 - A(t, a, 0.4)
+        if h > 0:
+            T(img, t, L('c2'), (1330, 400), 'Roma imparatoru', 36, SOFT, alpha=int(255 * h))
+            T(img, t, L('c2'), (1330, 490), 'CALİGULA', 40, WHITE, 'Light', 'mm', 8, alpha=int(255 * h))
+            T(img, t, L('c2'), (1330, 590), 'Milattan sonra 37 – 41', 30, FAINT, alpha=int(255 * h))
         g = 1 - A(t, L('c4') - 0.35, 0.35)
         if g > 0:
             T(img, t, L('c3') + 0.1, (1330, 380), 'Romalı tarihçi', 34, SOFT, alpha=int(255 * g))
@@ -134,6 +142,8 @@ def frame(t):
             KN.K(img, t, WT('c19', 95.55), [('bizden çok', 'n'), ('uzakta', 'b', GOLD), ('demektir.', 'n')], (960, 570), 64, 'rise', 0.12)
     k = min(ss((t - a) / 0.35) if a > 0 else ss(t / 0.5), 1 - ss((t - (b - 0.35)) / 0.35))
     if n == 'klip': k = min(1.0, ss((t - a) / 0.25))
+    if n == 'caligula': k = min(1.0, ss((t - a) / 0.35))   # Suetonius'a karartmadan geçer (tek cümle)
+    if n == 'suet': k = min(1.0, 1 - ss((t - (b - 0.35)) / 0.35))
     if k < 1: img = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), img, max(0.0, k))
     return img.convert('RGB')
 

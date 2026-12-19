@@ -1,9 +1,11 @@
 #!/bin/bash
 # Açılış (Cabanel, kayıt 1A) + kayıt 1 tek video. Müzik açılıştan kesintisiz devam eder.
 cd "$(dirname "$0")"
-python3 acilis.py parca > parts/acilis_log.txt 2>&1 &
-bash render.sh
-wait
+if [ -z "$SADECE_SES" ]; then  # SADECE_SES=1: görüntü hazır, yalnız ses yeniden
+  python3 acilis.py parca > parts/acilis_log.txt 2>&1 &
+  bash render.sh
+  wait
+fi
 A=$(python3 -c "import k1;print(k1.A_NEW if k1.ZM else 27.9)")
 MUSIC_OFF=$A python3 ses.py
 A=$A python3 - <<'PY'
@@ -17,7 +19,7 @@ mu = load('gymnopedie1.mp3'); mu /= np.sqrt(np.mean(mu[:SR*60]**2)) + 1e-9
 n = int(A*SR); x = mu[:n]; t = np.arange(n)/SR
 vo = load('voice_ak.wav') if os.path.exists('voice_ak.wav') else np.zeros(n); vo = np.pad(vo, (0, max(0, n-len(vo))))[:n]
 K = int(0.3*SR); c = np.concatenate([[0], np.cumsum(vo**2)]); ve = np.sqrt(np.maximum(0, (c[K:]-c[:-K])/K)); ve = np.pad(ve, (K//2, n-len(ve)-K//2))
-g = np.interp(t, [0, 2.0, A-3, A], [0, 0.04, 0.04, 0.028]) * (1 - 0.45*np.clip(ve/0.05, 0, 1))
+g = np.interp(t, [0, 2.0, A-3, A], [0, 0.026, 0.026, 0.018]) * (1 - 0.5*np.clip(ve/0.05, 0, 1))
 y = np.clip(x*g + vo, -1, 1)
 w = wave.open('acilis_ses.wav','w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes(np.repeat((y*32767).astype(np.int16), 2).tobytes()); w.close()

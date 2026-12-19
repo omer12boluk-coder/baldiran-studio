@@ -28,7 +28,7 @@ def HALF(img_dark, img_sharp, x, soft=260):
     out = img_dark.copy(); out.paste(img_sharp, (0, 0), m); return out
 
 def frame(t):
-    sc = next(s for s in S if s[1] <= t < s[2]) if t < DUR else S[-1]
+    sc = next(s for s in S if s[1] <= t < s[2]) if t < S[-1][2] else S[-1]
     n, a, b = sc
     if n == 'ortak':
         img = push(BL('k3b_vlad', K.I('vlad_ambras.jpg'), focus=(250, 600, 2780, 2023)), t, a, b, 1.0, 1.03)
@@ -134,11 +134,23 @@ def frame(t):
         T(img, t, a + 0.3, (960, 440), 'Yani empatisi olmayanlar kötülük yapabiliyor.', 40, SOFT)
         T(img, t, a + 3.8, (960, 560), 'AMA EMPATİSİ OLANLAR DA', 80, WHITE, 'Light', 'mm', 12, d=1.0)
         img = REVEAL(img, push(BG('k3_iss', I('issus.jpg'), blur=0, dark=0.1, sat=0.9, focus=(0, 1560, 2296, 2852)), t, a, b, 1.0, 1.04), t, a + 6.0, 1.4)
-    k = min(ss((t - a) / 0.35) if a > 0 else 1.0, 1 - ss((t - (b - 0.35)) / 0.35))
+    k = min(ss((t - a) / 0.35) if a > 0 else ss(t / 0.5), 1 - ss((t - (b - 0.35)) / 0.35))
     if n in ('yuzde',): k = min(k, 1.0) if t < b - 0.35 else 1.0  # yüzde -> şaşırtıcı aynı sahne, kararma yok
     if n == 'sasirtici' and t < a + 0.35: k = 1.0
     if k < 1: img = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), img, max(0.0, k))
     return img.convert('RGB')
+
+# Ömer'in kaydı (zaman2.py): yeni zaman -> eski görsel zamanı. Görseller aynı, yalnız zamanlama sese oturur.
+import json as _json, numpy as _np
+_Z = os.path.join(B, 'zaman2.json')
+ZM = _json.load(open(_Z)).get('k3') if os.path.exists(_Z) else None
+if ZM:
+    _NW, _OD = zip(*ZM['anchors'])
+    def M(tn): return float(_np.interp(tn, _NW, _OD))
+    def MINV(to): return float(_np.interp(to, _OD, _NW))
+    _frame_eski = frame
+    def frame(t): return _frame_eski(M(t))
+    DUR = ZM['END']
 
 if __name__ == '__main__':
     out = os.path.join(B, 'k3_video.mp4')

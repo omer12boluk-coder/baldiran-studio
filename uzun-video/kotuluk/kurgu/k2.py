@@ -135,7 +135,7 @@ def _pp():
     im = BL('bkurt', I('kurt.jpg'), focus=(0, 330, 1440, 1140)).copy(); panel(im, (240, 150, 1680, 930)); hair(im, 240, 240, 1680, 50); return im
 
 def frame(t):
-    sc = next(s for s in S if s[1] <= t < s[2]) if t < DUR else S[-1]
+    sc = next(s for s in S if s[1] <= t < s[2]) if t < S[-1][2] else S[-1]
     n, a, b = sc
     if n == 'kurt':
         img = push(BG('kurt', I('kurt.jpg'), blur=0, dark=0.12, sat=0.9, focus=(0, 330, 1440, 1140)), t, a, b, 1.0, 1.06, 0.8, 0.4)
@@ -279,6 +279,18 @@ def frame(t):
             if s0 <= t < s1:
                 al = int(150 * min(1, (t - s0) / 0.2, (s1 - t) / 0.2)); text(img, (960, 1040), s, 22, FAINT, 'Regular', 'mm', 0, al)
     return img.convert('RGB')
+
+# Ömer'in kaydı (zaman2.py): yeni zaman -> eski görsel zamanı. Görseller aynı, yalnız zamanlama sese oturur.
+import json as _json, numpy as _np
+_Z = os.path.join(B, 'zaman2.json')
+ZM = _json.load(open(_Z)).get('k2') if os.path.exists(_Z) else None
+if ZM:
+    _NW, _OD = zip(*ZM['anchors'])
+    def M(tn): return float(_np.interp(tn, _NW, _OD))
+    def MINV(to): return float(_np.interp(to, _OD, _NW))
+    _frame_eski = frame
+    def frame(t): return _frame_eski(M(t))
+    DUR = ZM['END']
 
 _clip = {}
 def clip_frame(tc):

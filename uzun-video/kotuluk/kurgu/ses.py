@@ -37,7 +37,7 @@ vo = load(os.path.join(B, 'k1_voice.wav')); vo = np.pad(vo, (0, max(0, N - len(v
 K = int(0.3 * SR)
 c = np.concatenate([[0], np.cumsum(vo ** 2)]); ve = np.sqrt(np.maximum(0, (c[K:] - c[:-K]) / K)); ve = np.pad(ve, (K // 2, N - len(ve) - K // 2))
 duck = 1 - 0.45 * np.clip(ve / 0.05, 0, 1)
-m = mu * 0.028 * duck * (env(0, tn(44.0), 0.05 if MOFF else 1.5, 0.6) + env(tn(52.6), k1.DUR, 2.5, 2.5))
+m = mu * 0.018 * duck * (env(0, tn(44.0), 0.05 if MOFF else 1.5, 0.6) + env(tn(52.6), k1.DUR, 2.5, 2.5))
 # efektler: hepsi Epidemic Sound (Higgsfield üzerinden indirildi, sfx/), kodla ses üretilmez
 SFX = os.path.join(B, 'sfx')
 def sfx(name, at_orig, g, off=0.0, dur=None, fi=0.01, fo=0.15):

@@ -119,6 +119,12 @@ def STACK(img, t, ids, cy=540, gap=None, maxn=4, x=960, dim=True):
                 ps = [(p[0], p[1], SOFT if len(p) < 3 else p[2]) for p in ps]
             KN.K(img, t, L(i) - 0.05, ps, (x, yy), sizes[k], 'rise', 0.08, t_out=a1 - 0.3 if a1 < 1e8 else None)
 
+def fastbg(f, dark=0.55):
+    # bulanık zemin: küçük boyutta bulanıklaştırıp büyüt (tam boy bulanıklıktan ~20 kat hızlı)
+    sm = f.convert('L').resize((240, 135), Image.BILINEAR).filter(ImageFilter.GaussianBlur(4))
+    im = sm.resize((W, H), Image.BILINEAR).convert('RGB')
+    return Image.blend(im, Image.new('RGB', (W, H), (8, 10, 14)), dark).convert('RGBA')
+
 # ---- film (roman, siyah-beyaz) ----
 _fr = {}
 def film_frame(name, tc, d=None):
@@ -135,7 +141,7 @@ def FILM(t, a, b, shots, ids, caption=True, dark=0.0):
     n = len(shots); seg = (b - a) / n; k = min(n - 1, int((t - a) / seg)); s0 = a + k * seg
     sp = min(1.0, 6.6 / seg)   # uzun bölümde yavaş oynar
     f = film_frame(shots[k], (t - s0) * sp + 0.15)
-    img = bg(f, blur=28, dark=0.55, sat=0.0)
+    img = fastbg(f)
     z = 1.0 + 0.03 * (t - s0) / seg
     fw, fh = int(1440 * z), int(1080 * z)
     sharp = f.resize((fw, fh), Image.BICUBIC).crop(((fw - 1440) // 2, (fh - 1080) // 2, (fw - 1440) // 2 + 1440, (fh - 1080) // 2 + 1080))
@@ -145,7 +151,7 @@ def FILM(t, a, b, shots, ids, caption=True, dark=0.0):
     # film geçişi: kısa beyaz parlama yerine yumuşak geçiş
     if k > 0 and t - s0 < 0.25:
         p = film_frame(shots[k - 1], (s0 - (a + (k - 1) * seg)) * sp + 0.15)
-        pi = bg(p, blur=28, dark=0.55, sat=0.0); pi.paste(p.resize((1440, 1080), Image.BICUBIC), (240, 0))
+        pi = fastbg(p); pi.paste(p.resize((1440, 1080), Image.BICUBIC), (240, 0))
         img = Image.blend(pi, img, ss((t - s0) / 0.25))
     GRAD(img, 'bottom', 0.36, 0.85)
     text(img, (78, 70), 'ROMAN · 1963 FİLMİ', 16, FAINT, 'Regular', 'lm', 3)
@@ -161,7 +167,7 @@ KD = os.path.join(B, 'klip')
 def KLIPF(t, a, name):
     o = KLIP[name]; tc = t - a + o['off']
     f = film_frame('k_' + name, tc, KD) if False else _klipframe(name, tc)
-    img = bg(f, blur=28, dark=0.55, sat=0.0); img.paste(ImageEnhance.Contrast(f.resize((1440, 1080), Image.BICUBIC)).enhance(1.08), (240, 0))
+    img = fastbg(f); img.paste(ImageEnhance.Contrast(f.resize((1440, 1080), Image.BICUBIC)).enhance(1.08), (240, 0))
     GRAD(img, 'bottom', 0.3, 0.8)
     text(img, (78, 70), o['who'], 16, FAINT, 'Regular', 'lm', 3)
     for (s0, s1, sub) in o['subs']:

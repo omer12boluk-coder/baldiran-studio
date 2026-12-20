@@ -1,0 +1,251 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Alt,Lexend,40,&H00E6F0F5,&H00E6F0F5,&H64000000,&H00000000,0,0,0,0,100,100,0,0,1,2.2,0,2,120,120,62,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.40,Alt,,0,0,0,,Bu yıl Sineklerin Tanrısı,
+Dialogue: 0,0:00:01.42,0:00:03.34,Alt,,0,0,0,,ilk kez dizi oldu.
+Dialogue: 0,0:00:03.36,0:00:04.67,Alt,,0,0,0,,Hikâyeyi bilirsiniz.
+Dialogue: 0,0:00:04.69,0:00:05.95,Alt,,0,0,0,,Bir uçak düşüyor,
+Dialogue: 0,0:00:05.96,0:00:09.27,Alt,,0,0,0,,bir grup İngiliz çocuk ıssız bir adada kalıyor.
+Dialogue: 0,0:00:09.29,0:00:10.98,Alt,,0,0,0,,Önce bir lider seçiyorlar.
+Dialogue: 0,0:00:11.00,0:00:13.06,Alt,,0,0,0,,Kurallar koyuyorlar.
+Dialogue: 0,0:00:21.89,0:00:23.38,Alt,,0,0,0,,Ateş yakıyorlar.
+Dialogue: 0,0:00:23.40,0:00:26.12,Alt,,0,0,0,,Sonra her şey dağılıyor.
+Dialogue: 0,0:00:33.77,0:00:35.45,Alt,,0,0,0,,Çocuklar ikiye bölünüyor,
+Dialogue: 0,0:00:35.47,0:00:36.93,Alt,,0,0,0,,yüzlerini boyuyor,
+Dialogue: 0,0:00:36.95,0:00:38.92,Alt,,0,0,0,,birbirlerini avlamaya başlıyor.
+Dialogue: 0,0:00:38.94,0:00:41.59,Alt,,0,0,0,,Sonunda iki çocuk ölüyor.
+Dialogue: 0,0:01:07.82,0:01:09.14,Alt,,0,0,0,,Biz de buna inandık.
+Dialogue: 0,0:01:09.16,0:01:10.58,Alt,,0,0,0,,Okullarda okuttuk,
+Dialogue: 0,0:01:10.60,0:01:11.45,Alt,,0,0,0,,filmini çektik,
+Dialogue: 0,0:01:11.47,0:01:14.35,Alt,,0,0,0,,şimdi de dizisini izliyoruz.
+Dialogue: 0,0:01:14.37,0:01:15.29,Alt,,0,0,0,,Ama bir sorun var.
+Dialogue: 0,0:01:15.31,0:01:16.90,Alt,,0,0,0,,Bu bir roman.
+Dialogue: 0,0:01:17.42,0:01:19.17,Alt,,0,0,0,,Golding'in kafasından çıktı.
+Dialogue: 0,0:01:19.19,0:01:20.76,Alt,,0,0,0,,Peki gerçekten bir grup çocuk,
+Dialogue: 0,0:01:20.78,0:01:22.00,Alt,,0,0,0,,ıssız bir adada,
+Dialogue: 0,0:01:22.02,0:01:24.48,Alt,,0,0,0,,hiçbir yetişkin olmadan aylarca kalsa,
+Dialogue: 0,0:01:24.50,0:01:25.84,Alt,,0,0,0,,ne olur?
+Dialogue: 0,0:01:25.86,0:01:27.32,Alt,,0,0,0,,Bu bir kere oldu.
+Dialogue: 0,0:01:27.94,0:01:29.33,Alt,,0,0,0,,Bin dokuz yüz altmış beşte,
+Dialogue: 0,0:01:29.67,0:01:30.58,Alt,,0,0,0,,Pasifik'in ortasında.
+Dialogue: 0,0:01:30.60,0:01:31.64,Alt,,0,0,0,,Altı çocuk.
+Dialogue: 0,0:01:31.66,0:01:33.23,Alt,,0,0,0,,On beş ay.
+Dialogue: 0,0:01:33.59,0:01:34.40,Alt,,0,0,0,,Tonga.
+Dialogue: 0,0:01:34.42,0:01:37.44,Alt,,0,0,0,,Pasifik'te, Yeni Zelanda'nın kuzeyinde,
+Dialogue: 0,0:01:38.19,0:01:40.60,Alt,,0,0,0,,yüz yetmiş adadan oluşan küçük bir krallık.
+Dialogue: 0,0:01:40.62,0:01:43.21,Alt,,0,0,0,,Başkent Nuku'alofa'da sıkı bir yatılı okul var.
+Dialogue: 0,0:01:43.23,0:01:45.19,Alt,,0,0,0,,Ve bu okulun altı öğrencisi,
+Dialogue: 0,0:01:45.21,0:01:47.17,Alt,,0,0,0,,bir plan kuruyor.
+Dialogue: 0,0:01:47.19,0:01:48.49,Alt,,0,0,0,,Okuldan bıkmışlar.
+Dialogue: 0,0:01:48.51,0:01:49.73,Alt,,0,0,0,,Kaçacaklar.
+Dialogue: 0,0:01:49.75,0:01:51.62,Alt,,0,0,0,,Fiji'ye, belki Yeni Zelanda'ya.
+Dialogue: 0,0:01:52.51,0:01:56.25,Alt,,0,0,0,,Orada iş bulacaklar, yeni bir hayat kuracaklar.
+Dialogue: 0,0:01:56.27,0:01:57.72,Alt,,0,0,0,,Tek bir eksikleri var:
+Dialogue: 0,0:01:57.74,0:01:58.61,Alt,,0,0,0,,Tekne.
+Dialogue: 0,0:01:58.74,0:02:00.07,Alt,,0,0,0,,Onu da çözüyorlar.
+Dialogue: 0,0:02:00.09,0:02:03.14,Alt,,0,0,0,,Limanda bir balıkçının teknesini çalıyorlar.
+Dialogue: 0,0:02:10.17,0:02:11.43,Alt,,0,0,0,,Bin dokuz yüz altmış beş yazı,
+Dialogue: 0,0:02:11.45,0:02:13.80,Alt,,0,0,0,,bir gece yola çıkıyorlar.
+Dialogue: 0,0:02:14.04,0:02:15.27,Alt,,0,0,0,,Yanlarına birkaç çuval muz,
+Dialogue: 0,0:02:15.46,0:02:17.08,Alt,,0,0,0,,birkaç hindistan cevizi,
+Dialogue: 0,0:02:17.10,0:02:20.05,Alt,,0,0,0,,bir de küçük bir gaz ocağı alıyorlar.
+Dialogue: 0,0:02:26.92,0:02:28.73,Alt,,0,0,0,,İlk gece kıyıdan biraz açılıyorlar,
+Dialogue: 0,0:02:28.75,0:02:30.56,Alt,,0,0,0,,ve uyuyorlar.
+Dialogue: 0,0:02:30.58,0:02:31.44,Alt,,0,0,0,,Uyandıklarında,
+Dialogue: 0,0:02:31.46,0:02:33.59,Alt,,0,0,0,,bir fırtınanın ortasındalar.
+Dialogue: 0,0:02:34.24,0:02:35.97,Alt,,0,0,0,,Yelken parçalanıyor.
+Dialogue: 0,0:02:36.10,0:02:37.42,Alt,,0,0,0,,Dümen kırılıyor.
+Dialogue: 0,0:02:37.44,0:02:38.48,Alt,,0,0,0,,Mano yıllar sonra,
+Dialogue: 0,0:02:38.50,0:02:41.28,Alt,,0,0,0,,o günleri tek cümleyle anlatacaktı:
+Dialogue: 0,0:02:41.30,0:02:43.85,Alt,,0,0,0,,Sekiz gün sürüklendik.
+Dialogue: 0,0:02:43.90,0:02:44.61,Alt,,0,0,0,,Yiyecek bitiyor.
+Dialogue: 0,0:02:44.63,0:02:45.59,Alt,,0,0,0,,Yağmur suyunu,
+Dialogue: 0,0:02:45.61,0:02:48.69,Alt,,0,0,0,,hindistan cevizi kabuklarında topluyorlar.
+Dialogue: 0,0:02:48.71,0:02:49.74,Alt,,0,0,0,,Ve sekizinci gün,
+Dialogue: 0,0:02:49.76,0:02:51.64,Alt,,0,0,0,,ufukta bir şey görüyorlar.
+Dialogue: 0,0:02:51.66,0:02:53.09,Alt,,0,0,0,,Bir ada.
+Dialogue: 0,0:02:54.44,0:02:56.00,Alt,,0,0,0,,Adanın adı Ata.
+Dialogue: 0,0:02:56.02,0:02:58.16,Alt,,0,0,0,,Kayalık, dik yamaçlı,
+Dialogue: 0,0:02:58.18,0:03:01.10,Alt,,0,0,0,,çevresinde tek bir liman bile olmayan bir ada.
+Dialogue: 0,0:03:01.12,0:03:03.67,Alt,,0,0,0,,Tekne kayalara çarpıp parçalanıyor.
+Dialogue: 0,0:03:03.69,0:03:05.85,Alt,,0,0,0,,Çocuklar yüzerek kıyıya çıkıyor.
+Dialogue: 0,0:03:05.87,0:03:06.76,Alt,,0,0,0,,Ada boş.
+Dialogue: 0,0:03:06.78,0:03:09.03,Alt,,0,0,0,,Ama hep boş değildi.
+Dialogue: 0,0:03:09.05,0:03:10.04,Alt,,0,0,0,,Burada bir zamanlar,
+Dialogue: 0,0:03:10.06,0:03:12.77,Alt,,0,0,0,,üç yüz elli kadar insan yaşıyordu.
+Dialogue: 0,0:03:12.91,0:03:13.81,Alt,,0,0,0,,Bin sekiz yüz altmış üçte,
+Dialogue: 0,0:03:13.83,0:03:15.69,Alt,,0,0,0,,adaya bir gemi geldi.
+Dialogue: 0,0:03:15.71,0:03:19.47,Alt,,0,0,0,,Kaptanı, adalıları gemide bir şölene davet etti.
+Dialogue: 0,0:03:19.67,0:03:20.80,Alt,,0,0,0,,Şölen başlayınca,
+Dialogue: 0,0:03:20.82,0:03:22.48,Alt,,0,0,0,,kapakları kapattı.
+Dialogue: 0,0:03:22.50,0:03:24.28,Alt,,0,0,0,,Yüz kırktan fazla insanı,
+Dialogue: 0,0:03:24.30,0:03:27.84,Alt,,0,0,0,,Peru'da köle olarak satmak için götürdü.
+Dialogue: 0,0:03:27.92,0:03:29.39,Alt,,0,0,0,,Yani bu çocukların sığındığı ada,
+Dialogue: 0,0:03:29.66,0:03:32.14,Alt,,0,0,0,,insanın insana neler yapabileceğinin,
+Dialogue: 0,0:03:32.16,0:03:34.51,Alt,,0,0,0,,canlı bir hatırasıydı.
+Dialogue: 0,0:03:34.55,0:03:36.30,Alt,,0,0,0,,Yüz yıl sonra o boş adaya,
+Dialogue: 0,0:03:36.32,0:03:38.40,Alt,,0,0,0,,altı çocuk çıktı.
+Dialogue: 0,0:03:38.42,0:03:39.99,Alt,,0,0,0,,Romana göre,
+Dialogue: 0,0:03:40.01,0:03:41.23,Alt,,0,0,0,,bundan sonrası belli.
+Dialogue: 0,0:03:41.25,0:03:43.20,Alt,,0,0,0,,Bir lider seçecekler.
+Dialogue: 0,0:03:43.22,0:03:45.04,Alt,,0,0,0,,İkiye bölünecekler.
+Dialogue: 0,0:03:45.06,0:03:46.21,Alt,,0,0,0,,Ve eninde sonunda,
+Dialogue: 0,0:03:46.23,0:03:49.04,Alt,,0,0,0,,birbirlerini avlayacaklar.
+Dialogue: 0,0:03:53.71,0:03:55.39,Alt,,0,0,0,,Bakalım öyle mi olacak.
+Dialogue: 0,0:03:55.41,0:03:56.88,Alt,,0,0,0,,İlk günler zor geçiyor.
+Dialogue: 0,0:03:56.90,0:03:57.81,Alt,,0,0,0,,Ateş yok.
+Dialogue: 0,0:03:57.83,0:03:59.08,Alt,,0,0,0,,Tatlı su yok.
+Dialogue: 0,0:03:59.10,0:04:02.59,Alt,,0,0,0,,Anlatılanlara göre deniz kuşlarını çiğ yiyorlar,
+Dialogue: 0,0:04:02.61,0:04:06.06,Alt,,0,0,0,,susuzluktan kuşların kanını içiyorlar.
+Dialogue: 0,0:04:06.08,0:04:07.17,Alt,,0,0,0,,Sonra yamaçlarda,
+Dialogue: 0,0:04:07.19,0:04:09.51,Alt,,0,0,0,,eski köyün kalıntılarını buluyorlar.
+Dialogue: 0,0:04:09.53,0:04:11.04,Alt,,0,0,0,,Yabani muzlar.
+Dialogue: 0,0:04:11.06,0:04:12.08,Alt,,0,0,0,,Tavuklar.
+Dialogue: 0,0:04:12.10,0:04:14.64,Alt,,0,0,0,,Yüz yıl önce terk edilmiş bahçeler.
+Dialogue: 0,0:04:14.66,0:04:15.60,Alt,,0,0,0,,Ve bir gün Stephen,
+Dialogue: 0,0:04:15.62,0:04:18.84,Alt,,0,0,0,,iki tahta parçasını saatlerce birbirine sürterek,
+Dialogue: 0,0:04:18.86,0:04:21.21,Alt,,0,0,0,,ateş yakmayı başarıyor.
+Dialogue: 0,0:04:21.23,0:04:23.20,Alt,,0,0,0,,Şimdi dikkatinizi şuna çekeyim.
+Dialogue: 0,0:04:23.22,0:04:23.90,Alt,,0,0,0,,O ateş,
+Dialogue: 0,0:04:23.92,0:04:25.34,Alt,,0,0,0,,on beş ay boyunca,
+Dialogue: 0,0:04:25.36,0:04:27.23,Alt,,0,0,0,,bir kez bile sönmedi.
+Dialogue: 0,0:04:27.35,0:04:28.06,Alt,,0,0,0,,Neden?
+Dialogue: 0,0:04:28.07,0:04:30.39,Alt,,0,0,0,,Çünkü nöbet tuttular.
+Dialogue: 0,0:04:39.67,0:04:42.72,Alt,,0,0,0,,Her gün aynı şekilde başlıyor ve bitiyordu:
+Dialogue: 0,0:04:42.74,0:04:44.96,Alt,,0,0,0,,Şarkıyla ve duayla.
+Dialogue: 0,0:04:45.47,0:04:46.82,Alt,,0,0,0,,Kavga çıkmadı mı?
+Dialogue: 0,0:04:46.84,0:04:47.84,Alt,,0,0,0,,Çıktı tabii.
+Dialogue: 0,0:04:47.86,0:04:51.11,Alt,,0,0,0,,Altı genç, on beş ay, tek bir ada.
+Dialogue: 0,0:04:51.44,0:04:52.88,Alt,,0,0,0,,Ama bir kuralları vardı.
+Dialogue: 0,0:04:52.90,0:04:55.42,Alt,,0,0,0,,Kavga çıkınca iki taraf ayrılıyor,
+Dialogue: 0,0:04:55.44,0:04:56.74,Alt,,0,0,0,,adanın iki ucuna gidiyor,
+Dialogue: 0,0:04:56.76,0:05:00.23,Alt,,0,0,0,,sakinleşince geri dönüyordu.
+Dialogue: 0,0:05:10.49,0:05:11.80,Alt,,0,0,0,,Akşamları o gitarla,
+Dialogue: 0,0:05:11.82,0:05:14.91,Alt,,0,0,0,,okulda söyledikleri şarkıları söylediler.
+Dialogue: 0,0:05:14.93,0:05:16.37,Alt,,0,0,0,,Bir spor alanı kurdular.
+Dialogue: 0,0:05:16.39,0:05:18.14,Alt,,0,0,0,,Ağırlık kaldırıyorlar,
+Dialogue: 0,0:05:18.16,0:05:20.68,Alt,,0,0,0,,kendi badminton sahalarında oynuyorlar.
+Dialogue: 0,0:05:20.70,0:05:22.73,Alt,,0,0,0,,Bir ara adadan kaçmayı da denediler.
+Dialogue: 0,0:05:22.75,0:05:23.73,Alt,,0,0,0,,Bir sal yaptılar.
+Dialogue: 0,0:05:23.75,0:05:24.63,Alt,,0,0,0,,Ama sal,
+Dialogue: 0,0:05:24.65,0:05:28.24,Alt,,0,0,0,,kıyıdan bir buçuk kilometre kadar açılınca dağıldı.
+Dialogue: 0,0:05:28.26,0:05:30.25,Alt,,0,0,0,,Yüzerek geri döndüler.
+Dialogue: 0,0:05:30.27,0:05:32.34,Alt,,0,0,0,,Sonra bir gün bir kaza oluyor.
+Dialogue: 0,0:05:32.36,0:05:33.38,Alt,,0,0,0,,Ateşi yakan çocuk,
+Dialogue: 0,0:05:33.40,0:05:34.63,Alt,,0,0,0,,Stephen,
+Dialogue: 0,0:05:34.65,0:05:35.59,Alt,,0,0,0,,yamaçtan düşüyor,
+Dialogue: 0,0:05:35.61,0:05:37.16,Alt,,0,0,0,,ve bacağını kırıyor.
+Dialogue: 0,0:05:37.32,0:05:39.71,Alt,,0,0,0,,Issız bir adada kırık bir bacak ne demek,
+Dialogue: 0,0:05:39.73,0:05:41.46,Alt,,0,0,0,,düşünün.
+Dialogue: 0,0:05:41.48,0:05:44.03,Alt,,0,0,0,,Diğerleri bacağı dallarla sabitliyor.
+Dialogue: 0,0:05:44.23,0:05:45.05,Alt,,0,0,0,,Stephen iyileşene kadar,
+Dialogue: 0,0:05:45.07,0:05:47.44,Alt,,0,0,0,,onun işlerini de onlar yapıyor.
+Dialogue: 0,0:05:47.46,0:05:48.12,Alt,,0,0,0,,Ve bacak,
+Dialogue: 0,0:05:48.14,0:05:49.81,Alt,,0,0,0,,düzgün kaynıyor.
+Dialogue: 0,0:05:49.83,0:05:51.72,Alt,,0,0,0,,Çocuklar yıllar sonra anlattıklarında,
+Dialogue: 0,0:05:51.74,0:05:54.22,Alt,,0,0,0,,en zor şeyin açlık olmadığını söylediler.
+Dialogue: 0,0:05:54.24,0:05:55.93,Alt,,0,0,0,,En zor şey,
+Dialogue: 0,0:05:56.42,0:05:58.11,Alt,,0,0,0,,ailelerini özlemekti.
+Dialogue: 0,0:05:59.48,0:05:59.83,Alt,,0,0,0,,Eylül,
+Dialogue: 0,0:05:59.85,0:06:01.88,Alt,,0,0,0,,bin dokuz yüz altmış altı.
+Dialogue: 0,0:06:02.76,0:06:04.74,Alt,,0,0,0,,Avustralyalı bir denizci, Peter Warner,
+Dialogue: 0,0:06:04.76,0:06:07.91,Alt,,0,0,0,,teknesiyle Ata'nın yanından geçiyor.
+Dialogue: 0,0:06:07.93,0:06:09.56,Alt,,0,0,0,,Bir şey dikkatini çekiyor.
+Dialogue: 0,0:06:09.58,0:06:12.17,Alt,,0,0,0,,Yeşil yamaçlarda yanık lekeler.
+Dialogue: 0,0:06:12.78,0:06:13.32,Alt,,0,0,0,,Pasifik'in ortasında,
+Dialogue: 0,0:06:13.34,0:06:15.93,Alt,,0,0,0,,ıssız bir adada yangın izi olmaz.
+Dialogue: 0,0:06:15.95,0:06:17.53,Alt,,0,0,0,,Biri olmadıkça.
+Dialogue: 0,0:06:17.55,0:06:18.86,Alt,,0,0,0,,Dürbününü alıyor.
+Dialogue: 0,0:06:18.88,0:06:19.34,Alt,,0,0,0,,Kıyıda,
+Dialogue: 0,0:06:19.36,0:06:20.94,Alt,,0,0,0,,saçı omzuna inmiş,
+Dialogue: 0,0:06:20.96,0:06:22.75,Alt,,0,0,0,,çıplak bir çocuk görüyor.
+Dialogue: 0,0:06:22.97,0:06:24.87,Alt,,0,0,0,,Çocuk kendini denize atıyor,
+Dialogue: 0,0:06:24.89,0:06:26.45,Alt,,0,0,0,,tekneye doğru yüzüyor.
+Dialogue: 0,0:06:26.47,0:06:29.06,Alt,,0,0,0,,Arkasından beş kişi daha.
+Dialogue: 0,0:06:29.25,0:06:30.71,Alt,,0,0,0,,Warner'ın ilk düşüncesi şu oluyor:
+Dialogue: 0,0:06:30.73,0:06:31.60,Alt,,0,0,0,,Korsanlar.
+Dialogue: 0,0:06:31.62,0:06:33.59,Alt,,0,0,0,,Ya da kaçak mahkûmlar.
+Dialogue: 0,0:06:45.21,0:06:46.67,Alt,,0,0,0,,Warner inanmıyor.
+Dialogue: 0,0:06:46.69,0:06:48.41,Alt,,0,0,0,,Telsizle Tonga'yı arıyor,
+Dialogue: 0,0:06:48.43,0:06:49.80,Alt,,0,0,0,,isimleri veriyor.
+Dialogue: 0,0:06:49.97,0:06:52.05,Alt,,0,0,0,,Telsizdeki adamın sesi değişiyor.
+Dialogue: 0,0:06:52.07,0:06:54.01,Alt,,0,0,0,,Bu çocuklar ölü sanılıyormuş.
+Dialogue: 0,0:06:54.03,0:06:54.61,Alt,,0,0,0,,Aileleri,
+Dialogue: 0,0:06:54.63,0:06:57.58,Alt,,0,0,0,,onlar için cenaze bile kaldırmış.
+Dialogue: 0,0:06:58.26,0:06:59.48,Alt,,0,0,0,,Altı çocuk eve dönüyor.
+Dialogue: 0,0:06:59.50,0:07:02.04,Alt,,0,0,0,,Ve döndüklerinde ilk karşılaştıkları şey,
+Dialogue: 0,0:07:02.06,0:07:03.67,Alt,,0,0,0,,polis oluyor.
+Dialogue: 0,0:07:03.76,0:07:05.08,Alt,,0,0,0,,Çaldıkları tekne yüzünden,
+Dialogue: 0,0:07:05.10,0:07:06.67,Alt,,0,0,0,,tutuklanıyorlar.
+Dialogue: 0,0:07:06.84,0:07:08.99,Alt,,0,0,0,,Warner balıkçının parasını ödüyor,
+Dialogue: 0,0:07:09.01,0:07:10.44,Alt,,0,0,0,,çocukları kurtarıyor.
+Dialogue: 0,0:07:10.45,0:07:11.98,Alt,,0,0,0,,Sonra da bir şey yapıyor:
+Dialogue: 0,0:07:12.00,0:07:12.72,Alt,,0,0,0,,Altısını,
+Dialogue: 0,0:07:12.74,0:07:15.71,Alt,,0,0,0,,kendi teknesine tayfa olarak alıyor.
+Dialogue: 0,0:07:16.68,0:07:18.31,Alt,,0,0,0,,Romanı hatırlayın.
+Dialogue: 0,0:07:18.33,0:07:19.53,Alt,,0,0,0,,Uçağı düşen İngiliz çocuklar,
+Dialogue: 0,0:07:19.55,0:07:21.68,Alt,,0,0,0,,önce bir lider seçmişti.
+Dialogue: 0,0:07:21.70,0:07:23.40,Alt,,0,0,0,,Sonra ikiye bölündüler,
+Dialogue: 0,0:07:23.42,0:07:24.87,Alt,,0,0,0,,yüzlerini boyadılar,
+Dialogue: 0,0:07:25.40,0:07:26.24,Alt,,0,0,0,,birbirlerini avladılar.
+Dialogue: 0,0:07:26.26,0:07:27.44,Alt,,0,0,0,,Ve kitabın sonunda,
+Dialogue: 0,0:07:27.46,0:07:29.64,Alt,,0,0,0,,iki çocuk ölmüştü.
+Dialogue: 0,0:07:29.66,0:07:30.56,Alt,,0,0,0,,Gerçekte ise:
+Dialogue: 0,0:07:30.58,0:07:32.11,Alt,,0,0,0,,Tongalı çocuklar.
+Dialogue: 0,0:07:32.12,0:07:33.46,Alt,,0,0,0,,On beş ay.
+Dialogue: 0,0:07:33.79,0:07:34.82,Alt,,0,0,0,,Kırık bir bacak.
+Dialogue: 0,0:07:34.84,0:07:36.90,Alt,,0,0,0,,O da iyileşmiş.
+Dialogue: 0,0:08:07.73,0:08:10.38,Alt,,0,0,0,,Hikâye birkaç gün içinde dünyayı dolaştı.
+Dialogue: 0,0:08:10.40,0:08:12.42,Alt,,0,0,0,,Hollywood film haklarını satın aldı.
+Dialogue: 0,0:08:12.44,0:08:14.05,Alt,,0,0,0,,Mano ve Sione,
+Dialogue: 0,0:08:14.07,0:08:15.72,Alt,,0,0,0,,artık yetmişli yaşlarında,
+Dialogue: 0,0:08:15.74,0:08:20.40,Alt,,0,0,0,,kameraların karşısına geçip o on beş ayı anlattı.
+Dialogue: 0,0:08:21.78,0:08:23.71,Alt,,0,0,0,,Golding bu romanı yazmadan önce,
+Dialogue: 0,0:08:23.73,0:08:25.91,Alt,,0,0,0,,başından bir olay geçmişti.
+Dialogue: 0,0:08:25.93,0:08:27.58,Alt,,0,0,0,,Bin dokuz yüz elliler.
+Dialogue: 0,0:08:27.68,0:08:30.03,Alt,,0,0,0,,Golding henüz ünlü bir yazar değil.
+Dialogue: 0,0:08:30.13,0:08:32.39,Alt,,0,0,0,,İngiltere'de, Salisbury'de,
+Dialogue: 0,0:08:32.41,0:08:34.61,Alt,,0,0,0,,bir erkek okulunda öğretmen.
+Dialogue: 0,0:08:34.63,0:08:37.17,Alt,,0,0,0,,Bir gün öğrencilerini geziye götürüyor.
+Dialogue: 0,0:08:37.19,0:08:38.23,Alt,,0,0,0,,Şehrin yakınında,
+Dialogue: 0,0:08:38.25,0:08:41.38,Alt,,0,0,0,,Demir Çağı'ndan kalma eski bir tepe kalesine.
+Dialogue: 0,0:08:48.51,0:08:50.16,Alt,,0,0,0,,Anlatılanlara göre çocuklar,
+Dialogue: 0,0:08:50.18,0:08:52.37,Alt,,0,0,0,,şaşırtıcı bir hızla,
+Dialogue: 0,0:08:52.84,0:08:54.95,Alt,,0,0,0,,birbirine düşman iki kabileye dönüştü.
+Dialogue: 0,0:08:55.03,0:08:57.36,Alt,,0,0,0,,Golding gördüklerinden çok etkilendi.
+Dialogue: 0,0:08:57.38,0:08:58.41,Alt,,0,0,0,,Ve birkaç yıl sonra,
+Dialogue: 0,0:08:58.43,0:09:00.50,Alt,,0,0,0,,romanını yazdı.
+Dialogue: 0,0:09:08.53,0:09:10.98,Alt,,0,0,0,,Ata'da ise çocukları gruplara ayıran bir yetişkin yoktu.
+Dialogue: 0,0:09:11.00,0:09:12.09,Alt,,0,0,0,,Hatırlarsanız,
+Dialogue: 0,0:09:12.11,0:09:14.86,Alt,,0,0,0,,işi ikişerli ekiplerle yaptılar.
+Dialogue: 0,0:09:14.88,0:09:15.91,Alt,,0,0,0,,Kavga çıkınca da,
+Dialogue: 0,0:09:15.93,0:09:19.97,Alt,,0,0,0,,sakinleşene kadar adanın iki ucunda ayrı durdular.
+Dialogue: 0,0:09:19.99,0:09:22.40,Alt,,0,0,0,,Hikâye dünyaya yayılınca,
+Dialogue: 0,0:09:22.42,0:09:25.41,Alt,,0,0,0,,Tongalılar tam olarak bunu hatırlattı:
+Dialogue: 0,0:09:25.43,0:09:27.62,Alt,,0,0,0,,O çocuklar adaya boş gelmedi.
+Dialogue: 0,0:09:27.88,0:09:30.12,Alt,,0,0,0,,Güne şarkıyla başlayıp duayla bitirmeyi,
+Dialogue: 0,0:09:30.14,0:09:31.41,Alt,,0,0,0,,işi birlikte yapmayı,
+Dialogue: 0,0:09:31.43,0:09:33.40,Alt,,0,0,0,,kavgada ara vermeyi,
+Dialogue: 0,0:09:33.42,0:09:34.51,Alt,,0,0,0,,evde,
+Dialogue: 0,0:09:34.53,0:09:35.39,Alt,,0,0,0,,köyde,
+Dialogue: 0,0:09:35.41,0:09:36.88,Alt,,0,0,0,,kilisede öğrenmişlerdi.
+Dialogue: 0,0:09:36.90,0:09:39.23,Alt,,0,0,0,,Adaya da bunu getirdiler.
+Dialogue: 0,0:09:39.48,0:09:40.50,Alt,,0,0,0,,Golding'in öğrencileri ise,
+Dialogue: 0,0:09:40.52,0:09:42.26,Alt,,0,0,0,,o gün öğretmenlerinden,
+Dialogue: 0,0:09:42.28,0:09:45.29,Alt,,0,0,0,,birbirine rakip olmayı öğrendi.
+Dialogue: 0,0:09:55.33,0:09:56.22,Alt,,0,0,0,,Bu yıl dizide yine,
+Dialogue: 0,0:09:56.24,0:09:59.31,Alt,,0,0,0,,o çocukların birbirini avlamasını izleyeceğiz.
+Dialogue: 0,0:09:59.33,0:10:01.20,Alt,,0,0,0,,Ama gerçek hayatta bir kez,
+Dialogue: 0,0:10:01.22,0:10:04.15,Alt,,0,0,0,,gerçekten altı çocuk bir adaya düştü.
+Dialogue: 0,0:10:04.17,0:10:06.26,Alt,,0,0,0,,Ve o ilk gün yaktıkları ateşi,
+Dialogue: 0,0:10:06.28,0:10:07.77,Alt,,0,0,0,,on beş ay boyunca,
+Dialogue: 0,0:10:07.79,0:10:10.82,Alt,,0,0,0,,bir kez bile söndürmediler.

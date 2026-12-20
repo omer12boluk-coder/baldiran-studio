@@ -285,6 +285,29 @@ for i in Z: Z[i] = [round(Z[i][0] / SPEED, 3), round(Z[i][1] / SPEED, 3)]
 Z['END'] = round(T + 1.5, 3)
 v = np.concatenate(voice)
 rms = np.sqrt(np.mean(v[np.abs(v) > 0.02] ** 2)) + 1e-9; v = np.clip(v * (0.13 / rms), -1, 1)
+# ---- burun çekme / nefes temizliği (Ömer, 20 Ara: "3.38'de burun çekiyorum") ----
+# sessizlikle çevrili, perdesiz (gürültü gibi: yüksek düzlük + yüksek sıfır geçişi) kısa sesler sessizleştirilir.
+def desniff(v):
+    fr = int(0.025 * SR); n = len(v) // fr; X = v[:n * fr].reshape(n, fr)
+    r = np.sqrt(np.mean(X ** 2, 1)); zc = np.mean(np.abs(np.diff(np.sign(X), axis=1)), 1) / 2
+    S = np.abs(np.fft.rfft(X * np.hanning(fr), axis=1)) + 1e-9; fl = np.exp(np.mean(np.log(S), 1)) / np.mean(S, 1)
+    q = r < 0.012; noisy = (fl > 0.25) & (zc > 0.10) & ~q
+    hits = []; i = 0
+    while i < n:
+        if noisy[i]:
+            j = i
+            while j < n and not q[j] and (noisy[j] or r[j] < 0.03): j += 1      # gürültülü (veya çok kısık) blok
+            pre = q[max(0, i - 6):i].all() if i >= 6 else True; post = q[j:j + 6].all() if j + 6 <= n else True
+            if pre and post and (j - i) <= 40:
+                g = np.zeros((j - i + 2) * fr, np.float32); k = min(fr, len(g) // 2)
+                g[:k] = np.linspace(1, 0, k); g[-k:] = np.linspace(0, 1, k)
+                a0 = max(0, (i - 1) * fr); seg = v[a0:a0 + len(g)]; v[a0:a0 + len(seg)] = seg * g[:len(seg)]
+                hits.append(round(i * fr / SR, 2))
+            i = j + 1
+        else: i += 1
+    return v, hits
+v, _hits = desniff(v)
+print('temizlenen nefes/burun sesi:', len(_hits), _hits)
 v48 = v.astype(np.float32)   # hızlandırma YOK (Ömer: "sesim robot gibi") — ses kayıttaki gibi
 w = wave.open(os.path.join(B, 'voice.wav'), 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(OSR)
 w.writeframes(np.repeat((v48 * 32767).astype(np.int16)[:, None], 2, 1).tobytes()); w.close()

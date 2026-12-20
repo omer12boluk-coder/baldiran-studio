@@ -8,3 +8,12 @@
 
 ## Doğrulanacaklar (*)
 Yaşlar (kaynaklar çelişiyor: 13-16 / 13-19) · 8 gün sürüklenme · kuş kanı içme · şarkı ve dua · kavgada adanın iki ucuna gitme · kırık bacağın düzgün kaynaması · cenaze kaldırılması · tutuklama ve Warner'ın ödemesi · Golding'in öğretmenliği (Bishop Wordsworth's School) · Netflix dizisinin "ilk dizi" olması.
+
+## 20 Ara ek tarama (çocuklar)
+- Stephen ateşi iki sopayla yaktı; bacağını kırdı (Wikipedia "Tongan castaways"; allthatsinteresting).
+- Kolo grubun müzisyeni; gitar: deniz tahtası + yarım hindistan cevizi kabuğu + 6 çelik tel; okul şarkıları (mymodernmet; docastaway / Cerezo 2020 belgeseli).
+- Mano: "Sekiz gün sürüklendik" (Bregman'a). Mano ve Sione 60 Minutes'ta (CBS, Nisan 2021): https://www.cbsnews.com/news/shipwreck-deserted-island-south-pacific-survivors-60-minutes-2021-04-04/
+- Sal denemesi kıyıdan ~1 mil açılınca dağıldı (Wikipedia).
+- Kavga: "Birinin hoşuna gitmeyen bir şey olursa konuşurduk, özür dilerdik, dua ederdik, her şey düzelirdi" (kim söylediği tek kaynakta; "çocuklardan biri" diye okunuyor).
+- Kuş kanı içme: Wikipedia ve mymodernmet (Bregman'a dayanarak).
+- David, Luke, Sione hakkında adada ne yaptıklarına dair ayrı bilgi bulunamadı: kişilik uydurulmaz.

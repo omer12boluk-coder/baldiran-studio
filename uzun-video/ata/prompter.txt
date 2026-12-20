@@ -1,4 +1,4 @@
-GERÇEK SİNEKLERİN TANRISI / PROMPTER (v5, 20 Aralık: daha net)
+GERÇEK SİNEKLERİN TANRISI / PROMPTER (v6, 20 Aralık: çocuklar tanıtıldı)
 Arkadaşına anlatır gibi, yavaş oku. Biraz da dalga geçerek; bu bir macera hikâyesi.
 Her satır sonunda kısa dur. Boş satırda biraz daha uzun dur.
 Takılırsan 1 saniye sus, o cümlenin başından yeniden oku.
@@ -101,6 +101,20 @@ Luke.
 Ve Mano.
 Hepsi daha lise çağında.
 
+Altısını da aynı ayrıntıyla bilmiyoruz.
+Ama üçünü bu hikâyede sık duyacaksınız.
+
+Stephen.
+Grubun becerikli olanı.
+Ateşi o yakacak.
+Ama başına en kötüsü de o gelecek.
+
+Kolo.
+Grubun müzisyeni.
+
+Ve Mano.
+Yıllar sonra bu hikâyeyi dünyaya anlatan kişi.
+
 Bin dokuz yüz altmış beş yazı,
 bir gece yola çıkıyorlar.
 
@@ -123,8 +137,9 @@ bir fırtınanın ortasındalar.
 
 Yelken parçalanıyor.
 Dümen kırılıyor.
-Sekiz gün boyunca,
-okyanusta sürükleniyorlar.
+Mano yıllar sonra,
+o günleri tek cümleyle anlatacaktı:
+Sekiz gün sürüklendik.
 
 Yiyecek bitiyor.
 Yağmur suyunu,
@@ -188,9 +203,9 @@ Yabani muzlar.
 Tavuklar.
 Yüz yıl önce terk edilmiş bahçeler.
 
-Ve bir gün,
+Ve bir gün Stephen,
 iki tahta parçasını saatlerce birbirine sürterek,
-ateş yakmayı başarıyorlar.
+ateş yakmayı başarıyor.
 
 Şimdi dikkatinizi şuna çekeyim.
 O ateş,
@@ -214,21 +229,36 @@ Kavga çıkmadı mı?
 Çıktı tabii.
 Altı genç, on beş ay, tek bir ada.
 
-Ama bir kuralları vardı.
-Kavga çıkınca iki taraf ayrılıyor,
-adanın iki ucuna gidiyor,
-sakinleşince geri dönüyordu.
+Peki kavgaları nasıl çözdüler?
+Çocuklardan biri yıllar sonra şöyle anlattı:
+Birinin hoşuna gitmeyen bir şey olursa,
+konuşurduk.
+Özür dilerdik.
+Dua ederdik.
+Ve her şey düzelirdi.
 
-Kolo,
-tekne enkazından kalan altı tel ve bir parça tahtayla,
+Grubun müzisyeni Kolo,
+denizin getirdiği bir tahta parçası,
+yarım bir hindistan cevizi kabuğu,
+ve tekne enkazından kalan altı çelik telle,
 bir gitar yaptı.
+Akşamları o gitarla,
+okulda söyledikleri şarkıları söylediler.
 
 Bir spor alanı kurdular.
 Ağırlık kaldırıyorlar,
 kendi badminton sahalarında oynuyorlar.
 
+Bir ara adadan kaçmayı da denediler.
+Bir sal yaptılar.
+Ama sal,
+kıyıdan bir buçuk kilometre kadar açılınca dağıldı.
+Yüzerek geri döndüler.
+
 Sonra bir gün bir kaza oluyor.
-Stephen yamaçtan düşüyor,
+Ateşi yakan çocuk,
+Stephen,
+yamaçtan düşüyor,
 ve bacağını kırıyor.
 
 Issız bir adada kırık bir bacak ne demek,
@@ -275,7 +305,7 @@ Korsanlar.
 Ya da kaçak mahkûmlar.
 
 Ama ilk çocuk tekneye ulaşınca,
-hani şu bacağı kırılan çocuk,
+hani ateşi yakan, bacağı kırılan Stephen,
 İngilizce bağırıyor:
 Adım Stephen.
 Altı kişiyiz.
@@ -344,6 +374,9 @@ Golding yanılıyordu.
 
 Hikâye birkaç gün içinde dünyayı dolaştı.
 Hollywood film haklarını satın aldı.
+Mano ve Sione,
+artık yetmişli yaşlarında,
+kameraların karşısına geçip o on beş ayı anlattı.
 [SUS 3 sn] Kayıt 3 bitti.
 
 === KAYIT 4 · Golding'in tepesi ve kapanış ===
@@ -389,14 +422,14 @@ Ata'da ise çocukları gruplara ayıran bir yetişkin yoktu.
 Hatırlarsanız,
 işi ikişerli ekiplerle yaptılar.
 Kavga çıkınca da,
-sakinleşene kadar adanın iki ucunda ayrı durdular.
+konuşup özür dilediler.
 
 Hikâye dünyaya yayılınca,
 Tongalılar tam olarak bunu hatırlattı:
 O çocuklar adaya boş gelmedi.
 Güne şarkıyla başlayıp duayla bitirmeyi,
 işi ikili yapmayı,
-kavgada ara vermeyi,
+kavgada özür dilemeyi,
 evde,
 köyde,
 kilisede öğrenmişlerdi.

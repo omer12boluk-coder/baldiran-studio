@@ -36,6 +36,7 @@ g = g * (1 - 0.85 * np.interp(t, [_a5 - 0.8, _a5, _b5, _b5 + 0.8], [0, 1, 1, 0])
 O8 = (N2 + N3 + N4 + N5 + N6 + N7) / SR; _a8 = O8 + k8.L('KLIP') - 0.2; _b8 = O8 + k8.E('KLIP') + 0.2   # Milgram klibi çalarken müzik kısılır
 g = g * (1 - 0.85 * np.interp(t, [_a8 - 0.6, _a8, _b8, _b8 + 0.6], [0, 1, 1, 0]))
 m = mu * g * duck
+MG = g * duck   # 20 Ara: yeniden sıralama için müzik zarfı ayrı saklanır
 if False:   # Gymnopédie devamı denendi, Ömer beğenmedi
     gy = load(os.path.join(B, 'gymnopedie1.mp3')); gy /= np.sqrt(np.mean(gy[:SR * 60] ** 2)) + 1e-9
     nk = int((KP + 0.4) * SR); gy = fit(gy[int(110.67 * SR):], nk); tk = np.arange(nk) / SR   # kotuluk-acilis-kayit1 sonundan devam
@@ -92,6 +93,7 @@ for n, at, gn in [('paper', S8['ilan'] + 0.3, .12), ('whoosh', S8['panel'] + 0.2
     sfx(n, O8 + at, gn)
 c8 = load(k8.KLIP, af=KL); i = int((O8 + k8.L('KLIP')) * SR); m[i:i + len(c8)] += c8[:N - i] * 0.9   # Milgram filminin kendi sesi
 y = np.clip(m + vo, -1, 1)
+np.savez(os.path.join(B, 'parts', 'katman.npz'), fg=(m - mu * MG + vo).astype(np.float32), mg=MG.astype(np.float32), n=np.array([N2, N3, N4, N5, N6, N7, N8]))   # müziksiz ön plan + müzik zarfı
 for name, part in [('k2_mix.wav', y[:N2]), ('k3_mix.wav', y[N2:N2 + N3]), ('k4_mix.wav', y[N2 + N3:N2 + N3 + N4]), ('k5_mix.wav', y[N2 + N3 + N4:N2 + N3 + N4 + N5]), ('k6_mix.wav', y[N2 + N3 + N4 + N5:N2 + N3 + N4 + N5 + N6]), ('k7_mix.wav', y[N2 + N3 + N4 + N5 + N6:N2 + N3 + N4 + N5 + N6 + N7]), ('k8_mix.wav', y[N2 + N3 + N4 + N5 + N6 + N7:])]:
     w = wave.open(os.path.join(B, name), 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes(np.repeat((part * 32767).astype(np.int16), 2).tobytes()); w.close()

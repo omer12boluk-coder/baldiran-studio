@@ -8,10 +8,10 @@ William Golding'in Sineklerin Tanrısı romanına göre, yetişkinlerin olmadı�
 
 Bölümler
 00:00 Sineklerin Tanrısı
-01:42 Tonga'dan kaçış
-03:28 'Ata adası
-07:10 Kurtuluş
-10:02 Golding'in tepesi
+01:19 Tonga'dan kaçış
+02:37 'Ata adası
+05:21 Kurtuluş
+07:26 Golding'in tepesi
 
 Kaynaklar
 - Rutger Bregman, "The real Lord of the Flies: what happened when six boys were shipwrecked for 15 months", The Guardian, 9 Mayıs 2020
@@ -29,4 +29,3 @@ Görseller: Lord of the Flies (1963, Peter Brook) film sahneleri; Wikimedia Comm
 # Etiketler
 sineklerin tanrısı, lord of the flies, gerçek sineklerin tanrısı, tongan castaways, ata adası, william golding, rutger bregman, insan doğası, insan iyi mi kötü mü, felsefe, tarih, baldıran
 
-Not: Bölüm zamanları tahmini; kayıttan sonra gerçek zamanlarla güncellenecek.

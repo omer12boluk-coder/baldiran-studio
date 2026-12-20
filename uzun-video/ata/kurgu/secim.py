@@ -169,11 +169,17 @@ def snap_end(k, e0):
 os.environ['HF_HUB_OFFLINE'] = '1'
 from faster_whisper import WhisperModel
 WM = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=4)
+VC_P = os.path.join(K, 'dogrulama_cache.json')
+VC = json.load(open(VC_P)) if os.path.exists(VC_P) else {}
 def verify(k, s, e, tw):
+    key = f'{k}:{s:.2f}:{e:.2f}'
+    if key not in VC: VC[key] = _verify(k, s, e); json.dump(VC, open(VC_P, 'w'))
+    return fuzz.ratio(VC[key], ' '.join(tw)), VC[key]
+def _verify(k, s, e):
     x = F[k]['a'][int(s * SR):int(e * SR)][::3].astype(np.float32)    # 16 kHz
     segs, _ = WM.transcribe(x, language='tr', beam_size=3, condition_on_previous_text=False)
     hw = [w for sg in segs for t in sg.text.split() for _, _, w in expand(0, 0, t) if w]
-    return fuzz.ratio(' '.join(hw), ' '.join(tw)), ' '.join(hw)
+    return ' '.join(hw)
 
 # ---- 1. geçiş: her paragraf için okunuş + kesim ----
 plan = []; log = []
@@ -200,15 +206,32 @@ for bi, b in enumerate(blocks):
     log.append(f'{b[0]["id"]}-{b[-1]["id"]}  {best[4]} @{best[7]:7.1f}-{best[8]:.1f}s  doğrulama {best[0]:5.1f}  '
                f'(adaylar: {", ".join(f"{t[4]}@{t[3]:.0f}={t[0]:.0f}" for t in tried)})  duyulan: {best[9]}')
 
-# ---- 2. geçiş: aynı okunuşta art arda gelen paragraflar doğal aralarıyla birleşir ----
+# ---- 2. geçiş (20 Ara, Ömer: "tempo çok yavaş, sesli kitap gibi") ----
+# Duraklar kısa: paragraf arası ~0.2-0.45 sn, cümle içindeki 0.35 sn'den uzun duraklar 0.28 sn'ye iner,
+# en sonda ses %7 hızlanır (perde değişmeden, rubberband). Satır zamanları aynı haritadan geçer.
+SPEED = 1.07
+MAXP = 0.28
+def squeeze(k, s, e):
+    """[s,e] kaydı: uzun iç durakları kısaltır -> (ses, [(kayıt_zamanı, çıktı_zamanı)...])"""
+    a = F[k]['a']; runs = quiet_runs(k, s + 0.05, e - 0.05, mn=0.36); parts = []; mp = [(s, 0.0)]; cur = s; o = 0.0
+    for q0, q1 in runs:
+        keep = MAXP / 2
+        parts.append(a[int(cur * SR):int((q0 + keep) * SR)]); o += (q0 + keep) - cur; mp.append((q0 + keep, o))
+        cur = q1 - keep; mp.append((cur, o))
+    parts.append(a[int(cur * SR):int(e * SR)]); o += e - cur; mp.append((e, o))
+    seg = np.concatenate(parts).copy()
+    # birleşim yerlerinde tık olmasın
+    return seg, mp
+def tmap(mp, t): return float(np.interp(t, [m[0] for m in mp], [m[1] for m in mp]))
+
 voice = []; T = 0.0; Z = {}; lastk = ORDER[-1]
 for pi, p in enumerate(plan):
     b = p[1]
     if p[0] == 'klip':
         d = float(re.search(r'~(\d+)', b[0]['klip']).group(1))
-        voice.append(tone(lastk, 0.25)); T += 0.25
-        Z[b[0]['id']] = [round(T, 3), round(T + d - 0.1, 3)]
-        voice.append(tone(lastk, d + 0.2)); T += d + 0.2; continue
+        voice.append(tone(lastk, 0.2)); T += 0.2
+        Z[b[0]['id']] = [round(T, 3), round(T + (d - 0.1) * SPEED, 3)]     # hızlanınca gerçek klip süresine döner
+        voice.append(tone(lastk, (d + 0.2) * SPEED)); T += (d + 0.2) * SPEED; continue
     if p[0] == 'ovs':
         parts = []
         for k, a0, a1 in OVS[b[0]['id']]:
@@ -217,24 +240,32 @@ for pi, p in enumerate(plan):
         seg = np.concatenate(parts); lastk = ORDER[-3]
         Z[b[0]['id']] = [round(T, 3), round(T + 0.45, 3)]; Z[b[1]['id']] = [round(T + 0.47, 3), round(T + len(seg) / SR, 3)]
         voice.append(seg); T += len(seg) / SR
-        gap = 0.35 + min(b[-1]['sus'], 2.5) * 0.8; voice.append(tone(lastk, gap)); T += gap; continue
+        gap = 0.25 + min(b[-1]['sus'], 2.5) * 0.35; voice.append(tone(lastk, gap)); T += gap; continue
     vr, sc, fi, _, k, i0, i1, s, e, _ = p[2]; lastk = k
-    seg = F[k]['a'][int(s * SR):int(e * SR)].copy()
+    seg, mp = squeeze(k, s, e)
     fl = int(0.015 * SR); seg[:fl] *= np.linspace(0, 1, fl); seg[-fl:] *= np.linspace(1, 0, fl)
     lt = line_times(b, k, i0, i1)
-    for l in b: Z[l['id']] = [round(T + max(0, lt[l['id']][0] - s), 3), round(T + min(e, lt[l['id']][1]) - s, 3)]
+    for l in b: Z[l['id']] = [round(T + tmap(mp, max(s, lt[l['id']][0])), 3), round(T + tmap(mp, min(e, lt[l['id']][1])), 3)]
     voice.append(seg); T += len(seg) / SR
-    gap = 0.35 + (0.25 if pi + 1 < len(plan) and plan[pi + 1][1][0].get('pre', 0) > 0 else 0) + min(b[-1]['sus'], 2.5) * 0.8
-    if pi + 1 < len(plan) and plan[pi + 1][1][0]['k'] != b[0]['k']: gap += 0.6
+    gap = 0.2 + (0.15 if pi + 1 < len(plan) and plan[pi + 1][1][0].get('pre', 0) > 0 else 0) + min(b[-1]['sus'], 2.5) * 0.35
+    if pi + 1 < len(plan) and plan[pi + 1][1][0]['k'] != b[0]['k']: gap += 0.4
     nx = plan[pi + 1] if pi + 1 < len(plan) else None
     if nx and nx[0] == 'oku' and nx[2][4] == k and 0 < nx[2][7] - e < 1.6 and b[-1]['sus'] == 0:
-        gap = max(0.0, nx[2][7] - e)          # kayıttaki doğal duruş (aynı odanın sesi)
-        voice.append(F[k]['a'][int(e * SR):int(nx[2][7] * SR)].copy()); T += gap; continue
+        g = nx[2][7] - e                       # kayıttaki doğal duruş, en fazla 0.35 sn
+        if g <= 0.35: voice.append(F[k]['a'][int(e * SR):int(nx[2][7] * SR)].copy()); T += g
+        else:
+            h = int(0.175 * SR); voice.append(np.concatenate([F[k]['a'][int(e * SR):int(e * SR) + h], F[k]['a'][int(nx[2][7] * SR) - h:int(nx[2][7] * SR)]])); T += 0.35
+        continue
     voice.append(tone(k, gap)); T += gap
+# hızlandırma: zamanlar /SPEED
+T /= SPEED
+for i in Z: Z[i] = [round(Z[i][0] / SPEED, 3), round(Z[i][1] / SPEED, 3)]
 Z['END'] = round(T + 1.5, 3)
 v = np.concatenate(voice)
 rms = np.sqrt(np.mean(v[np.abs(v) > 0.02] ** 2)) + 1e-9; v = np.clip(v * (0.13 / rms), -1, 1)
-v48 = v.astype(np.float32)
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'rubberband=tempo={SPEED}:formant=preserved:pitchq=quality',
+                      '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-'], input=v.astype(np.float32).tobytes(), capture_output=True).stdout
+v48 = np.clip(np.frombuffer(raw, np.float32), -1, 1)
 w = wave.open(os.path.join(B, 'voice.wav'), 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(OSR)
 w.writeframes(np.repeat((v48 * 32767).astype(np.int16)[:, None], 2, 1).tobytes()); w.close()
 json.dump(Z, open(os.path.join(B, 'zaman.json'), 'w'), indent=0)

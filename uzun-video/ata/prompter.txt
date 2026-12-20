@@ -1,4 +1,4 @@
-GERÇEK SİNEKLERİN TANRISI / PROMPTER (v6, 20 Aralık: çocuklar tanıtıldı)
+GERÇEK SİNEKLERİN TANRISI / PROMPTER (v7, 20 Aralık)
 Arkadaşına anlatır gibi, yavaş oku. Biraz da dalga geçerek; bu bir macera hikâyesi.
 Her satır sonunda kısa dur. Boş satırda biraz daha uzun dur.
 Takılırsan 1 saniye sus, o cümlenin başından yeniden oku.
@@ -100,20 +100,6 @@ David.
 Luke.
 Ve Mano.
 Hepsi daha lise çağında.
-
-Altısını da aynı ayrıntıyla bilmiyoruz.
-Ama üçünü bu hikâyede sık duyacaksınız.
-
-Stephen.
-Grubun becerikli olanı.
-Ateşi o yakacak.
-Ama başına en kötüsü de o gelecek.
-
-Kolo.
-Grubun müzisyeni.
-
-Ve Mano.
-Yıllar sonra bu hikâyeyi dünyaya anlatan kişi.
 
 Bin dokuz yüz altmış beş yazı,
 bir gece yola çıkıyorlar.
@@ -229,13 +215,10 @@ Kavga çıkmadı mı?
 Çıktı tabii.
 Altı genç, on beş ay, tek bir ada.
 
-Peki kavgaları nasıl çözdüler?
-Çocuklardan biri yıllar sonra şöyle anlattı:
-Birinin hoşuna gitmeyen bir şey olursa,
-konuşurduk.
-Özür dilerdik.
-Dua ederdik.
-Ve her şey düzelirdi.
+Ama bir kuralları vardı.
+Kavga çıkınca iki taraf ayrılıyor,
+adanın iki ucuna gidiyor,
+sakinleşince geri dönüyordu.
 
 Grubun müzisyeni Kolo,
 denizin getirdiği bir tahta parçası,
@@ -422,14 +405,14 @@ Ata'da ise çocukları gruplara ayıran bir yetişkin yoktu.
 Hatırlarsanız,
 işi ikişerli ekiplerle yaptılar.
 Kavga çıkınca da,
-konuşup özür dilediler.
+sakinleşene kadar adanın iki ucunda ayrı durdular.
 
 Hikâye dünyaya yayılınca,
 Tongalılar tam olarak bunu hatırlattı:
 O çocuklar adaya boş gelmedi.
 Güne şarkıyla başlayıp duayla bitirmeyi,
 işi ikili yapmayı,
-kavgada özür dilemeyi,
+kavgada ara vermeyi,
 evde,
 köyde,
 kilisede öğrenmişlerdi.

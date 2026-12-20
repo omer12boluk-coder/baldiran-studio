@@ -207,13 +207,13 @@ for bi, b in enumerate(blocks):
                f'(adaylar: {", ".join(f"{t[4]}@{t[3]:.0f}={t[0]:.0f}" for t in tried)})  duyulan: {best[9]}')
 
 # ---- 2. geçiş (20 Ara, Ömer: "tempo çok yavaş, sesli kitap gibi") ----
-# Duraklar kısa: paragraf arası ~0.2-0.45 sn, cümle içindeki 0.35 sn'den uzun duraklar 0.28 sn'ye iner,
+# Duraklar kısaltıldı (ama hızlandırma yok): paragraf arası ~0.3-0.55 sn, cümle içindeki 0.45 sn+ duraklar 0.38 sn olur.
 # en sonda ses %7 hızlanır (perde değişmeden, rubberband). Satır zamanları aynı haritadan geçer.
-SPEED = 1.07
-MAXP = 0.28
+SPEED = 1.0
+MAXP = 0.38
 def squeeze(k, s, e):
     """[s,e] kaydı: uzun iç durakları kısaltır -> (ses, [(kayıt_zamanı, çıktı_zamanı)...])"""
-    a = F[k]['a']; runs = quiet_runs(k, s + 0.05, e - 0.05, mn=0.36); parts = []; mp = [(s, 0.0)]; cur = s; o = 0.0
+    a = F[k]['a']; runs = quiet_runs(k, s + 0.05, e - 0.05, mn=0.45); parts = []; mp = [(s, 0.0)]; cur = s; o = 0.0
     for q0, q1 in runs:
         keep = MAXP / 2
         parts.append(a[int(cur * SR):int((q0 + keep) * SR)]); o += (q0 + keep) - cur; mp.append((q0 + keep, o))
@@ -247,14 +247,14 @@ for pi, p in enumerate(plan):
     lt = line_times(b, k, i0, i1)
     for l in b: Z[l['id']] = [round(T + tmap(mp, max(s, lt[l['id']][0])), 3), round(T + tmap(mp, min(e, lt[l['id']][1])), 3)]
     voice.append(seg); T += len(seg) / SR
-    gap = 0.2 + (0.15 if pi + 1 < len(plan) and plan[pi + 1][1][0].get('pre', 0) > 0 else 0) + min(b[-1]['sus'], 2.5) * 0.35
+    gap = 0.3 + (0.2 if pi + 1 < len(plan) and plan[pi + 1][1][0].get('pre', 0) > 0 else 0) + min(b[-1]["sus"], 2.5) * 0.5
     if pi + 1 < len(plan) and plan[pi + 1][1][0]['k'] != b[0]['k']: gap += 0.4
     nx = plan[pi + 1] if pi + 1 < len(plan) else None
     if nx and nx[0] == 'oku' and nx[2][4] == k and 0 < nx[2][7] - e < 1.6 and b[-1]['sus'] == 0:
         g = nx[2][7] - e                       # kayıttaki doğal duruş, en fazla 0.35 sn
-        if g <= 0.35: voice.append(F[k]['a'][int(e * SR):int(nx[2][7] * SR)].copy()); T += g
+        if g <= 0.45: voice.append(F[k]['a'][int(e * SR):int(nx[2][7] * SR)].copy()); T += g
         else:
-            h = int(0.175 * SR); voice.append(np.concatenate([F[k]['a'][int(e * SR):int(e * SR) + h], F[k]['a'][int(nx[2][7] * SR) - h:int(nx[2][7] * SR)]])); T += 0.35
+            h = int(0.225 * SR); voice.append(np.concatenate([F[k]['a'][int(e * SR):int(e * SR) + h], F[k]['a'][int(nx[2][7] * SR) - h:int(nx[2][7] * SR)]])); T += 0.45
         continue
     voice.append(tone(k, gap)); T += gap
 # hızlandırma: zamanlar /SPEED
@@ -263,9 +263,7 @@ for i in Z: Z[i] = [round(Z[i][0] / SPEED, 3), round(Z[i][1] / SPEED, 3)]
 Z['END'] = round(T + 1.5, 3)
 v = np.concatenate(voice)
 rms = np.sqrt(np.mean(v[np.abs(v) > 0.02] ** 2)) + 1e-9; v = np.clip(v * (0.13 / rms), -1, 1)
-raw = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'rubberband=tempo={SPEED}:formant=preserved:pitchq=quality',
-                      '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-'], input=v.astype(np.float32).tobytes(), capture_output=True).stdout
-v48 = np.clip(np.frombuffer(raw, np.float32), -1, 1)
+v48 = v.astype(np.float32)   # hızlandırma YOK (Ömer: "sesim robot gibi") — ses kayıttaki gibi
 w = wave.open(os.path.join(B, 'voice.wav'), 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(OSR)
 w.writeframes(np.repeat((v48 * 32767).astype(np.int16)[:, None], 2, 1).tobytes()); w.close()
 json.dump(Z, open(os.path.join(B, 'zaman.json'), 'w'), indent=0)

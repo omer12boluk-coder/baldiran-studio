@@ -82,9 +82,10 @@ bed = fade(bed, 1.5, 3.0)
 
 # Ömer konuşurken efekt ve müzik iner (yan zincir, ~9 dB)
 if has_vo:
-    w_ = int(0.05 * SR); en = np.sqrt(np.convolve(VO[:, 0] ** 2, np.ones(w_) / w_, 'same'))
-    act = (en > 0.02).astype(np.float32); sm = int(0.35 * SR)
-    act = np.convolve(act, np.ones(sm) / sm, 'same'); act = np.clip(act * 1.5, 0, 1)
+    def mavg(x, w):
+        c = np.cumsum(np.concatenate([np.zeros(w // 2 + 1), x, np.zeros(w)])); return (c[w:w + len(x)] - c[:len(x)]) / w
+    en = np.sqrt(mavg(VO[:, 0].astype(np.float64) ** 2, int(0.05 * SR)))
+    act = mavg((en > 0.02).astype(np.float64), int(0.35 * SR)); act = np.clip(act * 1.5, 0, 1).astype(np.float32)
     duck = (1 - 0.65 * act)[:, None]; out *= duck; bed *= duck
 mix = VO + out + bed
 pk = np.max(np.abs(mix)) + 1e-9

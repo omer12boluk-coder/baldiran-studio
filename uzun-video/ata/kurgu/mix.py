@@ -43,14 +43,14 @@ for i, (n, off) in KL.items():
 # ---- efektler (Epidemic, bu video için indirildi) ----
 S = lambda n: load(os.path.join(B, 'sfx', n + '.mp3'))
 CUES = [('1.04', 'whoosh', -10, 0, None), ('1.13', 'boom', -8, 0, None), ('1.37', 'boom', -12, 0, None),
-        ('1.57', 'tekne', -22, 0, 14), ('1.79', 'firtina', -14, 0, 16), ('1.86', 'dalga', -22, 0, 9),
+        ('1.52', 'tekne', -22, 0, 14), ('1.74', 'firtina', -14, 0, 16), ('1.81', 'dalga', -22, 0, 9),
         ('2.01', 'dalga', -16, 0, 14), ('2.04', 'boom', -9, 0.3, None), ('2.05', 'dalis', -12, 0, None),
         ('2.06', 'dalga', -26, 0, 30), ('2.14', 'kapak', -4, 0.2, None), ('2.29', 'kus', -18, 0, 12),
         ('2.40', 'surtme', -8, 0.2, None), ('2.40', 'surtme', -8, 1.6, None), ('2.41', 'ates', -16, 0.4, 16),
         ('2.66', 'gitar', -6, 0, None), ('2.72', 'dalga', -18, 0, 12), ('2.76', 'dalis', -12, 0, None),
         ('2.81', 'boom', -9, 0.4, None), ('3.01', 'tekne', -18, 0, 12), ('3.14', 'dalis', -9, 0, None),
-        ('3.27', 'telsiz', -18, 0, 8), ('3.43', 'whoosh', -12, 0, None), ('3.54', 'boom', -10, 0, None),
-        ('4.02', 'boom', -9, 0, None), ('4.05', 'zil', -16, 0, 5), ('4.50', 'dalga', -20, 0, 30), ('4.52', 'ates', -18, 0, 20)]
+        ('3.27', 'telsiz', -18, 0, 8), ('3.51', 'boom', -10, 0, None),
+        ('4.01', 'boom', -9, 0, None), ('4.03', 'zil', -16, 0, 5), ('4.48', 'dalga', -20, 0, 30), ('4.50', 'ates', -18, 0, 20)]
 for i, n, g, off, d in CUES:
     put(S(n), L(i) + off, g, d, 0.05, 1.2 if d else 0.3)
 

@@ -89,9 +89,9 @@ def credit(img, s): text(img, (W - 48, H - 36), s, 15, FAINT, 'Regular', 'rs', 2
 # ---- vurgu: satır id -> (kelime, renk) ----
 EMP = {'1.02': ('dizi', GOLD), '1.08': ('Ateş', GOLD), '1.13': ('iki çocuk ölüyor.', RED), '1.15': ('Nobel', GOLD),
        '1.17': ('cila.', GOLD), '1.18': ('hayvan', RED), '1.20': ('kurallar.', GOLD), '1.23': ('vahşileşir.', RED),
-       '1.30': ('roman.', GOLD), '1.35': ('ne olur?', GOLD), '1.36': ('bir kere', GOLD), '1.42': ('iki kez', GOLD),
-       '1.51': ('plan', GOLD), '1.53': ('Kaçacaklar.', GOLD), '1.57': ('Tekne.', GOLD), '1.59': ('çalıyorlar.', RED),
-       '1.76': ('denizci değil.', RED), '1.80': ('fırtınanın', RED), '1.85': ('Sekiz gün', GOLD), '1.91': ('Bir ada.', GOLD),
+       '1.30': ('roman.', GOLD), '1.35': ('ne olur?', GOLD), '1.36': ('bir kere', GOLD),
+       '1.46': ('plan', GOLD), '1.48': ('Kaçacaklar.', GOLD), '1.52': ('Tekne.', GOLD), '1.54': ('çalıyorlar.', RED),
+       '1.71': ('denizci değil.', RED), '1.75': ('fırtınanın', RED), '1.80': ('Sekiz gün', GOLD), '1.86': ('Bir ada.', GOLD),
        '2.01': ('Ata.', GOLD), '2.07': ('hep boş değildi.', GOLD), '2.14': ('kapakları kapattı.', RED), '2.16': ('köle', RED),
        '2.21': ('altı çocuk', GOLD), '2.27': ('avlayacaklar.', RED), '2.28': ('öyle mi', GOLD), '2.33': ('kanını', RED),
        '2.41': ('ateş', GOLD), '2.45': ('bir kez bile sönmedi.', GOLD), '2.47': ('nöbet', GOLD), '2.49': ('İkişerli', GOLD),
@@ -99,12 +99,12 @@ EMP = {'1.02': ('dizi', GOLD), '1.08': ('Ateş', GOLD), '1.13': ('iki çocuk öl
        '2.75': ('dağıldı.', RED), '2.81': ('bacağını kırıyor.', RED), '2.88': ('düzgün kaynıyor.', GOLD),
        '2.92': ('ailelerini özlemekti.', GOLD), '3.06': ('yanık lekeler.', GOLD), '3.09': ('Biri olmadıkça.', GOLD),
        '3.18': ('Korsanlar.', RED), '3.19': ('kaçak mahkûmlar.', RED), '3.32': ('cenaze', RED), '3.37': ('tutuklanıyorlar.', RED),
-       '3.42': ('tayfa', GOLD), '3.45': ('birincisi.', GOLD), '3.53': ('iki çocuk ölmüştü.', RED), '3.58': ('iyileşmiş.', GOLD),
-       '3.62': ('vahşileşmedi.', GOLD), '3.63': ('kendileri', GOLD), '3.70': ('kötü değil.', GOLD), '3.71': ('yanılıyordu.', GOLD),
-       '4.02': ('ikinci şaşkınlık.', GOLD), '4.08': ('öğretmen.', GOLD), '4.13': ('İkiye ayrılın.', RED),
-       '4.18': ('düşman', RED), '4.24': ("Golding'in kendisiydi.", GOLD), '4.25': ('yetişkin yoktu.', GOLD),
-       '4.32': ('boş gelmedi.', GOLD), '4.38': ('kilisede', GOLD), '4.42': ('rakip', RED), '4.45': ('kötü mü?', RED),
-       '4.47': ('Ona kim, ne öğretiyor?', GOLD), '4.54': ('bir kez bile söndürmediler.', GOLD)}
+       '3.42': ('tayfa', GOLD), '3.50': ('iki çocuk ölmüştü.', RED), '3.55': ('iyileşmiş.', GOLD),
+       '3.59': ('vahşileşmedi.', GOLD), '3.60': ('kendileri', GOLD), '3.67': ('kötü değil.', GOLD), '3.68': ('yanılıyordu.', GOLD),
+       '4.06': ('öğretmen.', GOLD), '4.11': ('İkiye ayrılın.', RED),
+       '4.16': ('düşman', RED), '4.22': ("Golding'in kendisiydi.", GOLD), '4.23': ('yetişkin yoktu.', GOLD),
+       '4.30': ('boş gelmedi.', GOLD), '4.36': ('kilisede', GOLD), '4.40': ('rakip', RED), '4.43': ('kötü mü?', RED),
+       '4.45': ('Ona kim, ne öğretiyor?', GOLD), '4.52': ('bir kez bile söndürmediler.', GOLD)}
 
 def parts(i):
     s = LINES[i]['txt']; e = EMP.get(i)
@@ -354,21 +354,20 @@ S = [
  ('1.29', 'foto', dict(img='golding_1963.jpg', cap='WILLIAM GOLDING, 1963', fit=True, sat=0.0)),
  ('1.32', 'foto', dict(img='tonga_2.jpg', cap='PASİFİK · TEMSİLİ', fit=True)),
  ('1.36', 'sayi', dict(bg='tonga_4.jpg', big=[('1.37', '1965'), ('1.39', '6 ÇOCUK'), ('1.40', '15 AY')])),
- ('1.41', 'kart', dict(bg='tonga_4.jpg', bgk=dict(blur=44, dark=0.7, sat=0.4))),
- ('1.46', 'harita', dict(mode='tonga')),
- ('1.49', 'foto', dict(img='kilise_1.jpg', cap="NUKU'ALOFA, TONGA")),
- ('1.52', 'harita', dict(mode='kacis')),
- ('1.56', 'foto', dict(img='y_neiafu.jpg', cap='NEIAFU LİMANI, TONGA')),
- ('1.60', 'names', dict(bg='tonga_5.jpg')),
- ('1.67', 'foto', dict(img='y_futu.jpg', cap='TONGA, 1967 · FOTOĞRAF: GARTH ROGERS, WENDY POND', fit=True, sat=0.0)),
- ('1.68', 'stok', dict(v=['tekne'])),
- ('1.69', 'stok', dict(v=['muz', 'coco'])),
- ('1.72', 'strike', dict(bg='tonga_3.jpg', items=[('1.73', 'Harita'), ('1.74', 'Pusula')])),
- ('1.77', 'stok', dict(v=['gece'])),
- ('1.79', 'stok', dict(v=['firtina', 'dalga'])),
- ('1.83', 'sayi', dict(bg='firtina_1.jpg', big=[('1.85', '8 GÜN')], sub_ids=True)),
- ('1.86', 'harita', dict(mode='drift')),
- ('1.89', 'stok', dict(v=['ufukada'])),
+ ('1.41', 'harita', dict(mode='tonga')),
+ ('1.44', 'foto', dict(img='kilise_1.jpg', cap="NUKU'ALOFA, TONGA")),
+ ('1.47', 'harita', dict(mode='kacis')),
+ ('1.51', 'foto', dict(img='y_neiafu.jpg', cap='NEIAFU LİMANI, TONGA')),
+ ('1.55', 'names', dict(bg='tonga_5.jpg')),
+ ('1.62', 'foto', dict(img='y_futu.jpg', cap='TONGA, 1967 · FOTOĞRAF: GARTH ROGERS, WENDY POND', fit=True, sat=0.0)),
+ ('1.63', 'stok', dict(v=['tekne'])),
+ ('1.64', 'stok', dict(v=['muz', 'coco'])),
+ ('1.67', 'strike', dict(bg='tonga_3.jpg', items=[('1.68', 'Harita'), ('1.69', 'Pusula')])),
+ ('1.72', 'stok', dict(v=['gece'])),
+ ('1.74', 'stok', dict(v=['firtina', 'dalga'])),
+ ('1.78', 'sayi', dict(bg='firtina_1.jpg', big=[('1.80', '8 GÜN')], sub_ids=True)),
+ ('1.81', 'harita', dict(mode='drift')),
+ ('1.84', 'stok', dict(v=['ufukada'])),
  ('2.01', 'foto', dict(img='ata_1.jpg', cap="'ATA ADASI · UYDU", label='ATA', z1=1.15)),
  ('2.04', 'stok', dict(v=['kaya'])),
  ('2.06', 'sayi', dict(bg='ata_1.jpg', big=[('2.09', '~350')])),
@@ -401,25 +400,24 @@ S = [
  ('3.20', 'quote', dict(bg='tonga_5.jpg')),
  ('3.26', 'foto', dict(img='y_niua69.jpg', cap='TONGA, 1969 · FOTOĞRAF: GARTH ROGERS', fy=0.35)),
  ('3.33', 'foto', dict(img='y_cocuk.jpg', cap="NUKU'ALOFA, TONGA", fit=True, sat=0.0)),
- ('3.43', 'kart', dict(bg='tonga_4.jpg', bgk=dict(blur=44, dark=0.7, sat=0.4))),
- ('3.46', 'film', dict(shots=['kumsal', 'meclis', 'boyalisef', 'domuzbasi2', 'ucurum'])),
- ('3.54', 'sayi', dict(bg='ata_1.jpg', big=[('3.55', 'GERÇEKTE')])),
- ('3.59', 'versus', dict(bg='tonga_1.jpg')),
- ('3.64', 'kart', dict(bg='tonga_4.jpg', div=('3.66', 'RUTGER BREGMAN · İNSANLIK · 2020'))),
- ('3.72', 'foto', dict(img='y_kava.jpg', cap='TONGA · TEMSİLİ', fy=0.4)),
+ ('3.43', 'film', dict(shots=['kumsal', 'meclis', 'boyalisef', 'domuzbasi2', 'ucurum'])),
+ ('3.51', 'sayi', dict(bg='ata_1.jpg', big=[('3.52', 'GERÇEKTE')])),
+ ('3.56', 'versus', dict(bg='tonga_1.jpg')),
+ ('3.61', 'kart', dict(bg='tonga_4.jpg', div=('3.63', 'RUTGER BREGMAN · İNSANLIK · 2020'))),
+ ('3.69', 'foto', dict(img='y_kava.jpg', cap='TONGA · TEMSİLİ', fy=0.4)),
  ('4.01', 'foto', dict(img='golding_1.jpg', cap='WILLIAM GOLDING, 1983', fit=True, sat=0.0)),
- ('4.05', 'foto', dict(img='golding_plak.jpg', cap="BISHOP WORDSWORTH'S SCHOOL, SALISBURY", fx=0.5, fy=0.4)),
- ('4.09', 'foto', dict(img='figs_dtm.jpg', cap='FIGSBURY RING · DEMİR ÇAĞI TEPE KALESİ · ARAZİ MODELİ', label='FIGSBURY RING')),
- ('4.12', 'kale', dict(bg='figs_3.jpg')),
- ('4.16', 'foto', dict(img='figs_1.jpg', cap='FIGSBURY RING, SALISBURY')),
- ('4.22', 'kart', dict(bg='golding_1.jpg', bgk=dict(blur=40, dark=0.7, sat=0.2), inset='golding_1.jpg')),
- ('4.25', 'ends2', dict(bg='tonga_1.jpg')),
- ('4.30', 'foto', dict(img='kilise_1.jpg', cap='TONGA KİLİSESİ, NUKU\'ALOFA', z1=1.15, list3=[('4.36', 'evde'), ('4.37', 'köyde'), ('4.38', 'kilisede')])),
- ('4.40', 'foto', dict(img='figs_3.jpg', cap='FIGSBURY RING, SALISBURY')),
- ('4.43', 'kart', dict(bg='tonga_4.jpg', bgk=dict(blur=48, dark=0.76, sat=0.3))),
- ('4.48', 'film', dict(shots=['yananada'])),
- ('4.50', 'final', dict(bg='ata_1.jpg')),
- ('4.52', 'stok', dict(v=['ates3'], speed=0.7)),
+ ('4.03', 'foto', dict(img='golding_plak.jpg', cap="BISHOP WORDSWORTH'S SCHOOL, SALISBURY", fx=0.5, fy=0.4)),
+ ('4.07', 'foto', dict(img='figs_dtm.jpg', cap='FIGSBURY RING · DEMİR ÇAĞI TEPE KALESİ · ARAZİ MODELİ', label='FIGSBURY RING')),
+ ('4.10', 'kale', dict(bg='figs_3.jpg')),
+ ('4.14', 'foto', dict(img='figs_1.jpg', cap='FIGSBURY RING, SALISBURY')),
+ ('4.20', 'kart', dict(bg='golding_1.jpg', bgk=dict(blur=40, dark=0.7, sat=0.2), inset='golding_1.jpg')),
+ ('4.23', 'ends2', dict(bg='tonga_1.jpg')),
+ ('4.28', 'foto', dict(img='kilise_1.jpg', cap='TONGA KİLİSESİ, NUKU\'ALOFA', z1=1.15, list3=[('4.34', 'evde'), ('4.35', 'köyde'), ('4.36', 'kilisede')])),
+ ('4.38', 'foto', dict(img='figs_3.jpg', cap='FIGSBURY RING, SALISBURY')),
+ ('4.41', 'kart', dict(bg='tonga_4.jpg', bgk=dict(blur=48, dark=0.76, sat=0.3))),
+ ('4.46', 'film', dict(shots=['yananada'])),
+ ('4.48', 'final', dict(bg='ata_1.jpg')),
+ ('4.50', 'stok', dict(v=['ates3'], speed=0.7)),
 ]
 
 def ids_between(a, b):
@@ -503,8 +501,8 @@ def scene(k, t):
                 if t < L(ids[3]) - 0.3 if len(ids) > 3 else True: LIST(img, t, its, y=560)
             if len(ids) > 3: STACK(img, t, ids[3:], cy=640)
         elif o.get('list3'):
-            STACK(img, t, [i for i in ids if i < '4.36'], cy=460)
-            if t >= L('4.36') - 0.3:
+            STACK(img, t, [i for i in ids if i < '4.34'], cy=460)
+            if t >= L('4.34') - 0.3:
                 pass
             for k2, (li, w) in enumerate(o['list3']):
                 T(img, t, L(li), (960 + (k2 - 1) * 380, 760), w, 54, GOLD if w == 'kilisede' else WHITE)
@@ -542,11 +540,11 @@ def scene(k, t):
         SUB(img, t, ids, y=960, size=44); credit(img, 'PASİFİK · TEMSİLİ'); return img
     if kind == 'ends2':
         img = SHARP('tonga_5.jpg', 0.18, 0.9).copy(); GRAD(img, 'bottom', 0.35, 0.85)
-        u = A(t, L('4.27'), 0.6) * (1 - A(t, L('4.28'), 0.4))
+        u = A(t, L('4.25'), 0.6) * (1 - A(t, L('4.26'), 0.4))
         if u > 0:
             for (x, y) in [(700, 520), (930, 470), (1110, 640)]:
                 DOT(img, x - 16, y, GOLD, 11, int(230 * u)); DOT(img, x + 16, y, GOLD, 11, int(230 * u))
-        if t >= L('4.28'): ENDS(img, t, L('4.28') + 0.2, 0, DUR + 9)
+        if t >= L('4.26'): ENDS(img, t, L('4.26') + 0.2, 0, DUR + 9)
         SUB(img, t, ids, y=960, size=44); credit(img, 'PASİFİK · TEMSİLİ'); return img
     if kind == 'gitar':
         STACK(img, t, ids[:1], cy=260)
@@ -566,28 +564,28 @@ def scene(k, t):
         hair(img, 960, 300, 960, 300)
         from ferah import vhair
         vhair(img, 960, 280, 820, int(90 * A(t, a, 0.6)))
-        T(img, t, L('3.59'), (520, 330), 'GOLDING', 30, FAINT, 'Regular', 'mm', 6)
-        T(img, t, L('3.60'), (520, 460), 'kurallar kalkınca', 44, SOFT)
-        T(img, t, L('3.60') + 1.2, (520, 540), 'insan vahşileşir', 52, RED)
-        T(img, t, L('3.61'), (1400, 330), 'ATA', 30, GOLD, 'Regular', 'mm', 6)
-        T(img, t, L('3.61'), (1400, 460), 'yetişkin yok', 44, SOFT)
-        T(img, t, L('3.62'), (1400, 540), 'vahşet yok', 52, WHITE)
-        KN.K(img, t, L('3.63'), [('Kendi', 'n'), ('kurallarını', 'b', GOLD), ('kendileri koydu.', 'n')], (960, 820), 54, 'rise', 0.1)
+        T(img, t, L('3.56'), (520, 330), 'GOLDING', 30, FAINT, 'Regular', 'mm', 6)
+        T(img, t, L('3.57'), (520, 460), 'kurallar kalkınca', 44, SOFT)
+        T(img, t, L('3.57') + 1.2, (520, 540), 'insan vahşileşir', 52, RED)
+        T(img, t, L('3.58'), (1400, 330), 'ATA', 30, GOLD, 'Regular', 'mm', 6)
+        T(img, t, L('3.58'), (1400, 460), 'yetişkin yok', 44, SOFT)
+        T(img, t, L('3.59'), (1400, 540), 'vahşet yok', 52, WHITE)
+        KN.K(img, t, L('3.60'), [('Kendi', 'n'), ('kurallarını', 'b', GOLD), ('kendileri koydu.', 'n')], (960, 820), 54, 'rise', 0.1)
         return img
     if kind == 'kale':
         STACK(img, t, ids[:1], cy=220)
         ISLAND(img, 960, 600, 0.6, 140)
-        u1 = A(t, L('4.14'), 0.6); u2 = A(t, L('4.15'), 0.6)
+        u1 = A(t, L('4.12'), 0.6); u2 = A(t, L('4.13'), 0.6)
         for j in range(4):
             if u1 > 0: DOT(img, 930 + (j % 2) * 60, 570 + (j // 2) * 60, GOLD, 10, int(230 * u1))
-            if u2 > 0: DOT(img, 560 - 60 * (1 - eo((t - L('4.15')) / 1.5)) + (j % 2) * 50, 560 + (j // 2) * 60, RED, 10, int(230 * u2))
-        T(img, t, L('4.14'), (960, 860), 'SAVUNAN', 28, GOLD, 'Regular', 'mm', 5)
-        T(img, t, L('4.15'), (540, 860), 'SALDIRAN', 28, RED, 'Regular', 'mm', 5)
+            if u2 > 0: DOT(img, 560 - 60 * (1 - eo((t - L('4.13')) / 1.5)) + (j % 2) * 50, 560 + (j // 2) * 60, RED, 10, int(230 * u2))
+        T(img, t, L('4.12'), (960, 860), 'SAVUNAN', 28, GOLD, 'Regular', 'mm', 5)
+        T(img, t, L('4.13'), (540, 860), 'SALDIRAN', 28, RED, 'Regular', 'mm', 5)
         return img
     if kind == 'final':
         base = SHARP('ata_1.jpg', 0.3, 0.8)
         img = push(base, t, a, b, 1.05, 1.18)
-        SPARKS(img, t, 960, 820, 40, A(t, L('4.52'), 1.5))
+        SPARKS(img, t, 960, 820, 40, A(t, L('4.50'), 1.5))
         GRAD(img, 'bottom', 0.5, 0.9)
         SUB(img, t, ids, y=920, size=48)
         return img

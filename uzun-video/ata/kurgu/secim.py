@@ -177,6 +177,13 @@ for bi, b in enumerate(blocks):
     if c is None:
         log.append(f'{b[0]["id"]} !!! BULUNAMADI: {" / ".join(l["txt"] for l in b)}'); continue
     sc, fi, i0, i1 = c; k = ORDER[fi]; lastk = k; ws = F[k]['ws']
+    # whisper'ın ikiye böldüğü ilk/son kelime ("Golden" + "'e" = Golding'e): komşu parçayı da al
+    tw = bwords(b)
+    if b[0]['id'] not in OVI:
+        while i0 > 0 and 0 <= ws[i0][0] - ws[i0 - 1][1] < 0.12 and \
+                fuzz.ratio(ws[i0 - 1][2] + ws[i0][2], tw[0]) > fuzz.ratio(ws[i0][2], tw[0]) + 10: i0 -= 1
+        while i1 < len(ws) and 0 <= ws[i1][0] - ws[i1 - 1][1] < 0.12 and \
+                fuzz.ratio(ws[i1 - 1][2] + ws[i1][2], tw[-1]) > fuzz.ratio(ws[i1 - 1][2], tw[-1]) + 10: i1 += 1
     s, e = bounds(k, i0, i1)
     seg = F[k]['a'][int(s * SR):int(e * SR)].copy()
     fl = int(0.02 * SR); seg[:fl] *= np.linspace(0, 1, fl); seg[-fl:] *= np.linspace(1, 0, fl)

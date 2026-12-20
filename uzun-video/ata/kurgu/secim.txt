@@ -1,42 +1,42 @@
 1.01-1.02  766 @    3.4-6.3s  doğrulama 100.0  (adaylar: 765@6=98, 766@3=100)  duyulan: bu yıl sineklerin tanrısı ilk kez dizi oldu
-1.03-1.05  765 @   10.3-16.7s  doğrulama 100.0  (adaylar: 766@6=87, 765@10=100)  duyulan: hikâyeyi bilirsiniz bir uçak düşüyor bir grup ingiliz çocuk ıssız bir adada kalıyor
-1.06-1.07  766 @   14.2-18.4s  doğrulama 100.0  (adaylar: 765@17=100, 766@14=100)  duyulan: önce bir lider seçiyorlar kurallar koyuyorlar
+1.03-1.05  766 @    7.6-14.1s  doğrulama  98.8  (adaylar: 766@6=99, 765@10=100)  duyulan: hikâye bilirsiniz bir uçak düşüyor bir grup ingiliz çocuk ıssız bir adada kalıyor
+1.06-1.07  766 @   15.0-18.4s  doğrulama 100.0  (adaylar: 765@17=100, 766@14=100)  duyulan: önce bir lider seçiyorlar kurallar koyuyorlar
 1.08-1.08  766 @   30.1-31.2s  doğrulama 100.0  (adaylar: 765@32=100, 765@36=100, 766@30=100)  duyulan: ateş yakıyorlar
-1.09-1.09  766 @   31.2-33.3s  doğrulama  82.6  (adaylar: 765@38=68, 766@31=83)  duyulan: sonra her şey de oluyor
+1.09-1.09  766 @   31.9-33.5s  doğrulama  91.3  (adaylar: 765@38=68, 766@31=91)  duyulan: sonra her şey de alıyor
 1.10-1.13  766 @   69.5-77.9s  doğrulama 100.0  (adaylar: 766@51=99, 766@69=100, 765@53=99)  duyulan: çocuklar ikiye bölünüyor yüzlerini boyuyor birbirlerini avlamaya başlıyor sonunda iki çocuk ölüyor
 1.14-1.15  766 @   95.7-98.5s  doğrulama 100.0  (adaylar: 765@76=100, 766@85=100, 766@96=100)  duyulan: yazarı william golding bu romanla nobel aldı
 1.16-1.18  766 @   99.3-105.7s  doğrulama 100.0  (adaylar: 765@80=100, 766@99=100)  duyulan: mesajı da açık medeniyet ince bir cila kazırsan altından hayvan çıkar
 1.19-1.24  766 @  118.6-132.3s  doğrulama  98.9  (adaylar: 765@92=99, 766@118=99)  duyulan: yani goldinge göre insanı uslu tutan şey kurallar okul aile polis kanun bunlara ortadan kaldırırsan insan vahşiyleşir birbirine saldırır
-1.25-1.28  766 @  141.1-149.0s  doğrulama 100.0  (adaylar: 765@131=100, 765@141=100, 766@141=100)  duyulan: biz de buna inandık okullarda okuttuk filmini çektik şimdi de dizisini izliyoruz
-1.29-1.31  765 @  154.9-164.1s  doğrulama 100.0  (adaylar: 765@155=100, 766@153=97, 765@149=100)  duyulan: ama bir sorun var bu bir roman goldingin kafasından çıktı
-1.32-1.35  766 @  159.5-167.2s  doğrulama  98.3  (adaylar: 765@165=99, 766@160=98)  duyulan: peki gerçek bir grup çocuk ıssız bir adada hiçbir yetişkin olmadan aylarca kalsa ne olur
+1.25-1.28  766 @  141.7-149.0s  doğrulama 100.0  (adaylar: 765@131=100, 765@141=100, 766@141=100)  duyulan: biz de buna inandık okullarda okuttuk filmini çektik şimdi de dizisini izliyoruz
+1.29-1.31  766 @  154.2-159.9s  doğrulama 100.0  (adaylar: 765@155=100, 766@153=100, 765@149=100)  duyulan: ama bir sorun var bu bir roman goldingin kafasından çıktı
+1.32-1.35  766 @  160.9-167.2s  doğrulama  97.2  (adaylar: 765@165=99, 766@160=97)  duyulan: peki gerçek bir grup çocuk ısız bir adada hiç bir yetişkin olmadan aylarca kalsa ne olur
 1.36-1.40  766 @  196.0-205.1s  doğrulama  98.8  (adaylar: 765@185=99, 765@176=94, 766@196=99)  duyulan: bu bir kere oldu bin dokuz yüz altmış beşte pasifihin ortasında altı çocuk on beş ay
 1.41-1.43  766 @  211.2-218.3s  doğrulama  93.2  (adaylar: 766@211=93)  duyulan: tonga pasifikte yeni zelandanın kuzeyinde 70i adadan oluşan küçük bir krallık
-1.44-1.46  766 @  238.8-245.4s  doğrulama  99.4  (adaylar: 766@239=99)  duyulan: başkent nukalofada sıkı bir yatılı okul var ve bu okulun altı öğrencisi bir plan kuruyor
+1.44-1.46  766 @  238.8-245.6s  doğrulama  97.2  (adaylar: 766@239=97)  duyulan: başkent nikolofada sıkı bir yatılı okul var ve bu okulun altı öğrencisi bir plan kuruyor
 1.47-1.50  766 @  252.3-263.6s  doğrulama  97.5  (adaylar: 766@252=97)  duyulan: okuldan bıkmışlarkaçacaklarfijiyebelki yeni zelandayaorada iş bulacaklaryeni bir hayat kuracaklar
 1.51-1.52  766 @  264.6-267.1s  doğrulama  98.2  (adaylar: 766@265=98)  duyulan: tek bir eksikleri var tek ne
 1.53-1.54  766 @  271.6-275.6s  doğrulama 100.0  (adaylar: 766@271=100)  duyulan: onu da çözüyorlar limanda bir balıkçının teknesini çalıyorlar
-1.55-1.61  766 @  289.5-297.3s  doğrulama  90.8  (adaylar: 766@275=89, 766@290=91)  duyulan: sione stphane kolo david luke ve manu hepsi dalize çağında
+1.55-1.61  766 @  289.5-297.3s  doğrulama  90.8  (adaylar: 766@275=91, 766@290=91)  duyulan: sione stphane kolo david luke ve manu hepsi dalize çağında
 1.62-1.63  766 @  305.0-308.3s  doğrulama 100.0  (adaylar: 766@298=100, 766@305=100)  duyulan: bin dokuz yüz altmış beş yazı bir gece yola çıkıyorlar
 1.64-1.66  766 @  319.1-325.1s  doğrulama 100.0  (adaylar: 766@319=100, 766@311=94)  duyulan: yanlarına birkaç çuval muz birkaç hindistan cevizi bir de küçük bir gaz ocağı alıyorlar
 1.67-1.71  766 @  354.7-363.7s  doğrulama  97.6  (adaylar: 766@355=98, 766@336=93)  duyulan: ama almadıkları şeyler de var harita pusula ve şunu da söyleyelim hiçbiri denizci değil
-1.72-1.73  766 @  377.8-381.6s  doğrulama 100.0  (adaylar: 766@378=100)  duyulan: ilk gece kıyıdan biraz açılıyorlar ve uyuyorlar
+1.72-1.73  766 @  378.4-381.6s  doğrulama 100.0  (adaylar: 766@378=100)  duyulan: ilk gece kıyıdan biraz açılıyorlar ve uyuyorlar
 1.74-1.75  766 @  385.6-388.2s  doğrulama 100.0  (adaylar: 766@385=100)  duyulan: uyandıklarında bir fırtınanın ortasındalar
 1.76-1.80  766 @  408.5-419.3s  doğrulama 100.0  (adaylar: 766@395=98, 766@408=100)  duyulan: yelken parçalanıyor dümen kırılıyor mano yıllar sonra o günleri tek cümleyle anlatacaktı sekiz gün sürüklendik
-1.81-1.83  766 @  443.7-449.5s  doğrulama  97.9  (adaylar: 766@427=97, 766@436=98, 766@443=98)  duyulan: iyicek bitiyor yağmur suyunu hindistan cevizi kabuklarında topluyorlar
+1.81-1.83  766 @  444.1-449.6s  doğrulama  97.9  (adaylar: 766@427=97, 766@436=98, 766@443=98)  duyulan: iyicek bitiyor yağmur suyunu hindistan cevizi kabuklarında topluyorlar
 1.84-1.86  766 @  466.2-470.3s  doğrulama 100.0  (adaylar: 766@450=100, 766@457=100, 766@466=100)  duyulan: ve sekizinci gün ufukta bir şey görüyorlar bir ada
 2.01-2.03  767b @   22.8-30.2s  doğrulama  97.5  (adaylar: 767b@23=97)  duyulan: adanın adı ata kayalık dik yamaçlı çevresinde tek bilimam bile olmayan bir ada
 2.04-2.05  767b @   38.6-43.4s  doğrulama 100.0  (adaylar: 767b@39=100)  duyulan: tekne kayalara çarpıp parçalanıyor çocuklar yüzerek kıyıya çıkıyor
-2.06-2.07  767b @   43.6-47.6s  doğrulama 100.0  (adaylar: 767b@43=100)  duyulan: ada boş ama hep boş değildi
-2.08-2.09  767b @  112.7-116.1s  doğrulama 100.0  (adaylar: 767b@48=100, 767b@54=100, 767b@75=100, 767b@112=100)  duyulan: burada bir zamanlar üç yüz elli kadar insan yaşıyordu
+2.06-2.07  767b @   44.3-47.7s  doğrulama 100.0  (adaylar: 767b@43=100)  duyulan: ada boş ama hep boş değildi
+2.08-2.09  767b @  113.2-116.1s  doğrulama 100.0  (adaylar: 767b@48=100, 767b@54=100, 767b@75=100, 767b@112=100)  duyulan: burada bir zamanlar üç yüz elli kadar insan yaşıyordu
 2.10-2.12  767b @  132.4-140.0s  doğrulama  98.9  (adaylar: 767b@118=97, 767b@133=99, 767b@62=97, 767b@88=96)  duyulan: bin sekiz yüz altmış üçte adaya bir gemi geldi kaptanı adalıları gemide bir şöyle ne davet etti
 2.13-2.16  767b @  161.7-169.8s  doğrulama  98.0  (adaylar: 767b@151=99, 767b@162=98, 767b@96=94, 767b@141=94)  duyulan: şölen başlayınca kapakları kapattı yüz kırkden fazla insanı peruda köle olarak satmak için götürdü
 2.17-2.19  767b @  221.7-228.2s  doğrulama  98.3  (adaylar: 767b@206=99, 767b@222=98, 767b@189=81)  duyulan: yani bu çocukların sığındığı da insanın insanı neler yapabileceğinin canlı bir hatırasıydı
-2.20-2.21  767b @  229.7-233.3s  doğrulama 100.0  (adaylar: 767b@213=93, 767b@229=100)  duyulan: yüz yıl sonra o boş adaya altı çocuk çıktı
-2.22-2.27  767b @  242.4-255.1s  doğrulama  99.1  (adaylar: 767b@242=99, 767b@234=100)  duyulan: romana göre bundan sonrası belli bir lider seçecekler ikiye bölünecekler ve eninde sonunda birbirlerine avlayacaklar
-2.28-2.28  767b @  282.5-284.3s  doğrulama 100.0  (adaylar: 767b@260=100, 767b@275=100, 767b@279=100, 767b@282=100)  duyulan: bakalım öyle mi olacak
-2.29-2.33  767b @  314.0-327.7s  doğrulama  95.8  (adaylar: 767b@289=98, 767b@314=96)  duyulan: ilk günden zor geçiyor ateş yok tatlısı yok anlatılanlara göre deniz kuşlarını çiğ çiğ yiyorlar susuzluktan kuşların kanını içiyorlar
-2.34-2.38  767b @  348.9-359.3s  doğrulama 100.0  (adaylar: 767b@328=100, 767b@349=100)  duyulan: sonra yamaçlarda eski köyün kalıntılarını buluyorlar yabani muzlar tavuklar yüz yıl önce terk edilmiş bahçeler
+2.20-2.21  767b @  229.7-233.3s  doğrulama 100.0  (adaylar: 767b@213=100, 767b@229=100)  duyulan: yüz yıl sonra o boş adaya altı çocuk çıktı
+2.22-2.27  767b @  242.2-255.1s  doğrulama  99.1  (adaylar: 767b@242=99, 767b@234=100)  duyulan: romana göre bundan sonrası belli bir lider seçecekler ikiye bölünecekler ve eninde sonunda birbirlerine avlayacaklar
+2.28-2.28  767b @  283.1-284.3s  doğrulama 100.0  (adaylar: 767b@260=100, 767b@275=100, 767b@279=100, 767b@282=100)  duyulan: bakalım öyle mi olacak
+2.29-2.33  767b @  314.5-327.7s  doğrulama  95.8  (adaylar: 767b@289=98, 767b@314=96)  duyulan: ilk günden zor geçiyor ateş yok tatlısı yok anlatılanlara göre deniz kuşlarını çiğ çiğ yiyorlar susuzluktan kuşların kanını içiyorlar
+2.34-2.38  767b @  349.4-359.3s  doğrulama 100.0  (adaylar: 767b@328=100, 767b@349=100)  duyulan: sonra yamaçlarda eski köyün kalıntılarını buluyorlar yabani muzlar tavuklar yüz yıl önce terk edilmiş bahçeler
 2.39-2.41  767b @  369.6-375.8s  doğrulama  97.2  (adaylar: 767b@360=97, 767b@369=97)  duyulan: ve bir gün stefan iki tahta parçasını saatlerce birbirine sürterek ateş yakmayı başarıyor
 2.42-2.45  767a @   13.4-19.8s  doğrulama 100.0  (adaylar: 767a@4=100, 767a@13=100, 767b@400=100, 767b@384=100)  duyulan: şimdi dikkatinizi şuna çekeyim o ateş on beş ay boyunca bir kez bile sönmedi
 2.46-2.47  767a @   21.0-24.2s  doğrulama 100.0  (adaylar: 767b@393=100, 767a@21=100)  duyulan: neden çünkü nöbet tuttular
@@ -46,11 +46,12 @@
 2.58-2.61  767a @  111.1-119.5s  doğrulama 100.0  (adaylar: 767a@111=100)  duyulan: ama bir kuralları vardı kavga çıkınca iki taraf ayrılıyor adanın iki ucuna gidiyor sakinleşince geri dönüyordu
 2.62-2.68  767a @  160.5-176.2s  doğrulama  99.1  (adaylar: 767a@160=99, 767a@137=89)  duyulan: grupun müzisyeni kolo denizin getirdiği bir tahta parçası yarın bir hindistan cevizi kabuğu ve tekne enkazından kalan altı çelik telle bir gitar yaptı akşamları o gitarla okulda söyledikleri şarkıları söylediler
 2.69-2.71  767a @  216.4-222.2s  doğrulama  91.1  (adaylar: 767a@216=91)  duyulan: bir ispor alanı kurdular ağırlık kaldırıyorlar kendi bedburynın sağlarında oynuyorlar
-2.72-2.76  767a @  265.6-277.2s  doğrulama  97.7  (adaylar: 767a@265=98, 767a@247=98)  duyulan: bir ara adadan kaçmayı da denediler bir sal yaptılar ama sal kıyıdan bir kilometre kadar açılınca dağıldı yüzerek geri döndüler
+2.72-2.76  767a @  266.1-277.2s  doğrulama  97.7  (adaylar: 767a@265=98, 767a@247=98)  duyulan: bir ara adadan kaçmayı da denediler bir sal yaptılar ama sal kıyıdan bir kilometre kadar açılınca dağıldı yüzerek geri döndüler
 2.77-2.81  767a @  303.0-311.3s  doğrulama  97.3  (adaylar: 767a@303=97)  duyulan: sonra bir gün bir kaza oluyor ateşi yakan çocuk stefan yamaçtan düşüyor ve bacağını kırıyor
-2.82-2.83  767a @  318.2-322.2s  doğrulama 100.0  (adaylar: 767a@312=100, 767a@318=100)  duyulan: ıssız bir adada kırık bir bacak ne demek düşünün
+2.82-2.83  767a @  318.2-322.4s  doğrulama 100.0  (adaylar: 767a@312=100, 767a@318=100)  duyulan: ıssız bir adada kırık bir bacak ne demek düşünün
 2.84-2.88  767a @  346.0-355.4s  doğrulama  97.8  (adaylar: 767a@346=98, 767a@322=96, 767a@335=94)  duyulan: diğerleri bacağı dallarla sabitliyor stefan iyileşene kadar onun işlerini de onlar yapıyor ve bacak düzgün kaynıyor
 2.89-2.92  767a @  407.1-415.5s  doğrulama 100.0  (adaylar: 767a@377=100, 767a@395=100, 767a@407=100)  duyulan: çocuklar yıllar sonra anlattıklarında en zor şeyin açlık olmadığını söylediler en zor şey ailelerini özlemekti
+3.01-3.02  ELLE [('768', 3.65, 5.75, {'3.01': (3.75, 4.1), '3.02': (4.12, 5.6)})]
 3.03-3.04  769 @   41.0-46.8s  doğrulama  96.0  (adaylar: 769@41=96, 769@22=97, 769@10=92)  duyulan: avustralyalı bir denizci peter warner teknesiyle ata adasının yanından geçiyor
 3.05-3.06  769 @   47.7-52.5s  doğrulama 100.0  (adaylar: 769@29=100, 769@48=100)  duyulan: bir şey dikkatini çekiyor yeşil yamaçlarda yanık lekeler
 3.07-3.09  769 @   54.1-59.3s  doğrulama  95.5  (adaylar: 769@54=96)  duyulan: pasifinin ortasında ıssız bir adı da yangınizi olmaz biri olmadıkça
@@ -60,27 +61,27 @@
 3.20-3.25  769 @  122.4-134.9s  doğrulama  96.4  (adaylar: 769@122=96)  duyulan: ama ilk çocuk tekneye ulaşınca hani ateşi yakan bacağı kırılan stefan ingilizce bağırıyor adım stefan altı kişiyiz on beş aydır buradayız
 3.26-3.28  769 @  149.3-154.4s  doğrulama 100.0  (adaylar: 769@138=100, 769@149=100, 769@167=96)  duyulan: warner inanmıyor telsizle tongayı arıyor isimleri veriyor
 3.29-3.32  769 @  155.4-163.7s  doğrulama 100.0  (adaylar: 769@155=100, 769@172=92)  duyulan: telsizdeki adamın sesi değişiyor bu çocuklar ölü sanılıyormuş aileleri onlar için cenaze bile kaldırmış
-3.33-3.35  769 @  187.9-193.9s  doğrulama 100.0  (adaylar: 769@188=100)  duyulan: altı çocuk eve dönüyor ve döndüklerinde ilk karşılaştıkları şey polis oluyor
-3.36-3.37  769 @  194.0-197.4s  doğrulama  95.2  (adaylar: 769@194=95)  duyulan: çaldıkları tekniği yüzünden tutuklanıyorlar
+3.33-3.35  769 @  188.4-193.9s  doğrulama 100.0  (adaylar: 769@188=100)  duyulan: altı çocuk eve dönüyor ve döndüklerinde ilk karşılaştıkları şey polis oluyor
+3.36-3.37  769 @  194.8-197.4s  doğrulama  95.2  (adaylar: 769@194=95)  duyulan: çaldıkları tekniği yüzünden tutuklanıyorlar
 3.38-3.42  769 @  221.1-230.9s  doğrulama  98.0  (adaylar: 769@203=98, 769@221=98)  duyulan: warner balıkçının parasını ödüyor çocukları kurtarıyor sonra da bir şey yapıyor altısını da kendi teknisine tayfa olarak alıyor
 3.43-3.50  769 @  306.3-321.1s  doğrulama  97.7  (adaylar: 769@274=98, 769@307=98)  duyulan: şimdi romanı hatırlayın uçağa düşen ingiliz çocuklar önce bir lider seçmişti sonra ikiye bölündüler yüzlerini boyadılar birbirlerini avladılar ve kitabın sonunda iki çocuk ölmüştü
 3.51-3.55  769 @  340.3-348.8s  doğrulama  94.0  (adaylar: 769@295=94, 769@340=94)  duyulan: gerçekte ise tongalı çocuklar on beş ay yalnızca kırık bir bacak o da iyileşmiş
 3.56-3.60  769 @  380.1-393.7s  doğrulama  97.9  (adaylar: 769@380=98)  duyulan: goldinge göre kurallar ortadan kalkınca insan vahşileşirdi ata adasında kuralları koyacak hiçbir yetişkin yoktu ama çocuklar vahşileşmedi kendi kurallarını kendileri koydu
 3.61-3.63  769 @  449.3-457.7s  doğrulama  97.4  (adaylar: 769@449=97, 769@422=96, 769@438=96)  duyulan: bu hikayeyi yıllarca unutuldu takih iki bin yirmide hollandalı tarihçi rutger bregman onu bir kitapta anlatana kadar
-3.64-3.68  769 @  486.7-498.7s  doğrulama  97.9  (adaylar: 769@470=98, 769@486=98)  duyulan: breckman bu hikayeye gerçek sineklerin tanrısı dedi mesajı şuydu insan sandığımız kadar kötü değil golding yanılıyordu
+3.64-3.68  769 @  487.2-498.7s  doğrulama  97.9  (adaylar: 769@470=98, 769@486=98)  duyulan: braggman bu hikayeye gerçek sineklerin tanrısı dedi mesajı şuydu insan sandığımız kadar kötü değil golding yanılıyordu
 3.69-3.73  771 @    7.9-21.7s  doğrulama 100.0  (adaylar: 769@543=100, 771@8=100)  duyulan: hikâye birkaç gün içinde dünyayı dolaştı hollywood film haklarını satın aldı mano ve sione artık yetmişli yaşlarında kameraların karşısına geçip o on beş ayı anlattı
-4.01-4.02  775 @   19.2-23.1s  doğrulama  98.2  (adaylar: 775@10=96, 775@19=98)  duyulan: golding bromanı yazmadan önce başından bir olay geçmişti
-4.03-4.06  775 @   61.0-70.6s  doğrulama  96.4  (adaylar: 775@61=96)  duyulan: bin dokuz yüz ellililer golden henüz ünlü bir yazar değil ingilterede salisburyde bir erkek okulduğunda öğretmen
-4.07-4.09  775 @   89.7-97.1s  doğrulama  98.5  (adaylar: 775@77=96, 775@89=98)  duyulan: bir gün öğrencilerini geziğe götürüyor şehrin yakınında demir çağından kalma eski bir tepekalesine
-4.10-4.13  775 @  103.1-111.9s  doğrulama 100.0  (adaylar: 775@103=100)  duyulan: ve çocuklara bir oyun öneriyor ikiye ayrılın bir grup kaleyi savunacak öbür grup saldıracak
+4.01-4.02  ELLE [('775', 19.55, 23.2, {'4.01': (19.65, 21.35), '4.02': (21.6, 23.05)})]
+4.03-4.06  ELLE [('775', 28.3, 29.65, {'4.03': (28.4, 29.5)}), ('775', 30.6, 32.65, {'4.04': (30.7, 32.5)}), ('775', 46.0, 50.1, {'4.05': (46.1, 48.3), '4.06': (48.38, 49.95)})]
+4.07-4.09  775 @   89.7-97.1s  doğrulama  98.5  (adaylar: 775@77=98, 775@89=98)  duyulan: bir gün öğrencilerini geziğe götürüyor şehrin yakınında demir çağından kalma eski bir tepekalesine
+4.10-4.13  775 @  104.2-111.9s  doğrulama 100.0  (adaylar: 775@103=100)  duyulan: ve çocuklara bir oyun öneriyor ikiye ayrılın bir grup kaleyi savunacak öbür grup saldıracak
 4.14-4.16  775 @  119.2-125.2s  doğrulama  98.3  (adaylar: 775@119=98)  duyulan: anlatılanlara göre çocuklar şaşırtıcı bir hızla birbirlerine düşman iki kabileye dönüştü
 4.17-4.19  775 @  126.4-131.5s  doğrulama  98.6  (adaylar: 775@126=99)  duyulan: goldink gördüklerinden çok etkilendi ve birkaç yıl sonra romanını yazdı
-4.20-4.22  775 @  142.6-150.8s  doğrulama  99.0  (adaylar: 775@133=99, 775@142=99)  duyulan: ama burada bir ayrıntı var o gün o çocukları iki düşman gruba ayıran öğretmenleri goldingin kendisiydi
+4.20-4.22  775 @  143.2-150.8s  doğrulama  99.0  (adaylar: 775@133=99, 775@142=99)  duyulan: ama burada bir ayrıntı var o gün o çocukları iki düşman gruba ayıran öğretmenleri goldingin kendisiydi
 4.23-4.27  775 @  176.5-189.4s  doğrulama  97.3  (adaylar: 775@176=97)  duyulan: atadaysa çocukları gruplara ayıran bir yetişkin yoktu hatırlarsınız işi ikişerle ekiplerle yaptılar kavga çıkınca da sakinleşene kadar adanın iki ucunda ayrı durdular
 4.28-4.37  775 @  294.2-316.6s  doğrulama  98.1  (adaylar: 775@294=98, 775@202=99, 775@264=92)  duyulan: hikâye dünyaya yayılınca tongalılar tam olarak şunu hatırlattı o çocuklar adaya boş gelmedi güneş şarkıyla başlayıp dua ile bitirmeyi işi birlikte yapmayı kavga da ara vermeyi evde köyde kilisede öğrenmişlerdi adaya da bunu getirdiler
 4.38-4.40  775 @  326.5-332.2s  doğrulama 100.0  (adaylar: 775@327=100, 775@318=98)  duyulan: goldingin öğrencileri ise o gün öğretmenlerinden birbirine rakip olmayı öğrendi
 4.41-4.43  775 @  341.8-346.7s  doğrulama 100.0  (adaylar: 775@334=100, 775@342=100)  duyulan: belki de yıllardır yanlış soruyu soruyoruz insan iyi mi kötü mü
-4.44-4.45  775 @  353.4-358.4s  doğrulama 100.0  (adaylar: 775@348=100, 775@353=100)  duyulan: belki asıl soru şu ona kim ne öğretiyor
+4.44-4.45  775 @  354.0-358.4s  doğrulama 100.0  (adaylar: 775@348=100, 775@353=100)  duyulan: belki asıl soru şu ona kim ne öğretiyor
 4.46-4.47  775 @  378.7-382.3s  doğrulama  98.4  (adaylar: 775@360=98, 775@379=98)  duyulan: bu yıl dizide yine o çocukların birbirine avlamasını izleyeceğiz
-4.48-4.49  775 @  382.1-388.3s  doğrulama 100.0  (adaylar: 775@365=100, 775@382=100)  duyulan: ama gerçek hayatta bir kez gerçekten altı çocuk bir adaya düştü
+4.48-4.49  775 @  383.2-388.5s  doğrulama 100.0  (adaylar: 775@365=100, 775@382=100)  duyulan: ama gerçek hayatta bir kez gerçekten altı çocuk bir adaya düştü
 4.50-4.52  775 @  388.7-394.7s  doğrulama 100.0  (adaylar: 775@369=100, 775@389=100)  duyulan: ve o ilk gün yaktıkları ateşi on beş ay boyunca bir kez bile söndürmediler

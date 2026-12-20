@@ -54,7 +54,13 @@ OV['2.69'] = _ov('767a', 'Bir@216.2 spor@216.6 alanı@216.86 kurdular.@217.12 A�
                  'badminton@220.44 sahalarında@220.94 oynuyorlar.@221.46', 221.95)
 # 3.01: üç okunuşta da "yetmiş altı" okunmuştu; Ömer satırı ayrıca okudu (Yeni Kayıt 768)
 F['768'] = dict(ws=[], a=wav(os.path.join(K, 'r768.m4a')))
-OVS = {'3.01': [('768', 3.65, 5.75)]}
+# elle parça: (dosya, baş, son, {satır: (baş, son)}) — zamanlar kayıttaki mutlak saniye
+OVP = {'3.01': [('768', 3.65, 5.75, {'3.01': (3.75, 4.1), '3.02': (4.12, 5.6)})],
+       # 4.01-4.06: 775'te art arda okunduğu yer (Ömer: "başka kayıttan gibi"; aynı okunuşun devamı kullanıldı)
+       '4.01': [('775', 19.55, 23.2, {'4.01': (19.65, 21.35), '4.02': (21.6, 23.05)})],
+       '4.03': [('775', 28.3, 29.65, {'4.03': (28.4, 29.5)}), ('775', 30.6, 32.65, {'4.04': (30.7, 32.5)}),
+                ('775', 46.0, 50.1, {'4.05': (46.1, 48.3), '4.06': (48.38, 49.95)})]}
+OVS = {}
 OVI = {}
 for bid, (k, txt) in OV.items():
     i0 = len(F[k]['ws'])
@@ -132,6 +138,9 @@ def roomtone(k):
         if r > 1e-5 and (best is None or r < best[0]): best = (r, s)
     return a[best[1]:best[1] + n]
 RT = {k: roomtone(k) for k in ORDER + ['768']}
+def srms(k):
+    a = F[k]['a']; n = len(a) // 480; e = np.sqrt(np.mean(a[:n * 480].reshape(n, 480) ** 2, 1)); return np.sqrt(np.mean(e[e > 0.02] ** 2))
+GAIN = {'768': srms('769') / srms('768')}
 def tone(k, sec):
     t = RT[k]; n = int(sec * SR); return np.resize(t, n) if n > 0 else np.zeros(0, np.float32)
 
@@ -157,11 +166,15 @@ def quiet_runs(k, a, b, mn=0.14):
     if st is not None and (i1 - st) >= mn * 100: out.append((st / 100, i1 / 100))
     return out
 def snap_start(k, s0):
-    r = [q for q in quiet_runs(k, s0 - 1.2, s0 + 0.3) if q[1] <= s0 + 0.3]
+    # s0 bazen önceki denemenin son hecesine düşer ("dı"): hemen ardından uzun sessizlik varsa onun sonundan başla
+    lg = [q for q in quiet_runs(k, s0 - 0.1, s0 + 5.0, mn=0.8) if q[0] <= s0 + 0.45]
+    if lg: return lg[0][1] - 0.07
+    r = [q for q in quiet_runs(k, s0 - 1.2, s0 + 0.3, mn=0.3) if q[1] <= s0 + 0.3]
     if r: return max(0, r[-1][1] - 0.07)
     e = env(k); i0 = int((s0 - 0.4) * 100); return (i0 + int(np.argmin(e[i0:i0 + 50]))) / 100
 def snap_end(k, e0):
-    r = [q for q in quiet_runs(k, e0 - 0.3, e0 + 1.5) if q[0] >= e0 - 0.3]
+    # cümle sonu = en az 0.3 sn sessizlik ("çık-tı" arasındaki kısa kapanma sayılmaz)
+    r = [q for q in quiet_runs(k, e0 - 0.1, e0 + 1.5, mn=0.3) if q[0] >= e0 - 0.1]
     if r: return r[0][0] + 0.10
     e = env(k); i0 = int((e0 - 0.1) * 100); return (i0 + int(np.argmin(e[i0:i0 + 60]))) / 100
 
@@ -185,7 +198,7 @@ def _verify(k, s, e):
 plan = []; log = []
 for bi, b in enumerate(blocks):
     if not b[0]['txt']: plan.append(('klip', b)); continue
-    if b[0]['id'] in OVS: plan.append(('ovs', b)); continue
+    if b[0]['id'] in OVP: plan.append(('ovp', b)); log.append(f'{b[0]["id"]}-{b[-1]["id"]}  ELLE {OVP[b[0]["id"]]}'); continue
     tw = bwords(b)
     if b[0]['id'] in OVI:
         k0, i0, i1 = OVI[b[0]['id']]; cs = [(100.0, ORDER.index(k0), i0, i1)]
@@ -215,8 +228,9 @@ def squeeze(k, s, e):
     """[s,e] kaydı: uzun iç durakları kısaltır -> (ses, [(kayıt_zamanı, çıktı_zamanı)...])"""
     a = F[k]['a']; runs = quiet_runs(k, s + 0.05, e - 0.05, mn=0.45); parts = []; mp = [(s, 0.0)]; cur = s; o = 0.0
     for q0, q1 in runs:
-        keep = MAXP / 2
+        keep = 0.06
         parts.append(a[int(cur * SR):int((q0 + keep) * SR)]); o += (q0 + keep) - cur; mp.append((q0 + keep, o))
+        parts.append(tone(k, MAXP - 2 * keep)); o += MAXP - 2 * keep    # duraklarda nefes/burun sesi kalmasın
         cur = q1 - keep; mp.append((cur, o))
     parts.append(a[int(cur * SR):int(e * SR)]); o += e - cur; mp.append((e, o))
     seg = np.concatenate(parts).copy()
@@ -232,6 +246,16 @@ for pi, p in enumerate(plan):
         voice.append(tone(lastk, 0.2)); T += 0.2
         Z[b[0]['id']] = [round(T, 3), round(T + (d - 0.1) * SPEED, 3)]     # hızlanınca gerçek klip süresine döner
         voice.append(tone(lastk, (d + 0.2) * SPEED)); T += (d + 0.2) * SPEED; continue
+    if p[0] == 'ovp':
+        for pj, (k, a0, a1, lines) in enumerate(OVP[b[0]['id']]):
+            q = F[k]['a'][int(a0 * SR):int(a1 * SR)].copy() * GAIN.get(k, 1.0)
+            f2 = int(0.012 * SR); q[:f2] *= np.linspace(0, 1, f2); q[-f2:] *= np.linspace(1, 0, f2)
+            for lid, (l0, l1) in lines.items(): Z[lid] = [round(T + l0 - a0, 3), round(T + l1 - a0, 3)]
+            voice.append(q); T += len(q) / SR
+            if pj + 1 < len(OVP[b[0]['id']]): voice.append(tone(k, 0.4)); T += 0.4
+        lastk = k
+        gap = 0.3 + (0.2 if pi + 1 < len(plan) and plan[pi + 1][1][0].get('pre', 0) > 0 else 0) + min(b[-1]['sus'], 2.5) * 0.5
+        voice.append(tone(k, gap)); T += gap; continue
     if p[0] == 'ovs':
         parts = []
         for k, a0, a1 in OVS[b[0]['id']]:
@@ -252,9 +276,7 @@ for pi, p in enumerate(plan):
     nx = plan[pi + 1] if pi + 1 < len(plan) else None
     if nx and nx[0] == 'oku' and nx[2][4] == k and 0 < nx[2][7] - e < 1.6 and b[-1]['sus'] == 0:
         g = nx[2][7] - e                       # kayıttaki doğal duruş, en fazla 0.35 sn
-        if g <= 0.45: voice.append(F[k]['a'][int(e * SR):int(nx[2][7] * SR)].copy()); T += g
-        else:
-            h = int(0.225 * SR); voice.append(np.concatenate([F[k]['a'][int(e * SR):int(e * SR) + h], F[k]['a'][int(nx[2][7] * SR) - h:int(nx[2][7] * SR)]])); T += 0.45
+        g = min(g, 0.45); voice.append(tone(k, g)); T += g
         continue
     voice.append(tone(k, gap)); T += gap
 # hızlandırma: zamanlar /SPEED

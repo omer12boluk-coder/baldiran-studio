@@ -120,8 +120,33 @@ def size_for(s):
     return 92 if n <= 12 else (72 if n <= 20 else (58 if n <= 30 else (48 if n <= 42 else 40)))
 
 # ---- yazı yerleşimleri ----
+_SUBSEEN = set()
+SUBMODE = os.environ.get('SUBMODE', 'anim')    # anim (eski) | small (animasyonsuz, küçük) | off (altyazısız)
 def SUB(img, t, ids, y=950, size=46):
     """film/foto üstünde: o an konuşulan satır, altta, kutusuz."""
+    if SUBMODE == 'off':
+        # hangi satır hangi aralıkta altyazı olurdu: kaydet (küçük altyazı sonradan ffmpeg ile basılır)
+        for i in ids:
+            if i in _SUBSEEN: continue
+            a, e = L(i), E(i)
+            nxt = ids[ids.index(i) + 1] if ids.index(i) + 1 < len(ids) else None
+            out = min(e + 0.5, L(nxt) - 0.05) if nxt else e + 1.0
+            if a - 0.05 <= t < out:
+                _SUBSEEN.add(i)
+                with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'parts', f'sub_{os.getpid()}.tsv'), 'a') as fh:
+                    fh.write(f'{i}\t{a - 0.05:.3f}\t{out:.3f}\n')
+        return
+    if SUBMODE == 'small':
+        for i in ids:
+            a, e = L(i), E(i)
+            nxt = ids[ids.index(i) + 1] if ids.index(i) + 1 < len(ids) else None
+            out = min(e + 0.5, L(nxt) - 0.05) if nxt else e + 1.0
+            if a - 0.05 <= t < out:
+                f = _J(34, 'Regular'); s = LINES[i]['txt']; d = ImageDraw.Draw(img)
+                w_ = d.textlength(s, font=f)
+                d.text((960 - w_ / 2, 1000), s, font=f, fill=(245, 240, 230, 255), anchor='ls',
+                       stroke_width=3, stroke_fill=(0, 0, 0, 200))
+        return
     for i in ids:
         a, e = L(i), E(i)
         nxt = ids[ids.index(i) + 1] if ids.index(i) + 1 < len(ids) else None

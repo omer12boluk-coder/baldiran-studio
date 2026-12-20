@@ -62,6 +62,7 @@ Superpowers becerileri projenin içinde: `.claude/skills/` (sürüm notu `.claud
 - Ses dosyaları ve büyük görseller pakete konmadı; vidIQ'dan yeniden indirilebilir ya da yeniden üretilir.
 
 ## Durum (13 Aralık 2026 gecesi)
+- **Gerçek Sineklerin Tanrısı (Ata, uzun, 10:33)** VumFPClma1w — 20 Ara gizli yüklendi (altyazılı, kapak Y2), telif taraması temiz; Ömer kendisi açıyor.
 - Çin Odası: metin v3 son hâli, kurgu hazır, kapak seçimi (N1/N2/N3) ve Ömer'in ses kaydı bekleniyor. Ayrıntı ve adımlar: `HANDOFF.md`, `uzun-video/cin-odasi/kayit-gunu.md`.
 - Yeni videolar Ömer'in sesiyle.
 

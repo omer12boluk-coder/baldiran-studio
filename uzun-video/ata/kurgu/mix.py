@@ -43,7 +43,7 @@ for i, (n, off) in KL.items():
 # ---- efektler (Epidemic, bu video için indirildi) ----
 S = lambda n: load(os.path.join(B, 'sfx', n + '.mp3'))
 CUES = [('1.04', 'whoosh', -10, 0, None), ('1.13', 'boom', -8, 0, None), ('1.37', 'boom', -12, 0, None),
-        ('1.52', 'tekne', -22, 0, 14), ('1.74', 'firtina', -14, 0, 16), ('1.81', 'dalga', -22, 0, 9),
+        ('1.52', 'tekne', -22, 0, 14), ('1.74', 'firtina', -26, 0, 16), ('1.81', 'dalga', -22, 0, 9),
         ('2.01', 'dalga', -16, 0, 14), ('2.04', 'boom', -9, 0.3, None), ('2.05', 'dalis', -12, 0, None),
         ('2.06', 'dalga', -26, 0, 30), ('2.14', 'kapak', -4, 0.2, None), ('2.29', 'kus', -18, 0, 12),
         ('2.40', 'surtme', -8, 0.2, None), ('2.40', 'surtme', -8, 1.6, None), ('2.41', 'ates', -16, 0.4, 16),
@@ -52,27 +52,40 @@ CUES = [('1.04', 'whoosh', -10, 0, None), ('1.13', 'boom', -8, 0, None), ('1.37'
         ('3.27', 'telsiz', -18, 0, 8), ('3.51', 'boom', -10, 0, None),
         ('4.01', 'boom', -9, 0, None), ('4.03', 'zil', -16, 0, 5), ('4.48', 'dalga', -20, 0, 30), ('4.50', 'ates', -18, 0, 20)]
 for i, n, g, off, d in CUES:
+    if d: g -= 6          # ortam sesleri (dalga, tekne, kuş...) arka planda kalsın
     put(S(n), L(i) + off, g, d, 0.05, 1.2 if d else 0.3)
 
 # ---- müzik: her bölüm ayrı parça (20 Ara, Ömer: "tek düze, sesi yüksek") ----
 # K1 Gnossienne 1 · K2 Gymnopédie 2 (Kevin MacLeod, CC BY) · K3 Gnossienne 3 (La Pianista, kamu malı) · K4 Gymnopédie 1
 EQ = 'equalizer=f=2400:t=q:w=1.1:g=-7,equalizer=f=1200:t=q:w=1:g=-3,lowpass=f=5500'
 KK = os.path.join(B, '..', '..', 'kotuluk', 'kurgu')
-PARTS = [(0.0, L('2.01'), os.path.join(KK, 'gnossienne1.mp3')), (L('2.01'), L('3.01'), os.path.join(B, 'muzik', 'gymnopedie2.mp3')),
-         (L('3.01'), L('4.01'), os.path.join(B, 'muzik', 'gnossienne3.mp3')), (L('4.01'), DUR, os.path.join(KK, 'gymnopedie1.mp3'))]
+# 20 Ara (Ömer, 2. tur): "müzik çok yüksek, her yerde çalmamalı, bazen susmayı da bilmeli"
+# -> müzik yalnız beş anda çalar; aradaki anlatım müziksiz (sadece ses + efekt).
+G1, G2 = os.path.join(KK, 'gnossienne1.mp3'), os.path.join(B, 'muzik', 'gnossienne3.mp3')
+Y1, Y2 = os.path.join(KK, 'gymnopedie1.mp3'), os.path.join(B, 'muzik', 'gymnopedie2.mp3')
+PARTS = [(0.0, L('1.29'), G1),            # açılış: roman, Golding
+         (L('2.48'), L('2.72'), Y2),      # adada düzen: ateş, gitar, spor
+         (L('3.20'), L('3.36'), Y1),      # kurtuluş, eve dönüş
+         (L('4.41'), DUR, Y1)]            # kapanış
 bed = np.zeros((N, 2), np.float32)
 for a0, a1, f in PARTS:
     m = load(f, af=EQ); m /= np.sqrt(np.mean(m[:SR * 60] ** 2)) + 1e-9
-    s0 = int((a0 + (0.6 if a0 else 0)) * SR); n = int(a1 * SR) - s0
+    s0 = int((a0 + (0.3 if a0 else 0)) * SR); n = int((a1 + 2.5) * SR) - s0
     if n <= 0: continue
     m = np.concatenate([m] * (n // len(m) + 1))[:n]
-    bed[s0:s0 + n] += fade(m, 2.5, 2.0)
-bed *= db(-32)
+    bed[s0:s0 + n] += fade(m, 3.0, 4.0)
+bed *= db(-36)
 # klipte müzik iner
 k = np.convolve(klip_mask, np.ones(int(0.4 * SR)) / int(0.4 * SR), 'same')
 bed *= (1 - 0.8 * k)[:, None]
 bed = fade(bed, 1.5, 3.0)
 
+# Ömer konuşurken efekt ve müzik iner (yan zincir, ~9 dB)
+if has_vo:
+    w_ = int(0.05 * SR); en = np.sqrt(np.convolve(VO[:, 0] ** 2, np.ones(w_) / w_, 'same'))
+    act = (en > 0.02).astype(np.float32); sm = int(0.35 * SR)
+    act = np.convolve(act, np.ones(sm) / sm, 'same'); act = np.clip(act * 1.5, 0, 1)
+    duck = (1 - 0.65 * act)[:, None]; out *= duck; bed *= duck
 mix = VO + out + bed
 pk = np.max(np.abs(mix)) + 1e-9
 if pk > 0.97: mix *= 0.97 / pk

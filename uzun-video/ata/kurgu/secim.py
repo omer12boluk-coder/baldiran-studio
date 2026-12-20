@@ -52,8 +52,9 @@ OV['2.58'] = _ov('767a', 'Ama@111.18 bir@111.24 kuralları@111.40 vardı.@111.90
                  'ayrılıyor,@114.54 adanın@115.76 iki@116.04 ucuna@116.34 gidiyor,@116.68 sakinleşince@117.08 geri@118.48 dönüyordu.@118.86', 119.5)
 OV['2.69'] = _ov('767a', 'Bir@216.2 spor@216.6 alanı@216.86 kurdular.@217.12 Ağırlık@218.06 kaldırıyorlar,@218.90 kendi@220.20 '
                  'badminton@220.44 sahalarında@220.94 oynuyorlar.@221.46', 221.95)
-# 3.01: üç okunuşta da "yetmiş altı" okunmuş; "altmış" 1.62'nin okunuşundan eklendi (dosya, bas, son)
-OVS = {'3.01': [('769', 37.62, 39.10), ('766', 298.90, 299.22), ('769', 39.38, 39.95)]}
+# 3.01: üç okunuşta da "yetmiş altı" okunmuştu; Ömer satırı ayrıca okudu (Yeni Kayıt 768)
+F['768'] = dict(ws=[], a=wav(os.path.join(K, 'r768.m4a')))
+OVS = {'3.01': [('768', 3.65, 5.75)]}
 OVI = {}
 for bid, (k, txt) in OV.items():
     i0 = len(F[k]['ws'])
@@ -130,71 +131,106 @@ def roomtone(k):
         r = np.sqrt(np.mean(a[s:s + n] ** 2))
         if r > 1e-5 and (best is None or r < best[0]): best = (r, s)
     return a[best[1]:best[1] + n]
-RT = {k: roomtone(k) for k in ORDER}
+RT = {k: roomtone(k) for k in ORDER + ['768']}
 def tone(k, sec):
     t = RT[k]; n = int(sec * SR); return np.resize(t, n) if n > 0 else np.zeros(0, np.float32)
 
-def bounds(k, i0, i1):
-    ws = F[k]['ws']; a = F[k]['a']; own = set(range(i0, i1))
-    s0 = ws[i0][0]; e0 = ws[i1 - 1][1]
-    pe = max([w[1] for j, w in enumerate(ws) if j not in own and w[1] <= s0 + 0.02] + [0])
-    ns = min([w[0] for j, w in enumerate(ws) if j not in own and w[0] >= e0 - 0.02] + [len(a) / SR])
-    lo = max(pe + 0.04, s0 - 0.8); hi = min(ns - 0.04, e0 + 0.8)
-    fr = int(0.01 * SR)
-    def r(t): i = int(t * SR); return np.sqrt(np.mean(a[i:i + fr] ** 2)) if i >= 0 else 0
-    noise = np.sqrt(np.mean(RT[k] ** 2))
-    pk = np.percentile([r(t) for t in np.arange(s0, e0, 0.01)], 90)
-    thr = max(3.5 * noise, 0.06 * pk)
-    t = s0 + 0.05
-    while t > lo and any(r(t - q) > thr for q in np.arange(0.01, 0.09, 0.01)): t -= 0.01
-    s = max(lo, t - 0.06)
-    t = e0 - 0.05
-    while t < hi and any(r(t + q) > thr for q in np.arange(0, 0.08, 0.01)): t += 0.01
-    e = min(hi, t + 0.12)
-    return max(0, s), e
+# ---- kesim noktaları: whisper'ın kelime zamanı değil, kayıttaki GERÇEK sessizlik ----
+ENV = {}
+def env(k):
+    if k not in ENV:
+        a = F[k]['a']; fr = SR // 100; n = len(a) // fr
+        ENV[k] = np.sqrt(np.mean(a[:n * fr].reshape(n, fr) ** 2, 1))
+    return ENV[k]
+def thr(k):
+    e = env(k); noise = np.sqrt(np.mean(RT[k] ** 2))
+    return max(3.0 * noise, 0.04 * np.percentile(e, 95))
+def quiet_runs(k, a, b, mn=0.14):
+    """[a,b] arasındaki sessiz aralıklar (sn): en az mn uzunlukta"""
+    e = env(k); t = thr(k); i0, i1 = max(0, int(a * 100)), min(len(e), int(b * 100)); out = []; st = None
+    for i in range(i0, i1):
+        if e[i] < t:
+            if st is None: st = i
+        else:
+            if st is not None and (i - st) >= mn * 100: out.append((st / 100, i / 100))
+            st = None
+    if st is not None and (i1 - st) >= mn * 100: out.append((st / 100, i1 / 100))
+    return out
+def snap_start(k, s0):
+    r = [q for q in quiet_runs(k, s0 - 1.2, s0 + 0.3) if q[1] <= s0 + 0.3]
+    if r: return max(0, r[-1][1] - 0.07)
+    e = env(k); i0 = int((s0 - 0.4) * 100); return (i0 + int(np.argmin(e[i0:i0 + 50]))) / 100
+def snap_end(k, e0):
+    r = [q for q in quiet_runs(k, e0 - 0.3, e0 + 1.5) if q[0] >= e0 - 0.3]
+    if r: return r[0][0] + 0.10
+    e = env(k); i0 = int((e0 - 0.1) * 100); return (i0 + int(np.argmin(e[i0:i0 + 60]))) / 100
 
-voice = []; T = 0.0; Z = {}; log = []; lastk = ORDER[-1]
+# ---- doğrulama: seçilen parça tek başına yeniden yazıya dökülür (takılma, kesik kelime) ----
+os.environ['HF_HUB_OFFLINE'] = '1'
+from faster_whisper import WhisperModel
+WM = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=4)
+def verify(k, s, e, tw):
+    x = F[k]['a'][int(s * SR):int(e * SR)][::3].astype(np.float32)    # 16 kHz
+    segs, _ = WM.transcribe(x, language='tr', beam_size=3, condition_on_previous_text=False)
+    hw = [w for sg in segs for t in sg.text.split() for _, _, w in expand(0, 0, t) if w]
+    return fuzz.ratio(' '.join(hw), ' '.join(tw)), ' '.join(hw)
+
+# ---- 1. geçiş: her paragraf için okunuş + kesim ----
+plan = []; log = []
 for bi, b in enumerate(blocks):
-    if not b[0]['txt']:   # klip
+    if not b[0]['txt']: plan.append(('klip', b)); continue
+    if b[0]['id'] in OVS: plan.append(('ovs', b)); continue
+    tw = bwords(b)
+    if b[0]['id'] in OVI:
+        k0, i0, i1 = OVI[b[0]['id']]; cs = [(100.0, ORDER.index(k0), i0, i1)]
+    else:
+        cs = candidates(b)
+        if not cs: log.append(f'{b[0]["id"]} !!! BULUNAMADI'); continue
+        top = max(c[0] for c in cs)
+        cs = sorted([c for c in cs if c[0] >= top - 8], key=lambda c: -c[0])[:4]
+    tried = []
+    for c in cs:
+        sc, fi, i0, i1 = c; k = ORDER[fi]; ws = F[k]['ws']
+        s, e = snap_start(k, ws[i0][0]), snap_end(k, ws[i1 - 1][1])
+        vr, txt = verify(k, s, e, tw)
+        tried.append((vr, sc, fi, ws[i0][0], k, i0, i1, s, e, txt))
+    bv = max(t[0] for t in tried)
+    best = max([t for t in tried if t[0] >= bv - 3], key=lambda t: (t[2], t[3]))   # yakınsa en son okunan
+    plan.append(('oku', b, best))
+    log.append(f'{b[0]["id"]}-{b[-1]["id"]}  {best[4]} @{best[7]:7.1f}-{best[8]:.1f}s  doğrulama {best[0]:5.1f}  '
+               f'(adaylar: {", ".join(f"{t[4]}@{t[3]:.0f}={t[0]:.0f}" for t in tried)})  duyulan: {best[9]}')
+
+# ---- 2. geçiş: aynı okunuşta art arda gelen paragraflar doğal aralarıyla birleşir ----
+voice = []; T = 0.0; Z = {}; lastk = ORDER[-1]
+for pi, p in enumerate(plan):
+    b = p[1]
+    if p[0] == 'klip':
         d = float(re.search(r'~(\d+)', b[0]['klip']).group(1))
         voice.append(tone(lastk, 0.25)); T += 0.25
         Z[b[0]['id']] = [round(T, 3), round(T + d - 0.1, 3)]
-        voice.append(tone(lastk, d + 0.2)); T += d + 0.2; log.append(f'{b[0]["id"]} KLİP {d} sn'); continue
-    if b[0]['id'] in OVS:
+        voice.append(tone(lastk, d + 0.2)); T += d + 0.2; continue
+    if p[0] == 'ovs':
         parts = []
         for k, a0, a1 in OVS[b[0]['id']]:
-            p = F[k]['a'][int(a0 * SR):int(a1 * SR)].copy(); p *= 0.13 / (np.sqrt(np.mean(p ** 2)) + 1e-9)
-            f2 = int(0.012 * SR); p[:f2] *= np.linspace(0, 1, f2); p[-f2:] *= np.linspace(1, 0, f2); parts.append(p)
-        seg = np.concatenate(parts); lastk = k
-        Z[b[0]['id']] = [round(T, 3), round(T + 0.62, 3)]; Z[b[1]['id']] = [round(T + 0.64, 3), round(T + len(seg) / SR, 3)]
+            q = F[k]['a'][int(a0 * SR):int(a1 * SR)].copy(); q *= 0.13 / (np.sqrt(np.mean(q ** 2)) + 1e-9)
+            f2 = int(0.012 * SR); q[:f2] *= np.linspace(0, 1, f2); q[-f2:] *= np.linspace(1, 0, f2); parts.append(q)
+        seg = np.concatenate(parts); lastk = ORDER[-3]
+        Z[b[0]['id']] = [round(T, 3), round(T + 0.45, 3)]; Z[b[1]['id']] = [round(T + 0.47, 3), round(T + len(seg) / SR, 3)]
         voice.append(seg); T += len(seg) / SR
-        gap = 0.35 + min(b[-1]['sus'], 2.5) * 0.8; voice.append(tone(k, gap)); T += gap
-        log.append(f'{b[0]["id"]}-{b[-1]["id"]}  ELLE BİRLEŞTİRME {OVS[b[0]["id"]]}'); continue
-    if b[0]['id'] in OVI:
-        k0, i0, i1 = OVI[b[0]['id']]; c = (100.0, ORDER.index(k0), i0, i1)
-    else:
-        c = pick(candidates(b))
-    if c is None:
-        log.append(f'{b[0]["id"]} !!! BULUNAMADI: {" / ".join(l["txt"] for l in b)}'); continue
-    sc, fi, i0, i1 = c; k = ORDER[fi]; lastk = k; ws = F[k]['ws']
-    # whisper'ın ikiye böldüğü ilk/son kelime ("Golden" + "'e" = Golding'e): komşu parçayı da al
-    tw = bwords(b)
-    if b[0]['id'] not in OVI:
-        while i0 > 0 and 0 <= ws[i0][0] - ws[i0 - 1][1] < 0.12 and \
-                fuzz.ratio(ws[i0 - 1][2] + ws[i0][2], tw[0]) > fuzz.ratio(ws[i0][2], tw[0]) + 10: i0 -= 1
-        while i1 < len(ws) and 0 <= ws[i1][0] - ws[i1 - 1][1] < 0.12 and \
-                fuzz.ratio(ws[i1 - 1][2] + ws[i1][2], tw[-1]) > fuzz.ratio(ws[i1 - 1][2], tw[-1]) + 10: i1 += 1
-    s, e = bounds(k, i0, i1)
+        gap = 0.35 + min(b[-1]['sus'], 2.5) * 0.8; voice.append(tone(lastk, gap)); T += gap; continue
+    vr, sc, fi, _, k, i0, i1, s, e, _ = p[2]; lastk = k
     seg = F[k]['a'][int(s * SR):int(e * SR)].copy()
-    fl = int(0.02 * SR); seg[:fl] *= np.linspace(0, 1, fl); seg[-fl:] *= np.linspace(1, 0, fl)
+    fl = int(0.015 * SR); seg[:fl] *= np.linspace(0, 1, fl); seg[-fl:] *= np.linspace(1, 0, fl)
     lt = line_times(b, k, i0, i1)
-    for l in b: Z[l['id']] = [round(T + lt[l['id']][0] - s, 3), round(T + lt[l['id']][1] - s, 3)]
+    for l in b: Z[l['id']] = [round(T + max(0, lt[l['id']][0] - s), 3), round(T + min(e, lt[l['id']][1]) - s, 3)]
     voice.append(seg); T += len(seg) / SR
-    gap = 0.35 + (0.25 if bi + 1 < len(blocks) and blocks[bi + 1][0].get('pre', 0) > 0 else 0) + min(b[-1]['sus'], 2.5) * 0.8
-    if bi + 1 < len(blocks) and blocks[bi + 1][0]['k'] != b[0]['k']: gap += 0.6
+    gap = 0.35 + (0.25 if pi + 1 < len(plan) and plan[pi + 1][1][0].get('pre', 0) > 0 else 0) + min(b[-1]['sus'], 2.5) * 0.8
+    if pi + 1 < len(plan) and plan[pi + 1][1][0]['k'] != b[0]['k']: gap += 0.6
+    nx = plan[pi + 1] if pi + 1 < len(plan) else None
+    if nx and nx[0] == 'oku' and nx[2][4] == k and 0 < nx[2][7] - e < 1.6 and b[-1]['sus'] == 0:
+        gap = max(0.0, nx[2][7] - e)          # kayıttaki doğal duruş (aynı odanın sesi)
+        voice.append(F[k]['a'][int(e * SR):int(nx[2][7] * SR)].copy()); T += gap; continue
     voice.append(tone(k, gap)); T += gap
-    gp = max([(ws[j + 1][0] - ws[j][1], ws[j][1]) for j in range(i0, i1 - 1)] + [(0, 0)])
-    log.append(f'{b[0]["id"]}-{b[-1]["id"]}  {k} @{ws[i0][0]:7.1f}-{ws[i1-1][1]:.1f}s  boşluk {gp[0]:4.1f}@{gp[1]:.1f}  skor {sc:5.1f}  sn/k {(ws[i1-1][1]-ws[i0][0])/len(bwords(b)):.2f} ({len([x for x in candidates(b)]) } okunuş)')
 Z['END'] = round(T + 1.5, 3)
 v = np.concatenate(voice)
 rms = np.sqrt(np.mean(v[np.abs(v) > 0.02] ** 2)) + 1e-9; v = np.clip(v * (0.13 / rms), -1, 1)

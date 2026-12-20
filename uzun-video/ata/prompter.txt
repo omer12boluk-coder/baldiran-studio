@@ -1,4 +1,4 @@
-GERÇEK SİNEKLERİN TANRISI / PROMPTER (v3, 20 Aralık)
+GERÇEK SİNEKLERİN TANRISI / PROMPTER (v4, 20 Aralık: hatırlatmalar)
 Arkadaşına anlatır gibi, yavaş oku. Biraz da dalga geçerek; bu bir macera hikâyesi.
 Her satır sonunda kısa dur. Boş satırda biraz daha uzun dur.
 Takılırsan 1 saniye sus, o cümlenin başından yeniden oku.
@@ -160,9 +160,14 @@ canlı bir hatırasıydı.
 Yüz yıl sonra o boş adaya,
 altı çocuk çıktı.
 
-Sineklerin Tanrısı'na göre,
+Romana göre,
 bundan sonrası belli.
-Ama bakalım.
+Bir şef seçecekler.
+İkiye bölünecekler.
+Ve eninde sonunda,
+birbirlerini avlayacaklar.
+
+Bakalım öyle mi olacak.
 
 İlk günler zor geçiyor.
 Ateş yok.
@@ -263,6 +268,7 @@ Korsanlar.
 Ya da kaçak mahkûmlar.
 
 Ama ilk çocuk tekneye ulaşınca,
+hani şu bacağı kırılan çocuk,
 İngilizce bağırıyor:
 Adım Stephen.
 Altı kişiyiz.
@@ -293,21 +299,28 @@ Altısını,
 kendi teknesine tayfa olarak alıyor.
 [SUS 2 sn]
 
-Şimdi iki hikâyeyi yan yana koyalım.
+Size baştan söylemiştim,
+bu hikâyede iki kez şaşıracaksınız diye.
+İşte birincisi.
 
-Romanda:
-İngiliz çocuklar.
-Birkaç hafta.
-İki ölü.
+Romanı hatırlayın.
+Uçağı düşen İngiliz çocuklar,
+önce bir şef seçmişti.
+Sonra ikiye bölündüler,
+yüzlerini boyadılar,
+birbirlerini avladılar.
+Ve kitabın sonunda,
+iki çocuk ölmüştü.
 
-Gerçekte:
+Gerçekte ise:
 Tongalı çocuklar.
 On beş ay.
 Kırık bir bacak.
 O da iyileşmiş.
 
 Golding bize,
-medeniyetin bir cila olduğunu söyledi.
+medeniyetin ince bir cila olduğunu,
+kazırsan altından hayvan çıkacağını söylemişti.
 Ata'daki çocuklarda medeniyet cila değildi.
 Kemikti.
 [SUS 2 sn]
@@ -328,10 +341,14 @@ Hollywood film haklarını satın aldı.
 
 === KAYIT 4 · Golding'in tepesi ve kapanış ===
 
-Ve hikâyenin bence en ilginç kısmı,
-tam burada başlıyor.
+Ve şimdi,
+ikinci şaşkınlık.
 
-Çünkü Golding'in de bir adası vardı.
+Romanın yazarı Golding'i hatırlıyorsunuz.
+Sineklerin Tanrısı'nı yazan,
+Nobel alan adam.
+
+Golding'in de bir adası vardı.
 [SUS 1 sn]
 
 Bin dokuz yüz elliler.
@@ -373,21 +390,27 @@ onlara siz düşmansınız diyen kimdi?
 O adada,
 çocukları ikiye bölen kimse yoktu.
 
-Onlar da kendilerini böldü.
-Ama ikişerli ekiplere.
+Ama hatırlayın,
+onlar da kendilerini bölmüştü.
+İlk gün,
+ikişerli ekiplere.
 Biri bahçeye,
 biri ateşe.
 
-Kavga çıkınca da bölündüler.
+Kavga çıkınca da bölünüyorlardı.
 Adanın iki ucuna.
 Sakinleşmek için.
 
 Hikâye dünyaya yayılınca,
 Tongalılar tam olarak bunu hatırlattı:
 O çocuklar adaya boş gelmedi.
-Evde,
+Güne şarkıyla başlayıp duayla bitirmeyi,
+işi ikili yapmayı,
+kavgada ara vermeyi,
+evde,
 köyde,
-kilisede öğrendiklerini getirdiler.
+kilisede öğrenmişlerdi.
+Adaya da bunu getirdiler.
 
 Golding'in çocukları da tepeye boş gelmemişti.
 Onlara birbirine düşman olmayı,
@@ -410,6 +433,7 @@ o çocukların birbirini avlamasını izleyeceğiz.
 Ama gerçek hayatta bir kez,
 gerçekten altı çocuk bir adaya düştü.
 
-Ve on beş ay boyunca,
-ateşi söndürmediler.
+Ve o ilk gün yaktıkları ateşi,
+on beş ay boyunca,
+bir kez bile söndürmediler.
 [SUS 5 sn] Kayıt bitti. Ekran kararır.

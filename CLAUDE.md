@@ -29,6 +29,7 @@ Superpowers becerileri projenin içinde: `.claude/skills/` (sürüm notu `.claud
 - Senaryoda kısaltma yazma: "MS 161" yerine "Milattan sonra 161" (okurken takılmasın; ses motoru "em es" demişti).
 - Yayından önce sesi faster-whisper (`small`, `language="tr"`) ile yazıya dök, yanlış okumaları yakala.
 - **Yayındaki bir videoyu düzeltmek için aynı videoyu tekrar yükleme.** Diyojen'in 2. yüklemesi akışa hiç girmedi; ilk sürümü gizliden açmak işe yaradı.
+- **Senaryo (Ömer, 20 Ara):** tek hikâye + karakter + büyüyen olay + ters köşe; fikir listesi değil (Kötülük videosu bu yüzden sarmadı). İzleyici unutur: başta geçen bir şeye geri dönülen her yerde kısa hatırlat ("Romanı hatırlayın…", "hani şu bacağı kırılan çocuk"). "Yorumlarda buluşalım" ve yorum/abone çağrıları yazma.
 - Yorum içeren iddialar yorum olarak söylenir ("birçok yoruma göre"). Açıklamada kaynak.
 
 ## Şimdiye kadarki yöntemler (araç, zorunlu değil)

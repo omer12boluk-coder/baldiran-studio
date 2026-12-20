@@ -430,8 +430,8 @@ S = [
  ('3.56', 'versus', dict(bg='tonga_1.jpg')),
  ('3.61', 'kart', dict(bg='tonga_4.jpg', div=('3.63', 'RUTGER BREGMAN · İNSANLIK · 2020'))),
  ('3.69', 'foto', dict(img='y_kava.jpg', cap='TONGA · TEMSİLİ', fy=0.4)),
- ('4.01', 'foto', dict(img='golding_1.jpg', cap='WILLIAM GOLDING, 1983', fit=True, sat=0.0)),
- ('4.03', 'foto', dict(img='golding_plak.jpg', cap="BISHOP WORDSWORTH'S SCHOOL, SALISBURY", fx=0.5, fy=0.4)),
+ ('4.03', 'foto', dict(img='golding_1.jpg', cap='WILLIAM GOLDING, 1983', fit=True, sat=0.0)),   # 4.01-4.02 çıkarıldı
+ ('4.05', 'foto', dict(img='golding_plak.jpg', cap="BISHOP WORDSWORTH'S SCHOOL, SALISBURY", fx=0.5, fy=0.4)),
  ('4.07', 'foto', dict(img='figs_dtm.jpg', cap='FIGSBURY RING · DEMİR ÇAĞI TEPE KALESİ · ARAZİ MODELİ', label='FIGSBURY RING')),
  ('4.10', 'kale', dict(bg='figs_3.jpg')),
  ('4.14', 'foto', dict(img='figs_1.jpg', cap='FIGSBURY RING, SALISBURY')),

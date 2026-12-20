@@ -70,8 +70,8 @@
 3.61-3.63  769 @  449.3-457.7s  doğrulama  97.4  (adaylar: 769@449=97, 769@422=96, 769@438=96)  duyulan: bu hikayeyi yıllarca unutuldu takih iki bin yirmide hollandalı tarihçi rutger bregman onu bir kitapta anlatana kadar
 3.64-3.68  769 @  487.2-498.7s  doğrulama  97.9  (adaylar: 769@470=98, 769@486=98)  duyulan: braggman bu hikayeye gerçek sineklerin tanrısı dedi mesajı şuydu insan sandığımız kadar kötü değil golding yanılıyordu
 3.69-3.73  771 @    7.9-21.7s  doğrulama 100.0  (adaylar: 769@543=100, 771@8=100)  duyulan: hikâye birkaç gün içinde dünyayı dolaştı hollywood film haklarını satın aldı mano ve sione artık yetmişli yaşlarında kameraların karşısına geçip o on beş ayı anlattı
-4.01-4.02  ELLE [('775', 19.55, 23.2, {'4.01': (19.65, 21.35), '4.02': (21.6, 23.05)})]
-4.03-4.06  ELLE [('775', 24.08, 25.5, {'4.03': (24.17, 25.35)}), ('775', 30.6, 32.65, {'4.04': (30.7, 32.5)}), ('775', 46.0, 50.1, {'4.05': (46.1, 48.3), '4.06': (48.38, 49.95)})]
+4.01-4.02  ELLE []
+4.03-4.06  775 @   61.0-70.6s  doğrulama  96.4  (adaylar: 775@61=96)  duyulan: bin dokuz yüz ellililer golden henüz ünlü bir yazar değil ingilterede salisburyde bir erkek okulduğunda öğretmen
 4.07-4.09  775 @   89.7-97.1s  doğrulama  98.5  (adaylar: 775@77=98, 775@89=98)  duyulan: bir gün öğrencilerini geziğe götürüyor şehrin yakınında demir çağından kalma eski bir tepekalesine
 4.10-4.13  775 @  104.2-111.9s  doğrulama 100.0  (adaylar: 775@103=100)  duyulan: ve çocuklara bir oyun öneriyor ikiye ayrılın bir grup kaleyi savunacak öbür grup saldıracak
 4.14-4.16  775 @  119.2-125.2s  doğrulama  98.3  (adaylar: 775@119=98)  duyulan: anlatılanlara göre çocuklar şaşırtıcı bir hızla birbirlerine düşman iki kabileye dönüştü

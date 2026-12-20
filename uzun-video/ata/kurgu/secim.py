@@ -56,11 +56,9 @@ OV['2.69'] = _ov('767a', 'Bir@216.2 spor@216.6 alanı@216.86 kurdular.@217.12 A�
 F['768'] = dict(ws=[], a=wav(os.path.join(K, 'r768.m4a')))
 # elle parça: (dosya, baş, son, {satır: (baş, son)}) — zamanlar kayıttaki mutlak saniye
 OVP = {'3.01': [('768', 3.65, 5.75, {'3.01': (3.75, 4.1), '3.02': (4.12, 5.6)})],
-       # 4.01-4.06: 775'te art arda okunduğu yer (Ömer: "başka kayıttan gibi"; aynı okunuşun devamı kullanıldı)
-       '4.01': [('775', 19.55, 23.2, {'4.01': (19.65, 21.35), '4.02': (21.6, 23.05)})],
-       '4.03': [('775', 24.08, 25.5, {'4.03': (24.17, 25.35)}),   # 4.02'nin hemen ardından okunan
-                ('775', 30.6, 32.65, {'4.04': (30.7, 32.5)}),
-                ('775', 46.0, 50.1, {'4.05': (46.1, 48.3), '4.06': (48.38, 49.95)})]}
+       # 4.01-4.02 ("Golding bu romanı yazmadan önce, başından bir olay geçmişti") ÇIKARILDI (Ömer, 20 Ara):
+       # iki okunuşu da kaydın başında, tınısı sonrakilerden farklı; uyan okunuş yok -> satır sessiz geçilir
+       '4.01': []}
 OVS = {}
 OVI = {}
 for bid, (k, txt) in OV.items():
@@ -249,6 +247,9 @@ for pi, p in enumerate(plan):
         voice.append(tone(lastk, 0.2)); T += 0.2
         Z[b[0]['id']] = [round(T, 3), round(T + (d - 0.1) * SPEED, 3)]     # hızlanınca gerçek klip süresine döner
         voice.append(tone(lastk, (d + 0.2) * SPEED)); T += (d + 0.2) * SPEED; continue
+    if p[0] == 'ovp' and not OVP[b[0]['id']]:
+        for l in b: Z[l['id']] = [round(T, 3), round(T, 3)]
+        continue
     if p[0] == 'ovp':
         for pj, (k, a0, a1, lines) in enumerate(OVP[b[0]['id']]):
             q = F[k]['a'][int(a0 * SR):int(a1 * SR)].copy()

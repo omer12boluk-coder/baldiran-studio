@@ -50,7 +50,7 @@ CUES = [('1.04', 'whoosh', -10, 0, None), ('1.13', 'boom', -8, 0, None), ('1.37'
         ('2.66', 'gitar', -6, 0, None), ('2.72', 'dalga', -18, 0, 12), ('2.76', 'dalis', -12, 0, None),
         ('2.81', 'boom', -9, 0.4, None), ('3.01', 'tekne', -18, 0, 12), ('3.14', 'dalis', -9, 0, None),
         ('3.27', 'telsiz', -18, 0, 8), ('3.51', 'boom', -10, 0, None),
-        ('4.01', 'boom', -9, 0, None), ('4.48', 'dalga', -20, 0, 30), ('4.50', 'ates', -18, 0, 20)]
+        ('4.03', 'boom', -9, 0, None), ('4.48', 'dalga', -20, 0, 30), ('4.50', 'ates', -18, 0, 20)]
 for i, n, g, off, d in CUES:
     if d: g -= 6          # ortam sesleri (dalga, tekne, kuş...) arka planda kalsın
     put(S(n), L(i) + off, g, d, 0.05, 1.2 if d else 0.3)

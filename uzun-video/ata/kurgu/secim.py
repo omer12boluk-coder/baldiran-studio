@@ -58,7 +58,8 @@ F['768'] = dict(ws=[], a=wav(os.path.join(K, 'r768.m4a')))
 OVP = {'3.01': [('768', 3.65, 5.75, {'3.01': (3.75, 4.1), '3.02': (4.12, 5.6)})],
        # 4.01-4.06: 775'te art arda okunduğu yer (Ömer: "başka kayıttan gibi"; aynı okunuşun devamı kullanıldı)
        '4.01': [('775', 19.55, 23.2, {'4.01': (19.65, 21.35), '4.02': (21.6, 23.05)})],
-       '4.03': [('775', 28.3, 29.65, {'4.03': (28.4, 29.5)}), ('775', 30.6, 32.65, {'4.04': (30.7, 32.5)}),
+       '4.03': [('775', 24.08, 25.5, {'4.03': (24.17, 25.35)}),   # 4.02'nin hemen ardından okunan
+                ('775', 30.6, 32.65, {'4.04': (30.7, 32.5)}),
                 ('775', 46.0, 50.1, {'4.05': (46.1, 48.3), '4.06': (48.38, 49.95)})]}
 OVS = {}
 OVI = {}
@@ -138,6 +139,8 @@ def roomtone(k):
         if r > 1e-5 and (best is None or r < best[0]): best = (r, s)
     return a[best[1]:best[1] + n]
 RT = {k: roomtone(k) for k in ORDER + ['768']}
+def frms(a):
+    n = len(a) // 480; e = np.sqrt(np.mean(a[:n * 480].reshape(n, 480) ** 2, 1)); return np.sqrt(np.mean(e[e > 0.02] ** 2))
 def srms(k):
     a = F[k]['a']; n = len(a) // 480; e = np.sqrt(np.mean(a[:n * 480].reshape(n, 480) ** 2, 1)); return np.sqrt(np.mean(e[e > 0.02] ** 2))
 GAIN = {'768': srms('769') / srms('768')}
@@ -248,7 +251,8 @@ for pi, p in enumerate(plan):
         voice.append(tone(lastk, (d + 0.2) * SPEED)); T += (d + 0.2) * SPEED; continue
     if p[0] == 'ovp':
         for pj, (k, a0, a1, lines) in enumerate(OVP[b[0]['id']]):
-            q = F[k]['a'][int(a0 * SR):int(a1 * SR)].copy() * GAIN.get(k, 1.0)
+            q = F[k]['a'][int(a0 * SR):int(a1 * SR)].copy()
+            q *= srms(ORDER[-1]) / frms(q)   # parçalar aynı ses seviyesinde
             f2 = int(0.012 * SR); q[:f2] *= np.linspace(0, 1, f2); q[-f2:] *= np.linspace(1, 0, f2)
             for lid, (l0, l1) in lines.items(): Z[lid] = [round(T + l0 - a0, 3), round(T + l1 - a0, 3)]
             voice.append(q); T += len(q) / SR
@@ -299,6 +303,9 @@ def desniff(v):
             while j < n and not q[j] and (noisy[j] or r[j] < 0.03): j += 1      # gürültülü (veya çok kısık) blok
             pre = q[max(0, i - 6):i].all() if i >= 6 else True; post = q[j:j + 6].all() if j + 6 <= n else True
             if pre and post and (j - i) <= 40:
+                i = max(0, i - 3)
+                while j < n and r[j] < 0.03: j += 1          # kırıntı kalmasın: konuşma başlayana kadar sessiz
+                j = max(i + 1, j - 1)
                 g = np.zeros((j - i + 2) * fr, np.float32); k = min(fr, len(g) // 2)
                 g[:k] = np.linspace(1, 0, k); g[-k:] = np.linspace(0, 1, k)
                 a0 = max(0, (i - 1) * fr); seg = v[a0:a0 + len(g)]; v[a0:a0 + len(seg)] = seg * g[:len(seg)]

@@ -1,4 +1,4 @@
-GERÇEK SİNEKLERİN TANRISI / PROMPTER (v4, 20 Aralık: hatırlatmalar)
+GERÇEK SİNEKLERİN TANRISI / PROMPTER (v5, 20 Aralık: daha net)
 Arkadaşına anlatır gibi, yavaş oku. Biraz da dalga geçerek; bu bir macera hikâyesi.
 Her satır sonunda kısa dur. Boş satırda biraz daha uzun dur.
 Takılırsan 1 saniye sus, o cümlenin başından yeniden oku.
@@ -38,6 +38,13 @@ bu romanla Nobel aldı.
 Mesajı da açık:
 Medeniyet ince bir cila.
 Kazırsan, altından hayvan çıkar.
+
+Yani Golding'e göre,
+insanı uslu tutan şey kurallar.
+Okul, aile, polis, kanun.
+Bunları ortadan kaldırırsan,
+insan vahşileşir.
+Birbirine saldırır.
 
 Biz de buna inandık.
 Okullarda okuttuk,
@@ -318,11 +325,11 @@ On beş ay.
 Kırık bir bacak.
 O da iyileşmiş.
 
-Golding bize,
-medeniyetin ince bir cila olduğunu,
-kazırsan altından hayvan çıkacağını söylemişti.
-Ata'daki çocuklarda medeniyet cila değildi.
-Kemikti.
+Golding'e göre,
+kurallar ortadan kalkınca insan vahşileşirdi.
+Ata'da kuralları koyacak hiçbir yetişkin yoktu.
+Ama çocuklar vahşileşmedi.
+Kendi kurallarını kendileri koydu.
 [SUS 2 sn]
 
 Bu hikâye yıllarca unutuldu.
@@ -348,8 +355,8 @@ Romanın yazarı Golding'i hatırlıyorsunuz.
 Sineklerin Tanrısı'nı yazan,
 Nobel alan adam.
 
-Golding'in de bir adası vardı.
-[SUS 1 sn]
+Golding bu romanı yazmadan önce,
+başından bir olay geçmişti.
 
 Bin dokuz yüz elliler.
 Golding henüz ünlü bir yazar değil.
@@ -364,9 +371,7 @@ Ve çocuklara bir oyun öneriyor.
 İkiye ayrılın.
 Bir grup kaleyi savunacak.
 Öbür grup saldıracak.
-[SUS 2 sn]
 
-Ne olduğunu tahmin edersiniz.
 Anlatılanlara göre çocuklar,
 şaşırtıcı bir hızla,
 birbirine düşman iki kabileye dönüştü.
@@ -375,31 +380,16 @@ Golding gördüklerinden çok etkilendi.
 Ve birkaç yıl sonra,
 romanını yazdı.
 
-Yani Sineklerin Tanrısı'ndaki çocuklar,
-bir anlamda o tepede doğdu.
-
-Ama bir dakika.
-O tepede çocukları ikiye bölen,
-onlara siz düşmansınız diyen kimdi?
+Ama burada bir ayrıntı var.
+O gün çocukları iki düşman gruba ayıran,
+öğretmenleri Golding'in kendisiydi.
 [SUS 1 sn]
-Öğretmenleri.
-[SUS 2 sn]
 
-Şimdi Ata'ya dönelim.
-
-O adada,
-çocukları ikiye bölen kimse yoktu.
-
-Ama hatırlayın,
-onlar da kendilerini bölmüştü.
-İlk gün,
-ikişerli ekiplere.
-Biri bahçeye,
-biri ateşe.
-
-Kavga çıkınca da bölünüyorlardı.
-Adanın iki ucuna.
-Sakinleşmek için.
+Ata'da ise çocukları gruplara ayıran bir yetişkin yoktu.
+Hatırlarsanız,
+işi ikişerli ekiplerle yaptılar.
+Kavga çıkınca da,
+sakinleşene kadar adanın iki ucunda ayrı durdular.
 
 Hikâye dünyaya yayılınca,
 Tongalılar tam olarak bunu hatırlattı:
@@ -412,9 +402,9 @@ köyde,
 kilisede öğrenmişlerdi.
 Adaya da bunu getirdiler.
 
-Golding'in çocukları da tepeye boş gelmemişti.
-Onlara birbirine düşman olmayı,
-bir öğretmen öğretmişti.
+Golding'in öğrencileri ise,
+o gün öğretmenlerinden,
+birbirine rakip olmayı öğrendi.
 [SUS 2 sn]
 
 Belki de yıllardır yanlış soruyu soruyoruz.
@@ -422,9 +412,7 @@ Belki de yıllardır yanlış soruyu soruyoruz.
 kötü mü?
 
 Belki asıl soru şu:
-Ona,
-kim,
-ne öğretiyor?
+Ona kim, ne öğretiyor?
 [SUS 2 sn]
 
 Netflix'te bu yıl yine,

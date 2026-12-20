@@ -1,5 +1,6 @@
+*.mp3
 *.mp4
-parts/
-__pycache__/
 *_words.json
+__pycache__/
+parts/
 render.log

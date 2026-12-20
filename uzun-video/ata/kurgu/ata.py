@@ -9,6 +9,25 @@ sys.path.insert(0, os.path.join(B, '..', '..', 'kotuluk', 'kurgu'))
 from ferah import W, H, WHITE, SOFT, FAINT, RED, J, bg, vig, text, tw, hair, diamond, TR
 import kinetic as KN
 import satir
+import ferah as _F
+from PIL import ImageFont
+# 20 Ara, Ömer: "her yerde aynı font olması asıl problem". Üç katman:
+#   büyük sayı/başlık (>=90) Anton (kapakla aynı), orta boy kart/alıntı (60-89) Cardo (serif), alt yazı Lexend.
+_FD = os.path.join(B, '..', '..', 'theseus', 'fonts'); _jc = {}; _J0 = _F.J; _K0 = KN.font
+def _J(size, w='Light'):
+    if size >= 90:
+        k = ('ant', size)
+        if k not in _jc: _jc[k] = ImageFont.truetype(os.path.join(_FD, 'Anton-Regular.ttf'), int(size * 0.92))
+        return _jc[k]
+    if size >= 60:
+        k = ('car', size)
+        if k not in _jc: _jc[k] = ImageFont.truetype(os.path.join(_FD, 'Cardo-Regular.ttf'), int(size * 1.02))
+        return _jc[k]
+    return _J0(size, w)
+def _Kf(style, size):
+    if style == 'pm': return _K0(style, size)
+    return _J(size if size >= 60 else size, 'Regular' if style == 'b' else 'Light') if size >= 60 else _K0(style, size)
+_F.J = _J; J = _J; KN.font = _Kf
 
 GOLD = KN.GOLD; FPS = 24
 G = os.path.join(B, 'gorsel'); SH = os.path.join(B, 'film')
@@ -145,6 +164,36 @@ def film_frame(name, tc, d=None):
     fr = _fr[name]; k = max(0, min(len(fr) - 1, int(tc * FPS)))
     return Image.frombytes('RGB', (720, 540), fr[k])
 
+ST = os.path.join(B, 'stok'); _sf = {}
+def stok_frame(name, tc):
+    """stok video (Mixkit), 960x540 çözülür, 2x büyütülür; bellek için en fazla 2 klip tutulur."""
+    if name not in _sf:
+        if len(_sf) > 1: _sf.pop(next(iter(_sf)))
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(ST, name + '.mp4'), '-vf', 'scale=960:540',
+                              '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+        n = len(raw) // (960 * 540 * 3); _sf[name] = [raw[k * 960 * 540 * 3:(k + 1) * 960 * 540 * 3] for k in range(n)]
+    fr = _sf[name]; k = max(0, min(len(fr) - 1, int(tc * FPS)))
+    return Image.frombytes('RGB', (960, 540), fr[k])
+def STOK(t, a, b, vids, ids, o):
+    n = len(vids); seg = (b - a) / n; k = min(n - 1, int((t - a) / seg)); s0 = a + k * seg
+    sp = min(1.0, 11.0 / max(seg, 0.1)) * o.get('speed', 0.9)
+    def fr(j, tt):
+        f = stok_frame(vids[j], tt * sp + 0.2); z = 1.0 + 0.04 * cl(tt / max(seg, 0.1))
+        im = f.resize((int(W * z), int(H * z)), Image.BICUBIC); x0, y0 = (im.width - W) // 2, (im.height - H) // 2
+        im = im.crop((x0, y0, x0 + W, y0 + H))
+        if o.get('dark'): im = Image.blend(im, Image.new('RGB', im.size, (0, 0, 0)), o['dark'])
+        return im.convert('RGBA')
+    img = fr(k, t - s0)
+    if k > 0 and t - s0 < 0.3: img = Image.blend(fr(k - 1, seg), img, ss((t - s0) / 0.3))
+    GRAD(img, 'bottom', 0.4, 0.88)
+    if o.get('big'):
+        cur = None
+        for (li, sx) in o['big']:
+            if t >= L(li) - 0.2: cur = (li, sx)
+        if cur: KN.K(img, t, L(cur[0]) - 0.2, [(cur[1], 'b', WHITE)], (960, 470), 150, 'pop', 0.05)
+    SUB(img, t, ids); credit(img, o.get('cap', 'TEMSİLİ GÖRÜNTÜ · MIXKIT'))
+    return img
+
 def FILM(t, a, b, shots, ids, caption=True, dark=0.0):
     n = len(shots); seg = (b - a) / n; k = min(n - 1, int((t - a) / seg)); s0 = a + k * seg
     sp = min(1.0, 6.6 / seg)   # uzun bölümde yavaş oynar
@@ -170,7 +219,9 @@ def FILM(t, a, b, shots, ids, caption=True, dark=0.0):
 KLIP = {'jack': dict(off=0.0, who='JACK · 1963 FİLMİ', subs=[(0.0, 1.6, "Ralph'e katılıyorum."), (1.8, 3.7, 'Kurallarımız olmalı, onlara uymalıyız.'),
                                                                (4.0, 5.7, 'Ne de olsa vahşi değiliz.'), (5.8, 6.95, 'İngiliziz.'), (7.0, 8.9, 'Ve İngilizler her konuda en iyisidir.')]),
         'kural': dict(off=1.9, who='RALPH VE JACK · 1963 FİLMİ', subs=[(2.25, 3.85, 'Kurallar! Kuralları çiğniyorsun!'), (3.9, 4.6, 'Kimin umurunda?'),
-                                                               (4.65, 6.9, 'Çünkü elimizdeki tek şey kurallar!'), (7.0, 8.05, 'Kuralların canı cehenneme!'), (8.05, 9.5, 'Biz güçlüyüz. Avlanırız.')])}
+                                                               (4.65, 6.9, 'Çünkü elimizdeki tek şey kurallar!'), (7.0, 8.05, 'Kuralların canı cehenneme!'), (8.05, 9.5, 'Biz güçlüyüz. Avlanırız.')]),
+        'olum': dict(off=0.0, who='RALPH VE PIGGY · 1963 FİLMİ', subs=[(0.5, 1.4, 'Piggy.'), (2.0, 2.6, 'Ha?'), (3.0, 4.7, 'Bu cinayetti.')]),
+        'sopa': dict(off=0.0, who="İKİZLER, RALPH'E · 1963 FİLMİ", subs=[(0.3, 2.6, 'Roger sopasının iki ucunu da sivriltti.'), (3.2, 4.8, 'Yarın sana zarar verecekler.')])}
 KD = os.path.join(B, 'klip')
 def KLIPF(t, a, name):
     o = KLIP[name]; tc = t - a + o['off']
@@ -245,12 +296,14 @@ def PAIRS(img, t, a, labels=('bahçe', 'yemek', 'ateş'), times=None):
         DOT(img, x - 22, 560, GOLD, 11, int(230 * u)); DOT(img, x + 22, 560, GOLD, 11, int(230 * u))
         T(img, t, a1 + 0.2, (x, 630), lb, 36, SOFT, 'Light')
 
+ISL = dict(c=(900, 640), l=(370, 595), r=(1430, 548))
 def ENDS(img, t, a, b, c):
-    """kavga: iki nokta adanın iki ucuna gider, sakinleşince döner."""
-    ISLAND(img, 960, 600, 0.9, 120)
-    u = eo((t - a) / 1.4) * (1 - eo((t - c) / 1.4))
-    DOT(img, 960 - 30 - 300 * u, 600, RED if 0.05 < u else GOLD, 11)
-    DOT(img, 960 + 30 + 300 * u, 600, RED if 0.05 < u else GOLD, 11)
+    """kavga: iki nokta (gerçek ada fotoğrafı üzerinde) adanın iki ucuna gider, sakinleşince döner."""
+    u = eo((t - a) / 1.6) * (1 - eo((t - c) / 1.6))
+    (cx, cy), (lx, ly), (rx, ry) = ISL['c'], ISL['l'], ISL['r']
+    col = RED if 0.05 < u else GOLD
+    DOT(img, cx - 22 + (lx - cx + 22) * u, cy + (ly - cy) * u, col, 12)
+    DOT(img, cx + 22 + (rx - cx - 22) * u, cy + (ry - cy) * u, col, 12)
 
 def MAP(img, t, a, b, mode):
     """Tonga haritası (şematik): Nuku'alofa, Ata (güneyde), Fiji (kuzeybatı), Yeni Zelanda (güney)."""
@@ -293,6 +346,7 @@ S = [
  ('1.10', 'film', dict(shots=['grupmizrak'])),
  ('1.11', 'film', dict(shots=['boyalisef', 'kovalama'])),
  ('1.13', 'film', dict(shots=['ucurum'], dark=0.25)),
+ ('1.13k', 'klip', dict(name='olum')),
  ('1.14', 'golding', {}),
  ('1.16', 'kart', dict(bg='golding_1.jpg', bgk=dict(blur=40, dark=0.7, sat=0.2))),
  ('1.19', 'kart', dict(bg='golding_1.jpg', bgk=dict(blur=40, dark=0.72, sat=0.2), list=['Okul', 'Aile', 'Polis', 'Kanun'])),
@@ -307,24 +361,33 @@ S = [
  ('1.56', 'foto', dict(img='y_neiafu.jpg', cap='NEIAFU LİMANI, TONGA')),
  ('1.60', 'names', dict(bg='tonga_5.jpg')),
  ('1.67', 'foto', dict(img='y_futu.jpg', cap='TONGA, 1967 · FOTOĞRAF: GARTH ROGERS, WENDY POND', fit=True, sat=0.0)),
+ ('1.68', 'stok', dict(v=['tekne'])),
+ ('1.69', 'stok', dict(v=['muz', 'coco'])),
  ('1.72', 'strike', dict(bg='tonga_3.jpg', items=[('1.73', 'Harita'), ('1.74', 'Pusula')])),
- ('1.77', 'foto', dict(img='firtina_1.jpg', cap='GÜNEY PASİFİK · UYDU GÖRÜNTÜSÜ', dark=0.25)),
+ ('1.77', 'stok', dict(v=['gece'])),
+ ('1.79', 'stok', dict(v=['firtina', 'dalga'])),
  ('1.83', 'sayi', dict(bg='firtina_1.jpg', big=[('1.85', '8 GÜN')], sub_ids=True)),
  ('1.86', 'harita', dict(mode='drift')),
+ ('1.89', 'stok', dict(v=['ufukada'])),
  ('2.01', 'foto', dict(img='ata_1.jpg', cap="'ATA ADASI · UYDU", label='ATA', z1=1.15)),
- ('2.04', 'foto', dict(img='y_kiyi3.jpg', cap='TONGA KIYISI · TEMSİLİ', z1=1.14)),
+ ('2.04', 'stok', dict(v=['kaya'])),
  ('2.06', 'sayi', dict(bg='ata_1.jpg', big=[('2.09', '~350')])),
  ('2.10', 'foto', dict(img='blackb_1.jpg', cap='KÖLE GEMİSİ, 1870\'LER · TEMSİLİ GRAVÜR', label='1863', sat=0.0)),
  ('2.17', 'foto', dict(img='blackb_2.jpg', cap="PASİFİK ADALI İŞÇİLER, 1870'LER · TEMSİLİ", sat=0.0, fit=True)),
  ('2.22', 'film', dict(shots=['meclis', 'grupmizrak', 'kovalama'])),
+ ('2.27k', 'klip', dict(name='sopa')),
+ ('2.28', 'foto', dict(img='tonga_1.jpg', cap='PASİFİK · TEMSİLİ')),
  ('2.29', 'foto', dict(img='kus_1.jpg', cap='PASİFİK, DENİZ KUŞLARI')),
+ ('2.32', 'stok', dict(v=['kus'])),
  ('2.34', 'foto', dict(img='y_eua.jpg', cap="'EUA ADASI, TONGA · TEMSİLİ")),
- ('2.39', 'ates', {}),
- ('2.42', 'sayi', dict(bg='ates', big=[('2.44', '15 AY')], fire=True)),
+ ('2.36', 'stok', dict(v=['muz', 'tavuk', 'palmiye'])),
+ ('2.39', 'stok', dict(v=['atesk'])),
+ ('2.42', 'stok', dict(v=['ates2'], big=[('2.44', '15 AY')], dark=0.3)),
  ('2.48', 'pairs', dict(bg='tonga_4.jpg')),
  ('2.53', 'foto', dict(img='kilise_1.jpg', cap='TONGA KİLİSESİ, NUKU\'ALOFA')),
  ('2.55', 'ends', dict(bg='tonga_1.jpg')),
  ('2.62', 'gitar', dict(bg='tonga_5.jpg')),
+ ('2.67', 'stok', dict(v=['gitar'])),
  ('2.69', 'foto', dict(img='y_seascape.jpg', cap='TONGA · TEMSİLİ')),
  ('2.72', 'foto', dict(img='tonga_3.jpg', cap='TONGA · TEMSİLİ', big='1,5 KM')),
  ('2.77', 'foto', dict(img='y_eua.jpg', cap="'EUA ADASI, TONGA · TEMSİLİ", z1=1.2, fx=0.8, fy=0.3)),
@@ -332,7 +395,8 @@ S = [
  ('2.89', 'foto', dict(img='y_aile.jpg', cap='TONGALI BİR AİLE · BRITISH MUSEUM', fit=True, sat=0.0)),
  ('3.01', 'sayi', dict(bg='tonga_4.jpg', big=[('3.02', 'EYLÜL 1966')], div=('3.03', 'PETER WARNER'))),
  ('3.05', 'foto', dict(img='ata_1.jpg', cap="'ATA ADASI · UYDU", z1=1.25, fx=0.55, fy=0.45)),
- ('3.10', 'foto', dict(img='tonga_5.jpg', cap='PASİFİK · TEMSİLİ', z1=1.2)),
+ ('3.10', 'stok', dict(v=['durbun'])),
+ ('3.11', 'foto', dict(img='tonga_5.jpg', cap='PASİFİK · TEMSİLİ', z1=1.2)),
  ('3.17', 'foto', dict(img='y_kano.jpg', cap='TONGA, 1777 · WILLIAM HODGES', fit=True, sat=0.0)),
  ('3.20', 'quote', dict(bg='tonga_5.jpg')),
  ('3.26', 'foto', dict(img='y_niua69.jpg', cap='TONGA, 1969 · FOTOĞRAF: GARTH ROGERS', fy=0.35)),
@@ -355,6 +419,7 @@ S = [
  ('4.43', 'kart', dict(bg='tonga_4.jpg', bgk=dict(blur=48, dark=0.76, sat=0.3))),
  ('4.48', 'film', dict(shots=['yananada'])),
  ('4.50', 'final', dict(bg='ata_1.jpg')),
+ ('4.52', 'stok', dict(v=['ates3'], speed=0.7)),
 ]
 
 def ids_between(a, b):
@@ -387,6 +452,8 @@ def scene(k, t):
                 img = Image.blend(img, Image.new('RGBA', (W, H), (0, 0, 0, 255)), 0.35 * u)
                 text(img, (960, 500), o['title'], 96, WHITE, 'Light', 'mm', 16, int(255 * u), caps=False)
         return img
+    if kind == 'stok':
+        return STOK(t, a, b, o['v'], ids, o)
     if kind == 'klip':
         return KLIPF(t, a + 0.35, o['name'])
     if kind == 'golding':
@@ -470,12 +537,17 @@ def scene(k, t):
         PAIRS(img, t, L(ids[2]) if len(ids) > 2 else a, times=[L(i) for i in ids[2:5]] if len(ids) >= 5 else None)
         return img
     if kind == 'ends':
+        img = SHARP('tonga_5.jpg', 0.18, 0.9).copy(); GRAD(img, 'bottom', 0.35, 0.85)
         ENDS(img, t, L('2.59'), 0, L('2.61') + 0.3)
-        SUB(img, t, ids, y=930, size=44); return img
+        SUB(img, t, ids, y=960, size=44); credit(img, 'PASİFİK · TEMSİLİ'); return img
     if kind == 'ends2':
-        ISLAND(img, 960, 600, 0.9, 110)
-        PAIRS(img, t, L('4.27') + 0.2, labels=('', '', ''))
-        SUB(img, t, ids, y=930, size=44); return img
+        img = SHARP('tonga_5.jpg', 0.18, 0.9).copy(); GRAD(img, 'bottom', 0.35, 0.85)
+        u = A(t, L('4.27'), 0.6) * (1 - A(t, L('4.28'), 0.4))
+        if u > 0:
+            for (x, y) in [(700, 520), (930, 470), (1110, 640)]:
+                DOT(img, x - 16, y, GOLD, 11, int(230 * u)); DOT(img, x + 16, y, GOLD, 11, int(230 * u))
+        if t >= L('4.28'): ENDS(img, t, L('4.28') + 0.2, 0, DUR + 9)
+        SUB(img, t, ids, y=960, size=44); credit(img, 'PASİFİK · TEMSİLİ'); return img
     if kind == 'gitar':
         STACK(img, t, ids[:1], cy=260)
         its = [(L('2.63'), 'tahta'), (L('2.64'), 'yarım hindistan cevizi'), (L('2.65'), '6 çelik tel')]

@@ -3,7 +3,7 @@ import os, sys, random
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageOps
 B = os.path.dirname(os.path.abspath(__file__)); FD = os.path.join(B, '..', '..', 'theseus', 'fonts')
 W, H = 1280, 720
-def make(src, out, title, fy=0.5, fx=0.5, size=118, track=10, color=(250, 196, 70), maxw=1120):
+def make(src, out, title, fy=0.5, fx=0.5, size=118, track=10, color=(250, 196, 70), maxw=1120, font='Anton-Regular.ttf', wght=None):
     im = Image.open(src).convert('L')
     s = max(W / im.width, H / im.height); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     x = int((im.width - W) * fx); y = int((im.height - H) * fy); im = im.crop((x, y, x + W, y + H))
@@ -16,7 +16,10 @@ def make(src, out, title, fy=0.5, fx=0.5, size=118, track=10, color=(250, 196, 7
     m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([-250, -200, W + 250, H + 220], fill=255)
     v = Image.new('RGBA', (W, H), (0, 0, 0, 255)); v.putalpha(m.filter(ImageFilter.GaussianBlur(160)).point(lambda p: int((255 - p) * 0.7))); im.alpha_composite(v)
     while True:
-        f = ImageFont.truetype(os.path.join(FD, 'Anton-Regular.ttf'), size)
+        f = ImageFont.truetype(os.path.join(FD, font), size)
+        if wght:
+            try: f.set_variation_by_axes([wght])
+            except Exception: pass
         tw = sum(f.getlength(c) + track for c in title) - track
         if tw <= maxw: break
         size -= 2

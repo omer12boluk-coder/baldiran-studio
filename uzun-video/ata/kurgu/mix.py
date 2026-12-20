@@ -63,18 +63,27 @@ KK = os.path.join(B, '..', '..', 'kotuluk', 'kurgu')
 # -> müzik yalnız beş anda çalar; aradaki anlatım müziksiz (sadece ses + efekt).
 G1, G2 = os.path.join(KK, 'gnossienne1.mp3'), os.path.join(B, 'muzik', 'gnossienne3.mp3')
 Y1, Y2 = os.path.join(KK, 'gymnopedie1.mp3'), os.path.join(B, 'muzik', 'gymnopedie2.mp3')
-PARTS = [(0.0, L('1.29'), G1),            # açılış: roman, Golding
-         (L('2.48'), L('2.72'), Y2),      # adada düzen: ateş, gitar, spor
-         (L('3.20'), L('3.36'), Y1),      # kurtuluş, eve dönüş
-         (L('4.41'), DUR, Y1)]            # kapanış
+# 20 Ara (Ömer, 3. tur): "hiçbir yerde müzik yok" + "felsefe/Golding anlatırken klasik, çocukların
+# hikâyesinde film müziği tarzı telifsiz, ama kısık". Fırtına, köle gemisi, ters köşe ve kliplerde müzik yok.
+DUNE = os.path.join(B, 'muzik', 'ada_dune.mp3'); ORK = os.path.join(B, 'muzik', 'kurtulus_orkestra.mp3')
+#        başla        bitir            parça  dB   parçada başlangıç (sn)
+PARTS = [(0.0,        L('1.36'),       G1,   -32, 0),     # roman, Golding'in mesajı (klasik)
+         (L('1.41'),  L('1.72'),       DUNE, -33, 0),     # Tonga, kaçış planı (film müziği)
+         (L('2.29'),  L('2.55'),       DUNE, -33, 34),    # adada ilk günler, ateş, düzen
+         (L('2.62'),  L('3.01'),       DUNE, -33, 72),    # gitar, spor, sal, kırık bacak, özlem
+         (L('3.26'),  L('3.43'),       ORK,  -33, 0),     # telsiz, cenaze, eve dönüş, Warner
+         (L('3.56'),  L('3.69'),       Y2,   -32, 0),     # Golding'e göre... Golding yanılıyordu (klasik)
+         (L('4.01'),  L('4.20'),       G2,   -32, 0),     # Golding'in tepesi (klasik)
+         (L('4.41'),  DUR,             Y1,   -32, 0)]     # kapanış (klasik)
 bed = np.zeros((N, 2), np.float32)
-for a0, a1, f in PARTS:
+for a0, a1, f, g, off in PARTS:
     m = load(f, af=EQ); m /= np.sqrt(np.mean(m[:SR * 60] ** 2)) + 1e-9
+    m = m[int(off * SR):] if off else m
     s0 = int((a0 + (0.3 if a0 else 0)) * SR); n = min(N, int((a1 + 2.5) * SR)) - s0
     if n <= 0: continue
     m = np.concatenate([m] * (n // len(m) + 1))[:n]
-    bed[s0:s0 + n] += fade(m, 3.0, 4.0)
-bed *= db(-36)
+    bed[s0:s0 + n] += fade(m, 3.0, 4.0) * db(g)
+
 # klipte müzik iner
 k = np.convolve(klip_mask, np.ones(int(0.4 * SR)) / int(0.4 * SR), 'same')
 bed *= (1 - 0.8 * k)[:, None]
@@ -86,7 +95,7 @@ if has_vo:
         c = np.cumsum(np.concatenate([np.zeros(w // 2 + 1), x, np.zeros(w)])); return (c[w:w + len(x)] - c[:len(x)]) / w
     en = np.sqrt(mavg(VO[:, 0].astype(np.float64) ** 2, int(0.05 * SR)))
     act = mavg((en > 0.02).astype(np.float64), int(0.35 * SR)); act = np.clip(act * 1.5, 0, 1).astype(np.float32)
-    duck = (1 - 0.65 * act)[:, None]; out *= duck; bed *= duck
+    duck = (1 - 0.6 * act)[:, None]; out *= duck; bed *= duck
 mix = VO + out + bed
 pk = np.max(np.abs(mix)) + 1e-9
 if pk > 0.97: mix *= 0.97 / pk

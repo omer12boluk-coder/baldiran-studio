@@ -314,6 +314,27 @@ def desniff(v):
         else: i += 1
     return v, hits
 v, _hits = desniff(v)
+# 2. tur (Ömer, 20 Ara: "9.19-9.21 arası yine burun çekiyorum"): kısık (r<0.012) ama gürültü gibi sesler,
+# iki yanı derin sessizlik (oda tonu) ise sessizleştirilir. Ünsüzler buna takılmaz: yanlarında hep konuşma var.
+def desniff_soft(v):
+    fr = int(0.025 * SR); n = len(v) // fr; X = v[:n * fr].reshape(n, fr)
+    r = np.sqrt(np.mean(X ** 2, 1)); zc = np.mean(np.abs(np.diff(np.sign(X), axis=1)), 1) / 2
+    S = np.abs(np.fft.rfft(X * np.hanning(fr), axis=1)) + 1e-9; fl = np.exp(np.mean(np.log(S), 1)) / np.mean(S, 1)
+    deep = r < 0.0015; soft = (r >= 0.002) & (r < 0.03) & (fl > 0.3) & (zc > 0.15)
+    hits = []; i = 0
+    while i < n:
+        if soft[i]:
+            a = i
+            while a > 0 and not deep[a - 1] and r[a - 1] < 0.03: a -= 1
+            b = i
+            while b < n and not deep[b] and r[b] < 0.03: b += 1
+            if a >= 6 and b + 6 <= n and deep[a - 6:a].all() and deep[b:b + 6].all() and (b - a) <= 24:
+                seg = v[a * fr:b * fr]; g = np.zeros(len(seg), np.float32); v[a * fr:b * fr] = seg * g
+                hits.append(round(a * fr / SR, 2))
+            i = b + 1
+        else: i += 1
+    return v, hits
+v, _h2 = desniff_soft(v); _hits += _h2
 print('temizlenen nefes/burun sesi:', len(_hits), _hits)
 v48 = v.astype(np.float32)   # hızlandırma YOK (Ömer: "sesim robot gibi") — ses kayıttaki gibi
 w = wave.open(os.path.join(B, 'voice.wav'), 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(OSR)

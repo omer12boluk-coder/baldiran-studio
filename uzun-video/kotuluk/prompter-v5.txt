@@ -1,0 +1,290 @@
+BAZI İNSANLARI KÖTÜ YAPAN NE? / PROMPTER v5 (20 Aralık: hikâye olarak baştan yazıldı)
+Arkadaşına anlatır gibi oku. Her satır sonunda kısa dur, boş satırda biraz daha uzun.
+Takılırsan 1 saniye sus, o cümlenin başından yeniden oku.
+Hepsini AYNI GÜN, AYNI YERDE, AYNI MESAFEDEN oku.
+Her kaydın başında 3 saniye sus.
+
+YAPI (okunmaz):
+Bir soruşturma. Açılışta bir dosya açılır: müteahhit. "Kötü mü?" sorusu cevapsız bırakılır.
+Sonra "kesin kötü" bildiğimiz üç dosya açılır: Voyvoda, Robespierre, Eichmann. Sonra dördüncü dosya: biz (Milgram).
+Her dosya bir hikâye anlatır, sonunda bir TERS KÖŞE olur ve bir NOT düşülür.
+Final: dört not müteahhidin dosyasına uygulanır, soru cevaplanır, izleyiciye son soru sorulur.
+Ekranda her dosya "DOSYA 1 / 2 / 3 / 4" kartıyla açılır (K1'deki soruşturma dosyası görünümü), her not ekrana yazılır ve sonda dördü birlikte görünür.
+
+OKUNUŞLAR: Eichmann → Ayhman · Hannah Arendt → Hana Arent · Stanley Milgram → Stenli Milgram
+Robespierre → Robespiyer · Light Yagami → Layt Yagami · Willem Sassen → Vilem Sasen
+
+=== KAYIT 1 · Açılış: bir savunma ===
+"Ben projeye uygun yaptım.
+Denetim de onayladı."
+[SUS 2 sn]
+Bu cümle bir savunmadan.
+Altı Şubat iki bin yirmi üç,
+gece dördü on yedi geçe,
+Kahramanmaraş'ta yer sarsıldı.
+Elli binden fazla insan hayatını kaybetti.
+[SUS 3 sn] Deprem görüntüleri.
+
+Kimse depreme kötü demiyor.
+Deprem bizi seçmedi.
+Ama o gece yıkılan binaların bir kısmı,
+kurallara uyulmadan yapılmıştı.
+Yüzlerce müteahhit hakkında soruşturma açıldı.
+Ve savunmalarda en sık duyulan cümle buydu.
+
+Peki bu cümleyi kuran adam,
+kötü bir insan mı?
+[SUS 1 sn]
+Bu soruya hemen cevap vermeyeceğim.
+Önce kötü olduğundan emin olduğumuz,
+üç dosyayı açalım.
+Sonra bu dosyaya geri döneceğiz.
+
+=== KAYIT 2 · Dosya 1: Kazıklı Voyvoda ===
+Bin dört yüz altmış iki.
+Fatih Sultan Mehmet'in ordusu,
+Eflak'a, bugünkü Romanya'ya giriyor.
+Rivayete göre askerler,
+başkentin önünde bir orman buluyor.
+Ağaçtan değil.
+Kazıktan.
+Ve her kazıkta bir insan.
+Binlerce ceset.
+[SUS 2 sn]
+Bu ormanın sahibi,
+Eflak'ın hükümdarı Üçüncü Vlad.
+Tarih onu başka bir adla hatırlıyor:
+Kazıklı Voyvoda.
+Almanya'da basılan broşürler,
+onu kazıkların arasında,
+keyifle yemek yerken çizdi.
+Bir canavar.
+Kara Şövalye'de Alfred'in,
+Joker için söylediği türden biri:
+[KLİP] Alfred · Kara Şövalye (2008) | Some men just want to watch the world burn. | Bazı insanlar sadece dünyanın yanışını izlemek ister.
+
+Ama hikâyenin bir de öbür yüzü var.
+O broşürleri basanlar,
+Vlad'ın düşmanlarıydı.
+Ve korku hikâyesi, o zaman da iyi satıyordu.
+Romanya'ya gidip Vlad'ı sorarsanız,
+bugün bile pek çok kişiden başka bir hikâye duyarsınız.
+Ülkesini Osmanlı'ya ve yolsuz soylulara karşı savunan,
+sert ama adil bir hükümdar.
+Bir halk hikâyesine göre,
+Vlad bir çeşmenin başına altın bir kupa koydurmuş.
+Herkes ondan su içsin diye.
+Ve yıllarca,
+kimse o kupayı çalmaya cesaret edememiş.
+[SUS 1 sn]
+Vlad kendini bir canavar olarak görmüyordu.
+Bir koruyucu olarak görüyordu.
+Kazıkları da,
+düzenin bedeli sayıyordu.
+
+Dosyaya ilk notumuzu düşelim:
+Kimse kendini kötü adam sanmaz.
+Kötü adam,
+hep başkasının hikâyesinde yaşar.
+
+=== KAYIT 3 · Dosya 2: Robespierre ===
+İkinci dosya.
+Bin yedi yüz doksan bir, Paris.
+Genç bir avukat meclis kürsüsünde.
+Ölüm cezasının kaldırılmasını istiyor.
+Devletin insan öldürmesinin,
+adalet değil, cinayet olduğunu söylüyor.
+Adı Maximilien Robespierre.
+[SUS 2 sn]
+Üç yıl sonra aynı adam,
+aynı kürsüde şöyle diyor:
+"Terör,
+erdemin bir ürünüdür."
+[SUS 1 sn] Giyotin sesi.
+Fransa'da giyotin durmadan çalışıyor.
+Resmi kayıtlara göre,
+on altı bin civarında insan idam ediliyor.
+
+Ölüm cezasına karşı çıkan bir adam,
+nasıl Terör'ün yüzü oldu?
+Çünkü Robespierre hiç fikir değiştirmedi.
+Hâlâ iyi bir dünya istiyordu.
+Sadece,
+o dünyanın önündeki her engeli,
+bir düşman olarak görmeye başladı.
+Death Note'taki Light Yagami gibi.
+Suçu bitirmek için yola çıkıp,
+sonunda kendini tanrı ilan eden biri:
+[KLİP] Light Yagami · Death Note, 1. bölüm (2006) | Shin sekai no kami to naru. | Yeni dünyanın tanrısı olacağım.
+
+Temmuz bin yedi yüz doksan dört.
+Robespierre'in kendisi giyotine çıkarıldı.
+Kendi kurduğu makineye.
+
+İkinci not:
+İyi niyet kötülüğü durdurmaz.
+Haklı olduğuna inanan biri,
+durması gereken yeri göremez.
+
+=== KAYIT 4 · Dosya 3: Eichmann ===
+Üçüncü dosya en karanlığı.
+Bin dokuz yüz altmış bir, Kudüs.
+Kurşun geçirmez cam bir kabinde bir adam oturuyor.
+Adolf Eichmann.
+Milyonlarca Yahudi'nin,
+ölüm kamplarına trenlerle taşınmasını organize eden Nazi subayı.
+Salonda bir filozof var.
+Hannah Arendt.
+Arendt bir canavar görmeyi bekliyor.
+Ama karşısında,
+tren saatlerinden, evraklardan, terfisinden bahseden,
+sıkıcı bir memur buluyor.
+Ve bu memur durmadan aynı şeyi söylüyor:
+"Ben sadece emirleri uyguladım."
+[SUS 1 sn]
+Tanıdık geldi mi?
+Arendt buna,
+kötülüğün sıradanlığı dedi.
+
+Ama hikâye burada bitmiyor.
+Yıllar sonra,
+Eichmann'ın Arjantin'de saklanırken,
+bir gazeteciyle yaptığı konuşmaların kayıtları ortaya çıktı.
+O kayıtlardaki adam sıkıcı bir memur değildi.
+Pişman değildi.
+Yaptığına inanıyordu.
+Yani Eichmann,
+mahkemede rol yapmış olabilir.
+[SUS 1 sn]
+Peki Arendt yanıldı mı?
+Eichmann hakkında belki.
+Ama asıl gördüğü şey hakkında değil.
+Çünkü o trenleri Eichmann tek başına kaldırmadı.
+Vagonları sayan bir memur vardı.
+Tarifeyi hazırlayan bir memur.
+Rayları açık tutan bir makasçı.
+Listeyi daktilo eden bir sekreter.
+Hiçbiri kimseyi öldürmedi.
+Hepsi sadece işini yaptı.
+
+Üçüncü not:
+Büyük kötülük için çok canavar gerekmez.
+Çok imza gerekir.
+Ve her imzayı atan,
+sorumluluğun bir sonrakinde olduğunu düşünür.
+
+=== KAYIT 5 · Dosya 4: Biz ===
+Son dosya,
+sizin dosyanız.
+Aynı yıl, bin dokuz yüz altmış bir.
+Amerika, Yale Üniversitesi.
+Gazeteye bir ilan veriliyor:
+Hafıza üzerine bir deney için gönüllü aranıyor.
+Saati dört dolar.
+Gelenler sıradan insanlar.
+Postacılar, öğretmenler, satıcılar.
+Psikolog Stanley Milgram onlara bir panel gösteriyor.
+On beşten dört yüz elli volta kadar,
+otuz düğme.
+Yan odada bir adam kelime ezberliyor.
+Her yanlış cevapta,
+bir sonraki düğmeye basacaksınız.
+[SUS 1 sn]
+Yüz elli voltta adam bağırmaya başlıyor.
+Bırakın beni, diyor.
+Üç yüz voltta çığlık atıyor,
+artık cevap vermeyeceğini söylüyor.
+Üç yüz otuzdan sonra,
+hiç ses gelmiyor.
+Durmak istediğinizde,
+beyaz önlüklü adam sadece şunu söylüyor:
+[KLİP] Deneyci · Obedience (1962) | The experiment requires that you continue. | Deney, devam etmenizi gerektiriyor.
+
+Aslında elektrik yoktu.
+Yan odadaki adam bir oyuncuydu.
+Ama gönüllüler bunu bilmiyordu.
+Deneyden önce psikiyatristlere sorulmuştu:
+Kaç kişi sonuna kadar gider?
+Binde bir, demişlerdi.
+Belki bir sadist.
+[SUS 2 sn]
+Kırk gönüllüden yirmi altısı,
+dört yüz elli volta kadar gitti.
+
+Ama asıl ters köşe bu değil.
+Milgram deneyi onlarca kez,
+farklı biçimlerde tekrarladı.
+Önlüklü adam odadan çıkıp,
+talimatları telefonla verdiğinde,
+sona kadar gidenler beşte bire düştü.
+Ve bir keresinde,
+gönüllünün yanına iki kişi daha oturttu.
+Onlar da oyuncuydu.
+Bir noktada ikisi de kalktı.
+Ben devam etmiyorum, dediler.
+O deneyde,
+sona kadar giden,
+kırk kişiden sadece dördüydü.
+[SUS 2 sn]
+Dördüncü not:
+Kötülüğü durduran şey,
+daha iyi bir insan değil.
+İlk hayır.
+Çünkü ilk hayır,
+bulaşıcıdır.
+
+=== KAYIT 6 · Dosyaya dönüş ===
+Şimdi ilk dosyaya dönelim.
+"Ben projeye uygun yaptım.
+Denetim de onayladı."
+Dört notumuzu bu cümlenin yanına koyalım.
+
+Kimse kendini kötü adam sanmaz.
+O da sanmıyordu.
+İyi niyet kötülüğü durdurmaz.
+Belki o da işini doğru yaptığına inanıyordu.
+Büyük kötülük için çok imza gerekir.
+Projeyi çizen, onaylayan, denetleyen, inşa eden.
+Hepsi sorumluluğun bir sonrakinde olduğunu düşündü.
+Ve dördüncü not.
+O zincirde,
+hayır diyen kimse yoktu.
+[SUS 2 sn]
+
+Başta sorduk:
+Bu cümleyi kuran adam kötü bir insan mı?
+Belki değil.
+Ve asıl korkutucu olan da bu.
+Çünkü o binanın yıkılması için,
+kötü bir insan gerekmedi.
+Hayır demeyen,
+sıradan insanlar yetti.
+
+Bu videodan aklında tek bir şey kalacaksa,
+bu olsun:
+Bir gün sen de bir odada olacaksın.
+Bir imza,
+bir onay,
+bir "boş ver, herkes böyle yapıyor".
+Ve odadaki herkes,
+birinin hayır demesini bekleyecek.
+
+Milgram'ın odasında,
+o kişi çıktığında,
+neredeyse herkes durdu.
+
+Sen olsan,
+o odada ilk hayır diyen olur muydun?
+[SUS 5 sn] Kayıt bitti. Ekran kararır.
+
+---
+NOTLAR (okunmaz):
+- Tahmini süre: 9-10 dakika.
+- Yeni bilgiler, KAYNAKLAR.md'ye eklenecek:
+  * Robespierre'in 30 Mayıs 1791'de Kurucu Meclis'te ölüm cezasının kaldırılmasını savunduğu konuşma; 28 Temmuz 1794'te giyotinle idamı.
+  * Vlad'ın Romanya'daki halk kahramanı algısı ve "altın kupa" halk hikâyesi (halk hikâyesi olarak söyleniyor). Alman broşürlerinin düşman propagandası olduğu görüşü (v3'te de vardı).
+  * Eichmann'ın Arjantin'de gazeteci Willem Sassen'le kayıtlı konuşmaları (Stangneth 2011, v3'te de vardı).
+  * Milgram 1963: ilan, saatlik 4 dolar, gönüllülerin meslekleri; deney öncesi psikiyatrist tahmini (yaklaşık binde bir); öğrencinin 150, 300 ve 330 voltta tepkileri (1974, deney 5: sesli itirazlı temel deney, yine 40'ta 26). Milgram 1974: telefon (deney 7) beşte bir, iki reddeden (deney 17) kırkta dört (v3'te de vardı).
+  Kayda geçmeden önce bu yeni maddeleri kaynaktan tek tek kontrol edeceğim; tutmayan olursa cümleyi değiştiririm.
+- Çıkanlar: Cabanel, empati/psikopat, böcek deneyi, Caligula, Vaas, İblis/Augustinus/Nietzsche.
+- Klipler: Alfred, Light, Milgram (Vaas çıktı).

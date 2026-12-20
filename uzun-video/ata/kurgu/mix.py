@@ -66,15 +66,18 @@ Y1, Y2 = os.path.join(KK, 'gymnopedie1.mp3'), os.path.join(B, 'muzik', 'gymnoped
 # 20 Ara (Ömer, 3. tur): "hiçbir yerde müzik yok" + "felsefe/Golding anlatırken klasik, çocukların
 # hikâyesinde film müziği tarzı telifsiz, ama kısık". Fırtına, köle gemisi, ters köşe ve kliplerde müzik yok.
 DUNE = os.path.join(B, 'muzik', 'ada_dune.mp3'); ORK = os.path.join(B, 'muzik', 'kurtulus_orkestra.mp3')
-#        başla        bitir            parça  dB   parçada başlangıç (sn)
-PARTS = [(0.0,        L('1.36'),       G1,   -32, 0),     # roman, Golding'in mesajı (klasik)
-         (L('1.41'),  L('1.72'),       DUNE, -33, 0),     # Tonga, kaçış planı (film müziği)
-         (L('2.29'),  L('2.55'),       DUNE, -33, 34),    # adada ilk günler, ateş, düzen
-         (L('2.62'),  L('3.01'),       DUNE, -33, 72),    # gitar, spor, sal, kırık bacak, özlem
-         (L('3.26'),  L('3.43'),       ORK,  -33, 0),     # telsiz, cenaze, eve dönüş, Warner
-         (L('3.56'),  L('3.69'),       Y2,   -32, 0),     # Golding'e göre... Golding yanılıyordu (klasik)
-         (L('4.01'),  L('4.20'),       G2,   -32, 0),     # Golding'in tepesi (klasik)
-         (L('4.41'),  DUR,             Y1,   -32, 0)]     # kapanış (klasik)
+# 20 Ara (Ömer, 4. tur, yüklemeden sonra): "çok müziksiz olmuş" -> müzik neredeyse her yerde, ~6 dB daha açık.
+SURUK = os.path.join(B, 'muzik', 'surukle_pad.mp3')
+#        başla        bitir            parça   dB   parçada başlangıç (sn)
+PARTS = [(0.0,        L('1.41'),       G1,    -26, 0),     # roman, Golding'in mesajı, "bu bir kere oldu" (klasik)
+         (L('1.41'),  L('1.72'),       DUNE,  -27, 0),     # Tonga, kaçış planı (film müziği)
+         (L('1.72'),  L('2.06'),       SURUK, -28, 0),     # fırtına, sürüklenme, adaya çarpma
+         (L('2.06'),  L('2.28'),       G1,    -27, 95),    # köle gemisi, romana göre... (klasik, karanlık)
+         (L('2.28'),  L('3.01'),       DUNE,  -27, 20),    # ilk günler, ateş, düzen, kavga kuralı, gitar, kırık bacak
+         (L('3.01'),  L('3.43'),       ORK,   -27, 0),     # Warner, telsiz, cenaze, eve dönüş
+         (L('3.43'),  L('4.01'),       Y2,    -26, 0),     # romanı hatırlayın, Golding'e göre, Bregman (klasik)
+         (L('4.01'),  L('4.41'),       G2,    -28, 0),     # Golding'in tepesi, Tongalılar (klasik)
+         (L('4.41'),  DUR,             Y1,    -26, 0)]     # kapanış (klasik)
 bed = np.zeros((N, 2), np.float32)
 for a0, a1, f, g, off in PARTS:
     m = load(f, af=EQ); m /= np.sqrt(np.mean(m[:SR * 60] ** 2)) + 1e-9

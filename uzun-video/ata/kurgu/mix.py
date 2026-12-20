@@ -70,7 +70,7 @@ PARTS = [(0.0, L('1.29'), G1),            # açılış: roman, Golding
 bed = np.zeros((N, 2), np.float32)
 for a0, a1, f in PARTS:
     m = load(f, af=EQ); m /= np.sqrt(np.mean(m[:SR * 60] ** 2)) + 1e-9
-    s0 = int((a0 + (0.3 if a0 else 0)) * SR); n = int((a1 + 2.5) * SR) - s0
+    s0 = int((a0 + (0.3 if a0 else 0)) * SR); n = min(N, int((a1 + 2.5) * SR)) - s0
     if n <= 0: continue
     m = np.concatenate([m] * (n // len(m) + 1))[:n]
     bed[s0:s0 + n] += fade(m, 3.0, 4.0)

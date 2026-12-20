@@ -28,7 +28,7 @@ def eo(x): x = cl(x); return 1 - (1 - x) ** 3
 def A(t, a, d=0.6): return ss((t - a) / d)
 def I(n): return C('i' + n, lambda: Image.open(os.path.join(G, n)).convert('RGB'))
 def BG(n, **k):
-    kw = dict(blur=34, dark=0.5, sat=0.6); kw.update(k)
+    kw = dict(blur=10, dark=0.6, sat=0.75); kw.update(k)
     def mk():
         im = bg(I(n), **kw); vig(im); return im
     return C(('bg', n, tuple(sorted(kw.items()))), mk)
@@ -57,6 +57,14 @@ def DIV(img, t, a, cx, y, half=300, label=None, size=26):
     g = tw(label, size, 'Regular', 3) / 2 + 28
     text(img, (cx, y), label, size, WHITE, 'Regular', 'mm', 3, int(255 * A(t, a + 0.2)))
     hair(img, cx - g - (half - g) * u, y, cx - g); hair(img, cx + g, y, cx + g + (half - g) * u)
+def FIT(n, sat=0.95):
+    """kucuk/dik gorsel: net hali ortada, arkada kendi bulanik hali"""
+    im = I(n); base = bg(im, blur=40, dark=0.6, sat=sat * 0.6).convert('RGBA')
+    h = H - 80; w = int(im.width * h / im.height)
+    if w > W - 80: w = W - 80; h = int(im.height * w / im.width)
+    from PIL import ImageEnhance
+    fg = ImageEnhance.Color(im.resize((w, h), Image.LANCZOS)).enhance(sat).convert('RGBA')
+    base.alpha_composite(fg, ((W - w) // 2, (H - h) // 2)); return base
 def credit(img, s): text(img, (W - 48, H - 36), s, 15, FAINT, 'Regular', 'rs', 2, 200)
 
 # ---- vurgu: satır id -> (kelime, renk) ----
@@ -289,61 +297,61 @@ S = [
  ('1.16', 'kart', dict(bg='golding_1.jpg', bgk=dict(blur=40, dark=0.7, sat=0.2))),
  ('1.19', 'kart', dict(bg='golding_1.jpg', bgk=dict(blur=40, dark=0.72, sat=0.2), list=['Okul', 'Aile', 'Polis', 'Kanun'])),
  ('1.25', 'film', dict(shots=['okul', 'koro2'])),
- ('1.29', 'kart', dict(bg='golding_1.jpg', bgk=dict(blur=46, dark=0.74, sat=0.2))),
- ('1.32', 'kart', dict(bg='tonga_1.jpg')),
+ ('1.29', 'foto', dict(img='golding_1963.jpg', cap='WILLIAM GOLDING, 1963', fit=True, sat=0.0)),
+ ('1.32', 'foto', dict(img='tonga_2.jpg', cap='PASİFİK · TEMSİLİ', fit=True)),
  ('1.36', 'sayi', dict(bg='tonga_4.jpg', big=[('1.37', '1965'), ('1.39', '6 ÇOCUK'), ('1.40', '15 AY')])),
  ('1.41', 'kart', dict(bg='tonga_4.jpg', bgk=dict(blur=44, dark=0.7, sat=0.4))),
  ('1.46', 'harita', dict(mode='tonga')),
  ('1.49', 'foto', dict(img='kilise_1.jpg', cap="NUKU'ALOFA, TONGA")),
  ('1.52', 'harita', dict(mode='kacis')),
- ('1.56', 'kart', dict(bg='tonga_5.jpg')),
+ ('1.56', 'foto', dict(img='y_neiafu.jpg', cap='NEIAFU LİMANI, TONGA')),
  ('1.60', 'names', dict(bg='tonga_5.jpg')),
- ('1.67', 'kart', dict(bg='tonga_3.jpg')),
+ ('1.67', 'foto', dict(img='y_futu.jpg', cap='TONGA, 1967 · FOTOĞRAF: GARTH ROGERS, WENDY POND', fit=True, sat=0.0)),
  ('1.72', 'strike', dict(bg='tonga_3.jpg', items=[('1.73', 'Harita'), ('1.74', 'Pusula')])),
  ('1.77', 'foto', dict(img='firtina_1.jpg', cap='GÜNEY PASİFİK · UYDU GÖRÜNTÜSÜ', dark=0.25)),
  ('1.83', 'sayi', dict(bg='firtina_1.jpg', big=[('1.85', '8 GÜN')], sub_ids=True)),
  ('1.86', 'harita', dict(mode='drift')),
  ('2.01', 'foto', dict(img='ata_1.jpg', cap="'ATA ADASI · UYDU", label='ATA', z1=1.15)),
- ('2.04', 'kart', dict(bg='ata_1.jpg')),
+ ('2.04', 'foto', dict(img='y_kiyi3.jpg', cap='TONGA KIYISI · TEMSİLİ', z1=1.14)),
  ('2.06', 'sayi', dict(bg='ata_1.jpg', big=[('2.09', '~350')])),
  ('2.10', 'foto', dict(img='blackb_1.jpg', cap='KÖLE GEMİSİ, 1870\'LER · TEMSİLİ GRAVÜR', label='1863', sat=0.0)),
- ('2.17', 'kart', dict(bg='blackb_1.jpg', bgk=dict(blur=40, dark=0.74, sat=0.0))),
+ ('2.17', 'foto', dict(img='blackb_2.jpg', cap="PASİFİK ADALI İŞÇİLER, 1870'LER · TEMSİLİ", sat=0.0, fit=True)),
  ('2.22', 'film', dict(shots=['meclis', 'grupmizrak', 'kovalama'])),
  ('2.29', 'foto', dict(img='kus_1.jpg', cap='PASİFİK, DENİZ KUŞLARI')),
- ('2.34', 'kart', dict(bg='tonga_2.jpg')),
+ ('2.34', 'foto', dict(img='y_eua.jpg', cap="'EUA ADASI, TONGA · TEMSİLİ")),
  ('2.39', 'ates', {}),
  ('2.42', 'sayi', dict(bg='ates', big=[('2.44', '15 AY')], fire=True)),
  ('2.48', 'pairs', dict(bg='tonga_4.jpg')),
- ('2.53', 'kart', dict(bg='kilise_2.jpg')),
+ ('2.53', 'foto', dict(img='kilise_1.jpg', cap='TONGA KİLİSESİ, NUKU\'ALOFA')),
  ('2.55', 'ends', dict(bg='tonga_1.jpg')),
  ('2.62', 'gitar', dict(bg='tonga_5.jpg')),
- ('2.69', 'kart', dict(bg='tonga_3.jpg')),
+ ('2.69', 'foto', dict(img='y_seascape.jpg', cap='TONGA · TEMSİLİ')),
  ('2.72', 'foto', dict(img='tonga_3.jpg', cap='TONGA · TEMSİLİ', big='1,5 KM')),
- ('2.77', 'kart', dict(bg='tonga_2.jpg', bgk=dict(blur=40, dark=0.7, sat=0.4))),
- ('2.84', 'kart', dict(bg='tonga_2.jpg', bgk=dict(blur=40, dark=0.66, sat=0.5))),
- ('2.89', 'kart', dict(bg='tonga_1.jpg', bgk=dict(blur=46, dark=0.74, sat=0.3))),
+ ('2.77', 'foto', dict(img='y_eua.jpg', cap="'EUA ADASI, TONGA · TEMSİLİ", z1=1.2, fx=0.8, fy=0.3)),
+ ('2.84', 'foto', dict(img='y_kiyi1.jpg', cap='TONGA · TEMSİLİ')),
+ ('2.89', 'foto', dict(img='y_aile.jpg', cap='TONGALI BİR AİLE · BRITISH MUSEUM', fit=True, sat=0.0)),
  ('3.01', 'sayi', dict(bg='tonga_4.jpg', big=[('3.02', 'EYLÜL 1966')], div=('3.03', 'PETER WARNER'))),
  ('3.05', 'foto', dict(img='ata_1.jpg', cap="'ATA ADASI · UYDU", z1=1.25, fx=0.55, fy=0.45)),
- ('3.10', 'kart', dict(bg='tonga_5.jpg')),
- ('3.17', 'kart', dict(bg='tonga_5.jpg', bgk=dict(blur=40, dark=0.72, sat=0.3))),
+ ('3.10', 'foto', dict(img='tonga_5.jpg', cap='PASİFİK · TEMSİLİ', z1=1.2)),
+ ('3.17', 'foto', dict(img='y_kano.jpg', cap='TONGA, 1777 · WILLIAM HODGES', fit=True, sat=0.0)),
  ('3.20', 'quote', dict(bg='tonga_5.jpg')),
- ('3.26', 'kart', dict(bg='tonga_1.jpg', bgk=dict(blur=40, dark=0.72, sat=0.3))),
- ('3.33', 'kart', dict(bg='kilise_1.jpg', bgk=dict(blur=40, dark=0.7, sat=0.4))),
+ ('3.26', 'foto', dict(img='y_niua69.jpg', cap='TONGA, 1969 · FOTOĞRAF: GARTH ROGERS', fy=0.35)),
+ ('3.33', 'foto', dict(img='y_cocuk.jpg', cap="NUKU'ALOFA, TONGA", fit=True, sat=0.0)),
  ('3.43', 'kart', dict(bg='tonga_4.jpg', bgk=dict(blur=44, dark=0.7, sat=0.4))),
  ('3.46', 'film', dict(shots=['kumsal', 'meclis', 'boyalisef', 'domuzbasi2', 'ucurum'])),
  ('3.54', 'sayi', dict(bg='ata_1.jpg', big=[('3.55', 'GERÇEKTE')])),
  ('3.59', 'versus', dict(bg='tonga_1.jpg')),
  ('3.64', 'kart', dict(bg='tonga_4.jpg', div=('3.66', 'RUTGER BREGMAN · İNSANLIK · 2020'))),
- ('3.72', 'kart', dict(bg='tonga_3.jpg')),
- ('4.01', 'kart', dict(bg='figs_dtm.jpg', bgk=dict(blur=44, dark=0.72, sat=0.3))),
+ ('3.72', 'foto', dict(img='y_kava.jpg', cap='TONGA · TEMSİLİ', fy=0.4)),
+ ('4.01', 'foto', dict(img='golding_1.jpg', cap='WILLIAM GOLDING, 1983', fit=True, sat=0.0)),
  ('4.05', 'foto', dict(img='golding_plak.jpg', cap="BISHOP WORDSWORTH'S SCHOOL, SALISBURY", fx=0.5, fy=0.4)),
  ('4.09', 'foto', dict(img='figs_dtm.jpg', cap='FIGSBURY RING · DEMİR ÇAĞI TEPE KALESİ · ARAZİ MODELİ', label='FIGSBURY RING')),
  ('4.12', 'kale', dict(bg='figs_3.jpg')),
  ('4.16', 'foto', dict(img='figs_1.jpg', cap='FIGSBURY RING, SALISBURY')),
  ('4.22', 'kart', dict(bg='golding_1.jpg', bgk=dict(blur=40, dark=0.7, sat=0.2), inset='golding_1.jpg')),
  ('4.25', 'ends2', dict(bg='tonga_1.jpg')),
- ('4.30', 'kart', dict(bg='kilise_1.jpg', list3=[('4.36', 'evde'), ('4.37', 'köyde'), ('4.38', 'kilisede')])),
- ('4.40', 'kart', dict(bg='figs_3.jpg', bgk=dict(blur=40, dark=0.7, sat=0.3))),
+ ('4.30', 'foto', dict(img='kilise_1.jpg', cap='TONGA KİLİSESİ, NUKU\'ALOFA', z1=1.15, list3=[('4.36', 'evde'), ('4.37', 'köyde'), ('4.38', 'kilisede')])),
+ ('4.40', 'foto', dict(img='figs_3.jpg', cap='FIGSBURY RING, SALISBURY')),
  ('4.43', 'kart', dict(bg='tonga_4.jpg', bgk=dict(blur=48, dark=0.76, sat=0.3))),
  ('4.48', 'film', dict(shots=['yananada'])),
  ('4.50', 'final', dict(bg='ata_1.jpg')),
@@ -394,9 +402,17 @@ def scene(k, t):
         credit(img, 'WILLIAM GOLDING, 1983 · FOTOĞRAF: WIKIMEDIA COMMONS')
         return img
     if kind == 'foto':
-        base = C(('fs', o['img'], o.get('sat', 0.95)), lambda: bg(I(o['img']), blur=0, dark=o.get('dark', 0.15), sat=o.get('sat', 0.95)))
+        if o.get('fit'):
+            base = C(('ff', o['img']), lambda: FIT(o['img'], o.get('sat', 0.95)))
+        else:
+            base = C(('fs', o['img'], o.get('sat', 0.95)), lambda: bg(I(o['img']), blur=0, dark=o.get('dark', 0.15), sat=o.get('sat', 0.95)))
         img = push(base, t, a, b, 1.0, o.get('z1', 1.08), o.get('fx', 0.5), o.get('fy', 0.5))
         GRAD(img, 'bottom', 0.42, 0.9)
+        if o.get('div'): DIV(img, t, L(o['div'][0]), 960, 170, 420, o['div'][1], 30)
+        if o.get('list3'):
+            GRAD(img, 'bottom', 0.7, 0.85)
+            for k2, (li, w) in enumerate(o['list3']):
+                T(img, t, L(li), (960 + (k2 - 1) * 380, 660), w, 60, GOLD if w == 'kilisede' else WHITE)
         if o.get('label'): DIV(img, t, a + 0.5, 960, 150, 260, o['label'], 34)
         if o.get('big'): T(img, t, a + 0.8, (960, 470), o['big'], 120, WHITE, 'ExtraLight', 'mm', 10)
         SUB(img, t, ids); credit(img, o.get('cap', ''))

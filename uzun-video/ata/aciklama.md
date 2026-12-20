@@ -22,7 +22,7 @@ Kaynaklar
 - Gina Perry, The Lost Boys (2024) ve Bishop Wordsworth's School kayıtları (Golding'in Figsbury Ring gezisi)
 - Pasifikli yazarların eleştirileri: The Spinoff (2020), Global Voices (2020)
 
-Görseller: Lord of the Flies (1963, Peter Brook) film sahneleri; Wikimedia Commons (Golding 1983, Figsbury Ring, Tonga adaları, 'Ata uydu görüntüsü, köle gemisi gravürü). Müzik: Erik Satie, Gymnopédie No.1. Ses efektleri: Epidemic Sound.
+Görseller: Lord of the Flies (1963, Peter Brook) film sahneleri; Wikimedia Commons (Golding 1983, Figsbury Ring, Tonga adaları, 'Ata uydu görüntüsü, köle gemisi gravürü, Pasifik adalı işçiler 1870'ler; Futu 1967 ve Niuatoputapu 1969 fotoğrafları: Garth Rogers, Wendy Pond (CC BY-SA); Tonga kıyıları: chris fleizach, Tony Bowden, Sarah Kelemen Garber, Duncan (Wellington); Neiafu ve Tonga Kilisesi: Tauʻolunga; Tonga kanoları gravürü: William Hodges, 1777; Tongalı aile: British Museum). Müzik: Erik Satie, Gymnopédie No.1. Ses efektleri: Epidemic Sound.
 
 #SineklerinTanrısı #felsefe #tarih #insandoğası #Tonga #WilliamGolding #RutgerBregman
 
